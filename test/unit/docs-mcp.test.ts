@@ -1,10 +1,11 @@
-import type { ToolkitTool } from "@agntn/tools/toolkit";
+import type { ToolkitTool, serverCardHook } from "@agntn/tools/toolkit";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { callTool, toolListings } from "../../src/mcp.ts";
+import { serverInfo } from "../../src/server-info.ts";
 import { MENTION_LIMIT } from "../../src/tool-operations.ts";
 import { firstText } from "../support/mcp.ts";
 
@@ -58,7 +59,44 @@ async function docsClient(): Promise<Client> {
   return client;
 }
 
+type CardHook = ReturnType<typeof serverCardHook>;
+
+/* The hook `server/plugins/server-card.ts` puts on the card, with Nitro stubbed out. */
+async function cardHook(): Promise<CardHook> {
+  const plugins = vi.fn<(plugin: () => void) => void>();
+  const hook = vi.fn<(name: string, handler: CardHook) => void>();
+  vi.doMock(NITRO_RUNTIME, () => ({
+    defineNitroPlugin: plugins,
+    useNitroApp: () => ({ hooks: { hook } }),
+  }));
+  await import("../../docs/server/plugins/server-card.ts");
+  plugins.mock.calls[0]?.[0]();
+  vi.doUnmock(NITRO_RUNTIME);
+  const hooked = hook.mock.calls.filter(([name]) => name === "agent-discovery:mcp-server-card");
+  if (hooked.length !== 1) throw new TypeError("the plugin should hook the card once");
+  return hooked[0]![1];
+}
+
 describe("docs MCP tools", () => {
+  it("lists every puzzle tool on the discovery card and keeps the registry app", async () => {
+    const card: Record<string, unknown> = {
+      serverInfo: { name: "@agntn/puzzles", homepage: "https://puzzles.agntn.dev" },
+      tools: [{ name: "get-page" }, { name: "list-pages" }, { name: "puzzles_registry" }],
+    };
+    (await cardHook())(undefined, card);
+    expect((card.tools as { name: string }[]).map((tool) => tool.name)).toEqual([
+      "get-page",
+      "list-pages",
+      "puzzles_registry",
+      ...toolListings.map((tool) => tool.name),
+    ]);
+    expect(card.serverInfo).toMatchObject({
+      name: serverInfo.name,
+      description: serverInfo.description,
+      homepage: "https://puzzles.agntn.dev",
+    });
+  });
+
   it("serves every tool `puzzles mcp` lists after the Docus page tools", async () => {
     expect((await docsTools()).map((tool) => tool.name)).toEqual([
       "list-pages",
