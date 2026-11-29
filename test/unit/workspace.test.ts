@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, realpathSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { afterEach, describe, expect, it } from "vite-plus/test";
-import { formatHintReport } from "../../src/core/format.ts";
+import { formatHintReport, formatPuzzle } from "../../src/core/format.ts";
 import { requirePuzzle } from "../../src/core/dataset.ts";
 import { requireCollection } from "../../src/core/registry.ts";
 import { showTool, workspacePrompt } from "../../src/tool-operations.ts";
@@ -95,8 +95,33 @@ describe("workspace prompt", () => {
     );
   });
 
-  it("leaves a bare key of a larger collection and an unknown name alone", async () => {
-    expect(await workspacePrompt(["bits"])).toBeUndefined();
+  it("gives a collection's folder the shared hints and every unsolved puzzle", async () => {
+    const prompt = (await workspacePrompt(["notes", "walking-banks"])) ?? "";
+    const collection = await requireCollection("walking-banks");
+    const hints = formatHintReport(collection.all()[0]!, collection.hints, "path");
+
+    expect(prompt.split("\n")[0]).toMatch(/^This workspace is the collection walking-banks\. /u);
+    expect(prompt).toContain(`collection hints: ${collection.hints.length}\n`);
+    for (const line of hints.slice(2)) {
+      expect(prompt.split("\n")).toContain(line);
+    }
+    for (const puzzle of collection.all()) {
+      expect(prompt.split("\n")).toContain(formatPuzzle(puzzle));
+    }
+  });
+
+  it("leaves the solved puzzles of a collection to the list tool", async () => {
+    const prompt = (await workspacePrompt(["b1000"])) ?? "";
+    const bits = await requireCollection("bits");
+    const open = bits.all().filter((puzzle) => puzzle.status() === "unsolved");
+    const rows = prompt.split("\n").filter((line) => line.startsWith("bits/"));
+
+    expect(prompt.split("\n")[0]).toContain("puzzles_list with this collection lists them");
+    expect(prompt).toContain(`puzzles: ${bits.count()}, ${open.length} unsolved\n`);
+    expect(rows).toEqual(open.map(formatPuzzle));
+  });
+
+  it("leaves an unknown name alone", async () => {
     expect(await workspacePrompt(["bits-0"])).toBeUndefined();
     expect(await workspacePrompt(["quizchain21"])).toBeUndefined();
     expect(await workspacePrompt(["notes", "research"])).toBeUndefined();

@@ -22,6 +22,7 @@ import {
 } from "./parts.ts";
 import { type AssetLink, type Puzzle, Status } from "./puzzle.ts";
 import { type Technique, techniques } from "./technique.ts";
+import type { AnyCollection } from "./registry.ts";
 import type { Balance } from "./types.ts";
 
 /**
@@ -715,6 +716,25 @@ export function formatUnfoldedRecord(
     allTransactions: false,
     files: "path",
   }).join("\n");
+}
+
+/**
+ * A collection's workspace record: author, shared techniques and hints, then each open puzzle.
+ *
+ * @param {AnyCollection} collection - The collection.
+ * @returns {string} The record as lines.
+ */
+export function formatCollectionWorkspace(collection: AnyCollection): string {
+  const open = collection.all().filter((puzzle) => puzzle.status() === Status.Unsolved);
+  return [
+    [
+      `author: ${formatParty(collection.author)}`,
+      ...formatTechniqueBlocks(collection.techniques, []),
+      ...formatHintBlocks(collection.hints, []),
+      `puzzles: ${collection.count()}, ${open.length} unsolved`,
+    ].join("\n"),
+    ...open.map((puzzle) => formatUnfoldedRecord(puzzle, [], [])),
+  ].join("\n\n");
 }
 
 /**
