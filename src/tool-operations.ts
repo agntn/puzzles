@@ -1336,12 +1336,14 @@ function separators(name: string): number[] {
  * The system prompt record for a puzzle's own workspace, so long sessions keep the hints.
  *
  * @param {readonly string[]} names - The workspace's names, most telling first.
- * @returns {Promise<string | undefined>} The prompt text, or nothing when no name is a puzzle.
+ * @returns {Promise<string | undefined>} A puzzle's prompt, else a collection's, else nothing.
  */
 export async function workspacePrompt(names: readonly string[]): Promise<string | undefined> {
-  for (const name of names) {
-    const prompt = (await puzzlePrompt(name)) ?? (await collectionPrompt(name));
-    if (prompt !== undefined) return prompt;
+  for (const lookup of [puzzlePrompt, collectionPrompt]) {
+    for (const name of names) {
+      const prompt = await lookup(name);
+      if (prompt !== undefined) return prompt;
+    }
   }
   return undefined;
 }

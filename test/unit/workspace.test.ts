@@ -102,12 +102,18 @@ describe("workspace prompt", () => {
 
     expect(prompt.split("\n")[0]).toMatch(/^This workspace is the collection walking-banks\. /u);
     expect(prompt).toContain(`collection hints: ${collection.hints.length}\n`);
-    for (const line of hints.slice(2)) {
+    for (const line of hints.slice(1)) {
       expect(prompt.split("\n")).toContain(line);
     }
     for (const puzzle of collection.all()) {
       expect(prompt.split("\n")).toContain(formatPuzzle(puzzle));
     }
+  });
+
+  it("prefers a puzzle folder inside a collection repository", async () => {
+    expect((await workspacePrompt(["bits", "bits-1"]))?.split("\n")[0]).toMatch(
+      /^This workspace is the puzzle bits\/1\. /u,
+    );
   });
 
   it("leaves the solved puzzles of a collection to the list tool", async () => {
