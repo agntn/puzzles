@@ -104,7 +104,7 @@ describe("workspace prompt", () => {
     expect(prompt).toContain(`collection hints: ${collection.hints.length}\n`);
     for (const line of hints.slice(2)) {
       expect(prompt.split("\n")).toContainEqual(
-        expect.stringContaining(line.split("\tsource:")[0] ?? line),
+        expect.stringContaining(line.split("\tconfirmation:")[0] ?? line),
       );
     }
     for (const puzzle of collection.all()) {
