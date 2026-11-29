@@ -20,6 +20,7 @@ import { execFile, execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { cp, mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { registerHooks } from "node:module";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { promisify } from "node:util";
@@ -546,10 +547,11 @@ async function assertPackedExtensions(): Promise<void> {
   await assertPackedWorkspacePrompt();
 }
 
-/** Both packed extensions prompt a `bits-1` workspace from `dist/` and leave `notes` alone. */
+/** Packed extensions prompt `bits-1` from `dist/`, not `notes`, both outside Git. */
 async function assertPackedWorkspacePrompt(): Promise<void> {
-  const cwd = path.join(temporaryRoot, "bits-1");
-  const notes = path.join(temporaryRoot, "notes");
+  const outside = await mkdtemp(path.join(tmpdir(), "puzzles-packed-"));
+  const cwd = path.join(outside, "bits-1");
+  const notes = path.join(outside, "notes");
   await Promise.all([mkdir(cwd), mkdir(notes)]);
   const pi = promptHandlers.get("extensions/pi/puzzles.ts");
   const ompHandler = promptHandlers.get("extensions/omp/puzzles.ts");
@@ -576,6 +578,7 @@ async function assertPackedWorkspacePrompt(): Promise<void> {
     undefined,
     "OMP leaves the prompt of a notes workspace alone",
   );
+  await rm(outside, { recursive: true, force: true });
 }
 
 /** What one run of a built bin printed, how it exited, and the load hook's report, if it wrote one. */

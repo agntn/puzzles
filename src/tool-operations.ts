@@ -1300,15 +1300,18 @@ export async function eligibilityTool(
 }
 
 /**
- * The puzzle a workspace name spells, slash or dash: `bits-1` is `bits/1`.
+ * The puzzle a workspace name spells, alias or dash included: `bits-1` is `bits/1`.
  *
  * @param {string} name - A directory or repository name, lowercased.
  * @returns {Promise<Puzzle | undefined>} The puzzle, if the name is one.
  */
 async function puzzleNamed(name: string): Promise<Puzzle | undefined> {
   const {
+    dataset: { get },
     registry: { collectionKeys, getCollection },
   } = await loadCore();
+  const exact = await get(name);
+  if (exact !== undefined) return exact;
   for (const key of collectionKeys().toSorted((a, b) => b.length - a.length)) {
     const wanted = idSpelledBy(name, key);
     if (wanted === undefined) continue;

@@ -83,6 +83,10 @@ describe("workspace prompt", () => {
     );
   });
 
+  it("takes a historical alias the way the registry does", async () => {
+    expect((await workspacePrompt(["b1000/1"]))?.split("\n")[2]).toMatch(/^bits\/1\t/u);
+  });
+
   it("finds a puzzle whose id has capitals from the lowercase name Git gives", async () => {
     expect((await workspacePrompt(["ballet-aa007448"]))?.split("\n")[2]).toMatch(
       /^ballet\/AA007448\t/u,
