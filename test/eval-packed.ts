@@ -20,7 +20,6 @@ import { execFile, execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { cp, mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { registerHooks } from "node:module";
-import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { promisify } from "node:util";
@@ -547,19 +546,18 @@ async function assertPackedExtensions(): Promise<void> {
   await assertPackedWorkspacePrompt();
 }
 
-/** Both packed extensions put the record of a `bits-1` workspace into the prompt from `dist/`. */
+/** Both packed extensions prompt a `bits-1` workspace from `dist/` and leave `notes` alone. */
 async function assertPackedWorkspacePrompt(): Promise<void> {
-  const cwd = path.join(await mkdtemp(path.join(tmpdir(), "puzzles-packed-")), "bits-1");
-  await mkdir(cwd);
+  const cwd = path.join(temporaryRoot, "bits-1");
+  const notes = path.join(temporaryRoot, "notes");
+  await Promise.all([mkdir(cwd), mkdir(notes)]);
+  const pi = promptHandlers.get("extensions/pi/puzzles.ts");
+  const ompHandler = promptHandlers.get("extensions/omp/puzzles.ts");
   const sections: Record<string, string> = {};
-  await promptHandlers.get("extensions/pi/puzzles.ts")?.(
-    { systemPromptOptions: { sections } },
-    { cwd },
-  );
-  const omp = (await promptHandlers.get("extensions/omp/puzzles.ts")?.(
-    { systemPrompt: ["base"] },
-    { cwd },
-  )) as { readonly systemPrompt?: readonly string[] } | undefined;
+  await pi?.({ systemPromptOptions: { sections } }, { cwd });
+  const omp = (await ompHandler?.({ systemPrompt: ["base"] }, { cwd })) as
+    | { readonly systemPrompt?: readonly string[] }
+    | undefined;
   for (const [host, text] of [
     ["Pi", sections["puzzle_workspace"]],
     ["OMP", omp?.systemPrompt?.[1]],
@@ -569,6 +567,14 @@ async function assertPackedWorkspacePrompt(): Promise<void> {
   assertLoaded(
     (module) => module.url === `${packageRootUrl}dist/workspace.mjs`,
     "the extensions read the workspace from the packed dist/workspace.mjs",
+  );
+  const plain: Record<string, string> = {};
+  await pi?.({ systemPromptOptions: { sections: plain } }, { cwd: notes });
+  assert.deepEqual(plain, {}, "Pi leaves a notes workspace without a puzzle section");
+  assert.equal(
+    await ompHandler?.({ systemPrompt: ["base"] }, { cwd: notes }),
+    undefined,
+    "OMP leaves the prompt of a notes workspace alone",
   );
 }
 

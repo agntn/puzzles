@@ -1307,14 +1307,30 @@ export async function eligibilityTool(
  */
 async function puzzleNamed(name: string): Promise<Puzzle | undefined> {
   const {
-    dataset: { get },
-    registry: { collectionKeys },
+    registry: { collectionKeys, getCollection },
   } = await loadCore();
-  const exact = await get(name);
-  if (exact !== undefined) return exact;
-  const keys = collectionKeys().filter((key) => name.startsWith(`${key}-`));
-  const key = keys.toSorted((a, b) => b.length - a.length)[0];
-  return key === undefined ? undefined : get(`${key}/${name.slice(key.length + 1)}`);
+  for (const key of collectionKeys().toSorted((a, b) => b.length - a.length)) {
+    const wanted = idSpelledBy(name, key);
+    if (wanted === undefined) continue;
+    const collection = await getCollection(key);
+    const puzzle = collection?.all().find((candidate) => candidate.id().toLowerCase() === wanted);
+    if (puzzle !== undefined) return puzzle;
+  }
+  return undefined;
+}
+
+/**
+ * The lowercase id a name spells under one collection key, if it starts with that key.
+ *
+ * @param {string} name - A lowercase workspace name.
+ * @param {string} key - A collection key.
+ * @returns {string | undefined} `key` itself, or `key/rest`.
+ */
+function idSpelledBy(name: string, key: string): string | undefined {
+  if (name === key) return key;
+  const separator = name.charAt(key.length);
+  if (!name.startsWith(key) || (separator !== "/" && separator !== "-")) return undefined;
+  return `${key}/${name.slice(key.length + 1)}`;
 }
 
 /**

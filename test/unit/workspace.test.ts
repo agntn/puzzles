@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, realpathSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { afterEach, describe, expect, it } from "vite-plus/test";
 import { formatHintReport } from "../../src/core/format.ts";
 import { requirePuzzle } from "../../src/core/dataset.ts";
@@ -43,7 +43,7 @@ describe("workspace names", () => {
 
     expect(await workspaceNames(nested)).toEqual([
       "quizchain-1",
-      dir.split("/").at(-1)?.toLowerCase(),
+      basename(dir).toLowerCase(),
       "notes",
     ]);
   });
@@ -83,9 +83,16 @@ describe("workspace prompt", () => {
     );
   });
 
+  it("finds a puzzle whose id has capitals from the lowercase name Git gives", async () => {
+    expect((await workspacePrompt(["ballet-aa007448"]))?.split("\n")[2]).toMatch(
+      /^ballet\/AA007448\t/u,
+    );
+  });
+
   it("leaves a bare key of a larger collection and an unknown name alone", async () => {
     expect(await workspacePrompt(["bits"])).toBeUndefined();
     expect(await workspacePrompt(["bits-0"])).toBeUndefined();
+    expect(await workspacePrompt(["quizchain21"])).toBeUndefined();
     expect(await workspacePrompt(["notes", "research"])).toBeUndefined();
   });
 

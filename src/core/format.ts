@@ -699,7 +699,7 @@ export function formatPuzzleRecord(
 }
 
 /**
- * The model's `puzzles_show` record with nothing folded, for a system prompt.
+ * The model's `puzzles_show` record with every hint and stage; dust still folds.
  *
  * @param {Puzzle} puzzle - The puzzle.
  * @param {readonly Hint[]} inherited - The hints of the puzzle's collection.
