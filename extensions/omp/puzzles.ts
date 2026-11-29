@@ -5,6 +5,7 @@ import { Text, type ExtensionAPI } from "@oh-my-pi/pi-coding-agent";
 import { registerOmpTools, type OmpRenderers } from "@agntn/tools/omp";
 
 import type * as PuzzlesTools from "../../src/tools.ts";
+import type * as PuzzlesWorkspace from "../../src/workspace.ts";
 
 const sourceModulePath = fileURLToPath(new URL("../../src/tools.ts", import.meta.url));
 
@@ -23,9 +24,20 @@ async function loadTools(): Promise<typeof PuzzlesTools> {
 }
 
 /**
+ * Loads the workspace lookup from the tools' layout.
+ *
+ * @returns {Promise<typeof PuzzlesWorkspace>} The lookup.
+ */
+async function loadWorkspace(): Promise<typeof PuzzlesWorkspace> {
+  return existsSync(sourceModulePath)
+    ? import("../../src/workspace.ts")
+    : (import("../../dist/workspace.mjs") as Promise<typeof PuzzlesWorkspace>);
+}
+
+/**
  * Registers crypto puzzle and bounty data tools in OMP, with `loadMode: "essential"` so they stay in
  * its top-level list instead of behind discovery. The loader is this wrapper's own, because OMP
- * cannot re-export another module's extension.
+ * cannot re-export another module's extension. The workspace's puzzle goes last in the prompt.
  *
  * @param {ExtensionAPI} pi - The host extension API.
  */
@@ -39,4 +51,9 @@ export default async function puzzlesExtension(pi: ExtensionAPI): Promise<void> 
     ]),
   );
   registerOmpTools(pi, puzzlesTools, { Text, renderers, loadMode: "essential" });
+  const { puzzleWorkspacePrompt } = await loadWorkspace();
+  pi.on("before_agent_start", async (event, ctx) => {
+    const prompt = await puzzleWorkspacePrompt(ctx.cwd);
+    return prompt === undefined ? undefined : { systemPrompt: [...event.systemPrompt, prompt] };
+  });
 }

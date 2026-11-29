@@ -18,6 +18,7 @@ export default defineBuildConfig({
         "./src/mcp.ts",
         "./src/tool-operations.ts",
         "./src/tools.ts",
+        "./src/workspace.ts",
         ...collectionInputs,
       ],
       /** Declaration maps would point at a src/ the tarball doesn't carry. */

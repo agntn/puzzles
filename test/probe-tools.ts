@@ -70,6 +70,7 @@ if (surface === "mcp") {
     }) {
       tools.set(tool.name, tool);
     },
+    on() {},
   } as unknown as PiApi & OmpApi);
   listed = tools.size;
   call = (name, args) => {

@@ -20,6 +20,7 @@ import { execFile, execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { cp, mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { registerHooks } from "node:module";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { promisify } from "node:util";
@@ -252,6 +253,11 @@ const theme = {
   styledSymbol: (symbol: string, color: string) => `${color}:${symbol}`,
 };
 
+/** The `before_agent_start` handler of a packed extension, for the hosts' two event shapes. */
+type PromptHandler = (event: unknown, ctx: { readonly cwd: string }) => Promise<unknown>;
+
+const promptHandlers = new Map<string, PromptHandler>();
+
 async function registerPackedExtension(
   relative: string,
   api: Readonly<Record<string, unknown>>,
@@ -262,6 +268,9 @@ async function registerPackedExtension(
     ...api,
     registerTool(tool: RegisteredTool) {
       tools[tool.name] = tool;
+    },
+    on(event: string, handler: PromptHandler) {
+      if (event === "before_agent_start") promptHandlers.set(relative, handler);
     },
   } as unknown as PiExtensionApi & OmpExtensionApi;
   await extension.default(host);
@@ -534,6 +543,32 @@ async function assertPackedExtensions(): Promise<void> {
     ompShow.execute("packed-empty", { id: "" }),
     /^ToolInputError: Invalid arguments at \/id/u,
     "the OMP tool checks the schema before the executor runs",
+  );
+  await assertPackedWorkspacePrompt();
+}
+
+/** Both packed extensions put the record of a `bits-1` workspace into the prompt from `dist/`. */
+async function assertPackedWorkspacePrompt(): Promise<void> {
+  const cwd = path.join(await mkdtemp(path.join(tmpdir(), "puzzles-packed-")), "bits-1");
+  await mkdir(cwd);
+  const sections: Record<string, string> = {};
+  await promptHandlers.get("extensions/pi/puzzles.ts")?.(
+    { systemPromptOptions: { sections } },
+    { cwd },
+  );
+  const omp = (await promptHandlers.get("extensions/omp/puzzles.ts")?.(
+    { systemPrompt: ["base"] },
+    { cwd },
+  )) as { readonly systemPrompt?: readonly string[] } | undefined;
+  for (const [host, text] of [
+    ["Pi", sections["puzzle_workspace"]],
+    ["OMP", omp?.systemPrompt?.[1]],
+  ] as const) {
+    assert.match(text ?? "", /^This workspace is the puzzle bits\/1\./u, `${host} prompt`);
+  }
+  assertLoaded(
+    (module) => module.url === `${packageRootUrl}dist/workspace.mjs`,
+    "the extensions read the workspace from the packed dist/workspace.mjs",
   );
 }
 

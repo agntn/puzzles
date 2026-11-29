@@ -616,26 +616,30 @@ export function formatStageReport(puzzle: Puzzle, files: FileReference = "url"):
   return [`${puzzle.id()}: ${header}`, ...formatStages(puzzle, files)];
 }
 
+/** Dust, file references and who lists a folded block. */
+interface RecordOptions {
+  readonly allTransactions: boolean;
+  readonly files: FileReference;
+  readonly stageLister?: string;
+  readonly hintLister?: string;
+}
+
 /**
- * Formats a puzzle as the lines `puzzles_show` prints: the summary row, then every field the
- * record has as `name: value`, so a client that only sees the text still has the record. The
- * hints the collection shares print as `collection hints` ahead of the puzzle's own, and its
- * techniques as `collection techniques`. A stage or hint block past three shrinks to its count.
+ * The record lines; a block folds only when it has a lister.
  *
  * @param {Puzzle} puzzle - The puzzle.
- * @param {readonly Hint[]} [inherited] - The hints of the puzzle's collection.
- * @param {readonly TechniqueTag[]} [inheritedTechniques] - The collection's techniques.
- * @param {boolean} [allTransactions] - List every transaction instead of folding the dust.
- * @param {FileReference} [files] - The shipped files as URLs, or as paths for a model.
- * @returns {string} The record as lines.
+ * @param {readonly Hint[]} inherited - The hints of the puzzle's collection.
+ * @param {readonly TechniqueTag[]} inheritedTechniques - The collection's techniques.
+ * @param {RecordOptions} options - Transactions, file references and listers.
+ * @returns {string[]} The record as lines.
  */
-export function formatPuzzleRecord(
+function recordLines(
   puzzle: Puzzle,
-  inherited: readonly Hint[] = [],
-  inheritedTechniques: readonly TechniqueTag[] = [],
-  allTransactions = false,
-  files: FileReference = "url",
-): string {
+  inherited: readonly Hint[],
+  inheritedTechniques: readonly TechniqueTag[],
+  options: RecordOptions,
+): string[] {
+  const { allTransactions, files, stageLister, hintLister } = options;
   const address = puzzle.address();
   const key = puzzle.keyData();
   const bits = key?.bits;
@@ -657,13 +661,60 @@ export function formatPuzzleRecord(
     ...formatTransactions(puzzle, allTransactions),
     ...field("claim", puzzle.claimExplorerUrl()),
     ...formatAssets(puzzle, files),
-    ...formatStages(puzzle, files, lister("stages", puzzle, files)),
+    ...formatStages(puzzle, files, stageLister),
     ...formatTechniqueBlocks(inheritedTechniques, puzzle.techniques()),
-    ...formatHintBlocks(inherited, puzzle.hints(), lister("hints", puzzle, files)),
+    ...formatHintBlocks(inherited, puzzle.hints(), hintLister),
     `explorer: ${puzzle.explorerUrl()}`,
     `source: ${puzzle.sourceUrl()}`,
     ...field("key range", puzzle.keyRange(), (range) => formatRange(range, bits)),
-  ].join("\n");
+  ];
+}
+
+/**
+ * Formats a puzzle as the lines `puzzles_show` prints: the summary row, then every field the
+ * record has as `name: value`, so a client that only sees the text still has the record. The
+ * hints the collection shares print as `collection hints` ahead of the puzzle's own, and its
+ * techniques as `collection techniques`. A stage or hint block past three shrinks to its count.
+ *
+ * @param {Puzzle} puzzle - The puzzle.
+ * @param {readonly Hint[]} [inherited] - The hints of the puzzle's collection.
+ * @param {readonly TechniqueTag[]} [inheritedTechniques] - The collection's techniques.
+ * @param {boolean} [allTransactions] - List every transaction instead of folding the dust.
+ * @param {FileReference} [files] - The shipped files as URLs, or as paths for a model.
+ * @returns {string} The record as lines.
+ */
+export function formatPuzzleRecord(
+  puzzle: Puzzle,
+  inherited: readonly Hint[] = [],
+  inheritedTechniques: readonly TechniqueTag[] = [],
+  allTransactions = false,
+  files: FileReference = "url",
+): string {
+  return recordLines(puzzle, inherited, inheritedTechniques, {
+    allTransactions,
+    files,
+    stageLister: lister("stages", puzzle, files),
+    hintLister: lister("hints", puzzle, files),
+  }).join("\n");
+}
+
+/**
+ * The model's `puzzles_show` record with nothing folded, for a system prompt.
+ *
+ * @param {Puzzle} puzzle - The puzzle.
+ * @param {readonly Hint[]} inherited - The hints of the puzzle's collection.
+ * @param {readonly TechniqueTag[]} inheritedTechniques - The collection's techniques.
+ * @returns {string} The record as lines.
+ */
+export function formatUnfoldedRecord(
+  puzzle: Puzzle,
+  inherited: readonly Hint[],
+  inheritedTechniques: readonly TechniqueTag[],
+): string {
+  return recordLines(puzzle, inherited, inheritedTechniques, {
+    allTransactions: false,
+    files: "path",
+  }).join("\n");
 }
 
 /**
