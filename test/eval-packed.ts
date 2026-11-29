@@ -20,6 +20,7 @@ import { execFile, execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { cp, mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { registerHooks } from "node:module";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { promisify } from "node:util";
@@ -252,6 +253,11 @@ const theme = {
   styledSymbol: (symbol: string, color: string) => `${color}:${symbol}`,
 };
 
+/** The `before_agent_start` handler of a packed extension, for the hosts' two event shapes. */
+type PromptHandler = (event: unknown, ctx: { readonly cwd: string }) => Promise<unknown>;
+
+const promptHandlers = new Map<string, PromptHandler>();
+
 async function registerPackedExtension(
   relative: string,
   api: Readonly<Record<string, unknown>>,
@@ -262,6 +268,9 @@ async function registerPackedExtension(
     ...api,
     registerTool(tool: RegisteredTool) {
       tools[tool.name] = tool;
+    },
+    on(event: string, handler: PromptHandler) {
+      if (event === "before_agent_start") promptHandlers.set(relative, handler);
     },
   } as unknown as PiExtensionApi & OmpExtensionApi;
   await extension.default(host);
@@ -535,6 +544,41 @@ async function assertPackedExtensions(): Promise<void> {
     /^ToolInputError: Invalid arguments at \/id/u,
     "the OMP tool checks the schema before the executor runs",
   );
+  await assertPackedWorkspacePrompt();
+}
+
+/** Packed extensions prompt `bits-1` from `dist/`, not `notes`, both outside Git. */
+async function assertPackedWorkspacePrompt(): Promise<void> {
+  const outside = await mkdtemp(path.join(tmpdir(), "puzzles-packed-"));
+  const cwd = path.join(outside, "bits-1");
+  const notes = path.join(outside, "notes");
+  await Promise.all([mkdir(cwd), mkdir(notes)]);
+  const pi = promptHandlers.get("extensions/pi/puzzles.ts");
+  const ompHandler = promptHandlers.get("extensions/omp/puzzles.ts");
+  const sections: Record<string, string> = {};
+  await pi?.({ systemPromptOptions: { sections } }, { cwd });
+  const omp = (await ompHandler?.({ systemPrompt: ["base"] }, { cwd })) as
+    | { readonly systemPrompt?: readonly string[] }
+    | undefined;
+  for (const [host, text] of [
+    ["Pi", sections["puzzle_workspace"]],
+    ["OMP", omp?.systemPrompt?.[1]],
+  ] as const) {
+    assert.match(text ?? "", /^This workspace is the puzzle bits\/1\./u, `${host} prompt`);
+  }
+  assertLoaded(
+    (module) => module.url === `${packageRootUrl}dist/workspace.mjs`,
+    "the extensions read the workspace from the packed dist/workspace.mjs",
+  );
+  const plain: Record<string, string> = {};
+  await pi?.({ systemPromptOptions: { sections: plain } }, { cwd: notes });
+  assert.deepEqual(plain, {}, "Pi leaves a notes workspace without a puzzle section");
+  assert.equal(
+    await ompHandler?.({ systemPrompt: ["base"] }, { cwd: notes }),
+    undefined,
+    "OMP leaves the prompt of a notes workspace alone",
+  );
+  await rm(outside, { recursive: true, force: true });
 }
 
 /** What one run of a built bin printed, how it exited, and the load hook's report, if it wrote one. */

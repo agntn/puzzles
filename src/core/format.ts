@@ -22,6 +22,7 @@ import {
 } from "./parts.ts";
 import { type AssetLink, type Puzzle, Status } from "./puzzle.ts";
 import { type Technique, techniques } from "./technique.ts";
+import type { AnyCollection } from "./registry.ts";
 import type { Balance } from "./types.ts";
 
 /**
@@ -505,10 +506,18 @@ function formatHintAssets(links: readonly AssetLink[], files: FileReference): st
   );
 }
 
-function formatConfirmation(confirmation: Confirmation | undefined): string {
-  return confirmation === undefined
-    ? ""
-    : `\tconfirmation: ${withNote(confirmation.url, confirmation.description)}`;
+/**
+ * A hint's confirmation cell; one already printed in `seen` prints as a pointer instead.
+ *
+ * @param {Confirmation | undefined} confirmation - The confirmation.
+ * @param {Set<string>} [seen] - Confirmation URLs printed so far.
+ * @returns {string} The cell, or nothing.
+ */
+function formatConfirmation(confirmation: Confirmation | undefined, seen?: Set<string>): string {
+  if (confirmation === undefined) return "";
+  if (seen?.has(confirmation.url)) return "\tconfirmation: same as above";
+  seen?.add(confirmation.url);
+  return `\tconfirmation: ${withNote(confirmation.url, confirmation.description)}`;
 }
 
 /**
@@ -526,11 +535,12 @@ function formatAnswer(published: Answer): string {
  * One tab-separated hint with its source and any optional confirmation or published answer.
  *
  * @param {Hint} hint - The hint.
+ * @param {Set<string>} [seen] - Confirmation URLs printed so far.
  * @returns {string} The line.
  */
-function formatHint(hint: Hint): string {
+function formatHint(hint: Hint, seen?: Set<string>): string {
   const answer = hint.answer === undefined ? "" : `\t${formatAnswer(hint.answer)}`;
-  return `\t${hint.kind}\t${hint.date ?? "-"}\t${hint.text}\tsource: ${hint.source}${formatConfirmation(hint.confirmation)}${answer}`;
+  return `\t${hint.kind}\t${hint.date ?? "-"}\t${hint.text}\tsource: ${hint.source}${formatConfirmation(hint.confirmation, seen)}${answer}`;
 }
 
 /**
@@ -540,14 +550,20 @@ function formatHint(hint: Hint): string {
  * @param {string} label - `collection hints` for the inherited ones, `hints` for the puzzle's own.
  * @param {readonly Hint[]} hints - The hints.
  * @param {string} [hintLister] - What lists them all, which folds a block past `SHOWN`.
+ * @param {Set<string>} [seen] - Confirmation URLs printed so far, to print each once.
  * @returns {string[]} The count line and the hint lines.
  */
-function formatHints(label: string, hints: readonly Hint[], hintLister?: string): string[] {
+function formatHints(
+  label: string,
+  hints: readonly Hint[],
+  hintLister?: string,
+  seen?: Set<string>,
+): string[] {
   if (hints.length === 0) return [];
   if (hintLister !== undefined && hints.length > SHOWN) {
     return [folded(label, hints.length, hintLister)];
   }
-  return [`${label}: ${hints.length}`, ...hints.map(formatHint)];
+  return [`${label}: ${hints.length}`, ...hints.map((hint) => formatHint(hint, seen))];
 }
 
 /**
@@ -557,16 +573,18 @@ function formatHints(label: string, hints: readonly Hint[], hintLister?: string)
  * @param {readonly Hint[]} inherited - The hints of the puzzle's collection.
  * @param {readonly Hint[]} own - The puzzle's own hints.
  * @param {string} [hintLister] - What lists them all, given only where a long block folds.
+ * @param {Set<string>} [seen] - Confirmation URLs printed so far, to print each once.
  * @returns {string[]} The lines, empty when neither list has a hint.
  */
 function formatHintBlocks(
   inherited: readonly Hint[],
   own: readonly Hint[],
   hintLister?: string,
+  seen?: Set<string>,
 ): string[] {
   return [
-    ...formatHints("collection hints", inherited, hintLister),
-    ...formatHints("hints", own, hintLister),
+    ...formatHints("collection hints", inherited, hintLister, seen),
+    ...formatHints("hints", own, hintLister, seen),
   ];
 }
 
@@ -616,26 +634,32 @@ export function formatStageReport(puzzle: Puzzle, files: FileReference = "url"):
   return [`${puzzle.id()}: ${header}`, ...formatStages(puzzle, files)];
 }
 
+/** Dust, file references and who lists a folded block. */
+interface RecordOptions {
+  readonly allTransactions: boolean;
+  readonly files: FileReference;
+  readonly stageLister?: string;
+  readonly hintLister?: string;
+  readonly confirmationsOnce?: boolean;
+}
+
 /**
- * Formats a puzzle as the lines `puzzles_show` prints: the summary row, then every field the
- * record has as `name: value`, so a client that only sees the text still has the record. The
- * hints the collection shares print as `collection hints` ahead of the puzzle's own, and its
- * techniques as `collection techniques`. A stage or hint block past three shrinks to its count.
+ * The record lines; a block folds only when it has a lister.
  *
  * @param {Puzzle} puzzle - The puzzle.
- * @param {readonly Hint[]} [inherited] - The hints of the puzzle's collection.
- * @param {readonly TechniqueTag[]} [inheritedTechniques] - The collection's techniques.
- * @param {boolean} [allTransactions] - List every transaction instead of folding the dust.
- * @param {FileReference} [files] - The shipped files as URLs, or as paths for a model.
- * @returns {string} The record as lines.
+ * @param {readonly Hint[]} inherited - The hints of the puzzle's collection.
+ * @param {readonly TechniqueTag[]} inheritedTechniques - The collection's techniques.
+ * @param {RecordOptions} options - Transactions, file references and listers.
+ * @returns {string[]} The record as lines.
  */
-export function formatPuzzleRecord(
+function recordLines(
   puzzle: Puzzle,
-  inherited: readonly Hint[] = [],
-  inheritedTechniques: readonly TechniqueTag[] = [],
-  allTransactions = false,
-  files: FileReference = "url",
-): string {
+  inherited: readonly Hint[],
+  inheritedTechniques: readonly TechniqueTag[],
+  options: RecordOptions,
+): string[] {
+  const { allTransactions, files, stageLister, hintLister, confirmationsOnce } = options;
+  const seen = confirmationsOnce === true ? new Set<string>() : undefined;
   const address = puzzle.address();
   const key = puzzle.keyData();
   const bits = key?.bits;
@@ -657,13 +681,80 @@ export function formatPuzzleRecord(
     ...formatTransactions(puzzle, allTransactions),
     ...field("claim", puzzle.claimExplorerUrl()),
     ...formatAssets(puzzle, files),
-    ...formatStages(puzzle, files, lister("stages", puzzle, files)),
+    ...formatStages(puzzle, files, stageLister),
     ...formatTechniqueBlocks(inheritedTechniques, puzzle.techniques()),
-    ...formatHintBlocks(inherited, puzzle.hints(), lister("hints", puzzle, files)),
+    ...formatHintBlocks(inherited, puzzle.hints(), hintLister, seen),
     `explorer: ${puzzle.explorerUrl()}`,
     `source: ${puzzle.sourceUrl()}`,
     ...field("key range", puzzle.keyRange(), (range) => formatRange(range, bits)),
-  ].join("\n");
+  ];
+}
+
+/**
+ * Formats a puzzle as the lines `puzzles_show` prints: the summary row, then every field the
+ * record has as `name: value`, so a client that only sees the text still has the record. The
+ * hints the collection shares print as `collection hints` ahead of the puzzle's own, and its
+ * techniques as `collection techniques`. A stage or hint block past three shrinks to its count.
+ *
+ * @param {Puzzle} puzzle - The puzzle.
+ * @param {readonly Hint[]} [inherited] - The hints of the puzzle's collection.
+ * @param {readonly TechniqueTag[]} [inheritedTechniques] - The collection's techniques.
+ * @param {boolean} [allTransactions] - List every transaction instead of folding the dust.
+ * @param {FileReference} [files] - The shipped files as URLs, or as paths for a model.
+ * @returns {string} The record as lines.
+ */
+export function formatPuzzleRecord(
+  puzzle: Puzzle,
+  inherited: readonly Hint[] = [],
+  inheritedTechniques: readonly TechniqueTag[] = [],
+  allTransactions = false,
+  files: FileReference = "url",
+): string {
+  return recordLines(puzzle, inherited, inheritedTechniques, {
+    allTransactions,
+    files,
+    stageLister: lister("stages", puzzle, files),
+    hintLister: lister("hints", puzzle, files),
+  }).join("\n");
+}
+
+/**
+ * The model's `puzzles_show` record with every hint and stage, each confirmation once.
+ *
+ * @param {Puzzle} puzzle - The puzzle.
+ * @param {readonly Hint[]} inherited - The hints of the puzzle's collection.
+ * @param {readonly TechniqueTag[]} inheritedTechniques - The collection's techniques.
+ * @returns {string} The record as lines.
+ */
+export function formatUnfoldedRecord(
+  puzzle: Puzzle,
+  inherited: readonly Hint[],
+  inheritedTechniques: readonly TechniqueTag[],
+): string {
+  return recordLines(puzzle, inherited, inheritedTechniques, {
+    allTransactions: false,
+    files: "path",
+    confirmationsOnce: true,
+  }).join("\n");
+}
+
+/**
+ * A collection's workspace record: author, shared techniques and hints, then each open puzzle.
+ *
+ * @param {AnyCollection} collection - The collection.
+ * @returns {string} The record as lines.
+ */
+export function formatCollectionWorkspace(collection: AnyCollection): string {
+  const open = collection.all().filter((puzzle) => puzzle.status() === Status.Unsolved);
+  return [
+    [
+      `author: ${formatParty(collection.author)}`,
+      ...formatTechniqueBlocks(collection.techniques, []),
+      ...formatHintBlocks(collection.hints, [], undefined, new Set()),
+      `puzzles: ${collection.count()}, ${open.length} unsolved`,
+    ].join("\n"),
+    ...open.map((puzzle) => formatUnfoldedRecord(puzzle, [], [])),
+  ].join("\n\n");
 }
 
 /**

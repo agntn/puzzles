@@ -1,4 +1,6 @@
-import { readFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ToolInputError } from "@agntn/tools";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
@@ -21,15 +23,39 @@ interface RegisteredTool {
   }>;
 }
 
+type PromptHandler = (
+  event: Readonly<Record<string, unknown>>,
+  ctx: { readonly cwd: string },
+) => Promise<{ readonly systemPrompt?: string } | undefined>;
+
 async function registerTools(): Promise<Map<string, RegisteredTool>> {
+  return (await registerExtension()).tools;
+}
+
+/* The tools and the `before_agent_start` handler the extension registered. */
+async function registerExtension(): Promise<{
+  tools: Map<string, RegisteredTool>;
+  promptHandler: PromptHandler | undefined;
+}> {
   const tools = new Map<string, RegisteredTool>();
+  let promptHandler: PromptHandler | undefined;
   const pi = {
     registerTool(tool: RegisteredTool) {
       tools.set(tool.name, tool);
     },
+    on(event: string, handler: PromptHandler) {
+      if (event === "before_agent_start") promptHandler = handler;
+    },
   } as unknown as ExtensionAPI;
   await puzzlesExtension(pi);
-  return tools;
+  return { tools, promptHandler };
+}
+
+/* A directory named after a puzzle, outside any checkout. */
+function workspace(name: string): string {
+  const dir = join(mkdtempSync(join(tmpdir(), "puzzles-pi-")), name);
+  mkdirSync(dir);
+  return dir;
 }
 
 const toolNames = Object.values(facts.tools)
@@ -130,6 +156,31 @@ describe("Pi extension", () => {
     });
   });
 
+  it("puts the puzzle of the workspace into its own prompt section", async () => {
+    const { promptHandler } = await registerExtension();
+    const sections: Record<string, string> = { tools: "kept" };
+    const event = { systemPrompt: "base", systemPromptOptions: { sections } };
+
+    expect(await promptHandler?.(event, { cwd: workspace("bits-1") })).toBeUndefined();
+    expect(sections["tools"]).toBe("kept");
+    expect(sections["puzzle_workspace"]?.split("\n")[2]).toMatch(/^bits\/1\tsolved\t/u);
+
+    expect(await promptHandler?.(event, { cwd: workspace("notes") })).toBeUndefined();
+    expect(Object.keys(sections)).toEqual(["tools"]);
+  });
+
+  it("appends the record to the prompt of a Pi without prompt sections", async () => {
+    const { promptHandler } = await registerExtension();
+    const event = { systemPrompt: "base", systemPromptOptions: {} };
+    const result = await promptHandler?.(event, { cwd: workspace("bits-1") });
+
+    expect(result?.systemPrompt).toMatch(
+      /^base\n\n<puzzle_workspace>\nThis workspace is the puzzle bits\/1\./u,
+    );
+    expect(result?.systemPrompt?.endsWith("\n</puzzle_workspace>")).toBe(true);
+    expect(await promptHandler?.(event, { cwd: workspace("notes") })).toBeUndefined();
+  });
+
   it("lists collections through the shared executor", async () => {
     const tool = (await registerTools()).get("puzzles_collections");
     const result = await tool?.execute("call-3", {});
@@ -146,18 +197,30 @@ describe("Pi extension", () => {
  * @returns {Promise<Map<string, RegisteredTool>>} The tools the extension registered.
  */
 async function registerThroughHostLoader(): Promise<Map<string, RegisteredTool>> {
+  return (await hostExtension()).tools;
+}
+
+/* The tools and the prompt handler, both registered through the host loader. */
+async function hostExtension(): Promise<{
+  tools: Map<string, RegisteredTool>;
+  promptHandler: PromptHandler | undefined;
+}> {
   const jiti = createJiti(import.meta.url, { moduleCache: false, tryNative: false });
   const extension = (await jiti.import(
     fileURLToPath(new URL("../../extensions/pi/puzzles.ts", import.meta.url)),
     { default: true },
   )) as typeof puzzlesExtension;
   const tools = new Map<string, RegisteredTool>();
+  let promptHandler: PromptHandler | undefined;
   await extension({
     registerTool(tool: RegisteredTool) {
       tools.set(tool.name, tool);
     },
+    on(event: string, handler: PromptHandler) {
+      if (event === "before_agent_start") promptHandler = handler;
+    },
   } as unknown as ExtensionAPI);
-  return tools;
+  return { tools, promptHandler };
 }
 
 describe("Pi host loader", () => {
@@ -183,6 +246,16 @@ describe("Pi host loader", () => {
         (await direct.get(name)?.execute("call-1", params))?.content[0]?.text,
       );
     }
+  });
+
+  it("builds the workspace section a tool call made under it would see", async () => {
+    const { tools, promptHandler } = await hostExtension();
+    const sections: Record<string, string> = {};
+    const shown = tools.get("puzzles_show")?.execute("call-1", { id: "quizchain/1" });
+    await promptHandler?.({ systemPromptOptions: { sections } }, { cwd: workspace("quizchain-1") });
+
+    expect((await shown)?.content[0]?.text.split("\n")[0]).toMatch(/^quizchain\/1\t/u);
+    expect(sections["puzzle_workspace"]).toContain("hints: 6\n");
   });
 
   it.each<readonly [string, readonly Readonly<Record<string, string>>[]]>([

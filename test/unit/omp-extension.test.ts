@@ -1,3 +1,6 @@
+import { mkdirSync, mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ToolInputError } from "@agntn/tools";
 import { createJiti } from "jiti/static";
@@ -42,13 +45,20 @@ const theme = {
   styledSymbol: (symbol: string, color: string) => `${color}:${symbol}`,
 };
 
+type PromptHandler = (
+  event: { readonly systemPrompt: readonly string[] },
+  ctx: { readonly cwd: string },
+) => Promise<{ readonly systemPrompt?: readonly string[] } | undefined>;
+
 /* Registers the extension on a host whose `Type.Unsafe` returns the JSON Schema unchanged. */
 async function registerTools(): Promise<{
   label: string | undefined;
   tools: Map<string, RegisteredTool>;
+  promptHandler: PromptHandler | undefined;
 }> {
   const tools = new Map<string, RegisteredTool>();
   let label: string | undefined;
+  let promptHandler: PromptHandler | undefined;
   await puzzlesExtension({
     typebox: { Type: { Unsafe: (schema: unknown) => schema } },
     setLabel(value: string) {
@@ -57,8 +67,11 @@ async function registerTools(): Promise<{
     registerTool(tool: RegisteredTool) {
       tools.set(tool.name, tool);
     },
+    on(event: string, handler: PromptHandler) {
+      if (event === "before_agent_start") promptHandler = handler;
+    },
   } as unknown as never);
-  return { label, tools };
+  return { label, tools, promptHandler };
 }
 
 const toolNames = Object.values(facts.tools)
@@ -73,6 +86,24 @@ describe("OMP extension", () => {
     expect([...tools.values()].every((tool) => tool.approval === "read")).toBe(true);
     expect([...tools.values()].every((tool) => tool.loadMode === "essential")).toBe(true);
     expect(label).toBe("Puzzles");
+  });
+
+  it("appends the puzzle of the workspace after the prompt OMP built", async () => {
+    const { promptHandler } = await registerTools();
+    const at = (name: string) => {
+      const dir = join(mkdtempSync(join(tmpdir(), "puzzles-omp-")), name);
+      mkdirSync(dir);
+      return dir;
+    };
+    const result = await promptHandler?.(
+      { systemPrompt: ["base", "rules"] },
+      { cwd: at("bits-1") },
+    );
+
+    expect(result?.systemPrompt?.slice(0, 2)).toEqual(["base", "rules"]);
+    expect(result?.systemPrompt).toHaveLength(3);
+    expect(result?.systemPrompt?.[2]?.split("\n")[2]).toMatch(/^bits\/1\tsolved\t/u);
+    expect(await promptHandler?.({ systemPrompt: ["base"] }, { cwd: at("notes") })).toBeUndefined();
   });
 
   it("hands OMP the schema every other surface gets", async () => {

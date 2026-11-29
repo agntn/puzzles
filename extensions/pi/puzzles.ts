@@ -5,8 +5,12 @@ import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { registerPiTools } from "@agntn/tools/pi";
 
 import type * as PuzzlesTools from "../../src/tools.ts";
+import type * as PuzzlesWorkspace from "../../src/workspace.ts";
 
 const sourceModulePath = fileURLToPath(new URL("../../src/tools.ts", import.meta.url));
+
+/** The prompt section tag for the workspace's puzzle. */
+const section = "puzzle_workspace";
 
 /**
  * Loads the tools: `src/` and its commit in a checkout, `dist/` once installed.
@@ -23,10 +27,37 @@ async function loadTools(): Promise<typeof PuzzlesTools> {
 }
 
 /**
- * Registers crypto puzzle and bounty data tools in Pi.
+ * Loads the workspace lookup from the tools' layout.
+ *
+ * @returns {Promise<typeof PuzzlesWorkspace>} The lookup.
+ */
+async function loadWorkspace(): Promise<typeof PuzzlesWorkspace> {
+  return existsSync(sourceModulePath)
+    ? import("../../src/workspace.ts")
+    : (import("../../dist/workspace.mjs") as Promise<typeof PuzzlesWorkspace>);
+}
+
+/**
+ * Registers the puzzle tools in Pi, and the workspace's puzzle as a prompt section.
  *
  * @param {ExtensionAPI} pi - The host extension API.
  */
 export default async function puzzlesExtension(pi: ExtensionAPI): Promise<void> {
   registerPiTools(pi, (await loadTools()).puzzlesTools);
+  const { puzzleWorkspacePrompt } = await loadWorkspace();
+  pi.on("before_agent_start", async (event, ctx) => {
+    const prompt = await puzzleWorkspacePrompt(ctx.cwd);
+    const { sections } = event.systemPromptOptions as { sections?: Record<string, string> };
+    if (sections === undefined) {
+      return prompt === undefined
+        ? undefined
+        : { systemPrompt: `${event.systemPrompt}\n\n<${section}>\n${prompt}\n</${section}>` };
+    }
+    if (prompt === undefined) {
+      delete sections[section];
+    } else {
+      sections[section] = prompt;
+    }
+    return undefined;
+  });
 }
