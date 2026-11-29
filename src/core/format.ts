@@ -506,10 +506,18 @@ function formatHintAssets(links: readonly AssetLink[], files: FileReference): st
   );
 }
 
-function formatConfirmation(confirmation: Confirmation | undefined): string {
-  return confirmation === undefined
-    ? ""
-    : `\tconfirmation: ${withNote(confirmation.url, confirmation.description)}`;
+/**
+ * A hint's confirmation cell; one already printed in `seen` prints as a pointer instead.
+ *
+ * @param {Confirmation | undefined} confirmation - The confirmation.
+ * @param {Set<string>} [seen] - Confirmation URLs printed so far.
+ * @returns {string} The cell, or nothing.
+ */
+function formatConfirmation(confirmation: Confirmation | undefined, seen?: Set<string>): string {
+  if (confirmation === undefined) return "";
+  if (seen?.has(confirmation.url)) return "\tconfirmation: same as above";
+  seen?.add(confirmation.url);
+  return `\tconfirmation: ${withNote(confirmation.url, confirmation.description)}`;
 }
 
 /**
@@ -527,11 +535,12 @@ function formatAnswer(published: Answer): string {
  * One tab-separated hint with its source and any optional confirmation or published answer.
  *
  * @param {Hint} hint - The hint.
+ * @param {Set<string>} [seen] - Confirmation URLs printed so far.
  * @returns {string} The line.
  */
-function formatHint(hint: Hint): string {
+function formatHint(hint: Hint, seen?: Set<string>): string {
   const answer = hint.answer === undefined ? "" : `\t${formatAnswer(hint.answer)}`;
-  return `\t${hint.kind}\t${hint.date ?? "-"}\t${hint.text}\tsource: ${hint.source}${formatConfirmation(hint.confirmation)}${answer}`;
+  return `\t${hint.kind}\t${hint.date ?? "-"}\t${hint.text}\tsource: ${hint.source}${formatConfirmation(hint.confirmation, seen)}${answer}`;
 }
 
 /**
@@ -541,14 +550,20 @@ function formatHint(hint: Hint): string {
  * @param {string} label - `collection hints` for the inherited ones, `hints` for the puzzle's own.
  * @param {readonly Hint[]} hints - The hints.
  * @param {string} [hintLister] - What lists them all, which folds a block past `SHOWN`.
+ * @param {Set<string>} [seen] - Confirmation URLs printed so far, to print each once.
  * @returns {string[]} The count line and the hint lines.
  */
-function formatHints(label: string, hints: readonly Hint[], hintLister?: string): string[] {
+function formatHints(
+  label: string,
+  hints: readonly Hint[],
+  hintLister?: string,
+  seen?: Set<string>,
+): string[] {
   if (hints.length === 0) return [];
   if (hintLister !== undefined && hints.length > SHOWN) {
     return [folded(label, hints.length, hintLister)];
   }
-  return [`${label}: ${hints.length}`, ...hints.map(formatHint)];
+  return [`${label}: ${hints.length}`, ...hints.map((hint) => formatHint(hint, seen))];
 }
 
 /**
@@ -558,16 +573,18 @@ function formatHints(label: string, hints: readonly Hint[], hintLister?: string)
  * @param {readonly Hint[]} inherited - The hints of the puzzle's collection.
  * @param {readonly Hint[]} own - The puzzle's own hints.
  * @param {string} [hintLister] - What lists them all, given only where a long block folds.
+ * @param {Set<string>} [seen] - Confirmation URLs printed so far, to print each once.
  * @returns {string[]} The lines, empty when neither list has a hint.
  */
 function formatHintBlocks(
   inherited: readonly Hint[],
   own: readonly Hint[],
   hintLister?: string,
+  seen?: Set<string>,
 ): string[] {
   return [
-    ...formatHints("collection hints", inherited, hintLister),
-    ...formatHints("hints", own, hintLister),
+    ...formatHints("collection hints", inherited, hintLister, seen),
+    ...formatHints("hints", own, hintLister, seen),
   ];
 }
 
@@ -623,6 +640,7 @@ interface RecordOptions {
   readonly files: FileReference;
   readonly stageLister?: string;
   readonly hintLister?: string;
+  readonly confirmationsOnce?: boolean;
 }
 
 /**
@@ -640,7 +658,8 @@ function recordLines(
   inheritedTechniques: readonly TechniqueTag[],
   options: RecordOptions,
 ): string[] {
-  const { allTransactions, files, stageLister, hintLister } = options;
+  const { allTransactions, files, stageLister, hintLister, confirmationsOnce } = options;
+  const seen = confirmationsOnce === true ? new Set<string>() : undefined;
   const address = puzzle.address();
   const key = puzzle.keyData();
   const bits = key?.bits;
@@ -664,7 +683,7 @@ function recordLines(
     ...formatAssets(puzzle, files),
     ...formatStages(puzzle, files, stageLister),
     ...formatTechniqueBlocks(inheritedTechniques, puzzle.techniques()),
-    ...formatHintBlocks(inherited, puzzle.hints(), hintLister),
+    ...formatHintBlocks(inherited, puzzle.hints(), hintLister, seen),
     `explorer: ${puzzle.explorerUrl()}`,
     `source: ${puzzle.sourceUrl()}`,
     ...field("key range", puzzle.keyRange(), (range) => formatRange(range, bits)),
@@ -700,7 +719,7 @@ export function formatPuzzleRecord(
 }
 
 /**
- * The model's `puzzles_show` record with every hint and stage; dust still folds.
+ * The model's `puzzles_show` record with every hint and stage, each confirmation once.
  *
  * @param {Puzzle} puzzle - The puzzle.
  * @param {readonly Hint[]} inherited - The hints of the puzzle's collection.
@@ -715,6 +734,7 @@ export function formatUnfoldedRecord(
   return recordLines(puzzle, inherited, inheritedTechniques, {
     allTransactions: false,
     files: "path",
+    confirmationsOnce: true,
   }).join("\n");
 }
 
@@ -730,7 +750,7 @@ export function formatCollectionWorkspace(collection: AnyCollection): string {
     [
       `author: ${formatParty(collection.author)}`,
       ...formatTechniqueBlocks(collection.techniques, []),
-      ...formatHintBlocks(collection.hints, []),
+      ...formatHintBlocks(collection.hints, [], undefined, new Set()),
       `puzzles: ${collection.count()}, ${open.length} unsolved`,
     ].join("\n"),
     ...open.map((puzzle) => formatUnfoldedRecord(puzzle, [], [])),
