@@ -1105,7 +1105,7 @@ describe("lazy collection registry", () => {
         ETH: 26.93566403483417,
         DAI: 100,
         DOGE: 10000,
-        BTC: 1069.87771393,
+        BTC: 1069.87772743,
         BCH: 5.1,
         LTC: 233.85158794,
         DCR: 815.85470498,
@@ -1114,7 +1114,7 @@ describe("lazy collection registry", () => {
       unsolved_prize: {
         AR: 1500.188092936237,
         ETH: 12.66255965826562,
-        BTC: 909.9583259,
+        BTC: 909.9583394,
         LTC: 3.02608794,
       },
       techniques: {

@@ -108,8 +108,8 @@ export const LANDING_STATIC: readonly LandingSample[] = [
     hash160: "f6f5431d25bbf7b12e8add9af5e3475c44a0a5b8",
     redeemScript: undefined,
     witnessScript: undefined,
-    prize: "7.10195986 BTC",
-    prizeAmount: 7.10195986,
+    prize: "7.10196696 BTC",
+    prizeAmount: 7.10196696,
     currency: undefined,
     startedAt: "2015-01-15 18:07:14",
     solvedAt: undefined,
@@ -124,8 +124,8 @@ export const LANDING_STATIC: readonly LandingSample[] = [
     detail: "Puzzle has no private key",
     explorer: "https://blockstream.info/address/1PWo3JeB9jrGwfHDNpdGK54CRas7fsVzXU",
     source: "https://bitcointalk.org/index.php?topic=5218972",
-    transactions: 72,
-    tool: "bits/71\tunsolved\t7.10195986 BTC\t1PWo3JeB9jrGwfHDNpdGK54CRas7fsVzXU\nchain: bitcoin  address kind: p2pkh\nhash160: f6f5431d25bbf7b12e8add9af5e3475c44a0a5b8\npublic key: unknown\nprivate key: unknown\nstarted: 2015-01-15 18:07:14\ntransactions: 72, 69 small increases folded\n\tfunding\t2015-01-15 18:07:14\t0.071 BTC\t08389f34c98c606322740c0be6a7125d9860bb8d5cb182c02f98461e5fa6cd15\n\tincrease\t2017-07-11 05:00:53\t0.639 BTC\t5d45587cfd1d5b0fb826805541da7d94c61fe432259e68ee26f4a04544384164\n\tincrease\t2023-04-16 06:29:48\t6.39 BTC\t12f34b58b04dfb0233ce889f674781c0e0c7ba95482cca469125af41a78d13b3\n\t69 small increases\t2023-09-25 15:00:17 to 2026-10-23 02:51:12\t0.00195986 BTC\ncollection techniques: 1\n\tmasked-key-range\tsource: https://bitcointalk.org/index.php?topic=1306983.msg18765941#msg18765941\ncollection hints: 1\n\tofficial\t2017-04-27 06:41:08\tThere is no pattern. It is just consecutive keys from a deterministic wallet (masked with leading 000...0001 to set difficulty).\tsource: https://bitcointalk.org/index.php?topic=1306983.msg18765941#msg18765941\tconfirmation: https://web.archive.org/web/20200509045914/https://bitcointalk.org/index.php?topic=1306983.msg18765941 (Wayback capture of the thread page)\nexplorer: https://blockstream.info/address/1PWo3JeB9jrGwfHDNpdGK54CRas7fsVzXU\nsource: https://bitcointalk.org/index.php?topic=5218972\nkey range: 400000000000000000..7fffffffffffffffff (hex, 71 bits)",
+    transactions: 73,
+    tool: "bits/71\tunsolved\t7.10196696 BTC\t1PWo3JeB9jrGwfHDNpdGK54CRas7fsVzXU\nchain: bitcoin  address kind: p2pkh\nhash160: f6f5431d25bbf7b12e8add9af5e3475c44a0a5b8\npublic key: unknown\nprivate key: unknown\nstarted: 2015-01-15 18:07:14\ntransactions: 73, 70 small increases folded\n\tfunding\t2015-01-15 18:07:14\t0.071 BTC\t08389f34c98c606322740c0be6a7125d9860bb8d5cb182c02f98461e5fa6cd15\n\tincrease\t2017-07-11 05:00:53\t0.639 BTC\t5d45587cfd1d5b0fb826805541da7d94c61fe432259e68ee26f4a04544384164\n\tincrease\t2023-04-16 06:29:48\t6.39 BTC\t12f34b58b04dfb0233ce889f674781c0e0c7ba95482cca469125af41a78d13b3\n\t70 small increases\t2023-09-25 15:00:17 to 2026-11-16 12:46:19\t0.00196696 BTC\ncollection techniques: 1\n\tmasked-key-range\tsource: https://bitcointalk.org/index.php?topic=1306983.msg18765941#msg18765941\ncollection hints: 1\n\tofficial\t2017-04-27 06:41:08\tThere is no pattern. It is just consecutive keys from a deterministic wallet (masked with leading 000...0001 to set difficulty).\tsource: https://bitcointalk.org/index.php?topic=1306983.msg18765941#msg18765941\tconfirmation: https://web.archive.org/web/20200509045914/https://bitcointalk.org/index.php?topic=1306983.msg18765941 (Wayback capture of the thread page)\nexplorer: https://blockstream.info/address/1PWo3JeB9jrGwfHDNpdGK54CRas7fsVzXU\nsource: https://bitcointalk.org/index.php?topic=5218972\nkey range: 400000000000000000..7fffffffffffffffff (hex, 71 bits)",
   },
   {
     id: "warp/challenge-1",
@@ -1754,7 +1754,7 @@ export const LANDING_STATIC: readonly LandingSample[] = [
 
 /** `stats()` at the landing's data version: the hero figure and the walk. */
 export const STATS_STATIC = {
-  dataVersion: "e8b218515bc7",
+  dataVersion: "a7e970f8f9c5",
   total: 559,
   solved: 328,
   unsolved: 112,
@@ -1763,13 +1763,13 @@ export const STATS_STATIC = {
   expired: 4,
   withPubkey: 451,
   unsolvedPrize: {
-    BTC: 909.9583259,
+    BTC: 909.9583394,
     ETH: 12.66255965826562,
     LTC: 3.02608794,
     AR: 1500.188092936237,
   },
   totalPrize: {
-    BTC: 1069.87771393,
+    BTC: 1069.87772743,
     ETH: 26.93566403483417,
     DOGE: 10000,
     BCH: 5.1,
@@ -1928,10 +1928,10 @@ export const FACTS_STATIC: readonly CollectionFactsData[] = [
     },
     chains: ["bitcoin"],
     prize: {
-      BTC: 1008.53089153,
+      BTC: 1008.53090503,
     },
     unsolvedPrize: {
-      BTC: 903.01685753,
+      BTC: 903.01687103,
     },
     withPubkey: 184,
     withKey: 83,

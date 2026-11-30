@@ -58,13 +58,13 @@ describe("eligibility", () => {
   });
 
   it("finds bits/71 by its address and flags a prize the address no longer holds", async () => {
-    stubExplorers(710196652, 0);
+    stubExplorers(710197362, 0);
 
     const record = await eligibility(bits);
 
     expect(record.id).toBe("bits/71");
     expect(record.conflicts).toEqual([
-      "addresses hold 7.10196652 BTC, the record says the prize is 7.10195986 BTC",
+      "addresses hold 7.10197362 BTC, the record says the prize is 7.10196696 BTC",
     ]);
     expect(record.carriers).toEqual(["key range 0x400000000000000000 to 0x7fffffffffffffffff"]);
     expect(record.missing).toEqual([]);

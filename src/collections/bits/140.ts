@@ -10,7 +10,7 @@ export const bits140 = puzzle({
   startedAt: "2015-01-15 18:07:14",
   pubkey: compressed("031f6a332d3c5c4f2de2378c012f429cd109ba07d69690c6c701b6bb87860d6640"),
   key: bits(140),
-  prize: 14.0000224,
+  prize: 14.0000288,
   transactions: [
     funding(
       "08389f34c98c606322740c0be6a7125d9860bb8d5cb182c02f98461e5fa6cd15",
@@ -50,6 +50,11 @@ export const bits140 = puzzle({
     increase(
       "2b4f5f05b1377845ff0f8c1552dc901172ee2da9508b08d5c951366f74fbbf63",
       "2026-10-12 21:57:51",
+      0.0000064,
+    ),
+    increase(
+      "918c913baad2ae7a3b444350e047559434a4441041b5ba5050d09b8b54ef68b7",
+      "2026-11-16 12:59:23",
       0.0000064,
     ),
   ],
