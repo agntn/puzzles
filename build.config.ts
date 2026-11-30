@@ -16,6 +16,7 @@ export default defineBuildConfig({
         "./src/cli.ts",
         "./src/ai.ts",
         "./src/mcp.ts",
+        "./src/outside.ts",
         "./src/tool-operations.ts",
         "./src/tools.ts",
         "./src/workspace.ts",

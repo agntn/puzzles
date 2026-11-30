@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { Text, type ExtensionAPI } from "@oh-my-pi/pi-coding-agent";
 import { registerOmpTools, type OmpRenderers } from "@agntn/tools/omp";
 
+import type * as PuzzlesOutside from "../../src/outside.ts";
 import type * as PuzzlesTools from "../../src/tools.ts";
 import type * as PuzzlesWorkspace from "../../src/workspace.ts";
 
@@ -21,6 +22,17 @@ async function loadTools(): Promise<typeof PuzzlesTools> {
   const { useCheckoutAssets } = await import("../../src/checkout.ts");
   useCheckoutAssets(fileURLToPath(new URL("../../", import.meta.url)));
   return import("../../src/tools.ts");
+}
+
+/**
+ * Loads the `PUZZLES_COLLECTIONS` reader from the tools' layout, so both share one registry.
+ *
+ * @returns {Promise<typeof PuzzlesOutside>} The reader.
+ */
+async function loadOutside(): Promise<typeof PuzzlesOutside> {
+  return existsSync(sourceModulePath)
+    ? import("../../src/outside.ts")
+    : (import("../../dist/outside.mjs") as Promise<typeof PuzzlesOutside>);
 }
 
 /**
@@ -44,6 +56,7 @@ async function loadWorkspace(): Promise<typeof PuzzlesWorkspace> {
 export default async function puzzlesExtension(pi: ExtensionAPI): Promise<void> {
   pi.setLabel("Puzzles");
   const { puzzlesTools, callSummaries } = await loadTools();
+  await (await loadOutside()).loadOutsideCollections();
   const renderers = Object.fromEntries(
     Object.entries(callSummaries).map(([name, describeCall]): [string, OmpRenderers] => [
       name,

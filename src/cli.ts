@@ -5,8 +5,9 @@ import { fileURLToPath } from "node:url";
 import { runCli } from "@agntn/tools/cli";
 import { useCheckoutAssets } from "./checkout.ts";
 import { cliCommands } from "./commands/index.ts";
-import { PuzzlesError } from "./core/errors.ts";
+import { OutsideCollectionError, PuzzlesError } from "./core/errors.ts";
 import type { createMcpServer } from "./mcp.ts";
+import type { loadOutsideCollections } from "./outside.ts";
 import { serverInfo } from "./server-info.ts";
 import { puzzlesTools } from "./tools.ts";
 import { version } from "./version.ts";
@@ -16,6 +17,9 @@ useCheckoutAssets(fileURLToPath(new URL("..", import.meta.url)));
 /** The same file from `src/cli.ts` and `dist/cli.mjs`; the npm package ships only `dist`. */
 const sourceMcp = new URL("../src/mcp.ts", import.meta.url);
 const sourceMcpPath = fileURLToPath(sourceMcp);
+
+/** The reader next to the served source, so both share one registry. */
+const sourceOutside = new URL("../src/outside.ts", import.meta.url);
 
 /**
  * Narrows the module a runtime URL import returned, which TypeScript types as `any`.
@@ -59,6 +63,32 @@ async function serveMcp(): Promise<void> {
 }
 
 /**
+ * Narrows the reader a runtime URL import returned.
+ *
+ * @param {unknown} value - The imported module namespace.
+ * @returns {boolean} Whether it exports the loader.
+ */
+function isOutsideModule(
+  value: unknown,
+): value is { loadOutsideCollections: typeof loadOutsideCollections } {
+  return typeof value === "object" && value !== null && "loadOutsideCollections" in value;
+}
+
+/**
+ * Registers the `PUZZLES_COLLECTIONS` modules before the command runs.
+ *
+ * @param {boolean} source - Whether the served MCP runs from `src/`.
+ * @returns {Promise<void>} Once every module is registered.
+ */
+async function addOutsideCollections(source: boolean): Promise<void> {
+  const module: unknown = source ? await import(sourceOutside.href) : await import("./outside.ts");
+  if (!isOutsideModule(module)) {
+    throw new TypeError(`${fileURLToPath(sourceOutside)} has no loadOutsideCollections`);
+  }
+  await module.loadOutsideCollections();
+}
+
+/**
  * A `PuzzlesError` prints as one line; anything else is a bug and keeps its stack.
  *
  * @param {unknown} error - What a command threw.
@@ -70,7 +100,17 @@ function isRefusal(error: unknown): boolean {
 
 const argv = process.argv.slice(2);
 /** A stray flag in an MCP client's config must not kill the server, so `mcp` takes any but help. */
-if (argv[0] === "mcp" && !argv.includes("--help") && !argv.includes("-h")) {
+const serving = argv[0] === "mcp" && !argv.includes("--help") && !argv.includes("-h");
+try {
+  await addOutsideCollections(serving && servesSource());
+} catch (error) {
+  if (!(error instanceof OutsideCollectionError)) {
+    throw error;
+  }
+  process.stderr.write(`${error.message}\n`);
+  process.exit(1);
+}
+if (serving) {
   await serveMcp();
 } else {
   await runCli(

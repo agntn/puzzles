@@ -55,7 +55,7 @@ Every collection has the same methods from `Collection`: `get`, `require`, `all`
 
 ## Own collections
 
-`registerCollection()` takes an instance, or `{ key, load }` for a lazy one. It can add a collection or replace the one under the same key, built-ins included. The aggregate views are memoized per registry snapshot, so a registration invalidates them.
+`registerCollection()` takes an instance, or `{ key, load }` for a lazy one. It can add a collection or replace the one under the same key, built-ins included. The aggregate views are memoized per registry snapshot, so a registration invalidates them. The CLI, `puzzles mcp` and the Pi and OMP extensions don't see your process, so they read `PUZZLES_COLLECTIONS` instead: module paths whose default export is a collection, a `{ key, load }` entry or a `CollectionExtension` that appends hints and puzzles to a registered collection.
 
 ## Reference
 

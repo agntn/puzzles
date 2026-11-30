@@ -99,6 +99,21 @@ export class UnknownCollectionError extends PuzzlesError {
   }
 }
 
+/** Raised when a `PUZZLES_COLLECTIONS` module can't be registered. */
+export class OutsideCollectionError extends PuzzlesError {
+  override readonly name = "OutsideCollectionError";
+
+  /** The module's absolute path. */
+  readonly path: string;
+
+  /** Constructs the error from the module path and its cause. */
+  constructor(path: string, cause: unknown) {
+    const reason = cause instanceof Error ? cause.message : String(cause);
+    super(`PUZZLES_COLLECTIONS module ${path}: ${reason}`, { cause });
+    this.path = path;
+  }
+}
+
 /** Raised when the archive gave no capture of a source page to compare, or none it could read. */
 export class SourceLookupError extends PuzzlesError {
   override readonly name = "SourceLookupError";
