@@ -127,6 +127,8 @@ export const treasureHunt = puzzle({
       "00111111.jpg",
       "qr1.jpg",
       "qr2.jpg",
+      "beach.png",
+      "ship.png",
     ],
     sourceUrl: "https://p2gtreasure.com/Clues/p2g_clues.zip",
     digests: [
@@ -210,6 +212,22 @@ export const treasureHunt = puzzle({
         archive:
           "https://web.archive.org/web/20220131185620id_/http://p2gtreasure.com/Clues/qr2.jpg",
       }),
+      digest(
+        "beach.png",
+        "8be6f026b78ac1bab8e8d7fbcd8b791445edfe5da4cc947e40b737554fce0683",
+        142129,
+        {
+          url: "https://drive.google.com/uc?export=download&id=1Z6hDNcfWfVwNkJJ1l4DvZm-MbuQD8Y6N",
+        },
+      ),
+      digest(
+        "ship.png",
+        "585ed4ce7492d8a2aa1436fa5593c173ce1842edcdc0abaa7aef0b3676c4f8cc",
+        2896530,
+        {
+          url: "https://drive.google.com/uc?export=download&id=1jzxIFQGmTnR3EB42bd-DPEJfe655XbhG",
+        },
+      ),
     ],
   }),
 });
