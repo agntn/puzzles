@@ -917,6 +917,9 @@ describe("lazy collection registry", () => {
     expect(retired.solver.about).toMatch(/^Author of RCKangaroo/u);
     expect(retired.solver.facts?.length).toBeGreaterThan(2);
 
+    const echo = await requireSolver("echo-ls");
+    expect(echo.solves.map((solve) => solve.id)).toContain("cipher-in-circles");
+
     const wickexSolver = await requireSolver("wickex");
     expect(wickexSolver.solves.map((solve) => solve.id)).toEqual(["iamabananaamaa/gif"]);
     expect(wickexSolver.authored).toEqual(["wickex"]);

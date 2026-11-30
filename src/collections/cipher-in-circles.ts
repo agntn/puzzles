@@ -1,5 +1,16 @@
 import { SingletonCollection } from "../core/collection.ts";
-import { answer, claim, funding, official, technique, uncompressed } from "../core/parts.ts";
+import {
+  answer,
+  claim,
+  fact,
+  funding,
+  official,
+  party,
+  profile,
+  technique,
+  uncompressed,
+  PartyKind,
+} from "../core/parts.ts";
 import { puzzle, Status } from "../core/puzzle.ts";
 import { DogesGambitCollection } from "./doges-gambit.ts";
 
@@ -18,6 +29,14 @@ export const cipherInCircles = puzzle({
   pubkey: uncompressed(
     "04282735776a99c1120d27b78cfc3e0df128c400442be19bbf247e93582424c4afef4f4f36f6d0b52c986c0e5e9f1f1d512594c341864c8dec0b875cc74faecbb1",
   ),
+  solver: party("echo.ls", {
+    key: "echo-ls",
+    kind: PartyKind.Person,
+    profiles: [profile("website", "https://echo.ls/")],
+    facts: [
+      fact("Published the Braille solution and showed how it recovers the prize wallet.", SOLUTION),
+    ],
+  }),
   techniques: [technique("hidden-seed-words", SOLUTION)],
   hints: [
     official("A cipher is involved in the solution", VIDEO, undefined, {
