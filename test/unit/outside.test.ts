@@ -108,12 +108,15 @@ describe("PUZZLES_COLLECTIONS in the CLI", () => {
 
   it.each([
     ["duplicate", "puzzles adds bits/1, which bits already holds"],
+    ["thrown", "[object Object]"],
+    ["partial", "puzzles must be a list of records built with puzzle()"],
+    ["serializer-hints", "serializer/one defines toJSON, which an extension can't carry over"],
     ["unknown", "Unknown collection: nope"],
     ["missing", "records names bits/99999, which bits doesn't hold"],
     ["invalid", "the default export is not a collection, a { key, load } entry or an extension"],
     ["absent", "Cannot find module"],
   ])("stops at the %s module and names its path", async (name, reason) => {
-    const { code, stderr, stdout } = await refusal(modules("collection", name));
+    const { code, stderr, stdout } = await refusal(modules("collection", "serializer", name));
     expect(code).toBe(1);
     expect(stdout).toBe("");
     expect(stderr.split("\n")[0]).toContain(`PUZZLES_COLLECTIONS module ${fixture(name)}: `);
@@ -123,6 +126,24 @@ describe("PUZZLES_COLLECTIONS in the CLI", () => {
 });
 
 describe("PUZZLES_COLLECTIONS in puzzles mcp", () => {
+  it.each([
+    { from: "source", dist: "" },
+    { from: "bundle", dist: "1" },
+  ])("refuses a bad module in one line from the $from", async ({ dist }) => {
+    const run = promisify(execFile);
+    const failure = await run(process.execPath, ["dist/cli.mjs", "mcp"], {
+      cwd: process.cwd(),
+      env: { ...process.env, PUZZLES_DIST: dist, PUZZLES_COLLECTIONS: modules("invalid") },
+    }).then(
+      () => undefined,
+      (error: unknown) => error as { code: number; stderr: string },
+    );
+    expect(failure?.code).toBe(1);
+    expect(failure?.stderr).toBe(
+      `PUZZLES_COLLECTIONS module ${fixture("invalid")}: the default export is not a collection, a { key, load } entry or an extension\n`,
+    );
+  });
+
   it.each([
     { from: "source", dist: "" },
     { from: "bundle", dist: "1" },
@@ -212,6 +233,13 @@ describe("loadOutsideCollections", () => {
     expect(bits.get(1000)?.id()).toBe("bits/1000");
     expect(bits.get("bits/1000")?.id()).toBe("bits/1000");
     expect(bits.get("0x3e8")).toBeUndefined();
+  });
+
+  it("finds a puzzle added to a singleton by its full id", async () => {
+    const { lib, loadOutsideCollections } = await freshGraph();
+    await loadOutsideCollections(modules("singleton"));
+    expect((await lib.get("gsmg/extra"))?.id()).toBe("gsmg/extra");
+    expect((await lib.get("gsmg"))?.id()).toBe("gsmg");
   });
 
   it("imports nothing without the variable", async () => {

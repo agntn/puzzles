@@ -5,9 +5,9 @@ import { fileURLToPath } from "node:url";
 import { runCli } from "@agntn/tools/cli";
 import { useCheckoutAssets } from "./checkout.ts";
 import { cliCommands } from "./commands/index.ts";
-import { OutsideCollectionError, PuzzlesError } from "./core/errors.ts";
+import { PuzzlesError } from "./core/errors.ts";
 import type { createMcpServer } from "./mcp.ts";
-import type { loadOutsideCollections } from "./outside.ts";
+import type * as Outside from "./outside.ts";
 import { serverInfo } from "./server-info.ts";
 import { puzzlesTools } from "./tools.ts";
 import { version } from "./version.ts";
@@ -68,14 +68,17 @@ async function serveMcp(): Promise<void> {
  * @param {unknown} value - The imported module namespace.
  * @returns {boolean} Whether it exports the loader.
  */
-function isOutsideModule(
-  value: unknown,
-): value is { loadOutsideCollections: typeof loadOutsideCollections } {
-  return typeof value === "object" && value !== null && "loadOutsideCollections" in value;
+function isOutsideModule(value: unknown): value is typeof Outside {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "loadOutsideCollections" in value &&
+    "OutsideCollectionError" in value
+  );
 }
 
 /**
- * Registers the `PUZZLES_COLLECTIONS` modules before the command runs.
+ * Registers the `PUZZLES_COLLECTIONS` modules before the command runs, or exits naming the bad one.
  *
  * @param {boolean} source - Whether the served MCP runs from `src/`.
  * @returns {Promise<void>} Once every module is registered.
@@ -85,7 +88,15 @@ async function addOutsideCollections(source: boolean): Promise<void> {
   if (!isOutsideModule(module)) {
     throw new TypeError(`${fileURLToPath(sourceOutside)} has no loadOutsideCollections`);
   }
-  await module.loadOutsideCollections();
+  try {
+    await module.loadOutsideCollections();
+  } catch (error) {
+    if (!(error instanceof module.OutsideCollectionError)) {
+      throw error;
+    }
+    process.stderr.write(`${error.message}\n`);
+    process.exit(1);
+  }
 }
 
 /**
@@ -101,15 +112,7 @@ function isRefusal(error: unknown): boolean {
 const argv = process.argv.slice(2);
 /** A stray flag in an MCP client's config must not kill the server, so `mcp` takes any but help. */
 const serving = argv[0] === "mcp" && !argv.includes("--help") && !argv.includes("-h");
-try {
-  await addOutsideCollections(serving && servesSource());
-} catch (error) {
-  if (!(error instanceof OutsideCollectionError)) {
-    throw error;
-  }
-  process.stderr.write(`${error.message}\n`);
-  process.exit(1);
-}
+await addOutsideCollections(serving && servesSource());
 if (serving) {
   await serveMcp();
 } else {

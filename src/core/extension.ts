@@ -80,18 +80,40 @@ function isObject(value: unknown): value is Readonly<Record<string, unknown>> {
 }
 
 /**
+ * Every method a base class declares, which a lookalike from another package copy must also have.
+ *
+ * @param {object} prototype - The base's prototype.
+ * @returns {string[]} The method names.
+ */
+function methodsOf(prototype: object): string[] {
+  return Object.getOwnPropertyNames(prototype).filter((name) => name !== "constructor");
+}
+
+/**
+ * Whether a value has every method in `methods`.
+ *
+ * @param {Readonly<Record<string, unknown>>} value - The candidate.
+ * @param {readonly string[]} methods - The required method names.
+ * @returns {boolean} `true` when none is missing.
+ */
+function hasMethods(value: Readonly<Record<string, unknown>>, methods: readonly string[]): boolean {
+  return methods.every((name) => typeof value[name] === "function");
+}
+
+/**
  * Whether a value looks like a collection. Shape, not class: the module may import another copy.
  *
  * @param {unknown} value - The default export.
- * @returns {boolean} `true` for something with a key and the collection lookups.
+ * @returns {boolean} `true` for the full `Collection` shape.
  */
 function isCollection(value: unknown): value is AnyCollection {
   return (
     isObject(value) &&
     typeof value["key"] === "string" &&
-    typeof value["all"] === "function" &&
-    typeof value["get"] === "function" &&
-    typeof value["requireId"] === "function"
+    isObject(value["author"]) &&
+    Array.isArray(value["hints"]) &&
+    Array.isArray(value["techniques"]) &&
+    hasMethods(value, methodsOf(Collection.prototype))
   );
 }
 
@@ -106,17 +128,15 @@ function isEntry(value: unknown): value is CollectionEntry {
 }
 
 /**
- * Whether a value looks like a puzzle record.
+ * Whether a value looks like a puzzle record, by the full `Puzzle` shape.
  *
  * @param {unknown} value - One item of `puzzles`.
- * @returns {boolean} `true` for something with an id and a serialized form.
+ * @returns {boolean} `true` when every `Puzzle` method is there.
  */
 function isPuzzle(value: unknown): value is Puzzle {
   return (
     isObject(value) &&
-    typeof value["id"] === "function" &&
-    typeof value["hints"] === "function" &&
-    typeof value["toJSON"] === "function"
+    hasMethods(value, [...methodsOf(Puzzle.prototype), "id", "chain", "address", "sourceUrl"])
   );
 }
 
@@ -153,17 +173,16 @@ function hintList(value: unknown, field: string): readonly Hint[] {
 }
 
 /**
- * Method names a subclass adds below the base that owns `marker`.
+ * Method names every class below the root base defines, overrides of the root's own included.
  *
  * @param {object} value - The instance.
- * @param {string} marker - A method only the base defines, such as `toJSON` on `Puzzle`.
- * @returns {string[]} The method names found on the way down to that base.
+ * @returns {string[]} The method names, empty for a plain object.
  */
-function ownMethods(value: object, marker: string): string[] {
+function subclassMethods(value: object): string[] {
   const names: string[] = [];
   for (
     let proto: unknown = Object.getPrototypeOf(value);
-    isObject(proto) && !Object.hasOwn(proto, marker);
+    isObject(proto) && Object.getPrototypeOf(proto) !== Object.prototype;
     proto = Object.getPrototypeOf(proto)
   ) {
     names.push(...Object.getOwnPropertyNames(proto));
@@ -268,17 +287,30 @@ class ExtendedPuzzle extends Puzzle {
 class ExtendedCollection extends Collection<unknown> {
   readonly #base: AnyCollection;
 
+  readonly #added: ReadonlySet<string>;
+
   /** Keeps the base's key, author and techniques. */
   constructor(base: AnyCollection, puzzles: readonly Puzzle[], hints: readonly Hint[]) {
     super(base.key, base.author, puzzles, hints, base.techniques);
     this.#base = base;
+    const own = new Set(base.all().map((puzzle) => puzzle.id()));
+    this.#added = new Set(puzzles.map((puzzle) => puzzle.id()).filter((id) => !own.has(id)));
   }
 
+  /**
+   * The base's query forms, then an added puzzle's full id, which a singleton can't spell.
+   *
+   * @param {unknown} query - Query in the base's terms, or an added puzzle's id.
+   * @returns {string | undefined} The identifier, or `undefined` for a miss.
+   */
   protected override idFor(query: unknown): string | undefined {
     const idFor: unknown = Reflect.get(this.#base, "idFor");
     const id: unknown =
       typeof idFor === "function" ? Reflect.apply(idFor, this.#base, [query]) : undefined;
-    return typeof id === "string" ? id : undefined;
+    if (typeof id === "string") {
+      return id;
+    }
+    return typeof query === "string" && this.#added.has(query) ? query : undefined;
   }
 }
 
@@ -308,7 +340,7 @@ function withRecordHints(base: AnyCollection, records: unknown): Puzzle[] {
     if (hints === undefined) {
       return puzzle;
     }
-    const custom = ownMethods(puzzle, "toJSON").filter((name) => !RECORD_METHODS.has(name));
+    const custom = subclassMethods(puzzle).filter((name) => !RECORD_METHODS.has(name));
     if (custom.length > 0) {
       throw new TypeError(
         `${puzzle.id()} defines ${custom.join(", ")}, which an extension can't carry over`,
@@ -360,7 +392,7 @@ async function extend(extension: Readonly<Record<string, unknown>>): Promise<Any
     );
   }
   const base = await requireCollection(String(extension["extends"]));
-  const custom = ownMethods(base, "requireId").filter((name) => !COLLECTION_METHODS.has(name));
+  const custom = subclassMethods(base).filter((name) => !COLLECTION_METHODS.has(name));
   if (custom.length > 0) {
     throw new TypeError(
       `${base.key} defines ${custom.join(", ")}, which an extension can't carry over`,
@@ -368,18 +400,11 @@ async function extend(extension: Readonly<Record<string, unknown>>): Promise<Any
   }
   const hints = [...base.hints, ...hintList(extension["hints"], "hints")];
   const added = addedPuzzles(base, extension["puzzles"]);
-  const extended = new ExtendedCollection(
+  return new ExtendedCollection(
     base,
     [...withRecordHints(base, extension["records"]), ...added],
     hints,
   );
-  const lost = added.find((puzzle) => extended.get(puzzle.id())?.id() !== puzzle.id());
-  if (lost !== undefined) {
-    throw new TypeError(
-      `puzzles adds ${lost.id()}, which ${base.key} can't look up by that identifier`,
-    );
-  }
-  return extended;
 }
 
 /**

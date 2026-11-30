@@ -3,6 +3,9 @@
 import { delimiter, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
+/** Re-exported, so a caller importing this file by URL catches the class its graph throws. */
+export { OutsideCollectionError } from "./core/errors.ts";
+
 /**
  * Registers the modules `PUZZLES_COLLECTIONS` lists, in order. Without it nothing loads.
  *

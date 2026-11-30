@@ -99,6 +99,23 @@ export class UnknownCollectionError extends PuzzlesError {
   }
 }
 
+/**
+ * Any thrown value as text, even one with no `toString`.
+ *
+ * @param {unknown} cause - What was thrown.
+ * @returns {string} Its message or its text form.
+ */
+function reasonOf(cause: unknown): string {
+  if (cause instanceof Error) {
+    return cause.message;
+  }
+  try {
+    return String(cause);
+  } catch {
+    return Object.prototype.toString.call(cause);
+  }
+}
+
 /** Raised when a `PUZZLES_COLLECTIONS` module can't be registered. */
 export class OutsideCollectionError extends PuzzlesError {
   override readonly name = "OutsideCollectionError";
@@ -108,8 +125,7 @@ export class OutsideCollectionError extends PuzzlesError {
 
   /** Constructs the error from the module path and its cause. */
   constructor(path: string, cause: unknown) {
-    const reason = cause instanceof Error ? cause.message : String(cause);
-    super(`PUZZLES_COLLECTIONS module ${path}: ${reason}`, { cause });
+    super(`PUZZLES_COLLECTIONS module ${path}: ${reasonOf(cause)}`, { cause });
     this.path = path;
   }
 }
