@@ -108,7 +108,8 @@ describe("PUZZLES_COLLECTIONS in the CLI", () => {
 
   it.each([
     ["duplicate", "puzzles adds bits/1, which bits already holds"],
-    ["thrown", "[object Object]"],
+    ["thrown", "it threw a value that can't be printed"],
+    ["revoked", "proxy that has been revoked"],
     ["partial", "puzzles must be a list of records built with puzzle()"],
     ["serializer-hints", "serializer/one defines toJSON, which an extension can't carry over"],
     ["unknown", "Unknown collection: nope"],
@@ -214,6 +215,27 @@ describe.each(["pi", "omp"] as const)("PUZZLES_COLLECTIONS in the %s extension",
     await expect(startExtension(host)).rejects.toThrow(
       `PUZZLES_COLLECTIONS module ${fixture("invalid")}: `,
     );
+  });
+});
+
+describe("OutsideCollectionError", () => {
+  it("names the path even when the thrown value refuses to be read", async () => {
+    const { OutsideCollectionError } = await import("../../src/index.ts");
+    const { proxy, revoke } = Proxy.revocable({}, {});
+    revoke();
+    const hostile = {
+      get [Symbol.toStringTag](): string {
+        throw new Error("no tag");
+      },
+      toString(): string {
+        throw new Error("no text");
+      },
+    };
+    for (const cause of [proxy, hostile]) {
+      expect(new OutsideCollectionError("/m.ts", cause).message).toBe(
+        "PUZZLES_COLLECTIONS module /m.ts: it threw a value that can't be printed",
+      );
+    }
   });
 });
 

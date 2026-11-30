@@ -100,19 +100,16 @@ export class UnknownCollectionError extends PuzzlesError {
 }
 
 /**
- * Any thrown value as text, even one with no `toString`.
+ * Any thrown value as text. Reading a hostile value can throw too, and the path must survive it.
  *
  * @param {unknown} cause - What was thrown.
- * @returns {string} Its message or its text form.
+ * @returns {string} Its message, its text form, or a fixed note when neither can be read.
  */
 function reasonOf(cause: unknown): string {
-  if (cause instanceof Error) {
-    return cause.message;
-  }
   try {
-    return String(cause);
+    return cause instanceof Error ? cause.message : String(cause);
   } catch {
-    return Object.prototype.toString.call(cause);
+    return "it threw a value that can't be printed";
   }
 }
 
