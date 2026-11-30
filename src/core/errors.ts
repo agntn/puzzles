@@ -99,6 +99,34 @@ export class UnknownCollectionError extends PuzzlesError {
   }
 }
 
+/**
+ * Any thrown value as text. Reading a hostile value can throw too, and the path must survive it.
+ *
+ * @param {unknown} cause - What was thrown.
+ * @returns {string} Its message, its text form, or a fixed note when neither can be read.
+ */
+function reasonOf(cause: unknown): string {
+  try {
+    return cause instanceof Error ? cause.message : String(cause);
+  } catch {
+    return "it threw a value that can't be printed";
+  }
+}
+
+/** Raised when a `PUZZLES_COLLECTIONS` module can't be registered. */
+export class OutsideCollectionError extends PuzzlesError {
+  override readonly name = "OutsideCollectionError";
+
+  /** The module's absolute path. */
+  readonly path: string;
+
+  /** Constructs the error from the module path and its cause. */
+  constructor(path: string, cause: unknown) {
+    super(`PUZZLES_COLLECTIONS module ${path}: ${reasonOf(cause)}`, { cause });
+    this.path = path;
+  }
+}
+
 /** Raised when the archive gave no capture of a source page to compare, or none it could read. */
 export class SourceLookupError extends PuzzlesError {
   override readonly name = "SourceLookupError";

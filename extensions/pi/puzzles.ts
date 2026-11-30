@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { registerPiTools } from "@agntn/tools/pi";
 
+import type * as PuzzlesOutside from "../../src/outside.ts";
 import type * as PuzzlesTools from "../../src/tools.ts";
 import type * as PuzzlesWorkspace from "../../src/workspace.ts";
 
@@ -27,6 +28,17 @@ async function loadTools(): Promise<typeof PuzzlesTools> {
 }
 
 /**
+ * Loads the `PUZZLES_COLLECTIONS` reader from the tools' layout, so both share one registry.
+ *
+ * @returns {Promise<typeof PuzzlesOutside>} The reader.
+ */
+async function loadOutside(): Promise<typeof PuzzlesOutside> {
+  return existsSync(sourceModulePath)
+    ? import("../../src/outside.ts")
+    : (import("../../dist/outside.mjs") as Promise<typeof PuzzlesOutside>);
+}
+
+/**
  * Loads the workspace lookup from the tools' layout.
  *
  * @returns {Promise<typeof PuzzlesWorkspace>} The lookup.
@@ -43,7 +55,9 @@ async function loadWorkspace(): Promise<typeof PuzzlesWorkspace> {
  * @param {ExtensionAPI} pi - The host extension API.
  */
 export default async function puzzlesExtension(pi: ExtensionAPI): Promise<void> {
-  registerPiTools(pi, (await loadTools()).puzzlesTools);
+  const { puzzlesTools } = await loadTools();
+  await (await loadOutside()).loadOutsideCollections();
+  registerPiTools(pi, puzzlesTools);
   const { puzzleWorkspacePrompt } = await loadWorkspace();
   pi.on("before_agent_start", async (event, ctx) => {
     const prompt = await puzzleWorkspacePrompt(ctx.cwd);
