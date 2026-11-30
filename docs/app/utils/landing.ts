@@ -59,6 +59,7 @@ export const WALK: readonly string[] = [
   "coin-games/2",
   "9vw04",
   "crypto-puzzles/1",
+  "cipher-in-circles",
 ];
 
 /* generated:landing-fixtures:start */
@@ -1718,18 +1719,49 @@ export const LANDING_STATIC: readonly LandingSample[] = [
     transactions: 3,
     tool: "crypto-puzzles/1\tsolved\t0.05 ETH\t0xc99A54EEA6036115f913A13D6606e935bcA47a8f\nchain: ethereum  address kind: standard\npublic key: 046f39574f5df1a4e66b8a81f963847483d3436d2dae753fc517bd30895d7690751724d525b1d5840d20b8fdd541369dc2cbb2a692d654be5c0a4e11f66a3e5734 (uncompressed)\nprivate key: 4487fc620ad0c4c67e80be342b2ea1f5a3dc482be6fb9c2451007322ea8be35f (hex)\nstarted: 2018-07-25 06:43:23\nsolved: 2018-07-26 14:03:08 (1d 7h 19m)\nsolver: 0xc9089cb949ddb182692f29cd57dfe8c3404c8171\ntransactions: 3\n\tfunding\t2018-07-19 05:26:53\t0.05 ETH\t0xa8de9727e5166795b2a2e8d7b61762418dfaf3841dd9055769996bcaff74da46\n\tclaim\t2018-07-26 14:03:08\t0.049682 ETH\t0xab150c5d7a8c1cbf96ac10c259a5d861fa12526d13d2b1b55eecaf6b633dca39\n\tclaim\t2018-07-26 20:03:16\t0.000171 ETH\t0xaf47c9c39f600c114a9778eef9ef2cdc544b3c86b1b246fdac0c6eaf2738face\nclaim: https://etherscan.io/tx/0xab150c5d7a8c1cbf96ac10c259a5d861fa12526d13d2b1b55eecaf6b633dca39\nsolution asset: assets/crypto-puzzles/1/solution.png\nasset source: https://www.youtube.com/watch?v=0jJ6XadOAWk\nhints: 2\n\tofficial\t2018-07-25\tPart 1 of the crypto puzzle. Good luck. Part 2 includes the final part.\tsource: https://www.youtube.com/watch?v=3l1jFa3Mw0s\n\tofficial\t2018-07-26\t2 parts, 1 answer. Do you have the ability to solve the crypto puzzle? Just be the first and you'll win 0.05 Ethereum.\tsource: https://www.youtube.com/watch?v=hX-pOBj8VsI\tanswer: THE SOLUTION: 4487FC620AD0C4C67E80BE342B2EA1F5A3DC482BE6FB9C2451007322EA8BE35F, the private key of the prize address.\tanswer source: https://www.youtube.com/watch?v=0jJ6XadOAWk\tanswer date: 2018-08-01\nexplorer: https://etherscan.io/address/0xc99A54EEA6036115f913A13D6606e935bcA47a8f\nsource: https://www.youtube.com/watch?v=3l1jFa3Mw0s\nfiles: 1 file, 0 archived sources; puzzles_assets lists them and reads one by its path",
   },
+  {
+    id: "cipher-in-circles",
+    collection: "cipher-in-circles",
+    chain: "ethereum",
+    status: "solved",
+    address: "0x98EaBa52eF74a9c52CC2B34cD96d7FA19537eC6E",
+    kind: "standard",
+    hash160: undefined,
+    redeemScript: undefined,
+    witnessScript: undefined,
+    prize: "0.02 ETH",
+    prizeAmount: 0.02,
+    currency: undefined,
+    startedAt: "2021-09-25 14:58:42",
+    solvedAt: "2026-09-13 04:51:23",
+    solveTime: "4y 11mo 23d 13h 52m",
+    bits: undefined,
+    range: undefined,
+    pubkey:
+      "04282735776a99c1120d27b78cfc3e0df128c400442be19bbf247e93582424c4afef4f4f36f6d0b52c986c0e5e9f1f1d512594c341864c8dec0b875cc74faecbb1",
+    pubkeyFormat: "uncompressed",
+    secret: "seed",
+    keyLiteral:
+      'seed("sponsor subject step review kind team ugly master viable observe parade disagree", "m/44\'/60\'/0\'/0/0")',
+    verdict: "verified",
+    detail: "0x98EaBa52eF74a9c52CC2B34cD96d7FA19537eC6E",
+    explorer: "https://etherscan.io/address/0x98EaBa52eF74a9c52CC2B34cD96d7FA19537eC6E",
+    source: "https://www.youtube.com/watch?v=ippogRwOL58",
+    transactions: 2,
+    tool: "cipher-in-circles\tsolved\t0.02 ETH\t0x98EaBa52eF74a9c52CC2B34cD96d7FA19537eC6E\nchain: ethereum  address kind: standard\npublic key: 04282735776a99c1120d27b78cfc3e0df128c400442be19bbf247e93582424c4afef4f4f36f6d0b52c986c0e5e9f1f1d512594c341864c8dec0b875cc74faecbb1 (uncompressed)\nprivate key: sponsor subject step review kind team ugly master viable observe parade disagree (seed phrase)\nderivation path: m/44'/60'/0'/0/0\nstarted: 2021-09-25 14:58:42\nsolved: 2026-09-13 04:51:23 (4y 11mo 23d 13h 52m)\nsolver: echo.ls (echo-ls), website https://echo.ls/\npre-genesis: yes\ntransactions: 2\n\tfunding\t2021-09-25 14:37:12\t0.02 ETH\t0xe5a180447acfda5dbcc212fc37b062382d2d63dc8d17445b463f6633b23e2efe\n\tclaim\t2026-09-13 04:51:23\t0.019999009579528507 ETH\t0xe5a42b439b382429b225b67d64304248188f8ece2fbeb70699f8bb807d09cd5d\nclaim: https://etherscan.io/tx/0xe5a42b439b382429b225b67d64304248188f8ece2fbeb70699f8bb807d09cd5d\ntechniques: 1\n\thidden-seed-words\tsource: https://echo.ls/cipher-in-circles/\nhints: 1\n\tofficial\t2021-09-25\tA cipher is involved in the solution\tsource: https://www.youtube.com/watch?v=ippogRwOL58\tanswer: The middle ring picks the raised dot colour in each state. Read the six surrounding circles as Braille, then cycle through the letter strips in outer, middle, inner, middle order to get twelve BIP39 words.\tanswer source: https://echo.ls/cipher-in-circles/\nexplorer: https://etherscan.io/address/0x98EaBa52eF74a9c52CC2B34cD96d7FA19537eC6E\nsource: https://www.youtube.com/watch?v=ippogRwOL58\nfiles: 0 files, 2 archived sources; puzzles_assets lists them and reads one by its path",
+  },
 ];
 
 /** `stats()` at the landing's data version: the hero figure and the walk. */
 export const STATS_STATIC = {
-  dataVersion: "034a2e29e417",
-  total: 558,
-  solved: 327,
+  dataVersion: "e8b218515bc7",
+  total: 559,
+  solved: 328,
   unsolved: 112,
   claimed: 19,
   swept: 96,
   expired: 4,
-  withPubkey: 450,
+  withPubkey: 451,
   unsolvedPrize: {
     BTC: 909.9583259,
     ETH: 12.66255965826562,
@@ -1738,7 +1770,7 @@ export const STATS_STATIC = {
   },
   totalPrize: {
     BTC: 1069.87771393,
-    ETH: 26.91566403483417,
+    ETH: 26.93566403483417,
     DOGE: 10000,
     BCH: 5.1,
     LTC: 233.85158794,
@@ -1958,6 +1990,26 @@ export const FACTS_STATIC: readonly CollectionFactsData[] = [
     withKey: 0,
     firstStarted: "2020-10-08 09:25:30",
     lastStarted: "2020-10-08 09:25:30",
+    hints: [],
+  },
+  {
+    key: "cipher-in-circles",
+    author: "Crypto Puzzlers",
+    authorKey: "cryptopuzzlers",
+    authorUrl: "https://www.youtube.com/@cryptopuzzlers3890",
+    total: 1,
+    statuses: {
+      solved: 1,
+    },
+    chains: ["ethereum"],
+    prize: {
+      ETH: 0.02,
+    },
+    unsolvedPrize: {},
+    withPubkey: 1,
+    withKey: 1,
+    firstStarted: "2021-09-25 14:58:42",
+    lastStarted: "2021-09-25 14:58:42",
     hints: [],
   },
   {
@@ -3023,6 +3075,16 @@ export const AUTHORS_STATIC: readonly AuthorRow[] = [
     puzzles: 1,
   },
   {
+    key: "cryptopuzzlers",
+    to: "/authors/cryptopuzzlers",
+    name: "Crypto Puzzlers",
+    kind: "person",
+    about:
+      "YouTube channel and Reddit account that hid private keys in short video puzzles and paid the prizes in DOGE, ETH, BOMB and Banano.",
+    collections: ["cipher-in-circles", "doges-gambit"],
+    puzzles: 3,
+  },
+  {
     key: "coin-artist",
     to: "/authors/coin-artist",
     name: "coin_artist",
@@ -3050,16 +3112,6 @@ export const AUTHORS_STATIC: readonly AuthorRow[] = [
     about:
       "YouTube channel that hid Ethereum private keys in pairs of short videos in 2018 and put 0.05 ETH behind each.",
     collections: ["crypto-puzzles"],
-    puzzles: 2,
-  },
-  {
-    key: "cryptopuzzlers",
-    to: "/authors/cryptopuzzlers",
-    name: "Crypto Puzzlers",
-    kind: "person",
-    about:
-      "YouTube channel and Reddit account that hid private keys in short video puzzles and paid the prizes in DOGE, ETH, BOMB and Banano.",
-    collections: ["doges-gambit"],
     puzzles: 2,
   },
   {

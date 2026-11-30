@@ -129,7 +129,7 @@ describe.concurrent("puzzles CLI", () => {
       "--json",
     );
 
-    expect(result.total).toBe(558);
+    expect(result.total).toBe(559);
     expect(result.unsolved).toBe(112);
   });
 
@@ -587,6 +587,7 @@ describe.concurrent("puzzles CLI", () => {
 
     expect(result.every((puzzle) => puzzle.chain === "ethereum")).toBe(true);
     expect(result.map((puzzle) => puzzle.id)).toEqual([
+      "cipher-in-circles",
       "crypto-puzzles/1",
       "crypto-puzzles/2",
       "doges-gambit/eth",
@@ -726,7 +727,7 @@ describe.concurrent("puzzles CLI", () => {
       readonly collections: readonly { readonly key: string; readonly total: number }[];
     }>("collections", "--json");
 
-    expect(collections).toHaveLength(51);
+    expect(collections).toHaveLength(52);
     expect(collections.map((entry) => entry.key)).toContain("hash-collision");
   });
 
@@ -817,7 +818,7 @@ describe.concurrent("puzzles CLI", () => {
       readonly data_version: string;
     }>("export", "--compact");
 
-    expect(result.collections).toHaveLength(51);
+    expect(result.collections).toHaveLength(52);
     expect(result.data_version).toMatch(/^[a-f0-9]{12}$/);
   });
 

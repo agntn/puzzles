@@ -10,6 +10,7 @@ import { BitapsCollection } from "../../src/collections/bitaps.ts";
 import { BitimageCollection } from "../../src/collections/bitimage.ts";
 import { BookQuizCollection } from "../../src/collections/book-quiz.ts";
 import { BraveNewWorldCollection } from "../../src/collections/brave-new-world.ts";
+import { CipherInCirclesCollection } from "../../src/collections/cipher-in-circles.ts";
 import { CoinArtistCollection } from "../../src/collections/coin-artist.ts";
 import { CoinGamesCollection } from "../../src/collections/coin-games.ts";
 import { CryptoPuzzlesCollection } from "../../src/collections/crypto-puzzles.ts";
@@ -101,6 +102,7 @@ const concreteClasses = [
   BitsCollection,
   BookQuizCollection,
   BraveNewWorldCollection,
+  CipherInCirclesCollection,
   CoinArtistCollection,
   CoinGamesCollection,
   CryptoPuzzlesCollection,
@@ -915,6 +917,9 @@ describe("lazy collection registry", () => {
     expect(retired.solver.about).toMatch(/^Author of RCKangaroo/u);
     expect(retired.solver.facts?.length).toBeGreaterThan(2);
 
+    const echo = await requireSolver("echo-ls");
+    expect(echo.solves.map((solve) => solve.id)).toContain("cipher-in-circles");
+
     const wickexSolver = await requireSolver("wickex");
     expect(wickexSolver.solves.map((solve) => solve.id)).toEqual(["iamabananaamaa/gif"]);
     expect(wickexSolver.authored).toEqual(["wickex"]);
@@ -1086,18 +1091,18 @@ describe("lazy collection registry", () => {
   });
 
   it("preserves the dataset statistics", async () => {
-    expect(await all()).toHaveLength(558);
+    expect(await all()).toHaveLength(559);
     expect(await stats()).toEqual({
-      total: 558,
+      total: 559,
       claimed: 19,
       expired: 4,
-      solved: 327,
+      solved: 328,
       swept: 96,
       unsolved: 112,
-      with_pubkey: 450,
+      with_pubkey: 451,
       total_prize: {
         AR: 5550.190574146237,
-        ETH: 26.91566403483417,
+        ETH: 26.93566403483417,
         DAI: 100,
         DOGE: 10000,
         BTC: 1069.87771393,
@@ -1122,7 +1127,7 @@ describe("lazy collection registry", () => {
         bip38: 4,
         caesar: 2,
         "hash-collision": 5,
-        "hidden-seed-words": 20,
+        "hidden-seed-words": 21,
         "masked-key-range": 256,
         "md5-to-bip39-entropy": 141,
         morse: 3,
@@ -1180,7 +1185,7 @@ describe("lazy collection registry", () => {
     expect(envelope.collections.map((collection) => collection.name)).toEqual(collectionKeys());
     expect(
       envelope.collections.reduce((total, collection) => total + collection.puzzles.length, 0),
-    ).toBe(558);
+    ).toBe(559);
   });
 
   it("hands back the memoized views frozen through", async () => {
@@ -1207,6 +1212,6 @@ describe("lazy collection registry", () => {
     expect(summaries.map((row) => row.total)).toEqual(
       concreteClasses.map((CollectionClass) => CollectionClass.puzzles.length),
     );
-    expect(records.filter((record) => record.status === Status.Solved)).toHaveLength(327);
+    expect(records.filter((record) => record.status === Status.Solved)).toHaveLength(328);
   });
 });
