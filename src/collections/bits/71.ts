@@ -9,7 +9,7 @@ export const bits71 = puzzle({
   sourceUrl: "https://bitcointalk.org/index.php?topic=5218972",
   startedAt: "2015-01-15 18:07:14",
   key: bits(71),
-  prize: 7.10195986,
+  prize: 7.10196696,
   transactions: [
     funding(
       "08389f34c98c606322740c0be6a7125d9860bb8d5cb182c02f98461e5fa6cd15",
@@ -370,6 +370,11 @@ export const bits71 = puzzle({
       "20b79499438694873b023595c3729172a6f7b55f974d7113731f5d41bc986c53",
       "2026-10-23 02:51:12",
       0.00000868,
+    ),
+    increase(
+      "275c2ac80a61d9f75f97d70aeaebe36b582ac2799ae07e86bf307a698e2cc380",
+      "2026-11-16 12:46:19",
+      0.0000071,
     ),
   ],
 });
