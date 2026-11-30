@@ -5,6 +5,7 @@ import {
   fact,
   funding,
   official,
+  seed,
   party,
   profile,
   technique,
@@ -29,6 +30,12 @@ export const cipherInCircles = puzzle({
   pubkey: uncompressed(
     "04282735776a99c1120d27b78cfc3e0df128c400442be19bbf247e93582424c4afef4f4f36f6d0b52c986c0e5e9f1f1d512594c341864c8dec0b875cc74faecbb1",
   ),
+  key: seed(
+    "sponsor subject step review kind team ugly master viable observe parade disagree",
+    "m/44'/60'/0'/0/0",
+  ),
+  solvedAt: "2026-09-13 04:51:23",
+  solveTime: 156693161,
   solver: party("echo.ls", {
     key: "echo-ls",
     kind: PartyKind.Person,
