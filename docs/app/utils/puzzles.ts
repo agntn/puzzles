@@ -60,6 +60,14 @@ const PRESENTATION: Readonly<
     blurb:
       "Seven questions about a campaign book, one hour to sweep it. The deadline won and the author took the prize back.",
   },
+  "cipher-in-circles": {
+    icon: "i-lucide-circle-dot",
+    title: "Cipher in Circles",
+    sample: "cipher-in-circles",
+    chains: ["ethereum"],
+    blurb:
+      "An Ethereum wallet's seed hides in a 90 second clip. Which circle tells you how to read the others?",
+  },
   "coin-artist": {
     icon: "i-lucide-flame",
     title: "TORCHED H34R7S Bitcoin Puzzle",

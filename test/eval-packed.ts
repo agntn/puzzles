@@ -96,6 +96,7 @@ const expectedCollections = [
   "bits",
   "book-quiz",
   "brave-new-world",
+  "cipher-in-circles",
   "coin-artist",
   "coin-games",
   "crypto-puzzles",

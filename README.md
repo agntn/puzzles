@@ -160,6 +160,7 @@ That's most of it, really. A collection is its own entry and everything on it is
 | `phy`                       | bitcoin                             | A signed post and a spiral of grey emojis   |
 | `seed-phrase`               | bitcoin                             | Dated clues, then two years of silence      |
 | `9vw04`                     | bitcoin                             | A WIF in one tweet, rainbows not included   |
+| `cipher-in-circles`         | ethereum                            | Circles and Braille, with letters to untangle |
 
 Identifiers are `collection/name`. A singleton, such as `gsmg`, `genesis` or `80-bit`, is just the key. Each collection has a page with the story, the quirks and every puzzle: [puzzles.agntn.dev/collections](https://puzzles.agntn.dev/collections).
 

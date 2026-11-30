@@ -84,7 +84,7 @@ describe("puzzles MCP server", () => {
   it("reports dataset statistics", async () => {
     const result = await client.callTool({ name: "puzzles_stats", arguments: {} });
 
-    expect(firstText(result)).toContain("Total: 558 puzzles in 51 collections");
+    expect(firstText(result)).toContain("Total: 559 puzzles in 52 collections");
     expect(firstText(result)).toMatch(
       /^Techniques: aes 3, ascii-private-key 1, atbash 14, .*, xor 7$/mu,
     );
@@ -94,7 +94,7 @@ describe("puzzles MCP server", () => {
     const result = await client.callTool({ name: "puzzles_collections", arguments: {} });
     const rows = firstText(result).split("\n");
 
-    expect(rows).toHaveLength(51);
+    expect(rows).toHaveLength(52);
     expect(rows).toContain("weave: 12 puzzles, 0 solved, 3 unsolved, 9 claimed, by Tiamat");
     expect(rows).toContain(
       "bits: 256 puzzles, 83 solved, 77 unsolved, 96 swept, by saatoshi_rising",

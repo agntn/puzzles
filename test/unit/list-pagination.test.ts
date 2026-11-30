@@ -73,9 +73,10 @@ describe("puzzle list pagination", () => {
     const crossed = await listTool({ chain: "ethereum", collection: "bits" });
 
     expect(chain.details).toMatchObject({
-      matched: 15,
-      returned: 15,
+      matched: 16,
+      returned: 16,
       ids: [
+        "cipher-in-circles",
         "crypto-puzzles/1",
         "crypto-puzzles/2",
         "doges-gambit/eth",
@@ -94,6 +95,7 @@ describe("puzzle list pagination", () => {
       ],
     });
     expect(narrowed.details["ids"]).toEqual([
+      "cipher-in-circles",
       "crypto-puzzles/1",
       "doges-gambit/eth",
       "teikhos/4",

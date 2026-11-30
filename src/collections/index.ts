@@ -17,6 +17,10 @@ export const builtins = [
     key: "brave-new-world",
     load: () => import("./brave-new-world.ts").then((m) => m.braveNewWorld),
   },
+  {
+    key: "cipher-in-circles",
+    load: () => import("./cipher-in-circles.ts").then((m) => m.cipherInCirclesCollection),
+  },
   { key: "coin-artist", load: () => import("./coin-artist.ts").then((m) => m.coinArtist) },
   { key: "coin-games", load: () => import("./coin-games.ts").then((m) => m.coinGames) },
   { key: "crypto-puzzles", load: () => import("./crypto-puzzles.ts").then((m) => m.cryptoPuzzles) },
