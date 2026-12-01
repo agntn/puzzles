@@ -26,10 +26,37 @@ export async function callTool(
 }
 
 /**
- * Creates an unconnected MCP server exposing the puzzle data tools.
+ * Loads the `PUZZLES_COLLECTIONS` modules once, on the first call.
+ *
+ * @param {string} list - Module paths joined by the path delimiter.
+ * @returns {() => Promise<string | undefined>} The bad module's message, or nothing.
+ */
+function outsideGuard(list: string): () => Promise<string | undefined> {
+  let reason: Promise<string | undefined> | undefined;
+  const load = async (): Promise<string | undefined> => {
+    const { loadOutsideCollections, OutsideCollectionError } = await import("./outside.ts");
+    try {
+      await loadOutsideCollections(list);
+      return undefined;
+    } catch (error) {
+      if (error instanceof OutsideCollectionError) {
+        return error.message;
+      }
+      throw error;
+    }
+  };
+  return () => (reason ??= load());
+}
+
+/**
+ * Creates an unconnected MCP server exposing the puzzle data tools. With `PUZZLES_COLLECTIONS` set,
+ * it answers from the same registry as `puzzles mcp`, and a bad module turns every call away.
  *
  * @returns {Server} The unconnected MCP server.
  */
 export function createMcpServer(): Server {
-  return createToolServer(serverInfo, puzzlesTools);
+  const list = globalThis.process?.env["PUZZLES_COLLECTIONS"]?.trim();
+  return list === undefined || list === ""
+    ? createToolServer(serverInfo, puzzlesTools)
+    : createToolServer(serverInfo, puzzlesTools, { refuse: outsideGuard(list) });
 }
