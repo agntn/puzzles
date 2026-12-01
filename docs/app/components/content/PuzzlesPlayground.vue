@@ -27,6 +27,7 @@ import {
   literalTokens,
   recordLiteral,
   recordSentence,
+  solvedLabel,
   solvedText,
   transactionTicks,
 } from "../../utils/record";
@@ -946,7 +947,7 @@ const responseTitle = computed(() => {
                 </dd>
               </div>
               <div :style="{ animationDelay: '180ms' }">
-                <dt>Solved</dt>
+                <dt>{{ solvedLabel(answer.view) }}</dt>
                 <dd>
                   {{ solvedText(answer.view) }}
                 </dd>

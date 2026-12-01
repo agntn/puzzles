@@ -2,7 +2,13 @@
 import type { PuzzlePageData } from "../../composables/usePuzzlePage";
 import { host, linkText, shorten, verdictLabel } from "../../utils/format";
 import { CHAIN_ICONS, collectionEntry } from "../../utils/puzzles";
-import { literalTokens, recordLiteral, solvedText, transactionTicks } from "../../utils/record";
+import {
+  literalTokens,
+  recordLiteral,
+  solvedLabel,
+  solvedText,
+  transactionTicks,
+} from "../../utils/record";
 
 /**
  * The puzzle dossier: one record on the console shell, from its literal and readout down to its
@@ -150,7 +156,7 @@ const shelf = useTemplateRef<{ show: (url: string) => void }>("shelf");
             </dd>
           </div>
           <div :style="{ animationDelay: '135ms' }">
-            <dt>Solved</dt>
+            <dt>{{ solvedLabel(view) }}</dt>
             <dd>{{ solvedText(view) }}</dd>
           </div>
         </dl>
