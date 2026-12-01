@@ -15,6 +15,25 @@ export function solvedText(view: PuzzleView): string {
   return view.solveTime === undefined ? date : `${date} · ${view.solveTime}`;
 }
 
+/** What the date row is called per status. An open puzzle waits under `Solved`. */
+const DATE_LABELS: Readonly<Record<PuzzleView["status"], string>> = {
+  unsolved: "Solved",
+  solved: "Solved",
+  claimed: "Claimed",
+  swept: "Swept",
+  expired: "Expired",
+};
+
+/**
+ * The label beside {@link solvedText}, named after the record's status.
+ *
+ * @param {PuzzleView} view - The record on screen.
+ * @returns {string} `Solved`, `Claimed`, `Swept` or `Expired`.
+ */
+export function solvedLabel(view: PuzzleView): string {
+  return DATE_LABELS[view.status];
+}
+
 /**
  * One tick per transaction: money in stays hatched, money out opens in the accent.
  *
@@ -29,14 +48,14 @@ export function transactionTicks(view: PuzzleView): ("closed" | "open")[] {
 
 /**
  * One line under the record's name: what it is called, when it started and, when it did, when it
- * was solved, plus how many transactions the record carries.
+ * was solved, claimed or expired, plus how many transactions the record carries.
  *
  * @param {PuzzleView} view - The record on screen.
  * @returns {string} The sentence.
  */
 export function recordSentence(view: PuzzleView): string {
   const dates = [`started ${view.startedAt.slice(0, 10)}`];
-  if (view.solvedAt !== undefined) dates.push(`solved ${view.solvedAt.slice(0, 10)}`);
+  if (view.solvedAt !== undefined) dates.push(`${view.status} ${view.solvedAt.slice(0, 10)}`);
   const count = `${view.transactions} ${view.transactions === 1 ? "transaction" : "transactions"}`;
   return `${view.name} · ${dates.join(", ")}. ${count} on record.`;
 }

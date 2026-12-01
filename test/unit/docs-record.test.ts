@@ -3,6 +3,8 @@ import { toPuzzleView } from "../../docs/app/utils/puzzle-view.ts";
 import {
   literalTokens,
   recordLiteral,
+  recordSentence,
+  solvedLabel,
   solvedText,
   transactionTicks,
 } from "../../docs/app/utils/record.ts";
@@ -83,6 +85,19 @@ describe("docs record helpers", () => {
 
   it("say `not yet` for an open puzzle", async () => {
     expect(solvedText(await viewOf("bits/71"))).toBe("not yet");
+  });
+
+  it("date a claim as claimed and an expiry as expired", async () => {
+    const claimed = await viewOf("coin-games/1");
+    const expired = await viewOf("warp/warp-challenge-1");
+
+    expect([solvedLabel(claimed), solvedLabel(expired)]).toEqual(["Claimed", "Expired"]);
+    expect([solvedLabel(await viewOf("bits/66")), solvedLabel(await viewOf("bits/71"))]).toEqual([
+      "Solved",
+      "Solved",
+    ]);
+    expect(recordSentence(claimed)).toContain("started 2017-11-20, claimed 2017-12-14.");
+    expect(recordSentence(expired)).toContain("started 2013-11-19, expired 2016-01-31.");
   });
 
   it("open one tick per outgoing transaction", async () => {
