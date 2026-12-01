@@ -16,8 +16,7 @@ import { puzzle } from "../core/puzzle.ts";
 
 /**
  * The 10 ETH challenge: a twelve-word seed phrase split in half between a YouTube video and the
- * blog post it links to. The author still holds the key and spends from the wallet himself, so a
- * falling balance is not a solve.
+ * blog post it links to. Someone with the key has spent from it, so a falling balance is no solve.
  */
 export const mineshopPuzzle = puzzle({
   id: "mineshop",
