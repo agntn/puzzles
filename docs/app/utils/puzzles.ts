@@ -205,7 +205,7 @@ const PRESENTATION: Readonly<
     sample: "mineshop",
     chains: ["ethereum"],
     blurb:
-      "Six seed words in a video, six in the blog post it links to. The 10 ETH came from an anonymous sponsor.",
+      "Six seed words in a video, six in the blog post it links to. The announcement credits the 10 ETH to an anonymous sponsor.",
   },
   mini: {
     icon: "i-lucide-puzzle",
