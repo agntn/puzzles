@@ -82,6 +82,15 @@ describe("puzzles_show text", () => {
     expect(text).toContain("key range: 1..1 (hex, 1 bit)");
   });
 
+  it("dates a claimed or expired puzzle under its own status, not as solved", async () => {
+    const claimed = await lines("coin-games/1");
+    const expired = await lines("warp/warp-challenge-1");
+
+    expect(claimed).toContain("claimed: 2017-12-14 08:13:31 (24d 3h 35m)");
+    expect(expired).toContain("expired: 2016-01-31 01:19:41");
+    expect([...claimed, ...expired].filter((line) => line.startsWith("solved:"))).toEqual([]);
+  });
+
   it("folds a run of dust into one line and keeps the author's top ups on their own", async () => {
     const text = await lines("bits/71");
     const start = text.indexOf("transactions: 73, 70 small increases folded") + 1;

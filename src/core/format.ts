@@ -673,7 +673,7 @@ function recordLines(
     `public key: ${formatPubkey(puzzle.pubkey())}`,
     ...keyLines(key),
     `started: ${puzzle.startedAt()}`,
-    ...field("solved", puzzle.solvedAt(), (date) =>
+    ...field(puzzle.status(), puzzle.solvedAt(), (date) =>
       formatSolved(date, puzzle.formattedSolveTime()),
     ),
     ...field("solver", puzzle.solver(), formatParty),
