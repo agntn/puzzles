@@ -1,11 +1,12 @@
 import { execFile } from "node:child_process";
-import { Client } from "@modelcontextprotocol/client";
+import { Client, InMemoryTransport } from "@modelcontextprotocol/client";
 import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
 import { delimiter } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { createJiti } from "jiti/static";
 import { afterAll, afterEach, describe, expect, it, vi } from "vite-plus/test";
+import { firstText } from "../support/mcp.ts";
 
 const execute = promisify(execFile);
 
@@ -161,6 +162,57 @@ describe("PUZZLES_COLLECTIONS in puzzles mcp", () => {
     try {
       const answer = await client.callTool({ name: "puzzles_hints", arguments: { id: "bits/1" } });
       expect(JSON.stringify(answer.content)).toContain("Made up for bits/1");
+    } finally {
+      await client.close();
+    }
+  });
+});
+
+describe("PUZZLES_COLLECTIONS in createMcpServer", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.resetModules();
+  });
+
+  /**
+   * A fresh server from a fresh graph, connected in memory like a host's own transport.
+   *
+   * @returns {Promise<Client>} The connected client.
+   */
+  async function connect(): Promise<Client> {
+    vi.resetModules();
+    const { createMcpServer } = await import("../../src/mcp.ts");
+    const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+    const client = new Client({ name: "puzzles-test", version: "1.0.0" });
+    await Promise.all([
+      createMcpServer().connect(serverTransport),
+      client.connect(clientTransport),
+    ]);
+    return client;
+  }
+
+  it("answers from the extended registry", async () => {
+    vi.stubEnv("PUZZLES_COLLECTIONS", modules("collection", "extension"));
+    const client = await connect();
+    try {
+      const list = await client.callTool({ name: "puzzles_collections", arguments: {} });
+      const hints = await client.callTool({ name: "puzzles_hints", arguments: { id: "bits/1" } });
+      expect(firstText(list)).toContain("outside: 1 puzzle");
+      expect(firstText(hints)).toContain("Made up for bits/1");
+    } finally {
+      await client.close();
+    }
+  });
+
+  it("turns every call away naming a module that won't load", async () => {
+    vi.stubEnv("PUZZLES_COLLECTIONS", modules("invalid"));
+    const client = await connect();
+    try {
+      const answer = await client.callTool({ name: "puzzles_stats", arguments: {} });
+      expect(answer.isError).toBe(true);
+      expect(firstText(answer)).toBe(
+        `PUZZLES_COLLECTIONS module ${fixture("invalid")}: the default export is not a collection, a { key, load } entry or an extension`,
+      );
     } finally {
       await client.close();
     }
