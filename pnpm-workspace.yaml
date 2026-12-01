@@ -67,10 +67,10 @@ catalogs:
     "@agntn/curves": 0.2.3
     "@agntn/ox": 0.1.0
     "@earendil-works/pi-coding-agent": 1.5.2
-    "@iconify-json/lucide": 1.2.154
-    "@iconify-json/simple-icons": 1.2.102
-    "@iconify-json/token": 1.2.43
-    "@iconify-json/vscode-icons": 1.2.98
+    "@iconify-json/lucide": 1.2.160
+    "@iconify-json/simple-icons": 1.2.104
+    "@iconify-json/token": 1.2.44
+    "@iconify-json/vscode-icons": 1.2.100
     "@modelcontextprotocol/client": 2.4.0
     "@nuxt/content": 3.16.2
     "@nuxt/ui": 4.12.0
