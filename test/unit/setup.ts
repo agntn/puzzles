@@ -1,6 +1,9 @@
 import { afterEach, beforeEach, vi } from "vite-plus/test";
 import { forgetFailedHosts } from "../../src/core/providers.ts";
 
+/* Tests count the package's collections, not whatever this machine happens to load. */
+Reflect.deleteProperty(process.env, "PUZZLES_COLLECTIONS");
+
 /* Unit tests never reach the network. A provider call without a stub fails here. Live roundtrips live in test/live. */
 beforeEach(() => {
   vi.stubGlobal(

@@ -75,6 +75,9 @@ type ModuleMatcher = (module: LoadedModule) => boolean;
 
 const root = path.resolve(import.meta.dirname, "..");
 
+/* The gate checks what npm ships, so the machine's own collections stay out of it. */
+Reflect.deleteProperty(process.env, "PUZZLES_COLLECTIONS");
+
 /** The OMP package root is TypeScript for Bun; the extension takes only `Text` from it. */
 const ompHost = pathToFileURL(fileURLToPath(new URL("support/omp-host.ts", import.meta.url))).href;
 registerHooks({
