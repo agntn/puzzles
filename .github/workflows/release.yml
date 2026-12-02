@@ -89,6 +89,7 @@ jobs:
           run-install: |
             - cwd: .
               args: ['--frozen-lockfile']
+      - run: pnpm build
       - run: pnpm test
       - run: pnpm test:packed
 
