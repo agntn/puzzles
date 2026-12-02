@@ -1422,23 +1422,19 @@ async function sourcePost(file: PuzzleFile): Promise<string | undefined> {
 }
 
 /**
- * A reading copy as text, or nothing once the wait runs out.
+ * A reading copy as text, or nothing once the wait runs out and the read is stopped.
  *
  * @param {PuzzleFile} file - The copy.
  * @returns {Promise<string | undefined>} The Markdown.
  */
 async function copyText(file: PuzzleFile): Promise<string | undefined> {
-  const { readPuzzleFile, utf8Text } = await loadFiles();
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const late = new Promise<undefined>((resolve) => {
-    timer = setTimeout(resolve, SOURCE_POST_TIMEOUT_MS, undefined);
-  });
-  const read = readPuzzleFile(file).then(
-    (content) => utf8Text(content.data),
-    () => undefined,
-  );
+  const { MAX_FILE_BYTES, readPuzzleFile, utf8Text } = await loadFiles();
+  const stop = new AbortController();
+  const timer = setTimeout(() => stop.abort(), SOURCE_POST_TIMEOUT_MS);
   try {
-    return await Promise.race([read, late]);
+    return utf8Text((await readPuzzleFile(file, MAX_FILE_BYTES, stop.signal)).data);
+  } catch {
+    return undefined;
   } finally {
     clearTimeout(timer);
   }

@@ -228,14 +228,25 @@ describe("workspace source post", () => {
     expect(prompt).not.toContain("source post:");
   });
 
-  it("stops waiting for a copy after five seconds", async () => {
+  it("stops the read of a copy that hasn't answered in five seconds", async () => {
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
     try {
-      vi.stubGlobal("fetch", async () => new Promise<Response>(() => undefined));
+      const signals: AbortSignal[] = [];
+      vi.stubGlobal(
+        "fetch",
+        async (_url: string, init: Readonly<{ signal: AbortSignal }>) =>
+          new Promise<Response>((_resolve, reject) => {
+            const { signal } = init;
+            signals.push(signal);
+            signal.addEventListener("abort", () => reject(signal.reason));
+          }),
+      );
       const pending = workspacePrompt(["bitaddress"]);
       await vi.advanceTimersByTimeAsync(5000);
 
       expect(await pending).not.toContain("source post:");
+      expect(signals.length).toBeGreaterThan(0);
+      expect(signals.every((signal) => signal.aborted)).toBe(true);
     } finally {
       vi.useRealTimers();
     }
