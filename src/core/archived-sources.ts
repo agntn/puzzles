@@ -2171,6 +2171,31 @@ function citationKey(url: string): string {
 }
 
 /**
+ * The copy of the page a record names as its own source.
+ *
+ * @param {string} url - The record's `sourceUrl`.
+ * @returns {ArchivedSource | undefined} The copy, or nothing when the page has none.
+ */
+export function sourceCopy(url: string): ArchivedSource | undefined {
+  const key = citationKey(url);
+  return archivedSources.find((source) => citationKey(archivedSourceUrl(source)) === key);
+}
+
+/**
+ * A copy's first post: its `## Transcript` section, without the comments under it.
+ *
+ * @param {string} markdown - The copy's Markdown.
+ * @returns {string | undefined} The quoted post, or nothing when the copy has no transcript.
+ */
+export function transcriptOf(markdown: string): string | undefined {
+  const post = markdown
+    .split(/^## Transcript\n/mu)[1]
+    ?.split(/^## /mu)[0]
+    ?.trim();
+  return post === "" ? undefined : post;
+}
+
+/**
  * Every URL anywhere in a serialized record, as citation keys.
  *
  * @param {unknown} value - The record, or a part of it.

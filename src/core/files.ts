@@ -30,6 +30,13 @@ export interface FileContent {
 /** A file's content as a model takes it, the shapes `ToolResult` carries. */
 type FileBlock = { type: "image"; data: string; mimeType: string } | { type: "text"; text: string };
 
+/** One fetch of a copy: its URL, the most bytes to take and what may stop it. */
+interface CopyRequest {
+  readonly cap: number;
+  readonly signal: AbortSignal | undefined;
+  readonly url: string;
+}
+
 /** The largest file a read returns: 5 MiB after base64, the cap Anthropic sets on an image. */
 export const MAX_FILE_BYTES = 3_932_160;
 
@@ -123,11 +130,19 @@ async function readCapped(
  *
  * @param {string} url - Where the copy lives.
  * @param {number} cap - The most bytes the caller takes.
+ * @param {AbortSignal} [signal] - Stops the fetch early.
  * @returns {Promise<Uint8Array<ArrayBuffer> | string>} The bytes, or why there are none.
  */
-async function fetchCopy(url: string, cap: number): Promise<Uint8Array<ArrayBuffer> | string> {
+async function fetchCopy(
+  url: string,
+  cap: number,
+  signal?: AbortSignal,
+): Promise<Uint8Array<ArrayBuffer> | string> {
+  const timeout = AbortSignal.timeout(FETCH_TIMEOUT_MS);
   try {
-    const response = await fetch(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+    const response = await fetch(url, {
+      signal: signal === undefined ? timeout : AbortSignal.any([timeout, signal]),
+    });
     if (!response.ok) {
       return `HTTP ${response.status}`;
     }
@@ -143,12 +158,14 @@ async function fetchCopy(url: string, cap: number): Promise<Uint8Array<ArrayBuff
  *
  * @param {PuzzleFile} file - The file.
  * @param {number} [limit] - The most bytes to return; the CLI writes to a file and takes any.
+ * @param {AbortSignal} [signal] - Stops every fetch the read still has running.
  * @returns {Promise<FileContent>} The bytes, their digest and the URL that served them.
  * @throws {FileUnavailableError} When the file is too large, or no copy holds its bytes.
  */
 export async function readPuzzleFile(
   file: PuzzleFile,
   limit = MAX_FILE_BYTES,
+  signal?: AbortSignal,
 ): Promise<FileContent> {
   if (file.bytes !== undefined && file.bytes > limit) {
     throw new FileUnavailableError(file.path, [
@@ -156,13 +173,13 @@ export async function readPuzzleFile(
     ]);
   }
   const cap = Math.min(limit, file.bytes ?? limit);
-  const linked = await readCopy(file, file.url, cap);
+  const linked = await readCopy(file, { url: file.url, cap, signal });
   if (typeof linked !== "string") {
     return linked;
   }
   const reasons = [linked];
   for (const url of laterCopies(file, linked === `${file.url} answered HTTP 404`)) {
-    const content = await readCopy(file, url, cap);
+    const content = await readCopy(file, { url, cap, signal });
     if (typeof content !== "string") {
       return content;
     }
@@ -187,12 +204,12 @@ function holdsPin(file: PuzzleFile, bytes: number, digest: string): boolean {
  * One copy's bytes when they are the file, or why they are not.
  *
  * @param {PuzzleFile} file - The file.
- * @param {string} url - Where the copy lives.
- * @param {number} cap - The most bytes to take.
+ * @param {CopyRequest} request - Where the copy lives and how much of it to take.
  * @returns {Promise<FileContent | string>} The content, or the reason with the URL in front.
  */
-async function readCopy(file: PuzzleFile, url: string, cap: number): Promise<FileContent | string> {
-  const data = await fetchCopy(url, cap);
+async function readCopy(file: PuzzleFile, request: CopyRequest): Promise<FileContent | string> {
+  const { url, cap, signal } = request;
+  const data = await fetchCopy(url, cap, signal);
   if (typeof data === "string") {
     return `${url} answered ${data}`;
   }
