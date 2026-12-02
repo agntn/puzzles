@@ -10,6 +10,7 @@ import {
   Ecash,
   Ethereum,
   getChain,
+  identify,
   InvalidAddressError,
   InvalidTxidError,
   Litecoin,
@@ -152,6 +153,24 @@ export function isValidAddress(chain: Chain, address: string): boolean {
     }
     throw error;
   }
+}
+
+/** A chain outside the dataset whose format accepts an address. */
+export interface ForeignChain {
+  readonly key: string;
+  readonly name: string;
+}
+
+/**
+ * The unsupported chains whose format accepts an address, so a miss isn't blamed on a typo.
+ *
+ * @param {string} address - Address no supported chain accepts.
+ * @returns {ForeignChain[]} Their keys and names, empty when no known chain takes it.
+ */
+export function foreignChains(address: string): ForeignChain[] {
+  return identify(address)
+    .matches.filter((chain) => !isSupported(chain.key))
+    .map((chain) => ({ key: chain.key, name: chain.name }));
 }
 
 /**

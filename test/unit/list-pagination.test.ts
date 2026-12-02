@@ -137,10 +137,34 @@ describe("puzzle list pagination", () => {
     });
 
     expect(recased.content[0]?.text).toBe(
-      "0 matching puzzles:\n(none)\nNo supported chain accepts this address; its checksum or format is off.",
+      "0 matching puzzles:\n(none)\nNo known chain accepts this address; check it for a typo.",
     );
     expect(recased.details).toMatchObject({ matched: 0, ids: [], addressValid: false });
     expect(broken.details["addressValid"]).toBe(false);
+  });
+
+  it("names the chain an address belongs to when the dataset has none there", async () => {
+    const stellar = await listTool({
+      address: "GAY5PRAHJ2HIYBYCLZXTHID6SPVELOOYH2LBPH3LD4RUMXUW3DOYTLXW",
+    });
+    const tron = await listTool({ address: "TJRabPrwbZy45sbavfcjinPJC18kjpRTv8" });
+    const typo = await listTool({
+      address: "GAY5PRAHJ2HIYBYCLZXTHID6SPVELOOYH2LBPH3LD4RUMXUW3DOYTLXA",
+    });
+
+    expect(stellar.content[0]?.text).toBe(
+      "0 matching puzzles:\n(none)\nNo supported chain accepts this address. It fits Stellar, which the dataset doesn't cover.",
+    );
+    expect(stellar.details).toEqual({
+      matched: 0,
+      returned: 0,
+      offset: 0,
+      ids: [],
+      addressChains: ["stellar"],
+    });
+    expect(tron.details["addressChains"]).toEqual(["tron"]);
+    expect(typo.details).toMatchObject({ addressValid: false });
+    expect(typo.details).not.toHaveProperty("addressChains");
   });
 
   it("combines the address with the other filters instead of overriding them", async () => {

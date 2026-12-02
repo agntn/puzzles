@@ -896,7 +896,7 @@ interface AddressNotes {
 }
 
 /**
- * Explains an empty address lookup: a typo when no chain takes it, else what the filters dropped.
+ * Explains an empty address lookup: a typo, a chain the dataset skips, or what the filters dropped.
  *
  * @param {PuzzleQuery} query - The list query, already validated.
  * @param {string} address - Its address.
@@ -904,12 +904,22 @@ interface AddressNotes {
  */
 async function addressNotes(query: PuzzleQuery, address: string): Promise<AddressNotes> {
   const {
-    chains: { chains, isValidAddress },
+    chains: { chains, foreignChains, isValidAddress },
   } = await loadCore();
   if (!chains.some((chain) => isValidAddress(chain, address))) {
+    const foreign = foreignChains(address);
+    if (foreign.length === 0) {
+      return {
+        lines: ["No known chain accepts this address; check it for a typo."],
+        details: { addressValid: false },
+      };
+    }
+    const names = new Intl.ListFormat("en").format(foreign.map((chain) => chain.name));
     return {
-      lines: ["No supported chain accepts this address; its checksum or format is off."],
-      details: { addressValid: false },
+      lines: [
+        `No supported chain accepts this address. It fits ${names}, which the dataset doesn't cover.`,
+      ],
+      details: { addressChains: foreign.map((chain) => chain.key) },
     };
   }
   const { lines, outside } = await outsideFilters(query);
