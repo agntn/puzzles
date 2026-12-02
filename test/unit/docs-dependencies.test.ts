@@ -56,6 +56,31 @@ function siteImports(): string[] {
   );
 }
 
+/* Every version the lockfile holds for one package. Two means a second copy. */
+function lockedVersions(name: string): string[] {
+  const lock = readFileSync(new URL("../../pnpm-lock.yaml", import.meta.url), "utf8");
+  const escaped = name.replaceAll(/[.*+?^${}()|[\]\\/]/gu, "\\$&");
+  const key = new RegExp(`^  '?${escaped}@(\\d[^:(']*)`, "gmu");
+  return [...new Set([...lock.matchAll(key)].map((match) => match[1] ?? ""))].sort();
+}
+
+/* Nuxt modules both the site and Docus pin, where a second copy likes to hide. */
+function sharedModules(): string[] {
+  const modules = new URL("../../docs/node_modules/", import.meta.url);
+  const manifest = (name: string) =>
+    JSON.parse(readFileSync(new URL(`${name}/package.json`, modules), "utf8")) as {
+      dependencies?: Record<string, string>;
+      devDependencies?: Record<string, string>;
+    };
+  const site = JSON.parse(
+    readFileSync(new URL("../../docs/package.json", import.meta.url), "utf8"),
+  ) as { dependencies?: Record<string, string>; devDependencies?: Record<string, string> };
+  const docus = manifest("docus").dependencies ?? {};
+  return Object.keys({ ...site.dependencies, ...site.devDependencies }).filter(
+    (name) => docus[name] !== undefined && manifest(name).dependencies?.["@nuxt/kit"] !== undefined,
+  );
+}
+
 /*
  * The site bundles the checkout's src/ through the same pnpm workspace, so docs/package.json
  * names what src/ imports from the same catalog. Another version there runs code the library was
@@ -80,6 +105,12 @@ describe("docs dependencies", () => {
     for (const name of shared) {
       expect({ name, version: site[name] }).toEqual({ name, version: library[name] });
     }
+  });
+
+  it("resolve every Nuxt module Docus also loads to one copy", () => {
+    const modules = sharedModules();
+    expect(modules).toContain("nuxt-og-image");
+    expect(modules.filter((name) => lockedVersions(name).length !== 1)).toEqual([]);
   });
 
   it("list every package src/core imports where the docs build resolves and bundles it", () => {
