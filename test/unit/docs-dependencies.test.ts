@@ -56,29 +56,18 @@ function siteImports(): string[] {
   );
 }
 
-/* Every version the lockfile holds for one package. Two means a second copy. */
-function lockedVersions(name: string): string[] {
+/* Every locked version of each package that builds on @nuxt/kit, transitive ones included. */
+function nuxtModuleVersions(): Map<string, Set<string>> {
   const lock = readFileSync(new URL("../../pnpm-lock.yaml", import.meta.url), "utf8");
-  const escaped = name.replaceAll(/[.*+?^${}()|[\]\\/]/gu, "\\$&");
-  const key = new RegExp(`^  '?${escaped}@(\\d[^:(']*)`, "gmu");
-  return [...new Set([...lock.matchAll(key)].map((match) => match[1] ?? ""))].sort();
-}
-
-/* Nuxt modules both the site and Docus pin, where a second copy likes to hide. */
-function sharedModules(): string[] {
-  const modules = new URL("../../docs/node_modules/", import.meta.url);
-  const manifest = (name: string) =>
-    JSON.parse(readFileSync(new URL(`${name}/package.json`, modules), "utf8")) as {
-      dependencies?: Record<string, string>;
-      devDependencies?: Record<string, string>;
-    };
-  const site = JSON.parse(
-    readFileSync(new URL("../../docs/package.json", import.meta.url), "utf8"),
-  ) as { dependencies?: Record<string, string>; devDependencies?: Record<string, string> };
-  const docus = manifest("docus").dependencies ?? {};
-  return Object.keys({ ...site.dependencies, ...site.devDependencies }).filter(
-    (name) => docus[name] !== undefined && manifest(name).dependencies?.["@nuxt/kit"] !== undefined,
-  );
+  const snapshots = lock.split("\nsnapshots:\n")[1] ?? "";
+  const versions = new Map<string, Set<string>>();
+  for (const block of snapshots.split("\n\n")) {
+    const head = /^\s*'?(@?[^@\s']+)@(\d[^(:']*)/u.exec(block);
+    if (head === null || !/^ {6}'?@nuxt\/kit'?:/mu.test(block)) continue;
+    const name = head[1] ?? "";
+    versions.set(name, new Set([...(versions.get(name) ?? []), head[2] ?? ""]));
+  }
+  return versions;
 }
 
 /*
@@ -107,10 +96,12 @@ describe("docs dependencies", () => {
     }
   });
 
-  it("resolve every Nuxt module Docus also loads to one copy", () => {
-    const modules = sharedModules();
-    expect(modules).toContain("nuxt-og-image");
-    expect(modules.filter((name) => lockedVersions(name).length !== 1)).toEqual([]);
+  /* nuxt pins @nuxt/devtools 3, which pins its kit, while @nuxt/icon wants kit 4. */
+  it("resolve every Nuxt module the site loads to one copy", () => {
+    const modules = nuxtModuleVersions();
+    expect(modules.get("nuxt-site-config")?.size).toBe(1);
+    const doubled = [...modules].filter(([, versions]) => versions.size > 1).map(([name]) => name);
+    expect(doubled).toEqual(["@nuxt/devtools-kit"]);
   });
 
   it("list every package src/core imports where the docs build resolves and bundles it", () => {
