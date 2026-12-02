@@ -72,13 +72,13 @@ catalogs:
     "@iconify-json/token": 1.2.43
     "@iconify-json/vscode-icons": 1.2.98
     "@modelcontextprotocol/client": 2.4.0
-    "@nuxt/content": 3.16.2
-    "@nuxt/ui": 4.12.2
+    "@nuxt/content": 3.17.0
+    "@nuxt/ui": 4.13.1
     "@oh-my-pi/pi-coding-agent": 18.8.9
     "@types/node": 26.6.11
     ai: 7.0.183
     jiti: 2.7.0
-    nuxt-og-image: 6.10.4
+    nuxt-og-image: 7.3.0
     obuild: 0.4.45
     shiki: 4.6.0
     typescript: 7.0.2

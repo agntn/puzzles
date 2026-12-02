@@ -56,6 +56,20 @@ function siteImports(): string[] {
   );
 }
 
+/* Every locked version of each package that builds on @nuxt/kit, transitive ones included. */
+function nuxtModuleVersions(): Map<string, Set<string>> {
+  const lock = readFileSync(new URL("../../pnpm-lock.yaml", import.meta.url), "utf8");
+  const snapshots = lock.split("\nsnapshots:\n")[1] ?? "";
+  const versions = new Map<string, Set<string>>();
+  for (const block of snapshots.split("\n\n")) {
+    const head = /^\s*'?(@?[^@\s']+)@(\d[^(:']*)/u.exec(block);
+    if (head === null || !/^ {6}'?@nuxt\/kit'?:/mu.test(block)) continue;
+    const name = head[1] ?? "";
+    versions.set(name, new Set([...(versions.get(name) ?? []), head[2] ?? ""]));
+  }
+  return versions;
+}
+
 /*
  * The site bundles the checkout's src/ through the same pnpm workspace, so docs/package.json
  * names what src/ imports from the same catalog. Another version there runs code the library was
@@ -80,6 +94,14 @@ describe("docs dependencies", () => {
     for (const name of shared) {
       expect({ name, version: site[name] }).toEqual({ name, version: library[name] });
     }
+  });
+
+  /* nuxt pins @nuxt/devtools 3, which pins its kit, while @nuxt/icon wants kit 4. */
+  it("resolve every Nuxt module the site loads to one copy", () => {
+    const modules = nuxtModuleVersions();
+    expect(modules.get("nuxt-site-config")?.size).toBe(1);
+    const doubled = [...modules].filter(([, versions]) => versions.size > 1).map(([name]) => name);
+    expect(doubled).toEqual(["@nuxt/devtools-kit"]);
   });
 
   it("list every package src/core imports where the docs build resolves and bundles it", () => {
