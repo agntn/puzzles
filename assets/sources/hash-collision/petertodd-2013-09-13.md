@@ -524,24 +524,24 @@ The transcript comes from the same pages' HTML through a parser. Each post keeps
 > **Code:**
 >
 > ```text
-> \<sig\> \<pubKey\> \<x\>
+> <sig> <pubKey> <x>
 > ```
 >
 > Once executed, it'll look like this, assuming signature is valid and SHA256(pubKey) = SHA256(x):
 > **Code:**
 >
 > ```text
-> \<sig\> \<pubKey\> \<x\>
-> OP_2DUP: \<sig\> \<pubKey\> \<x\> \<pubKey\> \<x\>
-> OP_EQUAL: \<sig\> \<pubKey\> \<x\> 0
-> OP_NOT: \<sig\> \<pubKey\> \<x\> 1
-> OP_VERIFY: \<sig\> \<pubKey\> \<x\>
-> OP_2DUP: \<sig\> \<pubKey\> \<x\> \<pubKey\> \<x\>
-> OP_SHA256: \<sig\> \<pubKey\> \<x\> \<pubKey\> \<SHA256(x)\>
-> OP_SWAP: \<sig\> \<pubKey\> \<x\> \<SHA256(x)\> \<pubKey\>
-> OP_SHA256: \<sig\> \<pubKey\> \<x\> \<SHA256(x)\> \<SHA256(pubKey)\>
-> OP_EQUALVERIFY: \<sig\> \<pubKey\> \<x\>
-> OP_DROP: \<sig\> \<pubKey\>
+> <sig> <pubKey> <x>
+> OP_2DUP: <sig> <pubKey> <x> <pubKey> <x>
+> OP_EQUAL: <sig> <pubKey> <x> 0
+> OP_NOT: <sig> <pubKey> <x> 1
+> OP_VERIFY: <sig> <pubKey> <x>
+> OP_2DUP: <sig> <pubKey> <x> <pubKey> <x>
+> OP_SHA256: <sig> <pubKey> <x> <pubKey> <SHA256(x)>
+> OP_SWAP: <sig> <pubKey> <x> <SHA256(x)> <pubKey>
+> OP_SHA256: <sig> <pubKey> <x> <SHA256(x)> <SHA256(pubKey)>
+> OP_EQUALVERIFY: <sig> <pubKey> <x>
+> OP_DROP: <sig> <pubKey>
 > OP_CHECKSIG: 1
 > ```
 >
@@ -680,10 +680,10 @@ The transcript comes from the same pages' HTML through a parser. Each post keeps
 > **Code:**
 >
 > ```text
-> #include \<cstdint\>
-> #include \<iostream\>
-> #include \<sstream\>
-> #include \<string\>
+> #include <cstdint>
+> #include <iostream>
+> #include <sstream>
+> #include <string>
 > std::string toString32(std::uint32_t value)
 > {
 >     std::ostringstream out;
