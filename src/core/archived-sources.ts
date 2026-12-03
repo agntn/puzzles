@@ -2112,6 +2112,17 @@ export const archivedSources = [
     },
   },
   {
+    file: "hash-collision/petertodd-2013-09-13",
+    url: "https://bitcointalk.org/index.php?topic=293382.0",
+    author: "Peter Todd",
+    date: "2013-09-13",
+    archive: {
+      url: "https://web.archive.org/web/20261113163000/https://bitcointalk.org/index.php?topic=293382.0",
+      date: "2026-11-13T16:30:00Z",
+      content: "confirmed",
+    },
+  },
+  {
     file: "smith-lyle-moore/26-9-15-20-2021-08-18",
     url: "https://www.reddit.com/r/smithlylemoore/comments/p6wzkk/bitcoin_treasure_hunt_solutionwriteup/",
     author: "u/26-9-15-20",

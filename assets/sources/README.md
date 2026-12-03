@@ -2,13 +2,13 @@
 
 Reading copies of the pages the records cite and nobody else keeps. Tweets get deleted, Reddit posts get edited, a puzzle page loses half its description. The copy here stays put.
 
-As of November 27, 2026:
+As of December 3, 2026:
 
 | Where        | Copies                      |
 | ------------ | --------------------------- |
 | X            | 60 tweets                   |
 | Reddit       | 168 threads and one comment |
-| Bitcointalk  | 7 threads                   |
+| Bitcointalk  | 8 threads                   |
 | Farcaster    | 6 casts                     |
 | Stacker News | 1 thread                    |
 | GitHub       | 3 issues and one PR comment |
@@ -46,6 +46,7 @@ The one lone comment is the reply where AoiNakamoto names their Twitter feed. It
 ## Everything else
 
 - RetiredCoder's seven mini-puzzle threads on Bitcointalk
+- Peter Todd's 2013 hash collision bounty thread on Bitcointalk, all five pages
 - LogicBeach's Powerful Moss page as it stood in March 2025, before most of its description was cut
 - the six Powerful Moss casts the record cites, each without the replies around it
 - q's BIP38 giveaway on Stacker News
@@ -312,6 +313,7 @@ Some of these threads matter for more than a clue. That's where the answer key l
 - [Mini-puzzle #5](mini/retiredcoder-2025-04-16.md)
 - [Mini-puzzle #6](mini/retiredcoder-2026-03-14.md)
 - [Mini-puzzle #7](mini/retiredcoder-2026-07-29.md)
+- [Hash collision bounties thread](hash-collision/petertodd-2013-09-13.md)
 - [Satoshi birthday 7 million quiz thread](satoshi-birthday-quiz/aoinakamoto-2019-04-05.md)
 - [AoiNakamoto's giveaway question on r/Bitcoin](satoshi-birthday-quiz/aoinakamoto-2019-04-05-b9l37o.md)
 - [AoiNakamoto's comment naming @NakamotoAoi](satoshi-birthday-quiz/aoinakamoto-2019-04-10-ekjcc1k.md)
