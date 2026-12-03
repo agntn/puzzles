@@ -178,9 +178,9 @@ The transcript comes from the same pages' HTML through a parser. Each post keeps
 >
 > > What are those and how do they compare to what we have today?
 >
-> The standard transaction is "This coin can be spent by someone who signs the transaction with the private key that matches a public key that hashes to <hash>".
+> The standard transaction is "This coin can be spent by someone who signs the transaction with the private key that matches a public key that hashes to \<hash\>".
 > To spend that, you need to provide the public key and then sign it. Even if the signature algorithm was broken, those coins couldn't be spent, since the attacker wouldn't know the public key. This is one of the reasons why re-using addresses is a bad idea. Once you spend money from the address, you give away the public key.
-> The original transactions were "This coin can be spent by someone who signs the transactions with the private key that matches <some public key>". If the signature algorithm is broken, then those coins can be spent by the attacker, since he would know the public key.
+> The original transactions were "This coin can be spent by someone who signs the transactions with the private key that matches \<some public key\>". If the signature algorithm is broken, then those coins can be spent by the attacker, since he would know the public key.
 > The updated system requires the hashing function and the signing algorithm to be broken at around the same time.
 
 **cypherdoc**, 2013-09-13 14:22:37 UTC, [msg3144890](https://bitcointalk.org/index.php?topic=293382.msg3144890#msg3144890), edited 2013-09-13 14:37:37 UTC:
@@ -191,9 +191,9 @@ The transcript comes from the same pages' HTML through a parser. Each post keeps
 > >
 > > > What are those and how do they compare to what we have today?
 > >
-> > The standard transaction is "This coin can be spent by someone who signs the transaction with the private key that matches a public key that hashes to <hash>".
+> > The standard transaction is "This coin can be spent by someone who signs the transaction with the private key that matches a public key that hashes to \<hash\>".
 > > To spend that, you need to provide the public key and then sign it. Even if the signature algorithm was broken, those coins couldn't be spent, since the attacker wouldn't know the public key. This is one of the reasons why re-using addresses is a bad idea. Once you spend money from the address, you give away the public key.
-> > The original transactions were "This coin can be spent by someone who signs the transactions with the private key that matches <some public key>". If the signature algorithm is broken, then those coins can be spent by the attacker, since he would know the public key.
+> > The original transactions were "This coin can be spent by someone who signs the transactions with the private key that matches \<some public key\>". If the signature algorithm is broken, then those coins can be spent by the attacker, since he would know the public key.
 > > The updated system requires the hashing function and the signing algorithm to be broken at around the same time.
 >
 > interesting. i never knew that the original Bitcoin didn't involve Hash160's.
@@ -524,24 +524,24 @@ The transcript comes from the same pages' HTML through a parser. Each post keeps
 > **Code:**
 >
 > ```text
-> <sig> <pubKey> <x>
+> \<sig\> \<pubKey\> \<x\>
 > ```
 >
 > Once executed, it'll look like this, assuming signature is valid and SHA256(pubKey) = SHA256(x):
 > **Code:**
 >
 > ```text
-> <sig> <pubKey> <x>
-> OP_2DUP: <sig> <pubKey> <x> <pubKey> <x>
-> OP_EQUAL: <sig> <pubKey> <x> 0
-> OP_NOT: <sig> <pubKey> <x> 1
-> OP_VERIFY: <sig> <pubKey> <x>
-> OP_2DUP: <sig> <pubKey> <x> <pubKey> <x>
-> OP_SHA256: <sig> <pubKey> <x> <pubKey> <SHA256(x)>
-> OP_SWAP: <sig> <pubKey> <x> <SHA256(x)> <pubKey>
-> OP_SHA256: <sig> <pubKey> <x> <SHA256(x)> <SHA256(pubKey)>
-> OP_EQUALVERIFY: <sig> <pubKey> <x>
-> OP_DROP: <sig> <pubKey>
+> \<sig\> \<pubKey\> \<x\>
+> OP_2DUP: \<sig\> \<pubKey\> \<x\> \<pubKey\> \<x\>
+> OP_EQUAL: \<sig\> \<pubKey\> \<x\> 0
+> OP_NOT: \<sig\> \<pubKey\> \<x\> 1
+> OP_VERIFY: \<sig\> \<pubKey\> \<x\>
+> OP_2DUP: \<sig\> \<pubKey\> \<x\> \<pubKey\> \<x\>
+> OP_SHA256: \<sig\> \<pubKey\> \<x\> \<pubKey\> \<SHA256(x)\>
+> OP_SWAP: \<sig\> \<pubKey\> \<x\> \<SHA256(x)\> \<pubKey\>
+> OP_SHA256: \<sig\> \<pubKey\> \<x\> \<SHA256(x)\> \<SHA256(pubKey)\>
+> OP_EQUALVERIFY: \<sig\> \<pubKey\> \<x\>
+> OP_DROP: \<sig\> \<pubKey\>
 > OP_CHECKSIG: 1
 > ```
 >
@@ -680,10 +680,10 @@ The transcript comes from the same pages' HTML through a parser. Each post keeps
 > **Code:**
 >
 > ```text
-> #include <cstdint>
-> #include <iostream>
-> #include <sstream>
-> #include <string>
+> #include \<cstdint\>
+> #include \<iostream\>
+> #include \<sstream\>
+> #include \<string\>
 > std::string toString32(std::uint32_t value)
 > {
 >     std::ostringstream out;
