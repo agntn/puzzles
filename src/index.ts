@@ -172,7 +172,7 @@ export {
 
 export { Balance } from "./core/types.ts";
 
-export type { CollectionExtension } from "./core/extension.ts";
+export type { CollectionExtension, RecordExtension } from "./core/extension.ts";
 
 export {
   InvalidArgumentError,

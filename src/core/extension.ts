@@ -12,9 +12,11 @@ import {
   type Stage,
   type TechniqueTag,
   type Transaction,
+  TransactionType,
 } from "./parts.ts";
 import { Puzzle } from "./puzzle.ts";
-import type { Chain } from "./chains.ts";
+import { oneLine } from "./text.ts";
+import { isValidTransactionId, type Chain } from "./chains.ts";
 import type { Status } from "./status.ts";
 import {
   type AnyCollection,
@@ -29,14 +31,34 @@ export interface CollectionExtension {
   readonly extends: string;
   /** Hints for the whole collection, after its own. */
   readonly hints?: readonly Hint[];
-  /** Hints per puzzle identifier, after the puzzle's own. */
-  readonly records?: Readonly<Record<string, { readonly hints?: readonly Hint[] }>>;
+  /** Hints and transactions per puzzle identifier, on top of the puzzle's own. */
+  readonly records?: Readonly<Record<string, RecordExtension>>;
   /** Puzzles the collection doesn't hold yet. */
   readonly puzzles?: readonly Puzzle[];
 }
 
+/** What an extension adds to one record. */
+export interface RecordExtension {
+  /** Hints after the puzzle's own. */
+  readonly hints?: readonly Hint[];
+  /** Transactions slotted into the puzzle's own by date. */
+  readonly transactions?: readonly Transaction[];
+}
+
 /** Any other field is a typo, not a no-op. */
 const EXTENSION_FIELDS = new Set(["extends", "hints", "records", "puzzles"]);
+
+/** The fields one record patch may carry. */
+const RECORD_FIELDS = new Set(["hints", "transactions"]);
+
+/** Transaction roles the builders produce. */
+const TRANSACTION_TYPES = new Set<unknown>(Object.values(TransactionType));
+
+/** A hex txid, where letter case means nothing. */
+const HEX_TXID = /^(?:0x)?[0-9a-f]+$/iu;
+
+/** A transaction date as the records spell it. */
+const TRANSACTION_DATE = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/u;
 
 /** Methods a record may override and still survive the wrapper. */
 const RECORD_METHODS = new Set([
@@ -173,6 +195,103 @@ function hintList(value: unknown, field: string): readonly Hint[] {
 }
 
 /**
+ * Whether a date is a real `YYYY-MM-DD HH:MM:SS`, so `2014-02-30` can't sort in.
+ *
+ * @param {unknown} value - The date field.
+ * @returns {boolean} `true` for a calendar date.
+ */
+function isTransactionDate(value: unknown): value is string {
+  if (typeof value !== "string" || !TRANSACTION_DATE.test(value)) {
+    return false;
+  }
+  const iso = `${value.replace(" ", "T")}.000Z`;
+  const time = new Date(iso);
+  return !Number.isNaN(time.getTime()) && time.toISOString() === iso;
+}
+
+/**
+ * Whether a value is a transaction as `funding()`, `claim()` and the other builders make it.
+ *
+ * @param {unknown} value - One item of a `transactions` list.
+ * @returns {boolean} `true` for a transaction.
+ */
+function isTransaction(value: unknown): value is Transaction {
+  return (
+    isObject(value) &&
+    TRANSACTION_TYPES.has(value["tx_type"]) &&
+    typeof value["txid"] === "string" &&
+    isTransactionDate(value["date"]) &&
+    typeof value["amount"] === "number" &&
+    Number.isFinite(value["amount"]) &&
+    value["amount"] >= 0
+  );
+}
+
+/**
+ * One txid as a duplicate check compares it: hex folds case, base64url doesn't.
+ *
+ * @param {string} txid - Transaction identifier.
+ * @returns {string} The comparison key.
+ */
+function txidKey(txid: string): string {
+  return HEX_TXID.test(txid) ? txid.toLowerCase() : txid;
+}
+
+/**
+ * Reads local transactions, refusing a bad txid or one the record already has.
+ *
+ * @param {Puzzle} puzzle - The record being extended.
+ * @param {unknown} value - The patch's `transactions` field.
+ * @returns {readonly Transaction[]} The transactions, empty when the field is absent.
+ */
+function transactionList(puzzle: Puzzle, value: unknown): readonly Transaction[] {
+  const field = `records.${puzzle.id()}.transactions`;
+  if (value === undefined) {
+    return [];
+  }
+  if (!Array.isArray(value) || !value.every(isTransaction)) {
+    throw new TypeError(
+      `${field} must be a list of transactions built with funding(), claim() and the like`,
+    );
+  }
+  const seen = new Set(puzzle.transactions().map((item) => txidKey(item.txid)));
+  for (const { txid } of value) {
+    if (!isValidTransactionId(puzzle.chain(), txid)) {
+      const shown = oneLine(JSON.stringify(txid));
+      throw new TypeError(`${field} has ${shown}, which isn't a ${puzzle.chain()} transaction id`);
+    }
+    if (seen.has(txidKey(txid))) {
+      throw new TypeError(`${field} has ${txid}, which ${puzzle.id()} already records`);
+    }
+    seen.add(txidKey(txid));
+  }
+  return value;
+}
+
+/**
+ * Local rows slotted between the published ones by date, published first on a tie.
+ *
+ * @param {readonly Transaction[]} own - The record's transactions, in its order.
+ * @param {readonly Transaction[]} local - The extension's transactions.
+ * @returns {readonly Transaction[]} The merged list.
+ */
+function mergeTransactions(
+  own: readonly Transaction[],
+  local: readonly Transaction[],
+): readonly Transaction[] {
+  if (local.length === 0) {
+    return own;
+  }
+  const pending = local.toSorted((left, right) => left.date.localeCompare(right.date));
+  const merged = own.flatMap((row) => {
+    const before = pending.filter((item) => item.date < row.date);
+    pending.splice(0, before.length);
+    return [...before, row];
+  });
+  return frozen([...merged, ...pending]);
+}
+
+/**
  * Method names every class below the root base defines, overrides of the root's own included.
  *
  * @param {object} value - The instance.
@@ -190,16 +309,18 @@ function subclassMethods(value: object): string[] {
   return names;
 }
 
-/** A record with hints appended; everything else reads the original. */
+/** A record with hints and transactions added; everything else reads the original. */
 class ExtendedPuzzle extends Puzzle {
   readonly #base: Puzzle;
   readonly #hints: readonly Hint[];
+  readonly #transactions: readonly Transaction[];
 
-  /** Wraps a record and appends hints to its own. */
-  constructor(base: Puzzle, hints: readonly Hint[]) {
+  /** Wraps a record and adds the patch's hints and transactions to its own. */
+  constructor(base: Puzzle, patch: Required<RecordExtension>) {
     super();
     this.#base = base;
-    this.#hints = frozen([...base.hints(), ...hints]);
+    this.#hints = frozen([...base.hints(), ...patch.hints]);
+    this.#transactions = mergeTransactions(base.transactions(), patch.transactions);
   }
 
   override id(): string {
@@ -259,7 +380,7 @@ class ExtendedPuzzle extends Puzzle {
   }
 
   override transactions(): readonly Transaction[] {
-    return this.#base.transactions();
+    return this.#transactions;
   }
 
   override solver(): Party | undefined {
@@ -315,29 +436,46 @@ class ExtendedCollection extends Collection<unknown> {
 }
 
 /**
- * Appends record hints to the puzzles they name.
+ * Reads one record patch against the puzzle it names.
+ *
+ * @param {Puzzle} puzzle - The record being extended.
+ * @param {unknown} record - The patch under its id in `records`.
+ * @returns {Required<RecordExtension>} The hints and transactions to add.
+ */
+function recordPatch(puzzle: Puzzle, record: unknown): Required<RecordExtension> {
+  const id = puzzle.id();
+  if (!isObject(record) || Object.keys(record).some((field) => !RECORD_FIELDS.has(field))) {
+    throw new TypeError(`records.${id} takes only hints and transactions`);
+  }
+  return {
+    hints: hintList(record["hints"], `records.${id}.hints`),
+    transactions: transactionList(puzzle, record["transactions"]),
+  };
+}
+
+/**
+ * Adds record hints and transactions to the puzzles they name.
  *
  * @param {AnyCollection} base - The collection being extended.
  * @param {unknown} records - The extension's `records` field.
  * @returns {Puzzle[]} The collection's puzzles, the named ones wrapped.
  */
-function withRecordHints(base: AnyCollection, records: unknown): Puzzle[] {
+function withRecordPatches(base: AnyCollection, records: unknown): Puzzle[] {
   if (records !== undefined && !isObject(records)) {
-    throw new TypeError("records must map puzzle identifiers to { hints }");
+    throw new TypeError("records must map puzzle identifiers to { hints, transactions }");
   }
-  const extra = new Map<string, readonly Hint[]>();
+  const puzzles = new Map(base.all().map((puzzle) => [puzzle.id(), puzzle]));
+  const patches = new Map<string, Required<RecordExtension>>();
   for (const [id, record] of Object.entries(records ?? {})) {
-    if (!isObject(record) || Object.keys(record).some((field) => field !== "hints")) {
-      throw new TypeError(`records.${id} takes only hints`);
-    }
-    if (!base.all().some((puzzle) => puzzle.id() === id)) {
+    const puzzle = puzzles.get(id);
+    if (puzzle === undefined) {
       throw new TypeError(`records names ${id}, which ${base.key} doesn't hold`);
     }
-    extra.set(id, hintList(record["hints"], `records.${id}.hints`));
+    patches.set(id, recordPatch(puzzle, record));
   }
   return base.all().map((puzzle) => {
-    const hints = extra.get(puzzle.id());
-    if (hints === undefined) {
+    const patch = patches.get(puzzle.id());
+    if (patch === undefined) {
       return puzzle;
     }
     const custom = subclassMethods(puzzle).filter((name) => !RECORD_METHODS.has(name));
@@ -346,7 +484,7 @@ function withRecordHints(base: AnyCollection, records: unknown): Puzzle[] {
         `${puzzle.id()} defines ${custom.join(", ")}, which an extension can't carry over`,
       );
     }
-    return new ExtendedPuzzle(puzzle, hints);
+    return new ExtendedPuzzle(puzzle, patch);
   });
 }
 
@@ -402,7 +540,7 @@ async function extend(extension: Readonly<Record<string, unknown>>): Promise<Any
   const added = addedPuzzles(base, extension["puzzles"]);
   return new ExtendedCollection(
     base,
-    [...withRecordHints(base, extension["records"]), ...added],
+    [...withRecordPatches(base, extension["records"]), ...added],
     hints,
   );
 }
