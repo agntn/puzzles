@@ -11,8 +11,11 @@ import {
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { promisify } from "node:util";
-import { afterEach, describe, expect, it, vi } from "vite-plus/test";
-import { refreshLandingFixtures } from "../../scripts/refresh-landing-fixtures.ts";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vite-plus/test";
+import {
+  buildLandingFixtures,
+  refreshLandingFixtures,
+} from "../../scripts/refresh-landing-fixtures.ts";
 
 const temporaryDirectories: string[] = [];
 const execute = promisify(execFile);
@@ -57,6 +60,14 @@ afterEach(() => {
 });
 
 describe("landing fixture refresh", () => {
+  /** Verifying the walk is the slow part, so the file builds it once. */
+  let fixtures: Awaited<ReturnType<typeof buildLandingFixtures>>;
+
+  /** Hooks don't inherit `testTimeout`, so the build keeps the 30 s a test gets. */
+  beforeAll(async () => {
+    fixtures = await buildLandingFixtures();
+  }, 30_000);
+
   it("reports stale output without writing and refreshes idempotently", async () => {
     const source = readFileSync("docs/app/utils/landing.ts", "utf8");
     const stale = source.replace(/dataVersion: "[0-9a-f]{12}"/u, 'dataVersion: "stale"');
@@ -67,11 +78,11 @@ describe("landing fixture refresh", () => {
     const targetPath = join(directory, "landing.ts");
     writeFileSync(targetPath, stale);
 
-    expect(await refreshLandingFixtures({ check: true, targetPath })).toBe("stale");
+    expect(await refreshLandingFixtures({ check: true, fixtures, targetPath })).toBe("stale");
     expect(readFileSync(targetPath, "utf8")).toBe(stale);
-    expect(await refreshLandingFixtures({ targetPath })).toBe("updated");
+    expect(await refreshLandingFixtures({ fixtures, targetPath })).toBe("updated");
     const refreshed = readFileSync(targetPath, "utf8");
-    expect(await refreshLandingFixtures({ targetPath })).toBe("current");
+    expect(await refreshLandingFixtures({ fixtures, targetPath })).toBe("current");
     expect(readFileSync(targetPath, "utf8")).toBe(refreshed);
   });
 
@@ -84,11 +95,11 @@ describe("landing fixture refresh", () => {
     const targetPath = join(directory, "landing.ts");
     writeFileSync(targetPath, source);
 
-    expect(await refreshLandingFixtures({ check: true, targetPath })).toBe("stale");
-    expect(await refreshLandingFixtures({ targetPath })).toBe("updated");
+    expect(await refreshLandingFixtures({ check: true, fixtures, targetPath })).toBe("stale");
+    expect(await refreshLandingFixtures({ fixtures, targetPath })).toBe("updated");
     const refreshed = readFileSync(targetPath, "utf8");
     expect(refreshed.replaceAll("\r\n", "")).not.toContain("\n");
-    expect(await refreshLandingFixtures({ check: true, targetPath })).toBe("current");
+    expect(await refreshLandingFixtures({ check: true, fixtures, targetPath })).toBe("current");
   });
 
   it("rejects an end marker before the generated region", async () => {
@@ -98,7 +109,7 @@ describe("landing fixture refresh", () => {
     const targetPath = join(directory, "landing.ts");
     writeFileSync(targetPath, source);
 
-    await expect(refreshLandingFixtures({ targetPath })).rejects.toThrow(
+    await expect(refreshLandingFixtures({ fixtures, targetPath })).rejects.toThrow(
       `Expected one generated landing fixture region in ${targetPath}`,
     );
     expect(readFileSync(targetPath, "utf8")).toBe(source);
@@ -110,7 +121,11 @@ describe("landing fixture refresh", () => {
     copyFixtureCheckout(directory);
     const targetPath = join(directory, "docs", "app", "utils", "landing.ts");
     const source = readFileSync(targetPath, "utf8");
-    const stale = source.replace(/dataVersion: "[0-9a-f]{12}"/u, 'dataVersion: "stale"');
+    /** A one-sample walk: the exit codes don't care how long it is. */
+    const stale = source
+      .replace(/(export const WALK: readonly string\[\] = )\[[^\]]*\]/u, '$1["bits/1"]')
+      .replace(/dataVersion: "[0-9a-f]{12}"/u, 'dataVersion: "stale"');
+    expect(stale).toContain('WALK: readonly string[] = ["bits/1"]');
     writeFileSync(targetPath, stale);
 
     await expect(commandFailure(directory, "--check")).resolves.toEqual({
@@ -167,7 +182,7 @@ describe("landing fixture refresh", () => {
     temporaryDirectories.push(directory);
     const targetPath = join(directory, "landing.ts");
     writeFileSync(targetPath, readFileSync("docs/app/utils/landing.ts", "utf8"));
-    expect(await refreshSyntheticFixtures({ targetPath, walk: ["fixture/one"] })).toBe("updated");
+    expect(await refreshSyntheticFixtures({ fixtures: after, targetPath })).toBe("updated");
     const generated = readFileSync(targetPath, "utf8");
 
     expect(after.samples[0]?.id).toBe("fixture/one");

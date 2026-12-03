@@ -38,7 +38,7 @@ type LandingFixtures = {
 type RefreshOptions = {
   readonly check?: boolean;
   readonly targetPath?: string;
-  readonly walk?: readonly string[];
+  readonly fixtures?: LandingFixtures;
 };
 
 /** Result of checking or refreshing the generated landing fixtures. */
@@ -154,13 +154,13 @@ function replaceGeneratedRegion(source: string, generated: string, targetPath: s
 /**
  * Checks or refreshes the generated fixture region without touching authored content around it.
  *
- * @param {RefreshOptions} options - Check mode, target file and optional walk override.
+ * @param {RefreshOptions} options - Check mode, target file and prebuilt fixtures.
  * @returns {Promise<RefreshResult>} Whether the target was current, stale or updated.
  */
 export async function refreshLandingFixtures(options: RefreshOptions = {}): Promise<RefreshResult> {
   const targetPath = options.targetPath ?? TARGET;
   const source = readFileSync(targetPath, "utf8");
-  const fixtures = await buildLandingFixtures(options.walk ?? WALK);
+  const fixtures = options.fixtures ?? (await buildLandingFixtures());
   const next = replaceGeneratedRegion(
     source,
     renderGeneratedRegion(fixtures, targetPath),
