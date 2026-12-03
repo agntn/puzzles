@@ -63,9 +63,10 @@ describe("landing fixture refresh", () => {
   /** Verifying the walk is the slow part, so the file builds it once. */
   let fixtures: Awaited<ReturnType<typeof buildLandingFixtures>>;
 
+  /** Hooks don't inherit `testTimeout`, so the build keeps the 30 s a test gets. */
   beforeAll(async () => {
     fixtures = await buildLandingFixtures();
-  });
+  }, 30_000);
 
   it("reports stale output without writing and refreshes idempotently", async () => {
     const source = readFileSync("docs/app/utils/landing.ts", "utf8");
