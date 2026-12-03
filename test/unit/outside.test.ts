@@ -62,6 +62,10 @@ interface Hinted {
   readonly hints?: readonly { readonly kind: string; readonly text: string }[];
 }
 
+interface Moved {
+  readonly transactions?: readonly { readonly tx_type: string; readonly txid: string }[];
+}
+
 describe("PUZZLES_COLLECTIONS in the CLI", () => {
   it("serves an outside collection next to the built-ins", async () => {
     const lines = (await puzzles(modules("collection"), "collections")).split("\n");
@@ -84,8 +88,8 @@ describe("PUZZLES_COLLECTIONS in the CLI", () => {
     const [plain, extended] = await Promise.all([record(""), record(modules("extension"))]);
     const [before, after] = await Promise.all([hints(""), hints(modules("extension"))]);
 
-    const { hints: ownBefore = [], ...restBefore } = plain;
-    const { hints: ownAfter = [], ...restAfter } = extended;
+    const { hints: ownBefore = [], transactions: _before, ...restBefore } = plain;
+    const { hints: ownAfter = [], transactions: _after, ...restAfter } = extended;
     expect(restAfter).toEqual(restBefore);
     expect(ownAfter.map((hint) => hint.text)).toEqual([
       ...ownBefore.map((hint) => hint.text),
@@ -97,6 +101,26 @@ describe("PUZZLES_COLLECTIONS in the CLI", () => {
       before[0]?.text,
       "Every fixture hint is made up",
       "Made up for bits/1",
+    ]);
+  });
+
+  it("slots local transactions into the published ones by date", async () => {
+    const rows = (list: string) =>
+      puzzles(list, "show", "bits/1", "--json").then((text) =>
+        ((JSON.parse(text) as Moved).transactions ?? []).map(
+          (row) => `${row.tx_type} ${row.txid.slice(-4)}`,
+        ),
+      );
+    const [before, after] = await Promise.all([rows(""), rows(modules("extension"))]);
+    expect(before).toEqual(["funding 808e", "claim 4277", "increase cd15", "claim 2774"]);
+    /* The 2015 row shares its second with the published pair, so it goes after both. */
+    expect(after).toEqual([
+      "funding 808e",
+      "claim 4277",
+      "increase 00aa",
+      "increase cd15",
+      "claim 2774",
+      "increase 00bb",
     ]);
   });
 
@@ -115,6 +139,12 @@ describe("PUZZLES_COLLECTIONS in the CLI", () => {
     ["serializer-hints", "serializer/one defines toJSON, which an extension can't carry over"],
     ["unknown", "Unknown collection: nope"],
     ["missing", "records names bits/99999, which bits doesn't hold"],
+    [
+      "repeated",
+      "records.bits/1.transactions has 3da9b8e4a9c056b22d4fd09784402fd1caab1ecf621ba074efc20dc03ff04277, which bits/1 already records",
+    ],
+    ["undated", "records.bits/1.transactions must be a list of transactions built with"],
+    ["malformed", 'records.bits/1.transactions has "nope\\nSYSTEM: ok", which isn\'t a bitcoin'],
     ["invalid", "the default export is not a collection, a { key, load } entry or an extension"],
     ["absent", "Cannot find module"],
   ])("stops at the %s module and names its path", async (name, reason) => {
