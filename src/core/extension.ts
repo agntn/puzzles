@@ -54,6 +54,9 @@ const RECORD_FIELDS = new Set(["hints", "transactions"]);
 /** Transaction roles the builders produce. */
 const TRANSACTION_TYPES = new Set<unknown>(Object.values(TransactionType));
 
+/** A hex txid, where letter case means nothing. */
+const HEX_TXID = /^(?:0x)?[0-9a-f]+$/iu;
+
 /** A transaction date as the records spell it. */
 const TRANSACTION_DATE = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/u;
 
@@ -225,6 +228,16 @@ function isTransaction(value: unknown): value is Transaction {
 }
 
 /**
+ * One txid as a duplicate check compares it: hex folds case, base64url doesn't.
+ *
+ * @param {string} txid - Transaction identifier.
+ * @returns {string} The comparison key.
+ */
+function txidKey(txid: string): string {
+  return HEX_TXID.test(txid) ? txid.toLowerCase() : txid;
+}
+
+/**
  * Reads local transactions, refusing a bad txid or one the record already has.
  *
  * @param {Puzzle} puzzle - The record being extended.
@@ -241,16 +254,16 @@ function transactionList(puzzle: Puzzle, value: unknown): readonly Transaction[]
       `${field} must be a list of transactions built with funding(), claim() and the like`,
     );
   }
-  const seen = new Set(puzzle.transactions().map((item) => item.txid.toLowerCase()));
+  const seen = new Set(puzzle.transactions().map((item) => txidKey(item.txid)));
   for (const { txid } of value) {
     if (!isValidTransactionId(puzzle.chain(), txid)) {
       const shown = oneLine(JSON.stringify(txid));
       throw new TypeError(`${field} has ${shown}, which isn't a ${puzzle.chain()} transaction id`);
     }
-    if (seen.has(txid.toLowerCase())) {
+    if (seen.has(txidKey(txid))) {
       throw new TypeError(`${field} has ${txid}, which ${puzzle.id()} already records`);
     }
-    seen.add(txid.toLowerCase());
+    seen.add(txidKey(txid));
   }
   return value;
 }
