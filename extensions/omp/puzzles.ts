@@ -35,6 +35,49 @@ async function loadOutside(): Promise<typeof PuzzlesOutside> {
     : (import("../../dist/outside.mjs") as Promise<typeof PuzzlesOutside>);
 }
 
+/** The slice of Bun's plugin API that serves a module under a bare name. */
+interface BunRuntime {
+  readonly plugin: (
+    plugin: Readonly<{ name: string; setup: (build: ModuleBuilder) => void }>,
+  ) => unknown;
+}
+
+/** What `setup` gets from Bun. */
+interface ModuleBuilder {
+  readonly module: (
+    specifier: string,
+    load: () => Promise<Readonly<{ exports: object; loader: "object" }>>,
+  ) => unknown;
+}
+
+/**
+ * Loads the library from the tools' layout, so a collection module joins their registry.
+ *
+ * @returns {Promise<object>} Its module namespace.
+ */
+async function loadLibrary(): Promise<object> {
+  return existsSync(sourceModulePath)
+    ? import("../../src/index.ts")
+    : import("../../dist/index.mjs");
+}
+
+/**
+ * Answers `import "@agntn/puzzles"` in collection modules, which compiled OMP can't resolve.
+ *
+ * @param {BunRuntime | undefined} bun - The host runtime, absent outside Bun.
+ */
+function serveLibrary(bun: BunRuntime | undefined): void {
+  bun?.plugin({
+    name: "@agntn/puzzles",
+    setup(build) {
+      build.module("@agntn/puzzles", async () => ({
+        exports: await loadLibrary(),
+        loader: "object",
+      }));
+    },
+  });
+}
+
 /**
  * Loads the workspace lookup from the tools' layout.
  *
@@ -56,6 +99,9 @@ async function loadWorkspace(): Promise<typeof PuzzlesWorkspace> {
 export default async function puzzlesExtension(pi: ExtensionAPI): Promise<void> {
   pi.setLabel("Puzzles");
   const { puzzlesTools, callSummaries } = await loadTools();
+  if (process.env["PUZZLES_COLLECTIONS"]?.trim()) {
+    serveLibrary((globalThis as { readonly Bun?: BunRuntime }).Bun);
+  }
   await (await loadOutside()).loadOutsideCollections();
   const renderers = Object.fromEntries(
     Object.entries(callSummaries).map(([name, describeCall]): [string, OmpRenderers] => [

@@ -324,6 +324,29 @@ describe.each(["pi", "omp"] as const)("PUZZLES_COLLECTIONS in the %s extension",
   });
 });
 
+describe("PUZZLES_COLLECTIONS in the OMP extension under Bun", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
+
+  it("serves @agntn/puzzles from the registry the tools read", async () => {
+    const served = new Map<
+      string,
+      () => Promise<{ exports: { hasCollection: (key: string) => boolean } }>
+    >();
+    vi.stubGlobal("Bun", {
+      plugin: (plugin: Readonly<{ setup: (build: unknown) => void }>) => {
+        plugin.setup({ module: (specifier: string, load: never) => served.set(specifier, load) });
+      },
+    });
+    vi.stubEnv("PUZZLES_COLLECTIONS", modules("collection"));
+    await startExtension("omp");
+    const library = await served.get("@agntn/puzzles")?.();
+    expect(library?.exports.hasCollection("outside")).toBe(true);
+  });
+});
+
 describe("OutsideCollectionError", () => {
   it("names the path even when the thrown value refuses to be read", async () => {
     const { OutsideCollectionError } = await import("../../src/index.ts");
