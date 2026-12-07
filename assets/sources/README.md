@@ -2,11 +2,11 @@
 
 Reading copies of the pages the records cite and nobody else keeps. Tweets get deleted, Reddit posts get edited, a puzzle page loses half its description. The copy here stays put.
 
-As of December 3, 2026:
+As of December 7, 2026:
 
 | Where        | Copies                      |
 | ------------ | --------------------------- |
-| X            | 60 tweets                   |
+| X            | 63 tweets                   |
 | Reddit       | 168 threads and one comment |
 | Bitcointalk  | 8 threads                   |
 | Farcaster    | 6 casts                     |
@@ -19,11 +19,12 @@ As of December 3, 2026:
 One post per file. No replies, no quote tweets, no other posts about the same puzzle.
 
 - the Ballet announcement, Zden's two hints, Tiamat's two Weave 4 hints and the kitten image source behind Bitimage
+- the Weave 13 announcement and Tiamat's reply about scripting it
 - three announcements and six later posts that the author records cite
 - School of Bitcoin's pinned business card post and its March 2025 repost
 - seventeen VeteranHODL posts behind Hunting Time, from the teaser and the announcement through all twelve clue photos to the claim and the full solution
 - twenty GemfinderOfX posts behind 9vw04, from the puzzle itself to the rainbow table of November 2026
-- six posts that the solver records cite
+- seven posts that the solver records cite
 
 ## Reddit
 
@@ -85,6 +86,9 @@ Some of these threads matter for more than a clue. That's where the answer key l
 - [Weave 4 answer from its solver](weave/arpoxy-2019-11-10.md)
 - [Weave 4 run length hint](weave/arweavep-2019-06-05.md)
 - [Weave 4 percent sign hint](weave/arweavep-2019-07-01.md)
+- [Puzzle 13 announcement](weave/arweavep-2020-05-22-1263709853660446726.md)
+- [Weave 13 path hint](weave/arweavep-2020-05-22-1263838484244180992.md)
+- [Weave 13 solution from its solver](weave/lefevre-2020-05-23.md)
 - [HongCoin recovery announcement](dug/0xflorent-2026-05-31.md)
 - [TeikhosBounty solve](teikhos/0xflorent-2026-06-21.md)
 - [Proof Of Writing puzzle relaunch](proof-of-writing/caincurrency-2026-04-14.md)
@@ -337,6 +341,7 @@ Some tweets were rendered from X's public embed in a local headless Chromium. Th
 - two of the 2026-09-29 Proof Of Writing entries
 - the School of Bitcoin repost
 - the two 2026-10-16 Weave 4 hints
+- the three 2026-12-07 Weave 13 entries
 - the thirteen short Hunting Time posts and eighteen of the 9vw04 posts
 
 Each tweet PNG is a crop of the displayed post: author, text, attached image when present, timestamp and engagement row. Navigation and other posts are cut out. Cropping and PNG conversion don't restore the original attachment bytes, so use the puzzle's own files for image analysis, not these screenshots.

@@ -22,7 +22,7 @@ const PRESENTATION: Readonly<
     title: "Puzzle Weave",
     sample: "weave/3",
     chains: ["arweave", "ethereum"],
-    blurb: "Tiamat's weave puzzles. Prizes in AR and ETH. Four still open.",
+    blurb: "Tiamat's weave puzzles on the permaweb. Prizes in AR, ETH and one DAI bounty.",
   },
   bits: {
     icon: "i-lucide-binary",

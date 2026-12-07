@@ -115,6 +115,26 @@ export const archivedSources = [
     date: "2019-07-01",
   },
   {
+    file: "weave/arweavep-2020-05-22-1263709853660446726",
+    tweet: "1263709853660446726",
+    author: "ArweaveP",
+    date: "2020-05-22",
+    archive: { date: "2020-05-22T06:45:27Z", content: "confirmed" },
+  },
+  {
+    file: "weave/arweavep-2020-05-22-1263838484244180992",
+    tweet: "1263838484244180992",
+    author: "ArweaveP",
+    date: "2020-05-22",
+  },
+  {
+    file: "weave/lefevre-2020-05-23",
+    tweet: "1264014671046234119",
+    author: "_LeFevre_",
+    date: "2020-05-23",
+    archive: { date: "2020-05-23T02:38:33Z", content: "confirmed" },
+  },
+  {
     file: "dug/0xflorent-2026-05-31",
     tweet: "2061070356564091258",
     author: "0xFlorent_",
