@@ -548,12 +548,15 @@ async function extend(extension: Readonly<Record<string, unknown>>): Promise<Any
 /**
  * Imports one module and registers what it exports.
  *
- * @param {string} path - The module's absolute path, for the error.
- * @param {string} url - The same module as a file URL, for `import()`.
+ * @param {string} path - The module's absolute path.
+ * @param {(path: string) => Promise<unknown>} importModule - The host's import.
  */
-async function addModule(path: string, url: string): Promise<void> {
+async function addModule(
+  path: string,
+  importModule: (path: string) => Promise<unknown>,
+): Promise<void> {
   try {
-    const module: unknown = await import(url);
+    const module: unknown = await importModule(path);
     const value: unknown = isObject(module) ? module["default"] : undefined;
     if (isCollection(value) || isEntry(value)) {
       registerCollection(value);
@@ -572,18 +575,20 @@ async function addModule(path: string, url: string): Promise<void> {
 /**
  * Registers every module in order, once per module list.
  *
- * @param {readonly (readonly [string, string])[]} modules - Each module's path and file URL.
+ * @param {readonly string[]} paths - Each module's absolute path.
+ * @param {(path: string) => Promise<unknown>} importModule - The host's import.
  * @returns {Promise<void>} Once every module is registered.
  */
 export function addOutsideCollections(
-  modules: readonly (readonly [string, string])[],
+  paths: readonly string[],
+  importModule: (path: string) => Promise<unknown>,
 ): Promise<void> {
-  const key = modules.map(([path]) => path).join("\n");
+  const key = paths.join("\n");
   let load = loads.get(key);
   if (load === undefined) {
     load = (async () => {
-      for (const [path, url] of modules) {
-        await addModule(path, url);
+      for (const path of paths) {
+        await addModule(path, importModule);
       }
     })();
     loads.set(key, load);

@@ -283,10 +283,17 @@ interface HostTool {
 /* Starts an extension through jiti with the module cache off, as Pi does. */
 async function startExtension(host: "pi" | "omp"): Promise<Map<string, HostTool>> {
   const ompHost = fileURLToPath(new URL("../support/omp-host.ts", import.meta.url));
+  const ompLoader = fileURLToPath(new URL("../support/omp-loader.ts", import.meta.url));
   const jiti = createJiti(import.meta.url, {
     moduleCache: false,
     tryNative: false,
-    alias: host === "omp" ? { "@oh-my-pi/pi-coding-agent": ompHost } : {},
+    alias:
+      host === "omp"
+        ? {
+            "@oh-my-pi/pi-coding-agent/extensibility/plugins/legacy-pi-compat": ompLoader,
+            "@oh-my-pi/pi-coding-agent": ompHost,
+          }
+        : {},
   });
   const extension = await jiti.import<(api: unknown) => Promise<void>>(
     fileURLToPath(new URL(`../../extensions/${host}/puzzles.ts`, import.meta.url)),

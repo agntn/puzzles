@@ -79,6 +79,17 @@ function serveLibrary(bun: BunRuntime | undefined): void {
 }
 
 /**
+ * OMP's own module loader, which finds the packages compiled OMP's `import()` misses.
+ *
+ * @returns {Promise<(path: string) => Promise<unknown>>} Its import by path.
+ */
+async function loadHostImport(): Promise<(path: string) => Promise<unknown>> {
+  const { loadLegacyPiModule } =
+    await import("@oh-my-pi/pi-coding-agent/extensibility/plugins/legacy-pi-compat");
+  return loadLegacyPiModule;
+}
+
+/**
  * Loads the workspace lookup from the tools' layout.
  *
  * @returns {Promise<typeof PuzzlesWorkspace>} The lookup.
@@ -101,8 +112,8 @@ export default async function puzzlesExtension(pi: ExtensionAPI): Promise<void> 
   const { puzzlesTools, callSummaries } = await loadTools();
   if (process.env["PUZZLES_COLLECTIONS"]?.trim()) {
     serveLibrary((globalThis as { readonly Bun?: BunRuntime }).Bun);
+    await (await loadOutside()).loadOutsideCollections(undefined, await loadHostImport());
   }
-  await (await loadOutside()).loadOutsideCollections();
   const renderers = Object.fromEntries(
     Object.entries(callSummaries).map(([name, describeCall]): [string, OmpRenderers] => [
       name,
