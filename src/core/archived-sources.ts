@@ -115,14 +115,14 @@ export const archivedSources = [
     date: "2019-07-01",
   },
   {
-    file: "weave/arweavep-2020-05-22",
+    file: "weave/arweavep-2020-05-22-1263709853660446726",
     tweet: "1263709853660446726",
     author: "ArweaveP",
     date: "2020-05-22",
     archive: { date: "2020-05-22T06:45:27Z", content: "confirmed" },
   },
   {
-    file: "weave/arweavep-2020-05-22-script",
+    file: "weave/arweavep-2020-05-22-1263838484244180992",
     tweet: "1263838484244180992",
     author: "ArweaveP",
     date: "2020-05-22",

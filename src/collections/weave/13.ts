@@ -16,7 +16,7 @@ import {
   type HintOptions,
 } from "../../core/parts.ts";
 
-/** The puzzle itself: one JPEG of eight hexagons, uploaded two days before the announcement. */
+/** The puzzle itself: one JPEG of eight hexagons, uploaded a day and a half before the announcement. */
 const PAGE = "https://arweave.net/icRlgZbXVq01wPrFdllafMvKXoQ6Kfo1mQMdmeyX514";
 
 /** Block time of the image transaction, the earliest the hexagons were public. */
