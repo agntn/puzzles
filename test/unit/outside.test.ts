@@ -361,6 +361,14 @@ describe("PUZZLES_COLLECTIONS in the OMP extension under Bun", () => {
     await expect(startExtension("omp")).rejects.toThrow("PUZZLES_COLLECTIONS module");
     expect(served.has("@agntn/puzzles")).toBe(true);
   });
+
+  it("imports every module through OMP's own loader", async () => {
+    const loads: string[] = [];
+    vi.stubGlobal("ompLoads", loads);
+    vi.stubEnv("PUZZLES_COLLECTIONS", modules("collection", "extension"));
+    await startExtension("omp");
+    expect(loads).toEqual([fixture("collection"), fixture("extension")]);
+  });
 });
 
 describe("OutsideCollectionError", () => {
