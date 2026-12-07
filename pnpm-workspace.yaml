@@ -45,12 +45,12 @@ catalog:
 catalogs:
   deps:
     "@agntn/archives": 0.7.4
-    "@agntn/chains": 0.6.0
+    "@agntn/chains": 0.6.1
     "@agntn/ciphers": 0.7.0
     "@agntn/explorers": 0.6.1
     "@agntn/hashes": 0.7.3
     "@agntn/keys": 0.8.2
-    "@agntn/tools": 0.4.1
+    "@agntn/tools": 0.4.2
     "@modelcontextprotocol/sdk": 1.32.2
     "@modelcontextprotocol/server": 2.4.0
     "@nuxtjs/mcp-toolkit": 0.24.4
