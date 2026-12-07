@@ -99,6 +99,7 @@ describe("puzzle list pagination", () => {
       "crypto-puzzles/1",
       "doges-gambit/eth",
       "teikhos/4",
+      "weave/13",
       "zden/xixoio",
       "zden/codex-protocol",
     ]);

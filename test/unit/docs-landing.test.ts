@@ -30,7 +30,7 @@ import { keyLiteral, toSample } from "../../docs/app/utils/samples.ts";
 describe("docs landing fixtures", () => {
   it("counts only the keys nothing locks on a collection page", async () => {
     const library = await import("../../src/index.ts");
-    expect(collectionFacts(await library.requireCollection("weave")).withKey).toBe(4);
+    expect(collectionFacts(await library.requireCollection("weave")).withKey).toBe(5);
   });
 
   it("match what the library computes for every puzzle in the walk", async () => {
