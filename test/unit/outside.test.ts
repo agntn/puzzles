@@ -362,12 +362,14 @@ describe("PUZZLES_COLLECTIONS in the OMP extension under Bun", () => {
     expect(served.has("@agntn/puzzles")).toBe(true);
   });
 
-  it("imports every module through OMP's own loader", async () => {
+  it("hands OMP's loader only the modules a native import can't find", async () => {
     const loads: string[] = [];
     vi.stubGlobal("ompLoads", loads);
-    vi.stubEnv("PUZZLES_COLLECTIONS", modules("collection", "extension"));
-    await startExtension("omp");
-    expect(loads).toEqual([fixture("collection"), fixture("extension")]);
+    vi.stubEnv("PUZZLES_COLLECTIONS", modules("collection", "absent"));
+    await expect(startExtension("omp")).rejects.toThrow(
+      `PUZZLES_COLLECTIONS module ${fixture("absent")}: `,
+    );
+    expect(loads).toEqual([fixture("absent")]);
   });
 });
 

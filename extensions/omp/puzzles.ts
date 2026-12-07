@@ -1,5 +1,5 @@
 import { existsSync } from "node:fs";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 import type { ExtensionAPI } from "@oh-my-pi/pi-coding-agent";
 import { registerOmpTools, type OmpRenderers } from "@agntn/tools/omp";
@@ -79,14 +79,33 @@ function serveLibrary(bun: BunRuntime | undefined): void {
 }
 
 /**
- * OMP's own module loader, which finds the packages compiled OMP's `import()` misses.
+ * Whether an import failed on a module, or a package it imports, that can't be found.
  *
- * @returns {Promise<(path: string) => Promise<unknown>>} Its import by path.
+ * @param {unknown} error - What the import threw.
+ * @returns {boolean} `true` for Node's not-found codes.
  */
-async function loadHostImport(): Promise<(path: string) => Promise<unknown>> {
-  const { loadLegacyPiModule } =
-    await import("@oh-my-pi/pi-coding-agent/extensibility/plugins/legacy-pi-compat");
-  return loadLegacyPiModule;
+function isNotFound(error: unknown): boolean {
+  const code = typeof error === "object" && error !== null && "code" in error ? error.code : null;
+  return code === "ERR_MODULE_NOT_FOUND" || code === "MODULE_NOT_FOUND";
+}
+
+/**
+ * Imports natively to keep the tools' `@agntn/puzzles`, else through OMP's own loader.
+ *
+ * @param {string} path - The module's absolute path.
+ * @returns {Promise<unknown>} Its namespace.
+ */
+async function importCollection(path: string): Promise<unknown> {
+  try {
+    return await import(pathToFileURL(path).href);
+  } catch (error) {
+    if (!isNotFound(error)) {
+      throw error;
+    }
+    const { loadLegacyPiModule } =
+      await import("@oh-my-pi/pi-coding-agent/extensibility/plugins/legacy-pi-compat");
+    return loadLegacyPiModule(path);
+  }
 }
 
 /**
@@ -112,7 +131,7 @@ export default async function puzzlesExtension(pi: ExtensionAPI): Promise<void> 
   const { puzzlesTools, callSummaries } = await loadTools();
   if (process.env["PUZZLES_COLLECTIONS"]?.trim()) {
     serveLibrary((globalThis as { readonly Bun?: BunRuntime }).Bun);
-    await (await loadOutside()).loadOutsideCollections(undefined, await loadHostImport());
+    await (await loadOutside()).loadOutsideCollections(undefined, importCollection);
   }
   const renderers = Object.fromEntries(
     Object.entries(callSummaries).map(([name, describeCall]): [string, OmpRenderers] => [
