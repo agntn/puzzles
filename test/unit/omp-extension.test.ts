@@ -7,8 +7,9 @@ import { createJiti } from "jiti/static";
 import { describe, expect, it } from "vite-plus/test";
 import { facts } from "../../src/tool-operations.ts";
 import { puzzlesTools } from "../../src/tools.ts";
+import { theme } from "../support/omp-theme.ts";
 
-/** The OMP package root is TypeScript for Bun; the extension takes only `Text` from it. */
+/** The extension may import only types from the OMP root. */
 const puzzlesExtension = await createJiti(import.meta.url, {
   alias: {
     "@oh-my-pi/pi-coding-agent": fileURLToPath(new URL("../support/omp-host.ts", import.meta.url)),
@@ -29,7 +30,7 @@ interface RegisteredTool {
     args: Readonly<Record<string, unknown>>,
     options: unknown,
     theme: unknown,
-  ) => { readonly text: string };
+  ) => { readonly render: (width: number) => readonly string[] };
   readonly execute: (
     toolCallId: string,
     params: Readonly<Record<string, unknown>>,
@@ -38,12 +39,6 @@ interface RegisteredTool {
     readonly details: Readonly<Record<string, unknown>>;
   }>;
 }
-
-/** A theme that writes its styling calls into the output. */
-const theme = {
-  fg: (color: string, text: string) => `${color}(${text})`,
-  styledSymbol: (symbol: string, color: string) => `${color}:${symbol}`,
-};
 
 type PromptHandler = (
   event: { readonly systemPrompt: readonly string[] },
@@ -179,19 +174,19 @@ describe("OMP extension", () => {
       .get("puzzles_show")
       ?.renderCall?.({ id: hostile }, { isPartial: false }, theme);
 
-    expect(rendered?.text).toBe(
-      "success:status.done accent(Show Puzzle): muted(bits/1 forged 1m line)",
-    );
+    expect(rendered?.render(200)).toEqual([
+      "success(status.done) accent(Show Puzzle): muted(bits/1 forged 1m line)",
+    ]);
   });
 
   it("renders the list filters it was called with", async () => {
     const { tools } = await registerTools();
     const render = (args: Readonly<Record<string, unknown>>) =>
-      tools.get("puzzles_list")?.renderCall?.(args, { isPartial: false }, theme)?.text;
+      tools.get("puzzles_list")?.renderCall?.(args, { isPartial: false }, theme).render(200)[0];
 
-    expect(render({})).toBe("success:status.done accent(List Puzzles): muted(all)");
+    expect(render({})).toBe("success(status.done) accent(List Puzzles): muted(all)");
     expect(render({ collection: "bits", status: "unsolved" })).toBe(
-      "success:status.done accent(List Puzzles): muted(bits unsolved)",
+      "success(status.done) accent(List Puzzles): muted(bits unsolved)",
     );
   });
 
@@ -199,8 +194,8 @@ describe("OMP extension", () => {
     const { tools } = await registerTools();
     const tool = tools.get("puzzles_solver");
 
-    expect(tool?.renderCall?.({ key: "lia" }, { isPartial: false }, theme)?.text).toBe(
-      "success:status.done accent(Show Solver): muted(lia)",
+    expect(tool?.renderCall?.({ key: "lia" }, { isPartial: false }, theme).render(200)[0]).toBe(
+      "success(status.done) accent(Show Solver): muted(lia)",
     );
     const result = await tool?.execute("call-solver", { key: "lia" });
     expect(result?.content[0]?.text).toContain("\tweave/8\tclaimed\t");

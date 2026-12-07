@@ -15,6 +15,7 @@
  */
 
 import { loaded, recordSourcesUnder, type LoadedModule } from "./record-loads.ts";
+import { theme } from "./support/omp-theme.ts";
 import assert from "node:assert/strict";
 import { execFile, execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
@@ -68,7 +69,7 @@ interface RegisteredTool {
     args: Readonly<Record<string, unknown>>,
     options: unknown,
     theme: unknown,
-  ) => { readonly text: string };
+  ) => { readonly render: (width: number) => readonly string[] };
 }
 
 type ModuleMatcher = (module: LoadedModule) => boolean;
@@ -78,7 +79,7 @@ const root = path.resolve(import.meta.dirname, "..");
 /* The gate checks what npm ships, so the machine's own collections stay out of it. */
 Reflect.deleteProperty(process.env, "PUZZLES_COLLECTIONS");
 
-/** The OMP package root is TypeScript for Bun; the extension takes only `Text` from it. */
+/** The extension may import only types from the OMP root. */
 const ompHost = pathToFileURL(fileURLToPath(new URL("support/omp-host.ts", import.meta.url))).href;
 registerHooks({
   resolve(specifier, context, nextResolve) {
@@ -250,12 +251,6 @@ const keyfileCipher: ModuleMatcher = (module) =>
 function importPacked<T>(relative: string): Promise<T> {
   return import(`${packageRootUrl}${relative}?packed=${Date.now()}-${Math.random()}`) as Promise<T>;
 }
-
-/** A theme that writes its styling calls into the output. */
-const theme = {
-  fg: (color: string, text: string) => `${color}(${text})`,
-  styledSymbol: (symbol: string, color: string) => `${color}:${symbol}`,
-};
 
 /** The `before_agent_start` handler of a packed extension, for the hosts' two event shapes. */
 type PromptHandler = (event: unknown, ctx: { readonly cwd: string }) => Promise<unknown>;
@@ -529,8 +524,8 @@ async function assertPackedExtensions(): Promise<void> {
   const ompShow = requireTool(ompTools, "puzzles_show");
   assert.ok(ompShow.renderCall !== undefined, "the OMP tool renders its call line");
   assert.equal(
-    ompShow.renderCall({ id: "bits/1" }, { isPartial: false }, theme).text,
-    "success:status.done accent(Show Puzzle): muted(bits/1)",
+    ompShow.renderCall({ id: "bits/1" }, { isPartial: false }, theme).render(200)[0],
+    "success(status.done) accent(Show Puzzle): muted(bits/1)",
   );
   const result = await piShow.execute("packed-test", { id: "bits/1" });
   assert.match(firstText(result), /bits\/1/u);
