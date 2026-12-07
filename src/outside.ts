@@ -10,11 +10,14 @@ export { OutsideCollectionError } from "./core/errors.ts";
  * Registers the modules `PUZZLES_COLLECTIONS` lists, in order. Without it nothing loads.
  *
  * @param {string | undefined} [list] - Module paths joined by the path delimiter.
+ * @param {(path: string) => Promise<unknown>} [importModule] - The host's import, or Node's.
  * @returns {Promise<void>} Once every module is registered.
  * @throws {OutsideCollectionError} Naming the first module that failed to load or extend.
  */
 export async function loadOutsideCollections(
   list: string | undefined = process.env["PUZZLES_COLLECTIONS"],
+  importModule: (path: string) => Promise<unknown> = async (path) =>
+    import(pathToFileURL(path).href),
 ): Promise<void> {
   const paths = (list ?? "")
     .split(delimiter)
@@ -25,5 +28,5 @@ export async function loadOutsideCollections(
     return;
   }
   const { addOutsideCollections } = await import("./core/extension.ts");
-  await addOutsideCollections(paths.map((path) => [path, pathToFileURL(path).href] as const));
+  await addOutsideCollections(paths, importModule);
 }
