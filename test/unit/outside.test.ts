@@ -5,7 +5,7 @@ import { delimiter } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { createJiti } from "jiti/static";
-import { afterAll, afterEach, describe, expect, it, vi } from "vite-plus/test";
+import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { firstText } from "../support/mcp.ts";
 
 const execute = promisify(execFile);
@@ -321,6 +321,38 @@ describe.each(["pi", "omp"] as const)("PUZZLES_COLLECTIONS in the %s extension",
     await expect(startExtension(host)).rejects.toThrow(
       `PUZZLES_COLLECTIONS module ${fixture("invalid")}: `,
     );
+  });
+});
+
+describe("PUZZLES_COLLECTIONS in the OMP extension under Bun", () => {
+  type Load = () => Promise<{ exports: { hasCollection: (key: string) => boolean } }>;
+  const served = new Map<string, Load>();
+
+  beforeEach(() => {
+    served.clear();
+    vi.stubGlobal("Bun", {
+      plugin: (plugin: Readonly<{ setup: (build: unknown) => void }>) => {
+        plugin.setup({ module: (specifier: string, load: Load) => served.set(specifier, load) });
+      },
+    });
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
+
+  it("serves @agntn/puzzles from the registry the tools read", async () => {
+    vi.stubEnv("PUZZLES_COLLECTIONS", modules("collection"));
+    await startExtension("omp");
+    const library = await served.get("@agntn/puzzles")?.();
+    expect(library?.exports.hasCollection("outside")).toBe(true);
+  });
+
+  it("serves it before the first module loads", async () => {
+    vi.stubEnv("PUZZLES_COLLECTIONS", modules("invalid"));
+    await expect(startExtension("omp")).rejects.toThrow("PUZZLES_COLLECTIONS module");
+    expect(served.has("@agntn/puzzles")).toBe(true);
   });
 });
 
