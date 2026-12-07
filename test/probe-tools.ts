@@ -10,7 +10,7 @@ const root = path.resolve(process.argv[2] ?? ".");
 const surface = process.argv[3] ?? "pi";
 const layout = process.argv[4] ?? "src";
 const loaded: string[] = [];
-/** The OMP package root is TypeScript for Bun; the extension takes only `Text` from it. */
+/** The extension may import only types from the OMP root. */
 const ompHost = pathToFileURL(fileURLToPath(new URL("support/omp-host.ts", import.meta.url))).href;
 registerHooks({
   resolve(specifier, context, nextResolve) {
