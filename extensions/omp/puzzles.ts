@@ -120,9 +120,9 @@ async function loadWorkspace(): Promise<typeof PuzzlesWorkspace> {
 }
 
 /**
- * Registers crypto puzzle and bounty data tools in OMP, with `loadMode: "essential"` so they stay in
- * its top-level list instead of behind discovery. The loader is this wrapper's own, because OMP
- * cannot re-export another module's extension. The workspace's puzzle goes last in the prompt.
+ * Registers crypto puzzle and bounty data tools in OMP behind its default discovery: a CSS session
+ * has no use for puzzle schemas. The loader is this wrapper's own, because OMP cannot re-export
+ * another module's extension. The workspace's puzzle goes last in the prompt.
  *
  * @param {ExtensionAPI} pi - The host extension API.
  */
@@ -139,7 +139,7 @@ export default async function puzzlesExtension(pi: ExtensionAPI): Promise<void> 
       { describeCall },
     ]),
   );
-  registerOmpTools(pi, puzzlesTools, { renderers, loadMode: "essential" });
+  registerOmpTools(pi, puzzlesTools, { renderers });
   const { puzzleWorkspacePrompt } = await loadWorkspace();
   pi.on("before_agent_start", async (event, ctx) => {
     const prompt = await puzzleWorkspacePrompt(ctx.cwd);

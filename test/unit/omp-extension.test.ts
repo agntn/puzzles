@@ -74,12 +74,12 @@ const toolNames = Object.values(facts.tools)
   .sort();
 
 describe("OMP extension", () => {
-  it("registers every puzzle tool as read-only and essential under one label", async () => {
+  it("registers every puzzle tool as read-only and discoverable under one label", async () => {
     const { label, tools } = await registerTools();
 
     expect([...tools.keys()].sort()).toEqual(toolNames);
     expect([...tools.values()].every((tool) => tool.approval === "read")).toBe(true);
-    expect([...tools.values()].every((tool) => tool.loadMode === "essential")).toBe(true);
+    expect([...tools.values()].every((tool) => tool.loadMode === undefined)).toBe(true);
     expect(label).toBe("Puzzles");
   });
 
