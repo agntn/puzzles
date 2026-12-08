@@ -75,8 +75,8 @@ function countsIn(text: string, noun: string): string[] {
   return counts;
 }
 
-/** A live status after a number, not phrases such as "three open source libraries". */
 const STATUS_NOUN = String.raw`(?:puzzles?|bount(?:y|ies))`;
+/** A live status after a number, not phrases such as "three open source libraries". */
 const STATIC_STATUS = String.raw`(?:${STATUS_NOUN} )?(?:(?:are|were) )?(?:still )?(?:open|unsolved|solved|claimed|expired|swept|paid out)(?: ${STATUS_NOUN})?(?=$|[.,;:!?]| (?:and|or|with|including|today|by now|so far|remain(?:s|ed)?)\b)`;
 
 // Find live status counts in static collection card blurbs.
