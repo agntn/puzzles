@@ -76,7 +76,8 @@ function countsIn(text: string, noun: string): string[] {
 }
 
 /** A live status after a number, not phrases such as "three open source libraries". */
-const STATIC_STATUS = String.raw`(?:puzzles? )?(?:(?:are|were) )?(?:still )?(?:open|unsolved|solved|claimed|expired|swept|paid out)(?: puzzles?)?(?=$|[.,;:!?]| (?:and|or|with|including|today)\b)`;
+const STATUS_NOUN = String.raw`(?:puzzles?|bount(?:y|ies))`;
+const STATIC_STATUS = String.raw`(?:${STATUS_NOUN} )?(?:(?:are|were) )?(?:still )?(?:open|unsolved|solved|claimed|expired|swept|paid out)(?: ${STATUS_NOUN})?(?=$|[.,;:!?]| (?:and|or|with|including|today|by now|so far|remain(?:s|ed)?)\b)`;
 
 // Find live status counts in static collection card blurbs.
 function staticCardStatusCounts(): string[] {
@@ -257,7 +258,15 @@ describe("the prose counts what the registry ships", () => {
       "nine",
       "three",
     ]);
-    expect(countsIn("Three open source libraries. The first solved.", STATIC_STATUS)).toEqual([]);
+    expect(
+      countsIn("Four puzzles solved by now. Two expired bounties remain.", STATIC_STATUS),
+    ).toEqual(["four", "two"]);
+    expect(
+      countsIn(
+        "Three open source libraries. Two open questions remain. The first solved.",
+        STATIC_STATUS,
+      ),
+    ).toEqual([]);
     expect(staticCardStatusCounts()).toEqual([]);
   });
 
