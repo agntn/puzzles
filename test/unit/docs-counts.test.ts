@@ -75,6 +75,21 @@ function countsIn(text: string, noun: string): string[] {
   return counts;
 }
 
+/** A live status after a number, not phrases such as "three open source libraries". */
+const STATIC_STATUS = String.raw`(?:puzzles? )?(?:(?:are|were) )?(?:still )?(?:open|unsolved|solved|claimed|expired|swept|paid out)(?: puzzles?)?(?=$|[.,;:!?]| (?:and|or|with|including|today)\b)`;
+
+// Find live status counts in static collection card blurbs.
+function staticCardStatusCounts(): string[] {
+  const violations: string[] = [];
+  const cards = "docs/app/utils/puzzles.ts";
+  const source = readFileSync(path.join(root, cards), "utf8");
+  for (const match of source.matchAll(/\bblurb:\s*("(?:[^"\\]|\\.)*")/g)) {
+    const blurb = JSON.parse(match[1]!) as string;
+    if (countsIn(blurb, STATIC_STATUS).length > 0) violations.push(`${cards}: ${blurb}`);
+  }
+  return violations;
+}
+
 /**
  * README, the landing copy, and the guide pages that speak for the whole dataset.
  *
@@ -231,6 +246,19 @@ describe("the prose counts what the registry ships", () => {
     expect(live).not.toContain("docs/content/3.authors/06.caesar-coder.md");
     const corpus = files.map((file) => readFileSync(path.join(root, file), "utf8"));
     expect(corpus.flatMap((text) => countsIn(text, "tools"))).not.toHaveLength(0);
+  });
+
+  it("keeps live status counts out of static collection card blurbs", () => {
+    expect(countsIn("One solved, two expired with the keys published.", STATIC_STATUS)).toEqual([
+      "one",
+      "two",
+    ]);
+    expect(countsIn("Nine paid out. Three puzzles are still open.", STATIC_STATUS)).toEqual([
+      "nine",
+      "three",
+    ]);
+    expect(countsIn("Three open source libraries. The first solved.", STATIC_STATUS)).toEqual([]);
+    expect(staticCardStatusCounts()).toEqual([]);
   });
 
   it.each(files)("%s", (file) => {

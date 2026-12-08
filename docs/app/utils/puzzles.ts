@@ -50,7 +50,7 @@ const PRESENTATION: Readonly<
     title: "Bitimage",
     sample: "bitimage/kitten",
     chains: ["bitcoin"],
-    blurb: "Seeds hashed out of photographs. One solved, one waits on a passphrase.",
+    blurb: "Seeds hashed out of photographs.",
   },
   "book-quiz": {
     icon: "i-lucide-book-open",
@@ -403,7 +403,7 @@ const PRESENTATION: Readonly<
     title: "WarpWallet challenges",
     sample: "warp/challenge-1",
     chains: ["bitcoin"],
-    blurb: "Keybase's scrypt brainwallet. Four solved, two expired with the keys published.",
+    blurb: "Keybase's scrypt brainwallet challenges from 2013 to 2016.",
   },
   wickex: {
     icon: "i-lucide-audio-waveform",
