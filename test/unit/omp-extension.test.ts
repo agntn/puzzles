@@ -97,7 +97,10 @@ describe("OMP extension", () => {
 
     expect(result?.systemPrompt?.slice(0, 2)).toEqual(["base", "rules"]);
     expect(result?.systemPrompt).toHaveLength(3);
-    expect(result?.systemPrompt?.[2]?.split("\n")[2]).toMatch(/^bits\/1\tsolved\t/u);
+    const record = String(result?.systemPrompt?.[2]).split("\n");
+    expect(record[0]).toBe("<puzzle_workspace>");
+    expect(record.at(-1)).toBe("</puzzle_workspace>");
+    expect(record.some((line) => line.startsWith("bits/1\tsolved\t"))).toBe(true);
     expect(await promptHandler?.({ systemPrompt: ["base"] }, { cwd: at("notes") })).toBeUndefined();
   });
 
