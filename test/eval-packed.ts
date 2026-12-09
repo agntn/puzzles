@@ -559,12 +559,13 @@ async function assertPackedWorkspacePrompt(): Promise<void> {
   const omp = (await ompHandler?.({ systemPrompt: ["base"] }, { cwd })) as
     | { readonly systemPrompt?: readonly string[] }
     | undefined;
-  for (const [host, text] of [
-    ["Pi", sections["puzzle_workspace"]],
-    ["OMP", omp?.systemPrompt?.[1]],
-  ] as const) {
-    assert.match(text ?? "", /^This workspace is the puzzle bits\/1\./u, `${host} prompt`);
-  }
+  const record = sections["puzzle_workspace"] ?? "";
+  assert.match(record, /^This workspace is the puzzle bits\/1\./u, "Pi prompt");
+  assert.equal(
+    omp?.systemPrompt?.[1],
+    `<puzzle_workspace>\n${record}\n</puzzle_workspace>`,
+    "OMP fences the record in the tag Pi gives its section",
+  );
   assertLoaded(
     (module) => module.url === `${packageRootUrl}dist/workspace.mjs`,
     "the extensions read the workspace from the packed dist/workspace.mjs",
