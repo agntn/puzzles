@@ -48,7 +48,7 @@ Every collection has the same methods from `Collection`: `get`, `require`, `all`
 
 ## Network and crypto load late
 
-- `puzzle.balance(options)` goes through `@agntn/explorers` and loads the provider on the first call. Amounts are `bigint` base units. Providers, keys and fallbacks per chain are in `BalanceOptions` and the explorers package; the call itself has no retry loop.
+- `puzzle.balance(options)` goes through `@agntn/explorers` and loads the provider on the first call. Amounts are `bigint` base units. `BalanceOptions` takes `apiKey`, `baseUrl` and `timeout`. Which provider answers, and whether a fallback or retry fires, depends on the chain and the provider, so one call can cost more than one request.
 - `collection.verify(query)` loads the key derivation on the first call. An expected failure is a `VerifyResult` with `verified: false`, not an exception. `verify(puzzle)` does the same for a puzzle already in hand.
 - `dataVersion()` serializes the whole dataset once, then caches. Fine at startup, wasteful in a loop.
 

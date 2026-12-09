@@ -105,9 +105,9 @@ interface Hint {
 ```ts
 const Chain: {
   Bitcoin: "bitcoin";
-  Ethereum: "ethereum"; /* one entry per chain the dataset records */
+  Ethereum: "ethereum";
+  // examples only: one constant per chain the library supports, read them from the object
 };
-// Chain.Bitcoin === "bitcoin"
 
 chainSymbol(chain); // e.g. "BTC"
 chainName(chain); // e.g. "Bitcoin"
@@ -119,7 +119,7 @@ isValidAddress(chain, address); // format check from @agntn/chains
 isValidTransactionId(chain, txid);
 ```
 
-Names, symbols, decimals, explorer bases, and address rules come from `@agntn/chains`; `Chain` lists only the chains this dataset records.
+Names, symbols, decimals, explorer bases, and address rules come from `@agntn/chains`; `Chain` holds the chains the library supports, not only those with records.
 
 ## Balance
 
