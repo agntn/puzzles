@@ -3,7 +3,6 @@ name: puzzles
 description: Look up public crypto puzzles, bounties and challenges in the @agntn/puzzles dataset through its puzzles_* agent tools or the `puzzles` CLI. Use when a task asks what puzzles exist, which address belongs to which puzzle, what the author hinted, whether a recorded key checks out, or how much is still on a prize address. For code that imports the package use puzzles-library; for adding or fixing a record use puzzles-records.
 metadata:
   author: oritwoen
-  version: "0.21.2"
 ---
 
 # puzzles
@@ -18,11 +17,11 @@ The dataset grows, so this skill does not list what is in it. Ask the tools. The
 4. **Checks.** `puzzles_verify` derives the address from the recorded key material, locally. Give it a filter such as `technique` instead of an `id` and it checks every match in one call, printing only the misses in full. `puzzles_balance`, `puzzles_watch` and `puzzles_eligibility` reach the network. Call `puzzles_eligibility` before working on a prize: one record with the source, the address, lifetime totals, the status with its evidence, the carriers and what counts as a solution, plus a `missing` row for each field nobody can fill. Call `puzzles_watch` before trusting a prize or a transaction list: it names the deposits and spends the record misses, and with `since` a source page that changed. A finding is for a person to review, never a record to edit on your own.
 5. **Who.** `puzzles_authors` and `puzzles_author` for who published a collection and what public pages say about them. `puzzles_solvers` and `puzzles_solver` for who took a prize and what else they solved; `puzzles_solver` also takes a puzzle identifier, so `bits/135` answers with its solver.
 
-No tools in this harness? The CLI prints the same answers: `puzzles collections`, `puzzles list`, `puzzles show <id>`, `puzzles hints <id>`, `puzzles stages <id>`, `puzzles verify <id>`, `puzzles balance <id>`, `puzzles watch <id>`, `puzzles eligibility <id|address>`, `puzzles authors [key]`, `puzzles solvers [key]`. Run it without installing through `pnpm dlx @agntn/puzzles <command>`, or expose the tools with `puzzles mcp`.
+No tools in this harness? The CLI prints the same answers, `puzzles --help` lists the commands and `puzzles <command> --help` their options, which are not always the tool's (the CLI adds `export`, and `balance` takes batch filters). Run it without installing through `pnpm dlx @agntn/puzzles <command>`, or expose the tools with `puzzles mcp`.
 
 ## Identifiers
 
-An identifier is `collection/name`, for example `bits/90`. A collection with a single puzzle uses its key alone, like `gsmg`, with no slash. Do not build identifiers from a pattern you expect. Copy them from a `puzzles_list` row. A miss is cheap anyway: it names the known collections, or how many puzzles the collection holds with one real identifier. Ask for a whole collection like `quizchain` and the miss hands back its first and last puzzle, so the next call names one of them.
+An identifier is `collection/name`, for example `bits/90`. A collection with a single puzzle uses its key alone, like `gsmg`, with no slash. Do not build identifiers from a pattern you expect. Copy them from a `puzzles_list` row. A miss is cheap anyway: it names the known collections, or how many puzzles the collection holds with one real identifier. Ask for a whole collection and the miss hands back its first and last puzzle, so the next call names one of them.
 
 ## Reading the answers
 
@@ -30,7 +29,7 @@ An identifier is `collection/name`, for example `bits/90`. A collection with a s
 - **Absent means unknown.** A record leaves out what nobody published: no key, no solver, no prize. Nothing is null, and a missing field is not a zero.
 - **A hint is not a fact.** `official` comes from the puzzle's author, `community` from anyone else, and neither says the hint is right. The `source` is where it was published. A published `answer` responds to one hint and is not a verified key.
 - **An unverifiable puzzle is an answer.** `puzzles_verify` reports `unverifiable` when the record holds no key material. That is a result, not a tool error. `not verified` is the one to worry about: the recorded key does not derive the address.
-- **Balances are live.** Ethereum reads Blockscout without a key and Etherscan with one, through `apiKey` or `ETHERSCAN_API_KEY`; Bitcoin Cash and eCash take `BLOCKCHAIR_API_KEY` once Blockchair starts refusing. The balance counts the chain's own coin, so the 100 DAI of `weave/9` is not in it. There is no retry or rate limiting, so don't loop the call over hundreds of addresses.
+- **Balances are live.** They read the chain through a public explorer, count the chain's own coin only, and cannot see tokens. Provider keys, when a provider wants one, are listed in the tool's own help. One lookup can cost more than one request, since fallbacks and provider retries depend on the chain, so don't loop the call over hundreds of addresses.
 
 ## Pitfalls
 

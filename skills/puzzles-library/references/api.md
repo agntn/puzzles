@@ -31,7 +31,7 @@ abstract class Puzzle {
 }
 ```
 
-Per-chain bases fill in `chain()`: `BitcoinPuzzle`, `BitcoinCashPuzzle`, `ECashPuzzle`, `EthereumPuzzle`, `BasePuzzle`, `LitecoinPuzzle`, `DogecoinPuzzle`, `DecredPuzzle`, `ArweavePuzzle`, `MoneroPuzzle`.
+Per-chain bases (`BitcoinPuzzle`, `EthereumPuzzle` and the rest, one per chain) fill in `chain()`.
 
 ### Derived methods
 
@@ -104,21 +104,14 @@ interface Hint {
 
 ```ts
 const Chain: {
-  Arweave: "arweave";
-  Base: "base";
   Bitcoin: "bitcoin";
-  BitcoinCash: "bitcoincash";
-  Decred: "decred";
-  Dogecoin: "dogecoin";
-  ECash: "ecash";
   Ethereum: "ethereum";
-  Litecoin: "litecoin";
-  Monero: "monero";
+  // examples only: one constant per chain the library supports, read them from the object
 };
 
-chainSymbol(chain); // "BTC"
-chainName(chain); // "Bitcoin"
-chainDecimals(chain); // 8
+chainSymbol(chain); // e.g. "BTC"
+chainName(chain); // e.g. "Bitcoin"
+chainDecimals(chain); // e.g. 8
 parseChain("btc"); // "bitcoin" | undefined, also @agntn/chains aliases such as "mainnet"
 addressExplorerUrl(chain, address); // on the chain's default explorer from @agntn/chains
 transactionExplorerUrl(chain, txid);
@@ -126,7 +119,7 @@ isValidAddress(chain, address); // format check from @agntn/chains
 isValidTransactionId(chain, txid);
 ```
 
-Names, symbols, decimals, explorer bases, and address rules come from `@agntn/chains`; `Chain` is the six-key subset this dataset uses.
+Names, symbols, decimals, explorer bases, and address rules come from `@agntn/chains`; `Chain` holds the chains the library supports, not only those with records.
 
 ## Balance
 
@@ -142,11 +135,11 @@ class Balance {
 }
 
 interface BalanceOptions {
-  apiKey?: string; // Etherscan on Ethereum, Blockchair on Bitcoin Cash, Dogecoin, eCash and Litecoin's fallback; Ethereum without one reads Blockscout
-  baseUrl?: string; // override the provider endpoint; Bitcoin and Litecoin then skip their fallback
-  timeout?: number; // milliseconds, provider default 15 s
+  apiKey?: string; // for providers that want one; none is needed where the explorer is open
+  baseUrl?: string; // override the provider endpoint; a chain's fallback is then skipped
+  timeout?: number; // milliseconds, the provider sets the default
 }
-// Errors: InvalidAddressError, UnsupportedChainError (Monero), BalanceProviderError; API keys are redacted.
+// Errors: InvalidAddressError, UnsupportedChainError (no balance provider for that chain), BalanceProviderError; API keys are redacted.
 ```
 
 ## Verification
@@ -175,13 +168,13 @@ await getCollection(name); // Collection | undefined
 await requireCollection(name); // throws UnknownCollectionError
 await requireCollection("bits"); // built-in keys and aliases are typed: Collection<number | string>, so .get(71) compiles
 await collections(); // every instance, registration order, shared array until the next registration
-await collectionSummaries(); // { key, author, total, claimed, expired, solved, swept, unsolved }[]
+await collectionSummaries(); // { key, author, total, one count per status }[]
 await all(); // every puzzle instance
 await selectPuzzles({ address?, collection?, chain?, status?, withPubkey? }); // filtered across the registry
 await get(id); // Puzzle | undefined, exact identifier only, loads one collection
 await requirePuzzle(id); // throws PuzzleNotFoundError
 await stats(); // totals, status counts, prize sums
-await dataVersion(); // deterministic 12-char hash
+await dataVersion(); // deterministic hash of the data
 await dataset(); // { version, data_version, collections }
 
 // One collection, synchronous, through its own entry.
