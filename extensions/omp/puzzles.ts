@@ -10,6 +10,9 @@ import type * as PuzzlesWorkspace from "../../src/workspace.ts";
 
 const sourceModulePath = fileURLToPath(new URL("../../src/tools.ts", import.meta.url));
 
+/** The tag around the workspace's puzzle, the one Pi gives its prompt section. */
+const section = "puzzle_workspace";
+
 /**
  * Loads the tools: `src/` and its commit in a checkout, `dist/` once installed.
  *
@@ -143,6 +146,8 @@ export default async function puzzlesExtension(pi: ExtensionAPI): Promise<void> 
   const { puzzleWorkspacePrompt } = await loadWorkspace();
   pi.on("before_agent_start", async (event, ctx) => {
     const prompt = await puzzleWorkspacePrompt(ctx.cwd);
-    return prompt === undefined ? undefined : { systemPrompt: [...event.systemPrompt, prompt] };
+    return prompt === undefined
+      ? undefined
+      : { systemPrompt: [...event.systemPrompt, `<${section}>\n${prompt}\n</${section}>`] };
   });
 }
