@@ -734,7 +734,12 @@ export async function showTool(id: string, allTransactions?: boolean): Promise<T
   const every = assertFlag("allTransactions", allTransactions);
   const puzzle = await requirePuzzle(assertLength("id", id, facts.parameters.id));
   const collection = await requireCollection(puzzle.collection());
-  const record = formatPuzzleRecord(puzzle, collection.hints, collection.techniques, every, "path");
+  const record = formatPuzzleRecord(puzzle, {
+    inherited: collection.hints,
+    inheritedTechniques: collection.techniques,
+    allTransactions: every,
+    files: "path",
+  });
   return text(await withFilesLine([record], puzzle, collection), {
     puzzle,
     hints: collection.hintsById(puzzle.id()),

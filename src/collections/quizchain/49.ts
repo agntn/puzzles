@@ -48,10 +48,7 @@ export const quizchainBlock49 = puzzle({
     official(
       "Question: You are looking for three words. Those three words are all lowercase. And they must be in the correct order.",
       THREAD,
-      undefined,
-      {
-        answer: answer("Solution: hat hot hit", SOLUTIONS),
-      },
+      { answer: answer("Solution: hat hot hit", SOLUTIONS) },
     ),
     official("Format: [word1 word2 word3] TOMI Good luck with this block [link]", THREAD),
     official("Change TOMI to BFUB when hashing.", AUTHOR_COMMENT),

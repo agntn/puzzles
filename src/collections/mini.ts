@@ -56,7 +56,7 @@ export class MiniCollection extends NumericCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(MiniCollection.key, MiniCollection.author, MiniCollection.puzzles);
+    super(MiniCollection.key, MiniCollection.author, { puzzles: MiniCollection.puzzles });
   }
 }
 

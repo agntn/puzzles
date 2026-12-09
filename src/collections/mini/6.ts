@@ -34,7 +34,6 @@ export const mini6 = puzzle({
     official(
       "03BBF1AFF1B753DFA4C58835C2C135D7D2C7CEA8635D483D37A8997B666CC1FA61 Hint: private key is 1BA27FB025xxxxxxxxxx6F34348EE6B14E9D8A3581C0B01xxxxxxxxxxA90D587",
       `${THREAD}.msg66508848#msg66508848`,
-      undefined,
       {
         date: "2026-03-14",
         answer: answer(

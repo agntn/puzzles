@@ -59,23 +59,19 @@ export const natashaOtomoskiQuestion = puzzle({
   techniques: [technique("ascii-private-key", ANNOUNCEMENT)],
   prize: 1,
   hints: [
-    official("WhyTheCombOfNatashaOtomoskiHas21Teeth?.txt", ANNOUNCEMENT, undefined, {
+    official("WhyTheCombOfNatashaOtomoskiHas21Teeth?.txt", ANNOUNCEMENT, {
       date: "2019-01-12",
       answer: answer("SheHadTheIdeaWhileCombingHerHair", ANSWER, { date: "2019-08-22" }),
     }),
-    official(
-      "The solution is a 32 characters long plain-text (the private key).",
-      ANNOUNCEMENT,
-      undefined,
-      { date: "2019-01-12" },
-    ),
-    official("Hint: 8 camel case english words, no special symbols", ANNOUNCEMENT, undefined, {
+    official("The solution is a 32 characters long plain-text (the private key).", ANNOUNCEMENT, {
+      date: "2019-01-12",
+    }),
+    official("Hint: 8 camel case english words, no special symbols", ANNOUNCEMENT, {
       date: "2019-01-12",
     }),
     community(
       "Obviously she isn't him, but 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 S A T O S H I N A K A M O T O 8 2 3 9 1 6 11 4 14 13 12 15 5 10 7 N A T A S H A O T O M O S K I",
       post(49196415),
-      undefined,
       { date: "2019-01-12" },
     ),
   ],
@@ -156,11 +152,9 @@ export class NatashaOtomoskiCollection extends SingletonCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(
-      NatashaOtomoskiCollection.key,
-      NatashaOtomoskiCollection.author,
-      NatashaOtomoskiCollection.puzzles,
-    );
+    super(NatashaOtomoskiCollection.key, NatashaOtomoskiCollection.author, {
+      puzzles: NatashaOtomoskiCollection.puzzles,
+    });
   }
 }
 

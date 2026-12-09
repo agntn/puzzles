@@ -172,7 +172,7 @@ function messageOf(error: unknown, fallback: string): string {
 async function seedHex(job: SeedJob, decoders: Wallets): Promise<string | undefined> {
   const { chain, passphrase, path, seed } = job;
   if (seed.scheme === "electrum") {
-    return decoders.privateKeyFromElectrumSeed(seed.phrase, path, chain, passphrase);
+    return decoders.privateKeyFromElectrumSeed(seed.phrase, { chain, path, passphrase });
   }
   const wordlist =
     seed.language === undefined ? undefined : await decoders.loadWordlist(seed.language);
@@ -187,10 +187,11 @@ async function seedHex(job: SeedJob, decoders: Wallets): Promise<string | undefi
 
 async function resolveSeedKey(
   seed: Extract<Secret, { kind: "seed" }>,
-  chain: Chain,
-  format: PubkeyFormat,
-  decoders: Wallets,
+  resolution: Resolution,
 ): Promise<ResolvedKey | UnresolvedKey> {
+  const { crypto: decoders, holder, puzzle } = resolution;
+  const chain = puzzle.chain();
+  const format = seedFormat(holder);
   if (seed.path === undefined) {
     return unavailable("Seed has no derivation path");
   }
@@ -329,7 +330,7 @@ async function resolveCosigners(
 }
 
 async function resolveSecret(resolution: Resolution, secret: Secret): Promise<Resolved> {
-  const { crypto: decoders, holder, puzzle } = resolution;
+  const { crypto: decoders, puzzle } = resolution;
   switch (secret.kind) {
     case "hex":
       return { hex: secret.hex, format: hexFormat(resolution, secret.hex) };
@@ -338,7 +339,7 @@ async function resolveSecret(resolution: Resolution, secret: Secret): Promise<Re
     case "encrypted":
       return unavailable("WIF is encrypted");
     case "seed":
-      return resolveSeedKey(secret, puzzle.chain(), seedFormat(holder), decoders);
+      return resolveSeedKey(secret, resolution);
     case "mini":
       return unavailable("Mini private keys are not verified");
     case "keyfile":
@@ -421,12 +422,12 @@ async function rebuildFromEntropy(
 }
 
 function rebuildFromPassphrase(
-  puzzle: Puzzle,
+  context: Context,
   recipe: readonly [RecipeName, BrainwalletRecipe],
   passphrase: string,
-  decoders: Wallets,
 ): Rebuilt {
   const [name, options] = recipe;
+  const { crypto: decoders, puzzle } = context;
   try {
     const hex = decoders.privateKeyFromPassphrase(passphrase, options);
     return { recipe: name, key: { hex, format: hexFormat(topLevel(puzzle, decoders), hex) } };
@@ -465,7 +466,7 @@ async function rebuildBrainwallet(
   const recipe = brainwalletOf(names);
   return recipe === undefined
     ? undefined
-    : rebuildFromPassphrase(puzzle, recipe, passphrase, decoders);
+    : rebuildFromPassphrase({ crypto: decoders, puzzle }, recipe, passphrase);
 }
 
 /**
@@ -562,7 +563,8 @@ function checkKey(context: Context, key: Resolved): Check {
   }
   const { kind } = puzzle.address();
   return compareDerived(context, {
-    derive: () => crypto.addressFromPrivateKey(key.hex, puzzle.chain(), key.format, kind),
+    derive: () =>
+      crypto.addressFromPrivateKey(key.hex, { chain: puzzle.chain(), format: key.format, kind }),
     privateKey: key.hex,
   });
 }

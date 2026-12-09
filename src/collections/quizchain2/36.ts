@@ -34,10 +34,10 @@ export const quizchain2Block36 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: de or ha?", THREAD, undefined, {
+    official("Question: de or ha?", THREAD, {
       answer: answer('Solution was "bit" and TOMI field was "debit orbit habit".', THREAD),
     }),
-    official("Format: [solution] TOMI [TOMI].", THREAD, undefined, {
+    official("Format: [solution] TOMI [TOMI].", THREAD, {
       answer: answer("bit TOMI debit orbit habit", PLAYER_COMMENT),
     }),
     official("First three digits of MD5 hash are 1db.", THREAD),

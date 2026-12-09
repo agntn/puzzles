@@ -28,7 +28,7 @@ export const quizchain2Block62 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: 77", THREAD, undefined, {
+    official("Question: 77", THREAD, {
       answer: answer(
         "Solution was Tanabata, which is the name of the festival held on July 7 in Japan.",
         THREAD,

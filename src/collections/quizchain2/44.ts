@@ -28,7 +28,7 @@ export const quizchain2Block44 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: https://youtu.be/nrIPxlFzDi0", THREAD, undefined, {
+    official("Question: https://youtu.be/nrIPxlFzDi0", THREAD, {
       answer: answer(
         'Solution was to find something to substitute for "satisfaction". I thought "good solution" was a nice fit.',
         THREAD,

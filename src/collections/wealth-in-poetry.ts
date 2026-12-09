@@ -61,11 +61,9 @@ export const wealthInPoetryPuzzle = puzzle({
     puzzle: "puzzle.txt",
     sourceUrl: CAPTURE,
     digests: [
-      digest(
-        "puzzle.txt",
-        "d9d7cb69d8316f200f8a40c0154fa5f0bcf37e9a51fcf3bbec558164b2740e34",
-        15938,
-      ),
+      digest("puzzle.txt", "d9d7cb69d8316f200f8a40c0154fa5f0bcf37e9a51fcf3bbec558164b2740e34", {
+        bytes: 15938,
+      }),
     ],
   }),
 });
@@ -109,11 +107,9 @@ export class WealthInPoetryCollection extends SingletonCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(
-      WealthInPoetryCollection.key,
-      WealthInPoetryCollection.author,
-      WealthInPoetryCollection.puzzles,
-    );
+    super(WealthInPoetryCollection.key, WealthInPoetryCollection.author, {
+      puzzles: WealthInPoetryCollection.puzzles,
+    });
   }
 }
 

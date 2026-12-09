@@ -51,7 +51,8 @@ const WALKTHROUGH = comment("dpd2gj4");
  * @returns {Hint} The clue as an official hint.
  */
 function clue(text: string, solution: string): Hint {
-  return official(text, THREAD, CAPTURE, {
+  return official(text, THREAD, {
+    confirmation: CAPTURE,
     answer: answer(solution, WALKTHROUGH, { date: "2017-11-05" }),
   });
 }
@@ -85,17 +86,17 @@ export const triviaBrainwalletRiddles = puzzle({
     official(
       "The below puzzles will yield a single American English word or a single number as their solution. Take the answer to each puzzle (besides the last two) and put them IN ORDER into brainwallet.io with a single space between each answer (and no space at the end of the last clue).",
       THREAD,
-      CAPTURE,
+      { confirmation: CAPTURE },
     ),
     official(
       "BrainWallet is case sensitive. So only lowercase letters will be used. There will be no uppercase letters used. No punctuation is used, even in numbers. No answers will have spaces within that answer.",
       THREAD,
-      CAPTURE,
+      { confirmation: CAPTURE },
     ),
     official(
       "Take the final two answers for the last 2 puzzles (puzzles 11 and 12) and use them as “salt” in the “generic” tab of brainwallet. Make sure that those final two answers are separated by one space and that there is no space after the second answer. Hit “generate”.",
       THREAD,
-      CAPTURE,
+      { confirmation: CAPTURE },
     ),
     clue(
       "1) 33 37 2e 37 34 39 33 35 34 20 2d 31 32 32 2e 33 38 39 39 35 36 20 77 68 61 74 20 61 72 65 20 74 68 65 79 20 73 65 6c 6c 69 6e 67 20 28 68 6f 6f 73 69 65 72 20 73 74 72 65 65 74 29",
@@ -148,7 +149,6 @@ export const triviaBrainwalletRiddles = puzzle({
     official(
       "There is a twitter account called 2 hams for $20. Check it out.",
       comment("dpd0vk2"),
-      undefined,
       { date: "2017-11-05" },
     ),
   ],
@@ -226,11 +226,9 @@ export class TriviaBrainwalletCollection extends SingletonCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(
-      TriviaBrainwalletCollection.key,
-      TriviaBrainwalletCollection.author,
-      TriviaBrainwalletCollection.puzzles,
-    );
+    super(TriviaBrainwalletCollection.key, TriviaBrainwalletCollection.author, {
+      puzzles: TriviaBrainwalletCollection.puzzles,
+    });
   }
 }
 

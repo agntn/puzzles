@@ -48,7 +48,11 @@ describe("docs landing fixtures", () => {
   it("labels the solution file separately from its solver on the puzzle page", async () => {
     const library = await import("../../src/index.ts");
     const puzzle = await library.requirePuzzle("movie-enigma");
-    const view = await toPuzzleView(library, puzzle, "", [], []);
+    const view = await toPuzzleView(library, puzzle, {
+      tool: "",
+      sharedHints: [],
+      sharedTechniques: [],
+    });
 
     expect(view.solverName).toBe("rabbidbird");
     expect(view.solverUrl).toBe("https://github.com/rabbidbird");
@@ -74,12 +78,16 @@ describe("docs landing fixtures", () => {
       startedAt: "2026-01-01",
       assets: library.assets({ puzzle: "grid #1.png", hints: ["odd/hint?.svg"] }),
       stages: [
-        library.stage("one", "A blob.", [
-          library.artifact("blob", "https://example.com/a", "blob #2.txt"),
-        ]),
+        library.stage("one", "A blob.", {
+          artifacts: [library.artifact("blob", "https://example.com/a", "blob #2.txt")],
+        }),
       ],
     });
-    const view = await toPuzzleView(library, puzzle, "", [], []);
+    const view = await toPuzzleView(library, puzzle, {
+      tool: "",
+      sharedHints: [],
+      sharedTechniques: [],
+    });
     const rows = toFileRows(puzzle, puzzleFiles(puzzle.assetLinks(), []));
 
     expect(rows.map((row) => [row.label, row.url, row.format])).toEqual([

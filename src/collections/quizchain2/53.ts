@@ -31,13 +31,13 @@ export const quizchain2Block53 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Superman", THREAD, undefined, {
+    official("Question: Superman", THREAD, {
       answer: answer(
         "which is a Tweet by Jameson Lopp showing a picture of Hal Finney in a Superman t-shirt.",
         THREAD,
       ),
     }),
-    official("Format: [solution], solution format is relevant URL unchanged.", THREAD, undefined, {
+    official("Format: [solution], solution format is relevant URL unchanged.", THREAD, {
       answer: answer("https://mobile.twitter.com/lopp/status/1143879778170232833", THREAD),
     }),
     official(

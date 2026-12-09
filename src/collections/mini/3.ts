@@ -37,7 +37,6 @@ export const mini3 = puzzle({
     official(
       "Message: Anything one man can imagine, other men can make real. Signature: IIONt3uYHbMh+vUnqDBGHP2gGu1Q2Fw0WnsKj05eT9P8KI2kGgPniiPirCd5IeLRnRdxeiehDxxsyn/VujUaX8o=",
       `${THREAD}.msg64847018#msg64847018`,
-      undefined,
       {
         date: "2024-12-14",
         answer: answer(
@@ -47,25 +46,22 @@ export const mini3 = puzzle({
         ),
       },
     ),
-    official("A hint is in the message", `${THREAD}.msg64847038#msg64847038`, undefined, {
+    official("A hint is in the message", `${THREAD}.msg64847038#msg64847038`, {
       date: "2024-12-14",
     }),
     official(
       "Yes, you should have some understanding of ECDSA signature vulnerabilities.",
       `${THREAD}.msg64847430#msg64847430`,
-      undefined,
       { date: "2024-12-14" },
     ),
     official(
       "Same K or weak K would be too easy. This riddle is just one step more complex.",
       `${THREAD}.msg64849365#msg64849365`,
-      undefined,
       { date: "2024-12-15" },
     ),
     official(
       "24 hours have passed, here is the first hint: don't take anything from the blockchain.",
       `${THREAD}.msg64850292#msg64850292`,
-      undefined,
       { date: "2024-12-15" },
     ),
   ],

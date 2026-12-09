@@ -49,7 +49,6 @@ export const quizchainBlock53 = puzzle({
     official(
       "Question: You are looking for one word and one name. The word is contained in the name.",
       THREAD,
-      undefined,
       {
         answer: answer("Satoshi's stash TOMI I hope you like this block. Y1ui6qG", PLAYER_COMMENT),
       },

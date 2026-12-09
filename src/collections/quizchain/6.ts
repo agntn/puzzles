@@ -42,7 +42,7 @@ export const quizchainBlock6 = puzzle({
   techniques: [technique("sha256-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Do you know another two words?", THREAD, undefined, {
+    official("Do you know another two words?", THREAD, {
       answer: answer(
         'The two words I was looking for were "Thank you". Please note that these two words are the first in all blocks from 7 on, so I actually got away with disclosing the answer right in the next block question.',
         THREAD,

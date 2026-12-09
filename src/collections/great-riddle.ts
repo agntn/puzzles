@@ -75,59 +75,58 @@ export const greatRiddleArtworks = puzzle({
     stage(
       "words",
       "Find the 24 words hidden in the original drawings of the Genesis Collection. The printed copies carry none, so the originals have to be seen in the studio in Basel or at an exhibition.",
-      [artifact("riddle page", PAGE), artifact("Genesis Collection", GENESIS_COLLECTION)],
+      {
+        artifacts: [
+          artifact("riddle page", PAGE),
+          artifact("Genesis Collection", GENESIS_COLLECTION),
+        ],
+      },
     ),
     stage(
       "25th word",
       "Send the 24 words, in any order, to the author. The first sender gets the 25th word that opens the address.",
-      [artifact("riddle page", PAGE)],
+      { artifacts: [artifact("riddle page", PAGE)] },
     ),
   ],
   hints: [
     official(
       "Find the 24 hidden words of my bitcoin donation address and you can keep all the satoshis.",
       PAGE,
-      FIRST_PAGE,
-      { date: "2024-02-26" },
+      { confirmation: FIRST_PAGE, date: "2024-02-26" },
     ),
     official(
       "Find the 24 hidden words of my Bitcoin wallet's recovery phrase, and the entire balance is yours.",
       PAGE,
-      RECOVERY_PAGE,
+      { confirmation: RECOVERY_PAGE },
     ),
     official(
       "Every single word to the private key of this address: bc1qm3ayuhn7wppuqxaywu8ea0lggs8myy7543fekk is implemented on each original artwork of my Genesis Collection.",
       PAGE,
-      FIRST_PAGE,
-      { date: "2024-02-26" },
+      { confirmation: FIRST_PAGE, date: "2024-02-26" },
     ),
-    official(
-      "Each original drawing has 1 well hidden word implemented into the artwork.",
-      PAGE,
-      FIRST_PAGE,
-      { date: "2024-02-26" },
-    ),
+    official("Each original drawing has 1 well hidden word implemented into the artwork.", PAGE, {
+      confirmation: FIRST_PAGE,
+      date: "2024-02-26",
+    }),
     official(
       "Each original drawing has 1 (or more) well hidden word(s) implemented into the artwork. You can only find the words on the original artworks. (Important! My printed artworks do not have any hidden words intigrated!)",
       PAGE,
-      WORDS_PAGE,
+      { confirmation: WORDS_PAGE },
     ),
     official(
       "The first person to send me this 24 words (in any particular order) will get the 25th word for accessing the address.",
       PAGE,
-      FIRST_PAGE,
-      { date: "2024-02-26" },
+      { confirmation: FIRST_PAGE, date: "2024-02-26" },
     ),
     official(
       "Please note that with today's block time 927970 only 3 artworks are publicly visible/finished and therefore only 4 words can be found so far.",
       PAGE,
-      COUNTER_PAGE,
-      { date: "2025-12-15" },
+      { confirmation: COUNTER_PAGE, date: "2025-12-15" },
     ),
     official(
       "Owners of a limited edition print or an original work of mine will receive all 100,000 blocks, all current words, via email, Twitter, or Telegram.",
       PAGE,
-      WORDS_PAGE,
+      { confirmation: WORDS_PAGE },
     ),
     official(
       "The original images of my Genesis Collection have hidden seed phrases that lead to a Bitcoin wallet that I created. With 24 images you are able to find the 24 phrases and get access to the Bitcoin wallet. I have named the search game The Great Riddle.",
@@ -300,7 +299,9 @@ export class GreatRiddleCollection extends SingletonCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(GreatRiddleCollection.key, GreatRiddleCollection.author, GreatRiddleCollection.puzzles);
+    super(GreatRiddleCollection.key, GreatRiddleCollection.author, {
+      puzzles: GreatRiddleCollection.puzzles,
+    });
   }
 }
 

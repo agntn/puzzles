@@ -44,17 +44,12 @@ export const quizchainBlock21 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official(
-      "Question: Can you find the solution with absolutely no hint whatsoever?",
-      THREAD,
-      undefined,
-      {
-        answer: answer(
-          "Satoshi is an anonymous cypherpunk and the first one to succeed building private Internet cash.",
-          PLAYER_COMMENT,
-        ),
-      },
-    ),
+    official("Question: Can you find the solution with absolutely no hint whatsoever?", THREAD, {
+      answer: answer(
+        "Satoshi is an anonymous cypherpunk and the first one to succeed building private Internet cash.",
+        PLAYER_COMMENT,
+      ),
+    }),
     official("Format: [solution] [link] with exactly one space between them.", THREAD),
     official(
       "Please post your best solution to the comments. I will send the link code from the unsolved previous post privately to the commenter if and only if one of the solutions is correct.",

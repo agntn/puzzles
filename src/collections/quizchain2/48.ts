@@ -34,13 +34,13 @@ export const quizchain2Block48 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", PLAYER_COMMENT)],
   prize: 0.007,
   hints: [
-    official("Question: Think", THREAD, undefined, {
+    official("Question: Think", THREAD, {
       answer: answer(
         'This was not that hard given the word "Think" and the topic "advertising campaign" as there is a particular fruity company that has used this.',
         PLAYER_COMMENT,
       ),
     }),
-    official("Format: [solution] TOMI [TOMI]", THREAD, undefined, {
+    official("Format: [solution] TOMI [TOMI]", THREAD, {
       answer: answer("Think different TOMI Apple slogan", PLAYER_COMMENT),
     }),
     official(

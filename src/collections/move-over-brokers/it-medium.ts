@@ -38,7 +38,6 @@ export const moveOverBrokersItMedium = puzzle({
     community(
       "The Italian edition prints 12 English words in its entropy passage, in the spot where the English edition prints a mnemonic.",
       SOLUTION,
-      undefined,
       {
         date: "2026-08-16",
         answer: answer(

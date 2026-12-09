@@ -31,13 +31,13 @@ export const quizchain2Block13 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD), technique("atbash", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Kraaz", THREAD, undefined, {
+    official("Question: Kraaz", THREAD, {
       answer: answer(
         "Method was using Atbash on the solution Pizza (for Bitcoin Pizza day today). The most difficult part was getting the spelling of the name Laszlo Hanyecz right, which went into the TOMI field.",
         THREAD,
       ),
     }),
-    official("Format: [Solution] TOMI [TOMI]", THREAD, undefined, {
+    official("Format: [Solution] TOMI [TOMI]", THREAD, {
       answer: answer(
         'Solution as mentioned in other comments is "Pizza TOMI Laszlo Hanyecz".',
         PLAYER_COMMENT,

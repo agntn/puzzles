@@ -39,7 +39,6 @@ export const moveOverBrokersItHard = puzzle({
     community(
       'A paragraph found only in the Italian front matter thanks three people for a trip and closes "Non sarei riuscito a farlo senza voi tre."',
       SOLUTION,
-      undefined,
       {
         date: "2026-08-16",
         answer: answer("Genova Firenze Bologna Brindisi", SOLUTION, { date: "2026-08-16" }),

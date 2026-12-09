@@ -268,16 +268,16 @@ describe("puzzle record factories", () => {
       ...required,
       assets: assets({ puzzle: "puzzle.png" }),
       stages: [
-        stage("phase 1", "An image.", [
-          artifact("image", "https://example.com/puzzle", "puzzle.png"),
-          artifact("page", "https://example.com/next"),
-        ]),
-        stage(
-          "phase 2",
-          "A blob.",
-          [artifact("ciphertext", "https://example.com/next", "phase2.txt")],
-          answer("hunter2", "https://example.com/writeup", { date: "2026-01-02" }),
-        ),
+        stage("phase 1", "An image.", {
+          artifacts: [
+            artifact("image", "https://example.com/puzzle", "puzzle.png"),
+            artifact("page", "https://example.com/next"),
+          ],
+        }),
+        stage("phase 2", "A blob.", {
+          artifacts: [artifact("ciphertext", "https://example.com/next", "phase2.txt")],
+          solution: answer("hunter2", "https://example.com/writeup", { date: "2026-01-02" }),
+        }),
       ],
     });
 
@@ -303,7 +303,9 @@ describe("puzzle record factories", () => {
     const record = puzzle({
       ...required,
       stages: [
-        stage("phase 1", "A blob.", [artifact("ciphertext", "https://example.com/a", "a.txt")]),
+        stage("phase 1", "A blob.", {
+          artifacts: [artifact("ciphertext", "https://example.com/a", "a.txt")],
+        }),
       ],
     });
 
@@ -333,7 +335,11 @@ describe("puzzle record factories", () => {
       }
 
       override stages() {
-        return [stage("one", "An image.", [artifact("image", required.sourceUrl, "puzzle.png")])];
+        return [
+          stage("one", "An image.", {
+            artifacts: [artifact("image", required.sourceUrl, "puzzle.png")],
+          }),
+        ];
       }
 
       override assetPath(): string {
@@ -419,7 +425,8 @@ describe("puzzle record factories", () => {
     const solution = answer("visit", "https://example.com/answers", { date: "2026-04-01" });
     const proof = confirmation("https://archive.ph/puzzle");
     for (const build of [official, community]) {
-      const hint = build("Presence without permanence.", "https://example.com/puzzle", proof, {
+      const hint = build("Presence without permanence.", "https://example.com/puzzle", {
+        confirmation: proof,
         date: "2026-03-17",
         answer: solution,
       });
@@ -445,7 +452,7 @@ describe("puzzle record factories", () => {
         text: "Start at the top.",
         source: "https://example.com/rules",
       });
-      const dated = build("Start at the top.", "https://example.com/rules", undefined, {
+      const dated = build("Start at the top.", "https://example.com/rules", {
         date: "2026-01-01",
         answer: answer("Top left.", "https://example.com/answer"),
       });
@@ -465,19 +472,19 @@ describe("puzzle record factories", () => {
     const proof = confirmation("https://web.archive.org/web/2026/https://example.com/puzzle");
 
     expect(proof).toEqual({ url: "https://web.archive.org/web/2026/https://example.com/puzzle" });
-    expect(official("Start at the top.", "https://example.com/puzzle", proof)).toEqual({
+    expect(
+      official("Start at the top.", "https://example.com/puzzle", { confirmation: proof }),
+    ).toEqual({
       kind: "official",
       text: "Start at the top.",
       source: "https://example.com/puzzle",
       confirmation: proof,
     });
     expect(
-      community(
-        "The top is a decoy.",
-        "https://example.com/thread",
-        confirmation("https://archive.ph/thread", "capture of the thread"),
-        { date: "2026-01-03 12:00:00" },
-      ),
+      community("The top is a decoy.", "https://example.com/thread", {
+        confirmation: confirmation("https://archive.ph/thread", "capture of the thread"),
+        date: "2026-01-03 12:00:00",
+      }),
     ).toEqual({
       kind: "community",
       text: "The top is a decoy.",
@@ -493,11 +500,9 @@ describe("puzzle record factories", () => {
       assets: assets({ puzzle: "puzzle.png", hints: ["hint.txt"] }),
       currency: "TEST",
       hints: [
-        official(
-          "Start at the top.",
-          "https://example.com/puzzle",
-          confirmation("https://web.archive.org/web/2026/https://example.com/puzzle"),
-        ),
+        official("Start at the top.", "https://example.com/puzzle", {
+          confirmation: confirmation("https://web.archive.org/web/2026/https://example.com/puzzle"),
+        }),
       ],
       key: hex("1".padStart(64, "0"), 1),
       preGenesis: true,

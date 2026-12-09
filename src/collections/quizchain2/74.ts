@@ -34,13 +34,13 @@ export const quizchain2Block74 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", PLAYER_COMMENT)],
   prize: 0.011,
   hints: [
-    official("Question: A long time ago on a planet near to us", THREAD, undefined, {
+    official("Question: A long time ago on a planet near to us", THREAD, {
       answer: answer(
         "PETM being https://en.wikipedia.org/wiki/Paleocene%E2%80%93Eocene_Thermal_Maximum never heard of it until it was mentioned in the last chapter on Wattpad",
         PLAYER_COMMENT,
       ),
     }),
-    official("Format: [solution] TOMI [TOMI]", THREAD, undefined, {
+    official("Format: [solution] TOMI [TOMI]", THREAD, {
       answer: answer('Solved! solution was "PETM TOMI second time now".', PLAYER_COMMENT),
     }),
     official("First three digits of MD5 hash are c65 (copypasted).", THREAD),

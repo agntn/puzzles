@@ -36,24 +36,16 @@ export const quizchainBlock41 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official(
-      "Question: Can you find the solution with absolutely no hint whatsoever?",
-      THREAD,
-      undefined,
-      {
-        answer: answer(
-          'Solution for this was P,  the method behind it was taking the obvious first step "no" and then noticing that the letters in "no" are following each other in the alphabet, which makes P the next one.',
-          THREAD,
-        ),
-      },
-    ),
+    official("Question: Can you find the solution with absolutely no hint whatsoever?", THREAD, {
+      answer: answer(
+        'Solution for this was P,  the method behind it was taking the obvious first step "no" and then noticing that the letters in "no" are following each other in the alphabet, which makes P the next one.',
+        THREAD,
+      ),
+    }),
     official(
       "Looking for one single capital letter in the solution. BFUB format is [word1] [word2] [word3].",
       THREAD,
-      undefined,
-      {
-        answer: answer('BFUB was not "next to no" but "next after no".', THREAD),
-      },
+      { answer: answer('BFUB was not "next to no" but "next after no".', THREAD) },
     ),
     official(
       "Link from last block: Not provided this time, you need to solve last block to challenge this one.",

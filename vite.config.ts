@@ -4,11 +4,7 @@ import { defineConfig } from "vite-plus";
 
 const live = process.env["PUZZLES_LIVE"] === "1";
 
-const readonlyParams = oxlint.rules?.["typescript/prefer-readonly-parameter-types"];
-if (!Array.isArray(readonlyParams)) {
-  throw new TypeError("@agntn/ox no longer configures typescript/prefer-readonly-parameter-types");
-}
-const [severity, options] = readonlyParams;
+const [severity, options] = oxlint.rules["typescript/prefer-readonly-parameter-types"];
 
 export default defineConfig({
   fmt: {
@@ -20,13 +16,12 @@ export default defineConfig({
     rules: {
       ...oxlint.rules,
       /**
-       * TypedArrays have no readonly form in the TS lib. `Puzzle` and `Collection`
-       * are immutable records whose only state sits in `#private` fields, which the
-       * rule cannot inspect, and `Readonly<Puzzle>` would drop that private brand
-       * from every public signature; counting methods as readonly keeps both classes
-       * acceptable in the library and in the docs site, which type checks them as
-       * files outside its own project. Nuxt Content's navigation tree, Vue's refs
-       * and the `AbortSignal` in the explorers' `ProviderConfig` are not ours to freeze.
+       * `Puzzle` and `Collection` are immutable records whose only state sits in
+       * `#private` fields, which the rule cannot inspect, and `Readonly<Puzzle>` would
+       * drop that private brand from every public signature; counting methods as
+       * readonly keeps both classes acceptable in the library and in the docs site,
+       * which type checks them as files outside its own project. Nuxt Content's
+       * navigation tree and Vue's refs are not ours to freeze.
        */
       "typescript/prefer-readonly-parameter-types": [
         severity,
@@ -34,8 +29,7 @@ export default defineConfig({
           ...options,
           treatMethodsAsReadonly: true,
           allow: [
-            ...(options?.allow ?? []),
-            { from: "lib", name: ["AbortSignal", "Uint8Array"] },
+            ...options.allow,
             { from: "package", name: "ContentNavigationItem", package: "@nuxt/content" },
             { from: "package", name: "RequestEvent", package: "@nuxt/schema" },
             { from: "package", name: "Ref", package: "vue" },

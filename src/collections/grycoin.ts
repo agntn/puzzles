@@ -16,7 +16,7 @@ export class GrycoinCollection extends NumericCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(GrycoinCollection.key, GrycoinCollection.author, GrycoinCollection.puzzles);
+    super(GrycoinCollection.key, GrycoinCollection.author, { puzzles: GrycoinCollection.puzzles });
   }
 }
 

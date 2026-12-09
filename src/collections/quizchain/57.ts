@@ -39,10 +39,7 @@ export const quizchainBlock57 = puzzle({
     official(
       "Question: I am looking for conclusive proof that someone named Craig (I am not telling you which one, don't want to be sued by the dude) is Satoshi.",
       THREAD,
-      undefined,
-      {
-        answer: answer('Solution was "AI" and TOMI was "in both names".', THREAD),
-      },
+      { answer: answer('Solution was "AI" and TOMI was "in both names".', THREAD) },
     ),
     official(
       "[solution] format is two capital letters. TOMI format is [word1 word2 word3], all words in lower case and no period at the end.",

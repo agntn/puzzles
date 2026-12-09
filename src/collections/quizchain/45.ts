@@ -43,13 +43,13 @@ export const quizchainBlock45 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Bitcoin Second", THREAD, undefined, {
+    official("Question: Bitcoin Second", THREAD, {
       answer: answer(
         'That is because this time the solution is shifting ALL letters in "Bitcoin" to the letter before in the alphabet, as opposed to shifing only the first in the other block.',
         THREAD,
       ),
     }),
-    official("Format: [solution] BFUB Have fun with this block Da6Sn4J", THREAD, undefined, {
+    official("Format: [solution] BFUB Have fun with this block Da6Sn4J", THREAD, {
       answer: answer('"Ahsbnhm BFUB Have fun with this block Da6Sn4J"', PLAYER_COMMENT),
     }),
     official("Link for this is set to Da6Sn4J.", THREAD),

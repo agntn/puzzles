@@ -28,13 +28,13 @@ export const quizchain2Block57 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.077,
   hints: [
-    official("Question: Thinking", THREAD, undefined, {
+    official("Question: Thinking", THREAD, {
       answer: answer(
         'The solution was the URL to Satoshi\'s third tweet on Bitcoin (the first one was the more famous "running Bitcoin" one).',
         THREAD,
       ),
     }),
-    official("Format: [solution]", THREAD, undefined, {
+    official("Format: [solution]", THREAD, {
       answer: answer("https://mobile.twitter.com/halfin/status/1153096538", THREAD),
     }),
     official("First three digits of MD5 hash are d26.", THREAD),

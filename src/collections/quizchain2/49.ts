@@ -34,10 +34,10 @@ export const quizchain2Block49 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Don't", THREAD, undefined, {
+    official("Question: Don't", THREAD, {
       answer: answer('Solution was "Don\'t be evil".', THREAD),
     }),
-    official("Format: [solution] TOMI Google slogan", THREAD, undefined, {
+    official("Format: [solution] TOMI Google slogan", THREAD, {
       answer: answer("answer was of course: Don't be evil TOMI Google slogan", PLAYER_COMMENT),
     }),
     official("First three digits of MD5 hash are 4f1.", THREAD),

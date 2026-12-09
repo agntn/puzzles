@@ -31,23 +31,18 @@ export const quizchain2Block66 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Aoi", THREAD, undefined, {
+    official("Question: Aoi", THREAD, {
       answer: answer(
         'solution was from the hint in block 63 "A young woman of Japanese ancestry who is very smart and sincere."',
         THREAD,
       ),
     }),
-    official(
-      "Format: [solution]. No comma in solution, but one period after it.",
-      THREAD,
-      undefined,
-      {
-        answer: answer(
-          'It was taken from the hint from block 63: "A young woman of Japanese ancestry who is very smart and sincere."',
-          PLAYER_COMMENT,
-        ),
-      },
-    ),
+    official("Format: [solution]. No comma in solution, but one period after it.", THREAD, {
+      answer: answer(
+        'It was taken from the hint from block 63: "A young woman of Japanese ancestry who is very smart and sincere."',
+        PLAYER_COMMENT,
+      ),
+    }),
     official("First three digits of MD5 hash are dc5.", THREAD),
     official(
       "Solution is one sentence without comma and a period at the end to describe me.",

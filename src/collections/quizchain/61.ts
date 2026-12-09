@@ -39,7 +39,7 @@ export const quizchainBlock61 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD), technique("atbash", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Beautiful four letter word.", THREAD, undefined, {
+    official("Question: Beautiful four letter word.", THREAD, {
       answer: answer(
         "Solution was Love, since that word can be made from two Atbash pairs, LO and EV.",
         THREAD,

@@ -18,7 +18,10 @@ const { data } = await useAsyncData(
     }
     const puzzles = await Promise.all(entry.solves.map((solve) => requirePuzzle(solve.id)));
     return {
-      ...solverFacts(entry, puzzles, await solvers(), (key) => collectionEntry(key)?.title ?? key),
+      ...solverFacts(entry, puzzles, {
+        roster: await solvers(),
+        title: (key) => collectionEntry(key)?.title ?? key,
+      }),
       dataVersion: await dataVersion(),
     };
   },

@@ -31,13 +31,13 @@ export const quizchain2Block58 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: coming from you", THREAD, undefined, {
+    official("Question: coming from you", THREAD, {
       answer: answer(
         'Solution was "That means a lot coming from you, Hal.", which I found remarkable (and amusing in the irony involved) as one instance of Hal talking to himself.',
         THREAD,
       ),
     }),
-    official("Format: [solution]", THREAD, undefined, {
+    official("Format: [solution]", THREAD, {
       answer: answer(
         'As someone else already noted the answer was "That means a lot coming from you, Hal." as posted by Satoshi.',
         PLAYER_COMMENT,

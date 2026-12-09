@@ -67,8 +67,8 @@ export const zdenPuzzleDecredJanus = puzzle({
       digest(
         "decred-janus/puzzle.svg",
         "f0252c5c79ed108139244978ec1c91bb06dd7efa2e95fc8336990ec716dcfee9",
-        22817,
         {
+          bytes: 22817,
           url: "https://crypto.haluska.sk/decred_tree.svg",
           archive:
             "https://web.archive.org/web/20170515091103id_/http://crypto.haluska.sk:80/decred_tree.svg",
@@ -77,8 +77,8 @@ export const zdenPuzzleDecredJanus = puzzle({
       digest(
         "decred-janus/hint.svg",
         "3f518b69e8c447565a8560edb87855d0a186ecc5f99b8c5811f366e51c81efc1",
-        22761,
         {
+          bytes: 22761,
           url: "https://crypto.haluska.sk/decred_tree_hint.svg",
           archive:
             "https://web.archive.org/web/20181219152809id_/http://crypto.haluska.sk/decred_tree_hint.svg",
@@ -87,13 +87,11 @@ export const zdenPuzzleDecredJanus = puzzle({
     ],
   }),
   hints: [
-    official(
-      "33*bbb",
-      "https://crypto.haluska.sk/decred_tree_hint.svg",
-      confirmation(
+    official("33*bbb", "https://crypto.haluska.sk/decred_tree_hint.svg", {
+      confirmation: confirmation(
         "https://web.archive.org/web/20181219152809/http://crypto.haluska.sk/decred_tree_hint.svg",
         "Wayback capture of the hint SVG",
       ),
-    ),
+    }),
   ],
 });

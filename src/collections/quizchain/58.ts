@@ -33,7 +33,7 @@ export const quizchainBlock58 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD), technique("atbash", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: You all know this three letter word.", THREAD, undefined, {
+    official("Question: You all know this three letter word.", THREAD, {
       answer: answer(
         'The three letter word in the question was "all", using the Atbash on that gives "zoo".',
         THREAD,
@@ -42,10 +42,7 @@ export const quizchainBlock58 = puzzle({
     official(
       "[TOMI] is the name of the method used to get it, one word in upper case (only first letter capital).",
       THREAD,
-      undefined,
-      {
-        answer: answer('And since TOMI is the method, the word "Atbash" goes there.', THREAD),
-      },
+      { answer: answer('And since TOMI is the method, the word "Atbash" goes there.', THREAD) },
     ),
     official("Link is set to PojFPus for this block.", THREAD),
   ],

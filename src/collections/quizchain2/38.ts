@@ -34,13 +34,13 @@ export const quizchain2Block38 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", PLAYER_COMMENT)],
   prize: 0.007,
   hints: [
-    official("Question: odd", THREAD, undefined, {
+    official("Question: odd", THREAD, {
       answer: answer(
         'Solution was ACE and TOMI field was "odd numbered alphabet numbers".',
         THREAD,
       ),
     }),
-    official("Format: [solution] TOMI [TOMI]", THREAD, undefined, {
+    official("Format: [solution] TOMI [TOMI]", THREAD, {
       answer: answer("ACE TOMI odd numbered alphabet letters", PLAYER_COMMENT),
     }),
     official(

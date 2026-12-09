@@ -38,8 +38,8 @@ export const zdenPuzzleLevel3 = puzzle({
       digest(
         "level-3/puzzle.png",
         "f3752aca93285c3c307e5f34108422f81eb9a8b03df1eeac74b6f9b58f40478d",
-        12141,
         {
+          bytes: 12141,
           url: "https://crypto.haluska.sk/crypto3.png",
           archive:
             "https://web.archive.org/web/20240929171219id_/https://crypto.haluska.sk/crypto3.png",
@@ -48,8 +48,8 @@ export const zdenPuzzleLevel3 = puzzle({
       digest(
         "level-3/solver.png",
         "9a5c1457f575c638cd07998ce582a026d8608cb19712983fb9965ea766ad767a",
-        24826,
         {
+          bytes: 24826,
           url: "https://crypto.haluska.sk/crypto3solver.png",
           archive:
             "https://web.archive.org/web/20250816133449id_/http://crypto.haluska.sk/crypto3solver.png",

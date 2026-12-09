@@ -59,11 +59,9 @@ export class HashCollisionCollection extends NamedCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(
-      HashCollisionCollection.key,
-      HashCollisionCollection.author,
-      HashCollisionCollection.puzzles,
-    );
+    super(HashCollisionCollection.key, HashCollisionCollection.author, {
+      puzzles: HashCollisionCollection.puzzles,
+    });
   }
 }
 

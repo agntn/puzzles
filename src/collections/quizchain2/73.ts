@@ -34,13 +34,13 @@ export const quizchain2Block73 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", PLAYER_COMMENT)],
   prize: 0.01,
   hints: [
-    official("Question: This is the problem Grycoin is supposed to solve.", THREAD, undefined, {
+    official("Question: This is the problem Grycoin is supposed to solve.", THREAD, {
       answer: answer(
         "It was obvious this was something about climate change I just did not expect the TOMI to be so obvious too",
         PLAYER_COMMENT,
       ),
     }),
-    official("Format: [solution] TOMI [TOMI]", THREAD, undefined, {
+    official("Format: [solution] TOMI [TOMI]", THREAD, {
       answer: answer("Solution: carbon budget TOMI Grycoin solution", PLAYER_COMMENT),
     }),
     official("First three digits of MD5 hash are f13 (copypasted).", THREAD),

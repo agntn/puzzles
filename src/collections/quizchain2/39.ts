@@ -34,13 +34,13 @@ export const quizchain2Block39 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", PLAYER_COMMENT)],
   prize: 0.007,
   hints: [
-    official("Question: Ten words there are. Missing of them there are three.", THREAD, undefined, {
+    official("Question: Ten words there are. Missing of them there are three.", THREAD, {
       answer: answer(
         "You can find the numbers one, two, three, six, seven, eight, and ten as words in the BIP 39 list but four, five, and nine are missing.",
         PLAYER_COMMENT,
       ),
     }),
-    official("Format: [solution] TOMI [TOMI]", THREAD, undefined, {
+    official("Format: [solution] TOMI [TOMI]", THREAD, {
       answer: answer("four five nine TOMI BIP 39 word list numbers", PLAYER_COMMENT),
     }),
     official(

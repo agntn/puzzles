@@ -237,7 +237,11 @@ async function computeShow(trimmed: string): Promise<ShowAnswer> {
   const text = firstText(result);
   return {
     kind: "show",
-    view: await toPuzzleView(library, puzzle, text, collection.hints, collection.techniques),
+    view: await toPuzzleView(library, puzzle, {
+      tool: text,
+      sharedHints: collection.hints,
+      sharedTechniques: collection.techniques,
+    }),
     text,
   };
 }

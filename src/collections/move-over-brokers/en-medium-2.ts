@@ -40,19 +40,14 @@ export const moveOverBrokersEnMedium2 = puzzle({
       ANNOUNCEMENT,
     ),
     official("In many cases, you'll have to hash the answer three times.", ANNOUNCEMENT),
-    community(
-      "Figure 9 of the book prints a 16 by 16 black and white bitmap.",
-      SOLUTION,
-      undefined,
-      {
-        date: "2026-09-01",
-        answer: answer(
-          "Figure 9's 16-row bitmap read row by row with white cells as 1 bits; the 16th column is not drawn, so its 16 bits are enumerated (65,536 keys) and the uncompressed address is compared. Missing bits 0xb968.",
-          SOLUTION,
-          { date: "2026-09-01" },
-        ),
-      },
-    ),
+    community("Figure 9 of the book prints a 16 by 16 black and white bitmap.", SOLUTION, {
+      date: "2026-09-01",
+      answer: answer(
+        "Figure 9's 16-row bitmap read row by row with white cells as 1 bits; the 16th column is not drawn, so its 16 bits are enumerated (65,536 keys) and the uncompressed address is compared. Missing bits 0xb968.",
+        SOLUTION,
+        { date: "2026-09-01" },
+      ),
+    }),
   ],
   solvedAt: "2021-01-10 19:48:24",
   solveTime: 3_727_457,

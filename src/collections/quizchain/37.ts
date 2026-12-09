@@ -38,7 +38,7 @@ export const quizchainBlock37 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.01,
   hints: [
-    official("Question:  James Bond", THREAD, undefined, {
+    official("Question:  James Bond", THREAD, {
       answer: answer(
         "The only point here to find the solution was to replace the 0 in 007 for o, since 0 is not allowed in Bitcoin addresses. From there on my BFUB hint was simply 0o, meaning replace 0 for o.",
         THREAD,

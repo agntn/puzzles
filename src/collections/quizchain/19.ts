@@ -43,14 +43,9 @@ export const quizchainBlock19 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official(
-      "Question: Multiple choice, two alternatives. a) second b) Second",
-      THREAD,
-      undefined,
-      {
-        answer: answer("Second.", SOLUTIONS),
-      },
-    ),
+    official("Question: Multiple choice, two alternatives. a) second b) Second", THREAD, {
+      answer: answer("Second.", SOLUTIONS),
+    }),
     official(
       "First alternative is second, and second alternative is Second. Hint: I don't think the first alternative is correct in this case, the second one looks much more promising. Format [solution] [link] with exactly one space between them. Hash with MD5 like with all blocks since 15.",
       THREAD,

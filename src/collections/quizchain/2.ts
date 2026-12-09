@@ -47,8 +47,8 @@ export const quizchainBlock2 = puzzle({
     official(
       "Question: The following sentence is the first in the top post of a certain subreddit I am following. One of the letters in the family name of the author is changed from lower to upper case. Change the other letters in his name in the same way for the solution.",
       THREAD,
-      confirmation(CAPTURE, "Wayback capture of the post with the solution edit"),
       {
+        confirmation: confirmation(CAPTURE, "Wayback capture of the post with the solution edit"),
         answer: answer(
           "I posted A similar messaGe to the Basecamp, but had to also come visit You all here oN Reddit.",
           THREAD,

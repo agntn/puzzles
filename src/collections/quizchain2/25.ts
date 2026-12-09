@@ -37,7 +37,6 @@ export const quizchain2Block25 = puzzle({
     official(
       "Question: We use three Fibonacci numbers. One, zero, and two. What does this mean?",
       THREAD,
-      undefined,
       {
         answer: answer(
           "The Fibonacci stuff was a hoax, if you avoided falling for that, it was just a matter of noting that this block 25 is actually already block 102 and finding the TOMI field.",
@@ -45,7 +44,7 @@ export const quizchain2Block25 = puzzle({
         ),
       },
     ),
-    official("Format: [solution] TOMI [TOMI]", THREAD, undefined, {
+    official("Format: [solution] TOMI [TOMI]", THREAD, {
       answer: answer("77 + 25 TOMI total number of blocks", PLAYER_COMMENT),
     }),
     official("First three digits of MD5 hash are 457.", THREAD),

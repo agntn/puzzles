@@ -122,21 +122,21 @@ function pinned(
       });
 }
 
+interface AssetLinkLocation {
+  readonly directory: string;
+  readonly digests: readonly Digest[] | undefined;
+}
+
 /**
  * One hint or solution link under the collection's asset directory.
  *
  * @param {AssetLink["kind"]} kind - The file's role on the record.
  * @param {string} file - The file name under the directory.
- * @param {string} directory - The collection's asset directory from the repository root.
- * @param {readonly Digest[] | undefined} digests - The digests on the record.
+ * @param {AssetLinkLocation} location - The collection's asset directory and the record's digests.
  * @returns {AssetLink} The link.
  */
-function assetLink(
-  kind: AssetLink["kind"],
-  file: string,
-  directory: string,
-  digests: readonly Digest[] | undefined,
-): AssetLink {
+function assetLink(kind: AssetLink["kind"], file: string, location: AssetLinkLocation): AssetLink {
+  const { directory, digests } = location;
   const path = `${directory}/${file}`;
   return { kind, file, path, url: assetUrlOf(path), ...pinned(file, digests) };
 }
@@ -146,17 +146,17 @@ function assetLink(
  * either keeps its answer in the list.
  *
  * @param {string | undefined} file - The image file name on the record.
- * @param {string | undefined} path - What `assetPath()` answers.
- * @param {string | undefined} url - What `assetUrl()` answers.
- * @param {readonly Digest[] | undefined} digests - The digests on the record.
+ * @param {Puzzle} puzzle - The record that answers `assetPath()` and `assetUrl()`.
+ * @param {readonly Digest[] | undefined} digests - The record's digests.
  * @returns {readonly AssetLink[]} The link, or nothing when any of the three is missing.
  */
 function imageLink(
   file: string | undefined,
-  path: string | undefined,
-  url: string | undefined,
+  puzzle: Puzzle,
   digests: readonly Digest[] | undefined,
 ): readonly AssetLink[] {
+  const path = puzzle.assetPath();
+  const url = puzzle.assetUrl();
   return file === undefined || path === undefined || url === undefined
     ? []
     : [{ kind: "puzzle", file, path, url, ...pinned(file, digests) }];
@@ -166,18 +166,19 @@ function imageLink(
  * The image, hint and solution links of a record that ships files, in that order.
  *
  * @param {Assets} assets - The record's assets.
- * @param {string} directory - The collection's asset directory from the repository root.
+ * @param {AssetLinkLocation} location - The collection's asset directory and the record's digests.
  * @param {readonly AssetLink[]} image - The puzzle image link, as `imageLink()` builds it.
  * @returns {AssetLink[]} The links.
  */
-function recordLinks(assets: Assets, directory: string, image: readonly AssetLink[]): AssetLink[] {
-  const { digests } = assets;
+function recordLinks(
+  assets: Assets,
+  location: AssetLinkLocation,
+  image: readonly AssetLink[],
+): AssetLink[] {
   return [
     ...image,
-    ...(assets.hints ?? []).map((hint) => assetLink("hint", hint, directory, digests)),
-    ...(assets.solution === undefined
-      ? []
-      : [assetLink("solution", assets.solution, directory, digests)]),
+    ...(assets.hints ?? []).map((hint) => assetLink("hint", hint, location)),
+    ...(assets.solution === undefined ? [] : [assetLink("solution", assets.solution, location)]),
   ];
 }
 
@@ -533,17 +534,13 @@ export abstract class Puzzle {
   assetLinks(): readonly AssetLink[] {
     const assets = this.assets();
     const digests = assets?.digests;
-    const directory = `assets/${this.collection()}`;
+    const location = { directory: `assets/${this.collection()}`, digests };
     const links =
       assets === undefined
         ? []
-        : recordLinks(
-            assets,
-            directory,
-            imageLink(assets.puzzle, this.assetPath(), this.assetUrl(), digests),
-          );
+        : recordLinks(assets, location, imageLink(assets.puzzle, this, digests));
     for (const { file } of this.stages().flatMap((item) => item.artifacts)) {
-      const link = file === undefined ? undefined : assetLink("artifact", file, directory, digests);
+      const link = file === undefined ? undefined : assetLink("artifact", file, location);
       if (link !== undefined && !links.some((other) => other.path === link.path)) {
         links.push(link);
       }

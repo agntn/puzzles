@@ -34,13 +34,13 @@ export const quizchain2Block21 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Can you solve this block without any question?", THREAD, undefined, {
+    official("Question: Can you solve this block without any question?", THREAD, {
       answer: answer(
         'The solution was obviously 21 million (the limit on the number of bitcoins), which reduced the task to finding the TOMI field. I chose "fixed money supply" for that.',
         THREAD,
       ),
     }),
-    official("Format: [solution] TOMI [TOMI]", THREAD, undefined, {
+    official("Format: [solution] TOMI [TOMI]", THREAD, {
       answer: answer("solved: 21 million TOMI fixed money supply", PLAYER_COMMENT),
     }),
     official("FIrst three digits of hash are 72e.", THREAD),

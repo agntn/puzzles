@@ -32,7 +32,7 @@ export const quizchain2Block5 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Five words.", THREAD, undefined, {
+    official("Question: Five words.", THREAD, {
       answer: answer('Solution was "bat bot bit bet but".', THREAD),
     }),
     official("Format: [word1 word2 word3 word4 word5]", THREAD),

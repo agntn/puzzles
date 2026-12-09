@@ -44,21 +44,19 @@ export const quizchainBlock5 = puzzle({
   techniques: [technique("sha256-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official(
-      "On this day ten years ago, how many bitcoins would you mine on average?",
-      THREAD,
-      confirmation(CAPTURE, "Wayback capture of the post with its updates and solution"),
-      {
-        answer: answer(
-          'Satoshi answered this question on bitcointalk in 2009 like this: "Typically a few hundred right now."',
-          THREAD,
-        ),
-      },
-    ),
+    official("On this day ten years ago, how many bitcoins would you mine on average?", THREAD, {
+      confirmation: confirmation(
+        CAPTURE,
+        "Wayback capture of the post with its updates and solution",
+      ),
+      answer: answer(
+        'Satoshi answered this question on bitcointalk in 2009 like this: "Typically a few hundred right now."',
+        THREAD,
+      ),
+    }),
     official(
       'I skip explaining the format this time, if you don\'t know it, look at one of the previous "Quizchain" posts.',
       THREAD,
-      undefined,
       {
         answer: answer(
           "Add last three digits of previous private key 6TX to claim the funds.",

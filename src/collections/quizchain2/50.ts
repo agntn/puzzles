@@ -34,13 +34,13 @@ export const quizchain2Block50 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: 111111111111111111111", THREAD, undefined, {
+    official("Question: 111111111111111111111", THREAD, {
       answer: answer(
         'As explained by the winner in a comment below, solution was "4oLvT2" and TOMI field was "address checksum".',
         THREAD,
       ),
     }),
-    official("Format: [solution] TOMI [TOMI]", THREAD, undefined, {
+    official("Format: [solution] TOMI [TOMI]", THREAD, {
       answer: answer("4oLvT2 TOMI address checksum", PLAYER_COMMENT),
     }),
     official("First three digits of MD5 hash are c32.", THREAD),

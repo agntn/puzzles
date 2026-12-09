@@ -99,8 +99,15 @@ export interface ViewLibrary extends SampleLibrary {
   readonly transactionExplorerUrl: (chain: Chain, txid: string) => string;
 }
 
-function row(label: string, value: string | undefined, mono = true, href?: string): KeyRow[] {
+interface RowOptions {
+  readonly mono?: boolean;
+  readonly href?: string | undefined;
+}
+
+function row(label: string, value: string | undefined, options?: RowOptions): KeyRow[] {
   if (value === undefined) return [];
+  const mono = options?.mono ?? true;
+  const href = options?.href;
   return [href === undefined ? { label, value, mono } : { label, value, mono, href }];
 }
 
@@ -134,16 +141,14 @@ function entropyRows(entropy: Entropy | undefined): KeyRow[] {
     passphrase === undefined
       ? []
       : passphrase === "Required"
-        ? row("BIP39 passphrase", "required, not published", false)
+        ? row("BIP39 passphrase", "required, not published", { mono: false })
         : row("BIP39 passphrase", passphrase.Known);
   return [
     ...row("entropy hash", entropy.hash),
-    ...row(
-      "entropy source",
-      entropy.source?.description ?? entropy.source?.url,
-      false,
-      entropy.source?.url,
-    ),
+    ...row("entropy source", entropy.source?.description ?? entropy.source?.url, {
+      mono: false,
+      href: entropy.source?.url,
+    }),
     ...passphraseRows,
   ];
 }
@@ -160,7 +165,7 @@ function seedRows(key: KeyData): KeyRow[] {
   const electrum = seed.scheme === "electrum";
   return [
     ...row("seed phrase", seed.phrase),
-    ...row("seed scheme", electrum ? "Electrum, not BIP39" : undefined, false),
+    ...row("seed scheme", electrum ? "Electrum, not BIP39" : undefined, { mono: false }),
     ...row("BIP39 word list", seed.language),
     ...row(electrum ? "Electrum seed extension" : "BIP39 passphrase", seed.passphrase),
     ...row("derivation path", seed.path),
@@ -183,7 +188,7 @@ function shareRows(key: KeyData): KeyRow[] {
     ...row(
       "secret sharing",
       `${shares.threshold} of ${shares.total} shares, ${shares.shares.length} published`,
-      false,
+      { mono: false },
     ),
     ...shares.shares.flatMap((share) => row(`share ${share.index}`, share.data)),
   ];
@@ -215,23 +220,27 @@ export function assetHref(collection: string, file: string): string {
   return `/${["assets", collection, ...file.split("/")].map(encodeURIComponent).join("/")}`;
 }
 
+/** The tool output and collection context shown on a puzzle page. */
+export interface PuzzleViewOptions {
+  readonly tool: string;
+  readonly sharedHints: readonly Hint[];
+  readonly sharedTechniques: readonly TechniqueTag[];
+}
+
 /**
  * Reads one puzzle into everything its page renders. Plain data, safe for the Nuxt payload.
  *
  * @param {ViewLibrary} library - `secretOf`, `verify` and the two explorer URL builders.
  * @param {Puzzle} puzzle - The puzzle to read.
- * @param {string} tool - What `puzzles_show` prints for it.
- * @param {readonly Hint[]} shared - The hints of the puzzle's collection, listed ahead of its own.
- * @param {readonly TechniqueTag[]} sharedTechniques - The collection's techniques, listed first.
+ * @param {PuzzleViewOptions} options - The `puzzles_show` output and the collection's hints and techniques.
  * @returns {Promise<PuzzleView>} The sample plus key rows, transactions, assets, hints, solver and the JSON.
  */
 export async function toPuzzleView(
   library: ViewLibrary,
   puzzle: Puzzle,
-  tool: string,
-  shared: readonly Hint[],
-  sharedTechniques: readonly TechniqueTag[],
+  options: PuzzleViewOptions,
 ): Promise<PuzzleView> {
+  const { tool, sharedHints, sharedTechniques } = options;
   const sample = await toSample(library, puzzle, tool);
   const assets = puzzle.assets();
   const solver = puzzle.solver();
@@ -269,7 +278,7 @@ export async function toPuzzleView(
       })),
     })),
     hints: [
-      ...shared.map((hint) => ({ ...hint, shared: true })),
+      ...sharedHints.map((hint) => ({ ...hint, shared: true })),
       ...puzzle.hints().map((hint) => ({ ...hint, shared: false })),
     ],
     techniques: [

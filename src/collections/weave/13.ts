@@ -101,79 +101,62 @@ export const weave13 = puzzle({
     official(
       "Because many of you asked for it, P13 is designed with a lot of feedback as you progress Good luck!",
       ANNOUNCEMENT,
-      undefined,
       { date: "2020-05-22 05:54:42" },
     ),
     official(
       "If you think it's just combinations you could script it, but I can assure you the path is very straight once figure which way to go.",
       "https://x.com/ArweaveP/status/1263838484244180992",
-      undefined,
       { date: "2020-05-22 14:25:50" },
     ),
-    official("tail is your friend", PAGE, undefined, {
+    official("tail is your friend", PAGE, {
       date: PUBLISHED,
       answer: solved(
         "The solution was to sha256(answer) each hexagon, the hashes first 8 hex would match if correct, then you take the last 8 hex for the privatekey, concatenate in order.",
       ),
     }),
-    official("0x0a5C81F5...", PAGE, undefined, dated()),
-    official(
-      "Hexagon 1, labelled cf2e502d: a sepia still of a rider on a motorbike.",
-      PAGE,
-      undefined,
-      dated("Terminator 2"),
-    ),
+    official("0x0a5C81F5...", PAGE, { ...dated() }),
+    official("Hexagon 1, labelled cf2e502d: a sepia still of a rider on a motorbike.", PAGE, {
+      ...dated("Terminator 2"),
+    }),
     official(
       "Hexagon 2, labelled 3e5da2c2: a newspaper front page about tanks and troops sent into Gaza.",
       PAGE,
-      undefined,
-      dated("Bitcoin Genesis Block"),
+      { ...dated("Bitcoin Genesis Block") },
     ),
     official(
       "Hexagon 3, labelled 4ad1f6b1: orange bacteria under a microscope, shaped like rods.",
       PAGE,
-      undefined,
-      dated("Tuberculosis"),
+      { ...dated("Tuberculosis") },
     ),
     official(
       "Hexagon 4, labelled 2adfe76a: a drawn eye with a row of silhouettes in the pupil.",
       PAGE,
-      undefined,
-      dated("Big Brother"),
+      { ...dated("Big Brother") },
     ),
-    official("Hexagon 5, labelled 41304211: a price chart.", PAGE, undefined, dated("Arweave")),
-    official(
-      "Hexagon 6, labelled 914ca46e: something dark gliding through blue water.",
-      PAGE,
-      undefined,
-      dated("Terror From the Deep"),
-    ),
+    official("Hexagon 5, labelled 41304211: a price chart.", PAGE, { ...dated("Arweave") }),
+    official("Hexagon 6, labelled 914ca46e: something dark gliding through blue water.", PAGE, {
+      ...dated("Terror From the Deep"),
+    }),
     official(
       "Hexagon 7, labelled a1e51089: a stone obelisk with portrait plaques in purple foliage.",
       PAGE,
-      undefined,
-      dated("Dyatlov"),
+      { ...dated("Dyatlov") },
     ),
     official(
       "Hexagon 8, labelled 48b4f92b: a pencil sketch of a child's hand at an old computer.",
       PAGE,
-      undefined,
-      dated("Vitalik Buterin"),
+      { ...dated("Vitalik Buterin") },
     ),
   ],
   assets: assets({
     puzzle: "13/puzzle.jpg",
     digests: [
-      digest(
-        "13/puzzle.jpg",
-        "9268b3345b8f368d692324a76d71d8bde1e280905991bc2ea4fc2f82418a8ce3",
-        360124,
-        {
-          url: PAGE,
-          archive:
-            "https://web.archive.org/web/20200527120306id_/https://ly5fdipqkuag.arweave.net/icRlgZbXVq01wPrFdllafMvKXoQ6Kfo1mQMdmeyX514",
-        },
-      ),
+      digest("13/puzzle.jpg", "9268b3345b8f368d692324a76d71d8bde1e280905991bc2ea4fc2f82418a8ce3", {
+        bytes: 360124,
+        url: PAGE,
+        archive:
+          "https://web.archive.org/web/20200527120306id_/https://ly5fdipqkuag.arweave.net/icRlgZbXVq01wPrFdllafMvKXoQ6Kfo1mQMdmeyX514",
+      }),
     ],
   }),
 });

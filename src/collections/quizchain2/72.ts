@@ -34,10 +34,10 @@ export const quizchain2Block72 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.009,
   hints: [
-    official("Question: NGD", THREAD, undefined, {
+    official("Question: NGD", THREAD, {
       answer: answer("Solution was GND and TOMI field was Green New Deal.", THREAD),
     }),
-    official("Format: [solution] TOMI [TOMI]", THREAD, undefined, {
+    official("Format: [solution] TOMI [TOMI]", THREAD, {
       answer: answer("GND TOMI Green New Deal", PLAYER_COMMENT),
     }),
     official("First three digits of MD5 hash are 916 (copypasted).", THREAD),

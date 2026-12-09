@@ -38,7 +38,7 @@ export const quizchainBlock24 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Read backwards.", THREAD, undefined, {
+    official("Question: Read backwards.", THREAD, {
       answer: answer(
         "Update: Solved. The block number 24 backwards is 42, which in turn will be the answer to block 42 as well.",
         THREAD,

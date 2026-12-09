@@ -36,22 +36,18 @@ export const coinGames3 = puzzle({
   prize: 0.00006661,
   pubkey: compressed("0327f5f2a0bd3c21016a9c062d4f4236e6b9f3ab25972c3cd8794a620481547c01"),
   hints: [
-    official(
-      "Difficulty: Medium 12 Words",
-      HOME,
-      confirmation(HOME_CAPTURE, "The home page as it stood in August 2022."),
-    ),
+    official("Difficulty: Medium 12 Words", HOME, {
+      confirmation: confirmation(HOME_CAPTURE, "The home page as it stood in August 2022."),
+    }),
   ],
   assets: assets({
     puzzle: "3/puzzle.png",
     sourceUrl: PAGE,
     digests: [
-      digest(
-        "3/puzzle.png",
-        "d15622845e78829656350c90338914286d1a0fd27cf69c01171edfa06d270132",
-        2_729_841,
-        { url: `${CDN}/200000024-efc9ff0c1e/1337330119992020.png?ph=386758fd16` },
-      ),
+      digest("3/puzzle.png", "d15622845e78829656350c90338914286d1a0fd27cf69c01171edfa06d270132", {
+        bytes: 2_729_841,
+        url: `${CDN}/200000024-efc9ff0c1e/1337330119992020.png?ph=386758fd16`,
+      }),
     ],
   }),
   transactions: [

@@ -37,18 +37,13 @@ export const quizchain2Block4 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official(
-      "Question: Looking for a four letter word. Yes, quite safe for work.",
-      THREAD,
-      undefined,
-      {
-        answer: answer(
-          "Once you see the word in the previous block private key, it becomes easy. That is the reason I did not include a link, since it would become too obvious.",
-          THREAD,
-        ),
-      },
-    ),
-    official("Format: [solution] TOMI [TOMI]", THREAD, undefined, {
+    official("Question: Looking for a four letter word. Yes, quite safe for work.", THREAD, {
+      answer: answer(
+        "Once you see the word in the previous block private key, it becomes easy. That is the reason I did not include a link, since it would become too obvious.",
+        THREAD,
+      ),
+    }),
+    official("Format: [solution] TOMI [TOMI]", THREAD, {
       answer: answer("MasK TOMI previous block private key", PLAYER_COMMENT),
     }),
     official("First three digits of MD5 hash: 9ac", THREAD),

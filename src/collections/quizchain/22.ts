@@ -42,7 +42,6 @@ export const quizchainBlock22 = puzzle({
     official(
       "Question: You start out with A O I. Which three words do you expand that to (only English words allowed, all words starting with capital letter).",
       THREAD,
-      undefined,
       {
         answer: answer(
           "Update: This block has been solved, solution was Artificial Overlord Intelligence.",

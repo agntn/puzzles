@@ -38,7 +38,7 @@ export const quizchainBlock11 = puzzle({
   techniques: [technique("sha256-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Can you find the solution with absolutely no hint whatsoever?", THREAD, undefined, {
+    official("Can you find the solution with absolutely no hint whatsoever?", THREAD, {
       answer: answer(
         'Just take the question as it was and add the previous block private key digits, which results in "Can you find the solution with absolutely no hint whatsover?peH" as the string to hash.',
         THREAD,

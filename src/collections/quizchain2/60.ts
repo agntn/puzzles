@@ -31,10 +31,10 @@ export const quizchain2Block60 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD), technique("atbash", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Price 2N", THREAD, undefined, {
+    official("Question: Price 2N", THREAD, {
       answer: answer('Solution was "Mayer Multiple".', THREAD),
     }),
-    official("Format: [solution]", THREAD, undefined, {
+    official("Format: [solution]", THREAD, {
       answer: answer('Got a confirmation; the solution was "Mayer Multiple".', PLAYER_COMMENT),
     }),
     official("First three digits of MD5 hash are e83.", THREAD),

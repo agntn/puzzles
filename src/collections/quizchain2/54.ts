@@ -34,13 +34,13 @@ export const quizchain2Block54 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD), technique("caesar", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: What's the S stand for?", THREAD, undefined, {
+    official("Question: What's the S stand for?", THREAD, {
       answer: answer(
         'As winner posted in comments, solution was "HAS" and TOMI field was HAL BIT Caesar.',
         THREAD,
       ),
     }),
-    official("Format: [solution] TOMI [TOMI].", THREAD, undefined, {
+    official("Format: [solution] TOMI [TOMI].", THREAD, {
       answer: answer("HAS TOMI HAL BIT Caesar", PLAYER_COMMENT),
     }),
     official("Format of solution is three capital letters, including S.", THREAD),

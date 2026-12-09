@@ -36,7 +36,11 @@ export function usePuzzlePage(id: () => string) {
       const siblings = collection.all().map((row) => row.id());
       const position = siblings.indexOf(current);
       return {
-        view: await toPuzzleView(library, puzzle, tool, collection.hints, collection.techniques),
+        view: await toPuzzleView(library, puzzle, {
+          tool,
+          sharedHints: collection.hints,
+          sharedTechniques: collection.techniques,
+        }),
         files: toFileRows(puzzle, files),
         previous: siblings[position - 1],
         next: siblings[position + 1],

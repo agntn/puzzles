@@ -46,7 +46,6 @@ export const quizchainBlock44 = puzzle({
     official(
       "Question: Relax. Listen to some nice music. Wait for the idea to come. Have fun, even if the idea fails to show up.",
       THREAD,
-      undefined,
       {
         answer: answer(
           "As noted in the last hint, solution was to leave the solution field blank. Since there was no link for this, the only thing to find out was the BFUB field. I chose the line in the song lyrics that made me use this video in the first place: and I have said nothing",

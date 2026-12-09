@@ -36,22 +36,18 @@ export const coinGames2 = puzzle({
   prize: 0.00003301,
   pubkey: compressed("03c0bd7c4b441e1abe699bb770fe9c47aa3bf20ad791dbf5deea5c210e2d4a6335"),
   hints: [
-    official(
-      "Difficulty: Medium 16 Words",
-      HOME,
-      confirmation(HOME_CAPTURE, "The home page as it stood in August 2022."),
-    ),
+    official("Difficulty: Medium 16 Words", HOME, {
+      confirmation: confirmation(HOME_CAPTURE, "The home page as it stood in August 2022."),
+    }),
   ],
   assets: assets({
     puzzle: "2/puzzle.png",
     sourceUrl: PAGE,
     digests: [
-      digest(
-        "2/puzzle.png",
-        "2b279cb7e617021cd0904349ba5cb15959e45ddf5fdce596f97e1b1a01d20d61",
-        3_300_973,
-        { url: `${CDN}/200000023-5e90d5f8ca/eviltrumpdollar2.png?ph=386758fd16` },
-      ),
+      digest("2/puzzle.png", "2b279cb7e617021cd0904349ba5cb15959e45ddf5fdce596f97e1b1a01d20d61", {
+        bytes: 3_300_973,
+        url: `${CDN}/200000023-5e90d5f8ca/eviltrumpdollar2.png?ph=386758fd16`,
+      }),
     ],
   }),
   transactions: [

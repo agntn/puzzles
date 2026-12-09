@@ -34,10 +34,10 @@ export const quizchain2Block30 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD), technique("atbash", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: AY", THREAD, undefined, {
+    official("Question: AY", THREAD, {
       answer: answer('Solution was "EU IQ KO" and TOMI field was "Atbash foldover".', THREAD),
     }),
-    official("Format: [solution] TOMI [TOMI]", THREAD, undefined, {
+    official("Format: [solution] TOMI [TOMI]", THREAD, {
       answer: answer("Solution: EU IQ KO TOMI Atbash foldover", PLAYER_COMMENT),
     }),
     official("Solution format is three sets of two capital letters.", THREAD),

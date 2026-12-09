@@ -24,7 +24,6 @@ export const mini5 = puzzle({
     official(
       "03150992937967192EBCD2539E5A949689AC69E6458F9178E7251356FFE079B7F0 Hint: private key is ABCD where A (lowest bits of privkey) - some 64bit value B = 2*A C = 3*A D = 4*A",
       `${THREAD}.msg65283009#msg65283009`,
-      undefined,
       {
         date: "2025-04-16",
         answer: answer(

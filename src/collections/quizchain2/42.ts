@@ -34,13 +34,13 @@ export const quizchain2Block42 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", PLAYER_COMMENT)],
   prize: 0.007,
   hints: [
-    official('Hint 1: "42"', THREAD, undefined, {
+    official('Hint 1: "42"', THREAD, {
       answer: answer(
         "The idea was simply to have once more the solution posted before the block and this solution string was from block 41 of the first run, like the first time I tried this.",
         THREAD,
       ),
     }),
-    official("Format: [solution] TOMI [TOMI]", THREAD, undefined, {
+    official("Format: [solution] TOMI [TOMI]", THREAD, {
       answer: answer('the solution to which will of course be "42" TOMI block 41', PLAYER_COMMENT),
     }),
     official("First three digits of MD5 hash are bec.", THREAD),

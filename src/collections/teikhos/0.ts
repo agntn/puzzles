@@ -17,7 +17,7 @@ export const teikhos0 = puzzle({
     stage(
       "authenticate",
       "The simple mask of teikhos/1, but on the right key authenticate() only returns true. Nothing in the code sends ETH anywhere, so the balance stays put whoever finds the key.",
-      [artifact("verified contract source", source)],
+      { artifacts: [artifact("verified contract source", source)] },
     ),
   ],
   transactions: [

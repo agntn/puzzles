@@ -40,7 +40,7 @@ export const quizchainBlock74 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.011,
   hints: [
-    official("Question: Victim of the perfect murder.", THREAD, undefined, {
+    official("Question: Victim of the perfect murder.", THREAD, {
       answer: answer(
         "The victim in that novel is Norton (the solution for this block), and the TOMI field is one of the hints Poirot left, which was Othello.",
         THREAD,

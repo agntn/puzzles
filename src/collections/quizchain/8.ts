@@ -43,7 +43,7 @@ export const quizchainBlock8 = puzzle({
   techniques: [technique("sha256-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("How many mbtc do I plan to offer as the prize for block 77?", THREAD, undefined, {
+    official("How many mbtc do I plan to offer as the prize for block 77?", THREAD, {
       answer: answer(
         "As will surprise exactly no one, the correct answer for this is 777. And the last three digits of the private key for block 8 are HwX.",
         THREAD,

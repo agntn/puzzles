@@ -40,7 +40,7 @@ export const quizchainBlock36 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("How are you this morning, Ms. Nakamoto? Thank you, I am good.", THREAD, undefined, {
+    official("How are you this morning, Ms. Nakamoto? Thank you, I am good.", THREAD, {
       answer: answer(
         'Solution for this was "Google only one way", which is a new phrase I mentioned in my hint post.',
         THREAD,

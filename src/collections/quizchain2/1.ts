@@ -51,13 +51,13 @@ export const quizchain2Block1 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.077,
   hints: [
-    official("Question: A rather famous naMe.", THREAD, undefined, {
+    official("Question: A rather famous naMe.", THREAD, {
       answer: answer(
         'As the winner has explained in comments, solution was U2 (a rather famous band name). And it was derived from the hint by reading M upside down and then W as UU, which is one step away from the solution. TOMI field was just "upside down".',
         THREAD,
       ),
     }),
-    official("Format: [solution] TOMI [TOMI] [link]", THREAD, undefined, {
+    official("Format: [solution] TOMI [TOMI] [link]", THREAD, {
       answer: answer(
         "U2 TOMI upside down L2e6gPSXnq7KJBfkoD7cHGVZuhRUDARJz2Cc9JcSNLsKRZhH552F",
         PLAYER_COMMENT,

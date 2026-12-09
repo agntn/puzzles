@@ -41,7 +41,7 @@ export class WickexCollection extends NamedCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(WickexCollection.key, WickexCollection.author, WickexCollection.puzzles);
+    super(WickexCollection.key, WickexCollection.author, { puzzles: WickexCollection.puzzles });
   }
 }
 

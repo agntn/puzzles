@@ -71,7 +71,7 @@ export class WeaveCollection extends NumericCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(WeaveCollection.key, WeaveCollection.author, WeaveCollection.puzzles);
+    super(WeaveCollection.key, WeaveCollection.author, { puzzles: WeaveCollection.puzzles });
   }
 }
 

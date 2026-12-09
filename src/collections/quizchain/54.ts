@@ -46,10 +46,7 @@ export const quizchainBlock54 = puzzle({
     official(
       "Question: I am looking for 4 four letter words. Most relevant first. No words of dubious moral value in this list.",
       THREAD,
-      undefined,
-      {
-        answer: answer("hint hunt bent bunt", SOLUTIONS),
-      },
+      { answer: answer("hint hunt bent bunt", SOLUTIONS) },
     ),
     official("Format: [word1 word2 word3 word 4] TOMI Thank you for playing. NRqEsd7", THREAD),
     official(

@@ -77,7 +77,12 @@ function short(literal: string): string {
   );
 }
 
-function field(key: string, value: string, cls: string, full = value): Line {
+interface FieldOptions {
+  readonly cls?: string;
+  readonly full?: string;
+}
+
+function field(key: string, value: string, { cls = "", full = value }: FieldOptions): Line {
   return {
     key,
     segments: [
@@ -124,32 +129,31 @@ function linesOf(sample: LandingSample): Line[] {
         seg("({"),
       ],
     },
-    field("id", `"${sample.id}"`, "tok-str"),
-    field("chain", `"${sample.chain}"`, "tok-str"),
-    field("address", short(address), needsBuilder(sample) ? "" : "tok-str", address),
-    field("sourceUrl", `"${clip(sample.source, 44)}"`, "tok-str", source),
-    field("startedAt", `"${sample.startedAt}"`, "tok-str"),
+    field("id", `"${sample.id}"`, { cls: "tok-str" }),
+    field("chain", `"${sample.chain}"`, { cls: "tok-str" }),
+    field("address", short(address), { cls: needsBuilder(sample) ? "" : "tok-str", full: address }),
+    field("sourceUrl", `"${clip(sample.source, 44)}"`, { cls: "tok-str", full: source }),
+    field("startedAt", `"${sample.startedAt}"`, { cls: "tok-str" }),
   ];
   if (sample.status !== "unsolved")
-    rows.push(field("status", statusLiteral(sample.status), "tok-fn"));
+    rows.push(field("status", statusLiteral(sample.status), { cls: "tok-fn" }));
   if (sample.prizeAmount !== undefined)
-    rows.push(field("prize", String(sample.prizeAmount), "tok-const"));
+    rows.push(field("prize", String(sample.prizeAmount), { cls: "tok-const" }));
   if (sample.currency !== undefined)
-    rows.push(field("currency", `"${sample.currency}"`, "tok-str"));
+    rows.push(field("currency", `"${sample.currency}"`, { cls: "tok-str" }));
   if (sample.pubkey !== undefined && sample.pubkeyFormat !== undefined) {
     rows.push(
-      field(
-        "pubkey",
-        `${sample.pubkeyFormat}("${shorten(sample.pubkey, 10, 6)}")`,
-        "",
-        `${sample.pubkeyFormat}("${sample.pubkey}")`,
-      ),
+      field("pubkey", `${sample.pubkeyFormat}("${shorten(sample.pubkey, 10, 6)}")`, {
+        full: `${sample.pubkeyFormat}("${sample.pubkey}")`,
+      }),
     );
   }
   if (sample.keyLiteral !== undefined)
-    rows.push(field("key", short(sample.keyLiteral), "", sample.keyLiteral));
+    rows.push(field("key", short(sample.keyLiteral), { full: sample.keyLiteral }));
   if (sample.transactions > 0) {
-    rows.push(field("transactions", `[ /* ${sample.transactions} recorded */ ]`, "tok-cm"));
+    rows.push(
+      field("transactions", `[ /* ${sample.transactions} recorded */ ]`, { cls: "tok-cm" }),
+    );
   }
   rows.push({ key: "close", segments: [seg("});")] });
   return rows;

@@ -46,7 +46,7 @@ export const quizchain2Block76 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", REPRODUCTION)],
   prize: 0.077,
   hints: [
-    official("Question: change to", THREAD, undefined, {
+    official("Question: change to", THREAD, {
       answer: answer("EMERGENCY TOMI climate EMERGENCY", REPRODUCTION),
     }),
     official("Format: [solution] TOMI [TOMI]", THREAD),

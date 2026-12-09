@@ -17,7 +17,11 @@ import {
  */
 async function viewOf(id: string) {
   const library = await import("../../src/index.ts");
-  return toPuzzleView(library, await library.requirePuzzle(id), "", [], []);
+  return toPuzzleView(library, await library.requirePuzzle(id), {
+    tool: "",
+    sharedHints: [],
+    sharedTechniques: [],
+  });
 }
 
 describe("docs record helpers", () => {
@@ -42,9 +46,7 @@ describe("docs record helpers", () => {
         startedAt: "2020-01-01 00:00:00",
         key: library.seed("visit … spot", "m/0'/0/1", "extension").electrum(),
       }),
-      "",
-      [],
-      [],
+      { tool: "", sharedHints: [], sharedTechniques: [] },
     );
 
     expect(view.derived).toBe(false);
@@ -134,7 +136,11 @@ describe("docs record helpers", () => {
     const scoped = async (id: string) => {
       const puzzle = await library.requirePuzzle(id);
       const collection = await library.requireCollection(puzzle.collection());
-      const view = await toPuzzleView(library, puzzle, "", [], collection.techniques);
+      const view = await toPuzzleView(library, puzzle, {
+        tool: "",
+        sharedHints: [],
+        sharedTechniques: collection.techniques,
+      });
       return view.techniques.map((row) => [row.scope, row.name]);
     };
 

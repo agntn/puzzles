@@ -41,11 +41,9 @@ export class CryptoPuzzlesCollection extends NumericCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(
-      CryptoPuzzlesCollection.key,
-      CryptoPuzzlesCollection.author,
-      CryptoPuzzlesCollection.puzzles,
-    );
+    super(CryptoPuzzlesCollection.key, CryptoPuzzlesCollection.author, {
+      puzzles: CryptoPuzzlesCollection.puzzles,
+    });
   }
 }
 

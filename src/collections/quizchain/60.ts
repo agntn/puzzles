@@ -36,14 +36,9 @@ export const quizchainBlock60 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official(
-      "Question: Satoshi's real identity (don't tell anyone if you found it).",
-      THREAD,
-      undefined,
-      {
-        answer: answer("Tom Marvolo Riddle TOMI He who must not be named. [link].", THREAD),
-      },
-    ),
+    official("Question: Satoshi's real identity (don't tell anyone if you found it).", THREAD, {
+      answer: answer("Tom Marvolo Riddle TOMI He who must not be named. [link].", THREAD),
+    }),
     official("Format for [TOMI] is six words, normal capitalization, no period at end.", THREAD),
     official(
       "Format for [link] is complete private key from previous block (59), not only last seven digits.",

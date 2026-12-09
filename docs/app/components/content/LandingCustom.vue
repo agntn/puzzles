@@ -17,7 +17,7 @@ const collection: File = {
     "export class MineCollection extends NamedCollection {",
     '  static readonly key = "mine";',
     "  constructor() {",
-    '    super(MineCollection.key, party("you"), [minePuzzleFirst]);',
+    '    super(MineCollection.key, party("you"), { puzzles: [minePuzzleFirst] });',
     "  }",
     "}",
     "",

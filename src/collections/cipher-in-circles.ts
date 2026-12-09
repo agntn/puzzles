@@ -46,7 +46,7 @@ export const cipherInCircles = puzzle({
   }),
   techniques: [technique("hidden-seed-words", SOLUTION)],
   hints: [
-    official("A cipher is involved in the solution", VIDEO, undefined, {
+    official("A cipher is involved in the solution", VIDEO, {
       date: "2021-09-25",
       answer: answer(
         "The middle ring picks the raised dot colour in each state. Read the six surrounding circles as Braille, then cycle through the letter strips in outer, middle, inner, middle order to get twelve BIP39 words.",
@@ -74,11 +74,9 @@ export class CipherInCirclesCollection extends SingletonCollection {
   static readonly puzzles = [cipherInCircles];
 
   constructor() {
-    super(
-      CipherInCirclesCollection.key,
-      CipherInCirclesCollection.author,
-      CipherInCirclesCollection.puzzles,
-    );
+    super(CipherInCirclesCollection.key, CipherInCirclesCollection.author, {
+      puzzles: CipherInCirclesCollection.puzzles,
+    });
   }
 }
 

@@ -181,21 +181,25 @@ export function privateKeyFromSeed(phrase: string, options: SeedOptions): string
   return privateKeyAt(seed, path);
 }
 
+/** Where an Electrum seed derives and its optional seed extension. */
+export interface ElectrumSeedOptions {
+  readonly chain: Chain;
+  readonly path: string;
+  readonly passphrase?: string | undefined;
+}
+
 /**
  * The key at an Electrum seed's path: Electrum's salt, then plain BIP32. Old and 2FA seeds fail.
  *
  * @param {string} phrase - Electrum standard or SegWit seed phrase.
- * @param {string} path - Derivation path such as `m/0'/0/0`.
- * @param {Chain} chain - Chain the seed belongs to.
- * @param {string} [passphrase] - Electrum seed extension, when the seed has one.
+ * @param {ElectrumSeedOptions} options - Chain, derivation path and optional Electrum seed extension.
  * @returns {string | undefined} The key in hex, or `undefined` where the chain has no HD wallet.
  */
 export function privateKeyFromElectrumSeed(
   phrase: string,
-  path: string,
-  chain: Chain,
-  passphrase?: string,
+  options: ElectrumSeedOptions,
 ): string | undefined {
+  const { chain, path, passphrase } = options;
   if (walletFor(chain) === undefined || chain === Chain.Decred) {
     return undefined;
   }
@@ -251,21 +255,25 @@ export function privateKeyFromPassphrase(passphrase: string, recipe: Brainwallet
   return derive(passphrase, recipe).toHex();
 }
 
+/** The chain, public key serialization and address encoding to derive. */
+export interface PrivateKeyAddressOptions {
+  readonly chain: Chain;
+  readonly format: PubkeyFormat;
+  readonly kind: AddressKind;
+}
+
 /**
  * Derives the supported chain address for a private key.
  *
  * @param {string} hexKey - Private key as 64 hex characters.
- * @param {Chain} chain - Chain the value belongs to.
- * @param {PubkeyFormat} format - Public key serialization to use.
- * @param {AddressKind} kind - Address encoding.
+ * @param {PrivateKeyAddressOptions} options - Chain, public key serialization and address encoding.
  * @returns {string | undefined} The derived address, or `undefined` when the chain has no key to address derivation.
  */
 export function addressFromPrivateKey(
   hexKey: string,
-  chain: Chain,
-  format: PubkeyFormat,
-  kind: AddressKind,
+  options: PrivateKeyAddressOptions,
 ): string | undefined {
+  const { chain, format, kind } = options;
   const wallet = walletFor(chain);
   if (wallet === undefined) {
     return undefined;

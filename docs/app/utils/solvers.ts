@@ -77,21 +77,26 @@ function identity(
   };
 }
 
+/** The roster and collection titles shown on a solver page. */
+export interface SolverFactsOptions {
+  readonly roster?: readonly SolverEntry[];
+  readonly title?: (key: string) => string;
+}
+
 /**
  * Reads a solver page off the solver entry.
  *
  * @param {SolverEntry} entry - The solver as the registry lists it.
  * @param {readonly Puzzle[]} puzzles - The puzzles of `entry.solves`, in that order, for the prize sum.
- * @param {readonly SolverEntry[]} [roster] - Every solver, for the position of this one.
- * @param {(key: string) => string} [title] - The display title of a collection key.
+ * @param {SolverFactsOptions} [options] - The full solver roster and a lookup for collection titles.
  * @returns {SolverFactsData} The record, one row per solve and the totals across them.
  */
 export function solverFacts(
   entry: SolverEntry,
   puzzles: readonly Puzzle[],
-  roster: readonly SolverEntry[] = [entry],
-  title: (key: string) => string = (key) => key,
+  options: SolverFactsOptions = {},
 ): SolverFactsData {
+  const { roster = [entry], title = (key) => key } = options;
   const dates = solveDates(entry);
   return {
     key: entry.key,

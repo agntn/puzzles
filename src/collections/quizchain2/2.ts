@@ -40,18 +40,13 @@ export const quizchain2Block2 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", WALKTHROUGH)],
   prize: 0.077,
   hints: [
-    official(
-      "It has no question right now, which is why it is difficult.",
-      AUTHOR_COMMENT,
-      undefined,
-      {
-        answer: answer(
-          "This was just using the puzzle string in the latest Wattpad chapter on quizchain as a password manager in exactly the way it was described there and then pick the second private key under that puzzle string.",
-          THREAD,
-        ),
-      },
-    ),
-    official("Format: [solution]", THREAD, undefined, {
+    official("It has no question right now, which is why it is difficult.", AUTHOR_COMMENT, {
+      answer: answer(
+        "This was just using the puzzle string in the latest Wattpad chapter on quizchain as a password manager in exactly the way it was described there and then pick the second private key under that puzzle string.",
+        THREAD,
+      ),
+    }),
+    official("Format: [solution]", THREAD, {
       answer: answer("L5Z66qPmUkTAsWQywjRNHDxHrX6J1X1SQedp6V8QsbaXR7rGd6ex", WALKTHROUGH),
     }),
     official(

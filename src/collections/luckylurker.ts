@@ -35,7 +35,9 @@ export class LuckyLurkerCollection extends NamedCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(LuckyLurkerCollection.key, LuckyLurkerCollection.author, LuckyLurkerCollection.puzzles);
+    super(LuckyLurkerCollection.key, LuckyLurkerCollection.author, {
+      puzzles: LuckyLurkerCollection.puzzles,
+    });
   }
 }
 

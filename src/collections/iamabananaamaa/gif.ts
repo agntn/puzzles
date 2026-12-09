@@ -57,7 +57,6 @@ export const iAmABananaAmaaGif = puzzle({
     official(
       "You don't need specialized software, no. However, you will (I believe) most likely need a program that basically anybody on the planet has since it has so many wide uses and public options.",
       comment("ce81be8"),
-      undefined,
       {
         date: "2013-12-22",
         answer: answer(
@@ -70,7 +69,6 @@ export const iAmABananaAmaaGif = puzzle({
     official(
       "Hint: Megan may not be a person, but if she was, she'd be 35 years old.",
       comment("ce8257x"),
-      undefined,
       {
         date: "2013-12-22",
         answer: answer(
@@ -83,16 +81,12 @@ export const iAmABananaAmaaGif = puzzle({
     official(
       "Just to save you time, the thing in the bottom right is an error on the gif's part. The creator messed something up when creating it.",
       comment("ce825x4"),
-      undefined,
       { date: "2013-12-22" },
     ),
-    official("The zip file name was ATOM :).", comment("ce86n19"), undefined, {
-      date: "2013-12-23",
-    }),
+    official("The zip file name was ATOM :).", comment("ce86n19"), { date: "2013-12-23" }),
     community(
       "Oh right. It is just a compressed file. This is the output of MEGAN.txt = jZXbm2zukIKdShNxcJnrkuXPm2XRSZGY=M1Gku=9gKGJc/9uju1eoJ=ynhfSjuXPddfvc2n4cJyqlMf2dLD4k2Nvi2refuSI",
       comment("ce828ht"),
-      undefined,
       { date: "2013-12-22" },
     ),
   ],
@@ -132,15 +126,11 @@ export const iAmABananaAmaaGif = puzzle({
     puzzle: "gif/puzzle.gif",
     sourceUrl: GIF,
     digests: [
-      digest(
-        "gif/puzzle.gif",
-        "8e83a9822b24ee0965df5e3697e4f8c1974a6003283e22fa4b013bba462b62c1",
-        882285,
-        {
-          url: "http://i.imgur.com/7rXofNv.gif",
-          archive: "https://web.archive.org/web/20201112034442id_/https://i.imgur.com/7rXofNv.gif",
-        },
-      ),
+      digest("gif/puzzle.gif", "8e83a9822b24ee0965df5e3697e4f8c1974a6003283e22fa4b013bba462b62c1", {
+        bytes: 882285,
+        url: "http://i.imgur.com/7rXofNv.gif",
+        archive: "https://web.archive.org/web/20201112034442id_/https://i.imgur.com/7rXofNv.gif",
+      }),
     ],
   }),
 });

@@ -50,7 +50,6 @@ export const moveOverBrokersEnHard1 = puzzle({
     community(
       'The book prints a 12-word phrase whose twelfth word, "brand", fails the BIP39 checksum.',
       SOLUTION,
-      undefined,
       {
         date: "2026-08-16",
         answer: answer(

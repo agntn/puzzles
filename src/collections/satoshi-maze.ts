@@ -72,106 +72,91 @@ export const satoshiMazePuzzle = puzzle({
   key: hex("00000000000000141dc7bec50472bb381be8e18f6d6b397773d71fc5d91d41fb"),
   prize: 1.1,
   stages: [
-    stage(
-      "prime",
-      "Find the first 21-digit prime in consecutive digits of e.",
-      [artifact("picture", PICTURE, "puzzle.png")],
-      answer(
+    stage("prime", "Find the first 21-digit prime in consecutive digits of e.", {
+      artifacts: [artifact("picture", PICTURE, "puzzle.png")],
+      solution: answer(
         "The first 21-digit prime found in consecutive digits of e is: 957496696762772407663",
         ENDING,
         { date: "2020-03-21" },
       ),
-    ),
-    stage(
-      "27-digit number",
-      "Turn some words from the portrait into a 27-digit number.",
-      [artifact("picture", PICTURE, "puzzle.png")],
-      answer(
+    }),
+    stage("27-digit number", "Turn some words from the portrait into a 27-digit number.", {
+      artifacts: [artifact("picture", PICTURE, "puzzle.png")],
+      solution: answer(
         "27-digit number: 237871847045914904726285415 (first hint came out on Jan. 23, two times within three days, also refer to the first two digits:23), b58decode(‘SatoshiNakamoto’), convert the bytes to integer using little endian, which is bigger than that of big endian, charset(default):’123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz’ I do find some people try to convert ‘SatoshiNakamoto’ in telegram chat, so don’t blame me that they are not ‘some words from the portrait’",
         ENDING,
         { date: "2020-03-21" },
       ),
-    ),
-    stage(
-      "last number",
-      "Turn one more word into the last factor of the key.",
-      [artifact("picture", PICTURE, "puzzle.png")],
-      answer(
+    }),
+    stage("last number", "Turn one more word into the last factor of the key.", {
+      artifacts: [artifact("picture", PICTURE, "puzzle.png")],
+      solution: answer(
         "Last number:554405551875, b58decode(‘Phemex’) convert the bytes to integer using little endian,which is also bigger than that of big endian, charset(xrp):’rpshnaf39wBUDNEGHJKLM4PQRST7VWXYZ2bcdeCg65jkm8oFqi1tuvAxyz’",
         ENDING,
         { date: "2020-03-21" },
       ),
-    ),
-    stage(
-      "private key",
-      "Multiply the three numbers into the private key of the address.",
-      [artifact("picture", PICTURE, "puzzle.png")],
-      answer(
+    }),
+    stage("private key", "Multiply the three numbers into the private key of the address.", {
+      artifacts: [artifact("picture", PICTURE, "puzzle.png")],
+      solution: answer(
         "This is the final private key in decimal:126272244427365764086102017718794198001099243823071433146875 =957496696762772407663*237871847045914904726285415*554405551875, 0x141dc7bec50472bb381be8e18f6d6b397773d71fc5d91d41fb in hexadecimal",
         ENDING,
         { date: "2020-03-21" },
       ),
-    ),
+    }),
   ],
   hints: [
     official(
       "2.1 BTC are hidden in this picture, can you find the solution? If you can’t, tag the smartest person you know on Twitter, and you will receive up to $100 if they solve it!",
       RULES,
-      RULES_CAPTURE,
-      { date: "2020-01-16" },
+      { confirmation: RULES_CAPTURE, date: "2020-01-16" },
     ),
     official(
       "Once a participant has found the correct private key in the image, they will be able to transfer 1.1 BTC to the public key address of their own wallet. A further 1 BTC will be deposited to their Phemex account once they prove they control the private key.",
       RULES,
-      RULES_CAPTURE,
-      { date: "2020-01-16" },
+      { confirmation: RULES_CAPTURE, date: "2020-01-16" },
     ),
     official(
       "The first 21-digit prime found in consecutive digits of e is: 957496696762772407663",
       LETTER,
-      LETTER_CAPTURE,
-      { date: "2020-01-23" },
+      { confirmation: LETTER_CAPTURE, date: "2020-01-23" },
     ),
     official(
       "The private key you derive from Satoshi’s portrait is a big integer, not Wallet Import Format (WIF)",
       LETTER,
-      LETTER_CAPTURE,
-      { date: "2020-01-23" },
+      { confirmation: LETTER_CAPTURE, date: "2020-01-23" },
     ),
-    official("The filename of the picture is irrelevant", LETTER, LETTER_CAPTURE, {
+    official("The filename of the picture is irrelevant", LETTER, {
+      confirmation: LETTER_CAPTURE,
       date: "2020-01-23",
     }),
     official(
       "The next step involves converting some words from the portrait, without I/O, into a 27-digit number",
       LETTER,
-      LETTER_CAPTURE,
-      { date: "2020-01-23" },
+      { confirmation: LETTER_CAPTURE, date: "2020-01-23" },
     ),
-    official("Go back to step 4) again if you can’t figure it out", LETTER, LETTER_CAPTURE, {
+    official("Go back to step 4) again if you can’t figure it out", LETTER, {
+      confirmation: LETTER_CAPTURE,
       date: "2020-01-23",
     }),
     official(
       "Whoever is the first to transfer out the 1.1 BTCs from this address: 1h8BNZkhsPiu6EKazP19WkGxDw3jHf9aT will be the winner.",
       LETTER,
-      LETTER_CAPTURE,
-      { date: "2020-01-23" },
+      { confirmation: LETTER_CAPTURE, date: "2020-01-23" },
     ),
     official(
       "After meeting the Phemex team, the Goddess Pheme repeated the words “little is big”, twice within three days.",
       LAST_HINT,
-      LAST_HINT_CAPTURE,
-      { date: "2020-02-21" },
+      { confirmation: LAST_HINT_CAPTURE, date: "2020-02-21" },
     ),
     official(
       "If the Puzzle is not solved by the 21st of March, we will reveal the complete solution, showing how to find the private key.",
       LAST_HINT,
-      LAST_HINT_CAPTURE,
-      { date: "2020-02-21" },
+      { confirmation: LAST_HINT_CAPTURE, date: "2020-02-21" },
     ),
     official(
       "Of course, with the release of this information, the prize money will no longer be available.",
       ENDING,
-      undefined,
       { date: "2020-03-21" },
     ),
   ],
@@ -631,16 +616,12 @@ export const satoshiMazePuzzle = puzzle({
     puzzle: "puzzle.png",
     sourceUrl: PICTURE,
     digests: [
-      digest(
-        "puzzle.png",
-        "d099d6e938284e617651502988802ea00f1d0e0a46cbd9118a3c5a7cb92cff32",
-        1944364,
-        {
-          url: PICTURE,
-          archive:
-            "https://web.archive.org/web/20200415133013id_/https://img.phemex.com/wp-content/uploads/2020/01/16082243/satoshipuzzle.png",
-        },
-      ),
+      digest("puzzle.png", "d099d6e938284e617651502988802ea00f1d0e0a46cbd9118a3c5a7cb92cff32", {
+        bytes: 1944364,
+        url: PICTURE,
+        archive:
+          "https://web.archive.org/web/20200415133013id_/https://img.phemex.com/wp-content/uploads/2020/01/16082243/satoshipuzzle.png",
+      }),
     ],
   }),
 });
@@ -679,7 +660,9 @@ export class SatoshiMazeCollection extends SingletonCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(SatoshiMazeCollection.key, SatoshiMazeCollection.author, SatoshiMazeCollection.puzzles);
+    super(SatoshiMazeCollection.key, SatoshiMazeCollection.author, {
+      puzzles: SatoshiMazeCollection.puzzles,
+    });
   }
 }
 

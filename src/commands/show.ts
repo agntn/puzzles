@@ -22,12 +22,11 @@ export default defineTool({
     const { formatPuzzleRecord } = await import("../core/format.ts");
     const puzzle = await requirePuzzle(args.id);
     const collection = await requireCollection(puzzle.collection());
-    const record = formatPuzzleRecord(
-      puzzle,
-      collection.hints,
-      collection.techniques,
-      args.allTransactions === true,
-    );
+    const record = formatPuzzleRecord(puzzle, {
+      inherited: collection.hints,
+      inheritedTechniques: collection.techniques,
+      allTransactions: args.allTransactions === true,
+    });
     return lines([record], puzzle);
   },
 });

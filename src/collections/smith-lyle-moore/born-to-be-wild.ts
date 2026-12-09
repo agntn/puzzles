@@ -71,139 +71,147 @@ export const smithLyleMooreBornToBeWild = puzzle({
     stage(
       "album cover",
       "The Born to Be Wild cover carries a message past the end of its image data, and the first key check wants the word it names.",
-      [
-        artifact("album cover", COVER, "born-to-be-wild/puzzle.png"),
-        artifact("key check 1", `${SITE}/key-check-1`),
-      ],
-      answer("Password: fortune", WRITEUP, SOLVED),
-      [technique("steganography", WRITEUP)],
+      {
+        artifacts: [
+          artifact("album cover", COVER, "born-to-be-wild/puzzle.png"),
+          artifact("key check 1", `${SITE}/key-check-1`),
+        ],
+        solution: answer("Password: fortune", WRITEUP, SOLVED),
+        used: [technique("steganography", WRITEUP)],
+      },
     ),
-    stage(
-      "secret museum",
-      "The museum behind the hidden door wants an 8-digit pin.",
-      [artifact("secret museum", `${SITE}/the-secret-museum7`)],
-      answer("Password: 07201969", WRITEUP, SOLVED),
-    ),
-    stage(
-      "key check 2",
-      "The museum's gold frames point at the next words of the key.",
-      [artifact("key check 2", `${SITE}/key-check-2`)],
-      answer("Password: all man kind", WRITEUP, SOLVED),
-    ),
-    stage(
-      "key check 3",
-      "The clues on the museum page add up to the words after those.",
-      [artifact("key check 3", `${SITE}/key-check-3`)],
-      answer("Password: one giant step", WRITEUP, SOLVED),
-    ),
+    stage("secret museum", "The museum behind the hidden door wants an 8-digit pin.", {
+      artifacts: [artifact("secret museum", `${SITE}/the-secret-museum7`)],
+      solution: answer("Password: 07201969", WRITEUP, SOLVED),
+    }),
+    stage("key check 2", "The museum's gold frames point at the next words of the key.", {
+      artifacts: [artifact("key check 2", `${SITE}/key-check-2`)],
+      solution: answer("Password: all man kind", WRITEUP, SOLVED),
+    }),
+    stage("key check 3", "The clues on the museum page add up to the words after those.", {
+      artifacts: [artifact("key check 3", `${SITE}/key-check-3`)],
+      solution: answer("Password: one giant step", WRITEUP, SOLVED),
+    }),
     stage(
       "pyromaniac",
       "The museum burns down, and the first way on is a red herring the band later changed, ending at a dead end.",
-      [
-        artifact("there's been a fire", `${SITE}/there-s-been-a-fire`),
-        artifact("i'm a pyromaniac", `${SITE}/im-a-pyromaniac`),
-        artifact("the tragedy", `${SITE}/the-tragedy`),
-      ],
-      answer("Password: 01271967", WRITEUP, SOLVED),
+      {
+        artifacts: [
+          artifact("there's been a fire", `${SITE}/there-s-been-a-fire`),
+          artifact("i'm a pyromaniac", `${SITE}/im-a-pyromaniac`),
+          artifact("the tragedy", `${SITE}/the-tragedy`),
+        ],
+        solution: answer("Password: 01271967", WRITEUP, SOLVED),
+      },
     ),
-    stage(
-      "museum fire",
-      "Back from the tragedy, paying your respects asks for a password.",
-      [artifact("we will rebuild", `${SITE}/we-will-rebuild-stronger-than-before`)],
-      answer("Password: fffffffffff", WRITEUP, SOLVED),
-    ),
-    stage(
-      "rebuild",
-      "The same page asks for another password right after the first.",
-      [artifact("we will rebuild", `${SITE}/we-will-rebuild-stronger-than-before`)],
-      answer("Password: FFFFFFFFFFF", WRITEUP, SOLVED),
-    ),
+    stage("museum fire", "Back from the tragedy, paying your respects asks for a password.", {
+      artifacts: [artifact("we will rebuild", `${SITE}/we-will-rebuild-stronger-than-before`)],
+      solution: answer("Password: fffffffffff", WRITEUP, SOLVED),
+    }),
+    stage("rebuild", "The same page asks for another password right after the first.", {
+      artifacts: [artifact("we will rebuild", `${SITE}/we-will-rebuild-stronger-than-before`)],
+      solution: answer("Password: FFFFFFFFFFF", WRITEUP, SOLVED),
+    }),
     stage(
       "vault",
       "The passage ends at a locked vault, with an alternative mix of the song and a computer inside.",
-      [
-        artifact("the passage", `${SITE}/the-passage`),
-        artifact("the vault", `${SITE}/the-vault`),
-        artifact("alternative song", `${MUSIC}/144728_5f57f68e07ba4319b9c189fbc61626b9-320.mp3`),
-        artifact("the computer", `${SITE}/the-computer`),
-      ],
-      answer("Password: 4samcodeartist", WRITEUP, SOLVED),
+      {
+        artifacts: [
+          artifact("the passage", `${SITE}/the-passage`),
+          artifact("the vault", `${SITE}/the-vault`),
+          artifact("alternative song", `${MUSIC}/144728_5f57f68e07ba4319b9c189fbc61626b9-320.mp3`),
+          artifact("the computer", `${SITE}/the-computer`),
+        ],
+        solution: answer("Password: 4samcodeartist", WRITEUP, SOLVED),
+      },
     ),
     stage(
       "vault password",
       "The inverted song cancels the YouTube mix, and the guitar left in the alternative one, 13 seconds after touchdown, is Morse.",
-      [
-        artifact("vault password page", `${SITE}/blank`),
-        artifact("inverted song", "https://www.youtube.com/watch?v=3we3eotJZHU"),
-      ],
-      answer("Password: into digital", WRITEUP, SOLVED),
-      [technique("morse", WRITEUP)],
+      {
+        artifacts: [
+          artifact("vault password page", `${SITE}/blank`),
+          artifact("inverted song", "https://www.youtube.com/watch?v=3we3eotJZHU"),
+        ],
+        solution: answer("Password: into digital", WRITEUP, SOLVED),
+        used: [technique("morse", WRITEUP)],
+      },
     ),
     stage(
       "key check 4",
       "The vault asks which code deciphered the last clue, and hands over the number to append.",
-      [artifact("key check 4", `${SITE}/key-check-4`)],
-      answer("Password: morse00100001", WRITEUP, SOLVED),
+      {
+        artifacts: [artifact("key check 4", `${SITE}/key-check-4`)],
+        solution: answer("Password: morse00100001", WRITEUP, SOLVED),
+      },
     ),
     stage(
       "key check 5",
       "A riddle in ones and zeros, with the number to append after the answer.",
-      [artifact("key check 5", `${SITE}/key-check-5`)],
-      answer("Password: tomorrow0010000", WRITEUP, SOLVED),
-      [technique("binary", WRITEUP)],
+      {
+        artifacts: [artifact("key check 5", `${SITE}/key-check-5`)],
+        solution: answer("Password: tomorrow0010000", WRITEUP, SOLVED),
+        used: [technique("binary", WRITEUP)],
+      },
     ),
     stage(
       "gateway",
       "An email to codebreaker@smithlylemoore.com earns the address and password of the gateway.",
-      [artifact("gateway", `${SITE}/gateway`)],
-      answer("Password: codebreaker11", WRITEUP, SOLVED),
+      {
+        artifacts: [artifact("gateway", `${SITE}/gateway`)],
+        solution: answer("Password: codebreaker11", WRITEUP, SOLVED),
+      },
     ),
     stage(
       "final attraction",
       "The ticket to the final attraction is words 11 and 12, the last stop of your journey.",
-      [artifact("final attraction", `${SITE}/illstillbelovinyou`)],
-      answer("Password: virtual moon", WRITEUP, SOLVED),
+      {
+        artifacts: [artifact("final attraction", `${SITE}/illstillbelovinyou`)],
+        solution: answer("Password: virtual moon", WRITEUP, SOLVED),
+      },
     ),
     stage(
       "wallet password",
       "The final attraction plays an unreleased song, and the wallet's password is the end of it all.",
-      [
-        artifact("final attraction", `${SITE}/illstillbelovinyou`),
-        artifact("future song", `${MUSIC}/144728_b22b111462424cf3824203ac3564c2ce-320.mp3`),
-      ],
-      answer("Password: supernova", WRITEUP, SOLVED),
+      {
+        artifacts: [
+          artifact("final attraction", `${SITE}/illstillbelovinyou`),
+          artifact("future song", `${MUSIC}/144728_b22b111462424cf3824203ac3564c2ce-320.mp3`),
+        ],
+        solution: answer("Password: supernova", WRITEUP, SOLVED),
+      },
     ),
   ],
   hints: [
     official(
       "Hidden in the Born To Be Wild album cover is a clue. Hidden in the Born To Be Wild music video is a hint about how to access the clue. Follow the clues... they will lead you to .025 Bitcoin.",
       PAGE,
-      FIRST_PAGE,
+      { confirmation: FIRST_PAGE },
     ),
     official(
       "This is a digital treasure hunt that will lead you to digital gold. The treasure is buried with riddles, cyphers, analogies and references to historical events.",
       PAGE,
-      FIRST_PAGE,
+      { confirmation: FIRST_PAGE },
     ),
     official(
       "There is a treasure map that you can access on this site. The map is very helpful. X marks the spot. Find it.",
       PAGE,
-      FIRST_PAGE,
+      { confirmation: FIRST_PAGE },
     ),
     official(
       "There is also a shortcut in this journey if you know where/how to look and are willing to take the baby steps that lead to one giant leap.",
       PAGE,
-      FIRST_PAGE,
+      { confirmation: FIRST_PAGE },
     ),
     official(
       "Watching the Born to Be Wild music video is important to your success in this puzzle.",
       PAGE,
-      RELEASE_PAGE,
+      { confirmation: RELEASE_PAGE },
     ),
     official(
       "If you think you have discovered part of the key, use the key checker tool to see if you're correct.",
       PAGE,
-      RELEASE_PAGE,
+      { confirmation: RELEASE_PAGE },
     ),
   ],
   assets: assets({
@@ -213,8 +221,8 @@ export const smithLyleMooreBornToBeWild = puzzle({
       digest(
         "born-to-be-wild/puzzle.png",
         "70bb22569074c2cbec25c0fd1761ee9df8e7a4bf652a1c43265819c3283adace",
-        13407180,
         {
+          bytes: 13407180,
           url: COVER,
           archive: `https://web.archive.org/web/20210714221455id_/${COVER}`,
         },

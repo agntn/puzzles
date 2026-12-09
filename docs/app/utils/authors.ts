@@ -45,21 +45,26 @@ export interface AuthorFactsData {
   readonly total: number;
 }
 
+/** The roster and collection titles shown on an author page. */
+export interface AuthorFactsOptions {
+  readonly roster?: readonly AuthorEntry[];
+  readonly title?: (key: string) => string;
+}
+
 /**
  * Reads an author page off the author entry and its loaded collections.
  *
  * @param {AuthorEntry} entry - The author as the registry lists it.
  * @param {readonly AnyCollection[]} collections - The instances of `entry.collections`, in that order.
- * @param {readonly AuthorEntry[]} [roster] - Every author, for the position of this one.
- * @param {(key: string) => string} [title] - The display title of a collection key.
+ * @param {AuthorFactsOptions} [options] - The full author roster and a lookup for collection titles.
  * @returns {AuthorFactsData} The record, one row per collection and the totals across them.
  */
 export function authorFacts(
   entry: AuthorEntry,
   collections: readonly AnyCollection[],
-  roster: readonly AuthorEntry[] = [entry],
-  title: (key: string) => string = (key) => key,
+  options: AuthorFactsOptions = {},
 ): AuthorFactsData {
+  const { roster = [entry], title } = options;
   const puzzles = collections.flatMap((collection) => collection.all());
   const unsolved = collections.flatMap((collection) => collection.unsolved());
   const started = puzzles.map((puzzle) => puzzle.startedAt()).sort();
@@ -80,7 +85,7 @@ export function authorFacts(
       return {
         key: collection.key,
         to: `/collections/${collection.key}`,
-        title: title(collection.key),
+        title: title === undefined ? collection.key : title(collection.key),
         total: collection.count(),
         unsolved: collection.unsolved().length,
         chains: [...new Set(collection.all().map((puzzle) => puzzle.chain()))],

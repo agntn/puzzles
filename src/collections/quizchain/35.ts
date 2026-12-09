@@ -39,7 +39,7 @@ export const quizchainBlock35 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question:   Think", THREAD, undefined, {
+    official("Question:   Think", THREAD, {
       answer: answer("Solution:  MATH Yang hat    BFUB no BFUB for this block.", THREAD),
     }),
     official(

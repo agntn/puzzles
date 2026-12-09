@@ -123,7 +123,11 @@ function derivationProblem(puzzle: Puzzle, hexKey: string): string | undefined {
   const formats =
     pubkey === undefined ? [PubkeyFormat.Compressed, PubkeyFormat.Uncompressed] : [pubkey.format];
   const derives = formats.some((format) => {
-    const derived = addressFromPrivateKey(hexKey, puzzle.chain(), format, puzzle.address().kind);
+    const derived = addressFromPrivateKey(hexKey, {
+      chain: puzzle.chain(),
+      format,
+      kind: puzzle.address().kind,
+    });
     /* A chain without key to address derivation has nothing to contradict. */
     return derived === undefined || addressesEqual(puzzle.chain(), derived, puzzle.address().value);
   });
@@ -926,13 +930,14 @@ describe("collection class data", () => {
         puzzle: "puzzle.png",
         hints: ["follow-the-white-rabbit.png", "phase2.txt"],
         digests: [
-          digest("puzzle.png", "0".repeat(64), image.length),
-          digest("follow-the-white-rabbit.png", "ABC", -1, {
+          digest("puzzle.png", "0".repeat(64), { bytes: image.length }),
+          digest("follow-the-white-rabbit.png", "ABC", {
+            bytes: -1,
             url: "ftp://gsmg.io/rabbit.png",
             archive: "https://archive.ph/rabbit",
           }),
-          digest("gone.png", "0".repeat(64), 1),
-          digest("gone.png", "0".repeat(64), 1),
+          digest("gone.png", "0".repeat(64), { bytes: 1 }),
+          digest("gone.png", "0".repeat(64), { bytes: 1 }),
         ],
       }),
     });
@@ -974,7 +979,9 @@ describe("collection class data", () => {
       sourceUrl: "https://example.com/puzzle",
       startedAt: "2026-01-01",
       stages: [
-        stage("phase 1", "A page.", [artifact("page", "https://example.com/a", "../../README.md")]),
+        stage("phase 1", "A page.", {
+          artifacts: [artifact("page", "https://example.com/a", "../../README.md")],
+        }),
       ],
     });
 
@@ -995,13 +1002,11 @@ describe("collection class data", () => {
       sourceUrl: "https://example.com/puzzle",
       startedAt: "2026-01-01",
       stages: [
-        stage(" ", "", []),
-        stage(
-          "phase 2",
-          "A blob.",
-          [artifact("two\nlines", "ftp://example.com/blob")],
-          answer("two\nlines", "ftp://example.com/answer"),
-        ),
+        stage(" ", "", { artifacts: [] }),
+        stage("phase 2", "A blob.", {
+          artifacts: [artifact("two\nlines", "ftp://example.com/blob")],
+          solution: answer("two\nlines", "ftp://example.com/answer"),
+        }),
       ],
     });
 
@@ -1034,11 +1039,12 @@ describe("collection class data", () => {
   it("accepts the source page as confirmation of the hint it contains", () => {
     expect(
       hintProblems("fixture", [
-        official(
-          "Use the English word list.",
-          "https://example.com/rules",
-          confirmation("https://example.com/rules", "The Word list section states this rule."),
-        ),
+        official("Use the English word list.", "https://example.com/rules", {
+          confirmation: confirmation(
+            "https://example.com/rules",
+            "The Word list section states this rule.",
+          ),
+        }),
       ]),
     ).toEqual([]);
   });
@@ -1051,16 +1057,16 @@ describe("collection class data", () => {
       sourceUrl: "https://example.com/puzzle",
       startedAt: "2026-01-01",
       hints: [
-        official(
-          "one\ntwo",
-          "ftp://example.com/puzzle",
-          confirmation("https://archive.ph/x\ty", "two\nlines"),
-        ),
-        official(" ", "https://example.com/puzzle", confirmation("https://example.com/puzzle"), {
+        official("one\ntwo", "ftp://example.com/puzzle", {
+          confirmation: confirmation("https://archive.ph/x\ty", "two\nlines"),
+        }),
+        official(" ", "https://example.com/puzzle", {
+          confirmation: confirmation("https://example.com/puzzle"),
           date: "2026-02-30",
           answer: answer("one\ntwo", "ftp://example.com/answer", { date: "2026-02-30" }),
         }),
-        official("Fine.", "https://example.com/puzzle", confirmation("https://archive.ph/x"), {
+        official("Fine.", "https://example.com/puzzle", {
+          confirmation: confirmation("https://archive.ph/x"),
           date: "2026-01-01 25:00:00",
         }),
       ],
@@ -1080,7 +1086,8 @@ describe("collection class data", () => {
     ]);
     expect(
       hintProblems("fixture", [
-        official("Fine.", "https://example.com/puzzle", confirmation("https://archive.ph/x"), {
+        official("Fine.", "https://example.com/puzzle", {
+          confirmation: confirmation("https://archive.ph/x"),
           date: "2013-11-19 20:12:25",
         }),
       ]),
@@ -1327,15 +1334,17 @@ describe("collection class data", () => {
         profiles: [profile("site", "ftp://example.com")],
         facts: [fact("one\ntwo", "ftp://example.com", { date: "2026-02-30" })],
       }),
-      [
-        puzzle({
-          id: "fixture/one",
-          chain: "bitcoin",
-          address: p2pkh("1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH"),
-          sourceUrl: "https://example.com/puzzle",
-          startedAt: "2026-01-01",
-        }),
-      ],
+      {
+        puzzles: [
+          puzzle({
+            id: "fixture/one",
+            chain: "bitcoin",
+            address: p2pkh("1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH"),
+            sourceUrl: "https://example.com/puzzle",
+            startedAt: "2026-01-01",
+          }),
+        ],
+      },
     );
 
     expect(authorProblems(collection)).toEqual([

@@ -39,7 +39,7 @@ export const quizchainBlock64 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD), technique("atbash", SOLUTIONS)],
   prize: 0.007,
   hints: [
-    official("Question: Looking for one capital letter out of two.", THREAD, undefined, {
+    official("Question: Looking for one capital letter out of two.", THREAD, {
       answer: answer("Y TOMI Atbash 2", SOLUTIONS),
     }),
     official("Link is all digits of private key for block 63 (Darling).", THREAD),

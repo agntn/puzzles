@@ -42,7 +42,7 @@ export const quizchainBlock30 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", AUTHOR_COMMENT)],
   prize: 0.007,
   hints: [
-    official("Question: 4231", THREAD, undefined, {
+    official("Question: 4231", THREAD, {
       answer: answer(
         'BFUB is "Sphinx Yang", for a complete answer string of "Humanity First BotFU Sphinx Yang JRu"',
         THREAD,

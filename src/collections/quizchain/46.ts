@@ -45,7 +45,6 @@ export const quizchainBlock46 = puzzle({
     official(
       "Looking for another Bitcoin address, starting with 1A1. Not mentioned by me before here or elsewhere. I do NOT own this address.",
       THREAD,
-      undefined,
       {
         answer: answer(
           "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa (Genesis block address, also puzzle for block 77).",

@@ -39,7 +39,7 @@ export const quizchainBlock25 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Wait, but why?", THREAD, undefined, {
+    official("Question: Wait, but why?", THREAD, {
       answer: answer(
         "Solution was Y, as the 25th letter in the alphabet, chosen for block 25.",
         THREAD,

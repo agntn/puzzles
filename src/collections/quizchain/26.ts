@@ -42,7 +42,6 @@ export const quizchainBlock26 = puzzle({
     official(
       "This block was a test case to see if someone was alert enough to see where the next block was going before I even posted it here.",
       THREAD,
-      undefined,
       {
         answer: answer(
           "Answer for this one was Z, as this is the last occasion to do a single letter answer.",

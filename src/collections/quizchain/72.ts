@@ -39,7 +39,7 @@ export const quizchainBlock72 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.009,
   hints: [
-    official("Question: After the block", THREAD, undefined, {
+    official("Question: After the block", THREAD, {
       answer: answer(
         'Solution was "clock", TOMI was "c after b" to indicate that only one letter is replaced with the one after it in the alphabet.',
         THREAD,

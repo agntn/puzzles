@@ -99,7 +99,7 @@ export class BitapsCollection extends SingletonCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(BitapsCollection.key, BitapsCollection.author, BitapsCollection.puzzles);
+    super(BitapsCollection.key, BitapsCollection.author, { puzzles: BitapsCollection.puzzles });
   }
 }
 

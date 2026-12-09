@@ -34,7 +34,7 @@ export const quizchain2Block6 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Six words.", THREAD, undefined, {
+    official("Question: Six words.", THREAD, {
       answer: answer(
         "Solution method was to look in the coleman tool wordlist of the previous block solution, then use the first six words from that word list. The hoax was having a five word bat bot bit bet but puzzle in the block before, getting people to search in that wrong direction.",
         THREAD,

@@ -82,13 +82,11 @@ export class ZdenCollection extends NamedCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(
-      ZdenCollection.key,
-      ZdenCollection.author,
-      ZdenCollection.puzzles,
-      [],
-      ZdenCollection.techniques,
-    );
+    super(ZdenCollection.key, ZdenCollection.author, {
+      puzzles: ZdenCollection.puzzles,
+      hints: [],
+      techniques: ZdenCollection.techniques,
+    });
   }
 }
 

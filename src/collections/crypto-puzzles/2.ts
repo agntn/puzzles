@@ -19,13 +19,11 @@ export const cryptoPuzzles2 = puzzle({
     official(
       "Do you have the intellience to solve the Crypto Puzzle? 0.05ETH is waiting for the best puzzler solver. Is it you?",
       PART_1,
-      undefined,
       { date: "2018-08-06" },
     ),
     official(
       "The first puzzle was solved in hours, so our second is decidely trickier.  Are you smart enough?",
       PART_2,
-      undefined,
       { date: "2018-08-27" },
     ),
   ],

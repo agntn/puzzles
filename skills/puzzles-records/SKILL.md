@@ -44,7 +44,7 @@ Edit that one record. Status is explicit and defaults to `unsolved`. It is never
 
 ## New collection
 
-A class with a `static readonly key`, its author built with `party()`, any hint that holds for every puzzle as the fourth constructor argument, and a `{ key, load }` entry in `src/collections/index.ts`. Nothing else registers it. The build and `test/unit/library.test.ts` read the directory and the manifest. The docs site gets a page under `docs/content/2.collections/`.
+A class with a `static readonly key`, its author built with `party()`, and a `{ key, load }` entry in `src/collections/index.ts`. Pass any hint that holds for every puzzle in `super(key, author, { puzzles, hints })`. Nothing else registers it. The build and `test/unit/library.test.ts` read the directory and the manifest. The docs site gets a page under `docs/content/2.collections/`.
 
 ## Fragile sources
 

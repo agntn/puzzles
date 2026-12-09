@@ -34,10 +34,10 @@ export const quizchain2Block61 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.077,
   hints: [
-    official("Question: A number.", THREAD, undefined, {
+    official("Question: A number.", THREAD, {
       answer: answer("As winner reports in comments, solution was 350 and TOMI was .org.", THREAD),
     }),
-    official("Format: [solution] TOMI [TOMI]", THREAD, undefined, {
+    official("Format: [solution] TOMI [TOMI]", THREAD, {
       answer: answer("350 TOMI .org", PLAYER_COMMENT),
     }),
     official("First three digits of MD5 hash are 06d (not copypasted but triple checked).", THREAD),

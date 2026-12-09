@@ -44,7 +44,6 @@ export const quizchainBlock23 = puzzle({
     official(
       "Question: Complete the following sentence. We found out that this is the second [6 words and period missing].",
       THREAD,
-      undefined,
       {
         answer: answer(
           "Solution of this block was: **climate emergency episode on this planet. CGD**",

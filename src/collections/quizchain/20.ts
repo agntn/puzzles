@@ -36,7 +36,7 @@ export const quizchainBlock20 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: 132", THREAD, undefined, {
+    official("Question: 132", THREAD, {
       answer: answer("Solution was Metamon, which is the Japanese name of Ditto", THREAD),
     }),
     official(

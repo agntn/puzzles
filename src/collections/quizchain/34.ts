@@ -40,7 +40,7 @@ export const quizchainBlock34 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Zhang Yingyu 1617", THREAD, undefined, {
+    official("Question: Zhang Yingyu 1617", THREAD, {
       answer: answer(
         "Solution for this was the word Hoax, which was a lucky find in the funding address of the previous block. That funding address also went into the BFUB field for this block.",
         THREAD,

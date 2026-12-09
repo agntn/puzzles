@@ -47,8 +47,8 @@ export const zdenPuzzleLevelXm17 = puzzle({
       digest(
         "level-xm17/puzzle.gif",
         "bd7804bf2b52ddd551a62f85ac9ac9a8de5153a67bb733d88526935c8cdd0bf6",
-        5977387,
         {
+          bytes: 5977387,
           url: "https://crypto.haluska.sk/cryptoxm17.gif",
           archive:
             "https://web.archive.org/web/20201109001744id_/http://crypto.haluska.sk/cryptoxm17.gif",
@@ -57,8 +57,8 @@ export const zdenPuzzleLevelXm17 = puzzle({
       digest(
         "level-xm17/solver.png",
         "7532efab1506bd686135b96e0546cd3d1229702c55cc3b2e74c54773c24a9d0d",
-        72267,
         {
+          bytes: 72267,
           url: SCHEME,
           archive:
             "https://web.archive.org/web/20250818085420id_/http://crypto.haluska.sk/cryptoxm17solver.png",

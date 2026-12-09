@@ -42,7 +42,7 @@ export const quizchainBlock63 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", WELCOME)],
   prize: 0.007,
   hints: [
-    official("How should I call you, darling?", THREAD, undefined, {
+    official("How should I call you, darling?", THREAD, {
       answer: answer(
         "The Rt Hon Alistair Darling MP TOMI If you don't get this, sorry, it is hard L4GWDy9Ld3ZydGCtFaHaaDEJe4YL5hAiSLsLgGzdEVQkNWgZUqu3",
         WELCOME,

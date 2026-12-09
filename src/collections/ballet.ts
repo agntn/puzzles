@@ -51,13 +51,11 @@ export class BalletCollection extends NamedCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(
-      BalletCollection.key,
-      BalletCollection.author,
-      BalletCollection.puzzles,
-      [],
-      BalletCollection.techniques,
-    );
+    super(BalletCollection.key, BalletCollection.author, {
+      puzzles: BalletCollection.puzzles,
+      hints: [],
+      techniques: BalletCollection.techniques,
+    });
   }
 }
 

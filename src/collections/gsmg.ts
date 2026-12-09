@@ -695,40 +695,36 @@ export const gsmgPuzzle = puzzle({
     hints: ["follow-the-white-rabbit.png"],
     sourceUrl: "https://gsmg.io/puzzle",
     digests: [
-      digest(
-        "puzzle.png",
-        "38125bbdf1ea58b9b30b075bc6bf71e4089d04bba37098317e47097e2f2a1830",
-        29931,
-        {
-          url: "https://gsmg.io/puzzle",
-          archive: "https://web.archive.org/web/20201112011308id_/https://gsmg.io/puzzle",
-        },
-      ),
+      digest("puzzle.png", "38125bbdf1ea58b9b30b075bc6bf71e4089d04bba37098317e47097e2f2a1830", {
+        bytes: 29931,
+        url: "https://gsmg.io/puzzle",
+        archive: "https://web.archive.org/web/20201112011308id_/https://gsmg.io/puzzle",
+      }),
       digest(
         "follow-the-white-rabbit.png",
         "5e8d84b88f8f829428df5d2a8bf36c7268346f169b799ac7570b6223990d204f",
-        1958,
         {
+          bytes: 1958,
           url: "https://gsmg.io/img/follow_the_white_rabbit.png",
           archive:
             "https://web.archive.org/web/20201115074715id_/https://gsmg.io/img/follow_the_white_rabbit.png",
         },
       ),
-      digest("phase2.txt", "5e583d5b8626aa80f8a1ae61e7ad62fb2640bedb73fcc12ba68fa13b15dfa94d", 910),
-      digest(
-        "phase3.txt",
-        "d6767b282515485b6a52df4599e7b06e1428469596155ca18e4f5634ac2118ad",
-        5570,
-      ),
+      digest("phase2.txt", "5e583d5b8626aa80f8a1ae61e7ad62fb2640bedb73fcc12ba68fa13b15dfa94d", {
+        bytes: 910,
+      }),
+      digest("phase3.txt", "d6767b282515485b6a52df4599e7b06e1428469596155ca18e4f5634ac2118ad", {
+        bytes: 5570,
+      }),
       digest(
         "salphaseion.txt",
         "cc1bffaeebe34e79128617b41db5a5f14e29650ae53a16d8bd371a113fa93602",
-        2150,
+        { bytes: 2150 },
       ),
       digest(
         "cosmic-duality.txt",
         "9a8172dd327273459f602517539ea30bbfa318d9d4338820f16d6c033260edf7",
-        1820,
+        { bytes: 1820 },
       ),
     ],
   }),
@@ -736,70 +732,80 @@ export const gsmgPuzzle = puzzle({
     stage(
       "phase 1",
       "A 14 by 14 grid of black, white, blue and yellow squares with a pixel rabbit in the middle. The one real QR code sits at the bottom and only opens the address on blockchain.com, so no, that's not the shortcut. Read the grid right and you land on a page with eight pictures, a password form hidden with display: none and a comment in the source wishing luck to the little bunny hunter.",
-      [
-        artifact("puzzle image", "https://gsmg.io/puzzle", "puzzle.png"),
-        artifact("the seed is planted", "https://gsmg.io/theseedisplanted"),
-      ],
-      answer(
-        "The grid read as bits, black and blue 1, white and yellow 0, counterclockwise in a spiral from the top left, spells gsmg.io/theseedisplanted, and the hidden form there takes theflowerblossomsthroughwhatseemstobeaconcretesurface.",
-        `${WRITEUP}#1-httpsgsmgiopuzzle`,
-        { date: "2020-04-26" },
-      ),
-      [technique("binary", `${WRITEUP}#1-httpsgsmgiopuzzle`)],
+      {
+        artifacts: [
+          artifact("puzzle image", "https://gsmg.io/puzzle", "puzzle.png"),
+          artifact("the seed is planted", "https://gsmg.io/theseedisplanted"),
+        ],
+        solution: answer(
+          "The grid read as bits, black and blue 1, white and yellow 0, counterclockwise in a spiral from the top left, spells gsmg.io/theseedisplanted, and the hidden form there takes theflowerblossomsthroughwhatseemstobeaconcretesurface.",
+          `${WRITEUP}#1-httpsgsmgiopuzzle`,
+          { date: "2020-04-26" },
+        ),
+        used: [technique("binary", `${WRITEUP}#1-httpsgsmgiopuzzle`)],
+      },
     ),
     stage(
       "phase 2",
       "The page opens with someone asking if you're looking for the private keymaker, then drops a base64 AES blob on you. After that it gets weird: a riddle about an electrical network theorem, a chancellor waiting for banks to be bailed out, a chess position in FEN and a buddhist who is forced to move.",
-      [artifact("ciphertext", CHOICE, "phase2.txt")],
-      answer(
-        "causality, from the Merovingian in The Matrix Reloaded. Its SHA-256 in lowercase hex, eb3efb5151e6255994711fe8f2264427ceeebf88109e1d7fad5b0a8b6d07e5bf, is the OpenSSL password.",
-        PHASE_3,
-        { date: "2020-04-26" },
-      ),
-      [technique("openssl-salted-sha256", PHASE_3)],
+      {
+        artifacts: [artifact("ciphertext", CHOICE, "phase2.txt")],
+        solution: answer(
+          "causality, from the Merovingian in The Matrix Reloaded. Its SHA-256 in lowercase hex, eb3efb5151e6255994711fe8f2264427ceeebf88109e1d7fad5b0a8b6d07e5bf, is the OpenSSL password.",
+          PHASE_3,
+          { date: "2020-04-26" },
+        ),
+        used: [technique("openssl-salted-sha256", PHASE_3)],
+      },
     ),
     stage(
       "phase 3",
       "A second blob on the same page, about six times the first one. This time the author says how to open it: parts 1 to 7 go through sha-256 and the digest is the password. Same aes-256-cbc as before, so at least the lock is familiar.",
-      [artifact("ciphertext", CHOICE, "phase3.txt")],
-      answer(
-        "causality, Safenet, Luna, HSM, 11110, 0x736B6E616220726F662074756F6C69616220646E6F63657320666F206B6E697262206E6F20726F6C6C65636E61684320393030322F6E614A2F33302073656D695420656854 and B5KR/1r5B/2R5/2b1p1p1/2P1k1P1/1p2P2p/1P2P2P/3N1N2 b - - 0 1, joined and hashed: 1a57c572caf3cf722e41f5f9cf99ffacff06728a43032dd44c481c77d2ec30d5. Inside is phase 3.1 and one more blob, phase 3.2, that opens with the SHA-256 of jacquefrescogiveitjustonesecondheisenbergsuncertaintyprinciple.",
-        PHASE_3,
-        { date: "2020-04-26" },
-      ),
-      [technique("openssl-salted-sha256", PHASE_3)],
+      {
+        artifacts: [artifact("ciphertext", CHOICE, "phase3.txt")],
+        solution: answer(
+          "causality, Safenet, Luna, HSM, 11110, 0x736B6E616220726F662074756F6C69616220646E6F63657320666F206B6E697262206E6F20726F6C6C65636E61684320393030322F6E614A2F33302073656D695420656854 and B5KR/1r5B/2R5/2b1p1p1/2P1k1P1/1p2P2p/1P2P2P/3N1N2 b - - 0 1, joined and hashed: 1a57c572caf3cf722e41f5f9cf99ffacff06728a43032dd44c481c77d2ec30d5. Inside is phase 3.1 and one more blob, phase 3.2, that opens with the SHA-256 of jacquefrescogiveitjustonesecondheisenbergsuncertaintyprinciple.",
+          PHASE_3,
+          { date: "2020-04-26" },
+        ),
+        used: [technique("openssl-salted-sha256", PHASE_3)],
+      },
     ),
     stage(
       "phase 3.2.1",
       "Inside phase 3.2 the Architect has been waiting for you. He's designed you a beautiful strategic position, one for one, four for one, and under that sits a line of 1539 box drawing characters. No key, no cipher name, just boxes.",
-      [artifact("ciphertext", CHOICE, "phase3.txt")],
-      answer(
-        "The boxes convert to 1539 letters, vtkvplmepphluwahtzmjp and on, and Beaufort with the key THEMATRIXHASYOU turns them into the Architect's speech: YOUR LIFE IS THE SUM OF A REMAINDER OF AN UNBALANCED EQUATION INHERENT TO THE PROGRAMMING OF THIS PUZZLE, down to I REALLY HOPE YOURE THE ONE CIAO BELLA O.",
-        PHASE_3,
-        { date: "2020-04-26" },
-      ),
-      [technique("beaufort", PHASE_3)],
+      {
+        artifacts: [artifact("ciphertext", CHOICE, "phase3.txt")],
+        solution: answer(
+          "The boxes convert to 1539 letters, vtkvplmepphluwahtzmjp and on, and Beaufort with the key THEMATRIXHASYOU turns them into the Architect's speech: YOUR LIFE IS THE SUM OF A REMAINDER OF AN UNBALANCED EQUATION INHERENT TO THE PROGRAMMING OF THIS PUZZLE, down to I REALLY HOPE YOURE THE ONE CIAO BELLA O.",
+          PHASE_3,
+          { date: "2020-04-26" },
+        ),
+        used: [technique("beaufort", PHASE_3)],
+      },
     ),
     stage(
       "phase 3.2.2",
       "Right after the boxes, a 149 digit number and one sentence to go with it: a fubcd-king & oracle-queen, thingky mvps, on a sad board but as wide as the first one seen.",
-      [artifact("ciphertext", CHOICE, "phase3.txt")],
-      answer(
-        "A VIC straddling checkerboard with 1 and 4 as the blank digits, then a substitution solver over its letters, turns the number into IN CASE YOU MANAGE TO CRACK THIS THE PRIVATE KEYS BELONG TO HALF AND BETTER HALF AND THEY ALSO NEED FUNDS TO LIVE.",
-        PHASE_3,
-        { date: "2020-04-26" },
-      ),
-      [technique("straddling-checkerboard", PHASE_3)],
+      {
+        artifacts: [artifact("ciphertext", CHOICE, "phase3.txt")],
+        solution: answer(
+          "A VIC straddling checkerboard with 1 and 4 as the blank digits, then a substitution solver over its letters, turns the number into IN CASE YOU MANAGE TO CRACK THIS THE PRIVATE KEYS BELONG TO HALF AND BETTER HALF AND THEY ALSO NEED FUNDS TO LIVE.",
+          PHASE_3,
+          { date: "2020-04-26" },
+        ),
+        used: [technique("straddling-checkerboard", PHASE_3)],
+      },
     ),
     stage(
       "SalPhaseIon",
       "A back door in the first image. The page path is the SHA-256 of the text printed under the grid, and behind it sits one long line of mostly the letters a to i, with a few words mixed in and a base64 blob split into single characters. The blob opens with Salted__, which says OpenSSL made it, not which cipher or key derivation. Parts of the letters decode. The writeup has no password for the blob.",
-      [artifact("letters and blob", SALPHASEION, "salphaseion.txt")],
+      { artifacts: [artifact("letters and blob", SALPHASEION, "salphaseion.txt")] },
     ),
     stage(
       "Cosmic Duality",
       "Same page, second heading. A clean 28 line base64 blob with the same Salted__ header and not one word about its cipher or password. The writeup stops here and has no password for it.",
-      [artifact("ciphertext", SALPHASEION, "cosmic-duality.txt")],
+      { artifacts: [artifact("ciphertext", SALPHASEION, "cosmic-duality.txt")] },
     ),
   ],
 });
@@ -843,7 +849,7 @@ export class GsmgCollection extends SingletonCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(GsmgCollection.key, GsmgCollection.author, GsmgCollection.puzzles);
+    super(GsmgCollection.key, GsmgCollection.author, { puzzles: GsmgCollection.puzzles });
   }
 }
 

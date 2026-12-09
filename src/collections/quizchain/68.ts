@@ -41,23 +41,18 @@ export const quizchainBlock68 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Looking for a 10 digit password.", THREAD, undefined, {
+    official("Question: Looking for a 10 digit password.", THREAD, {
       answer: answer(
         'For one, I did not take any 10 digits, but the 10 following the first "p" in the private key, with the "p" standing for "password" in my mind.',
         THREAD,
       ),
     }),
-    official(
-      "Format: [solution] TOMI Will use puzzle by Satoshi for block 77 [link]",
-      THREAD,
-      undefined,
-      {
-        answer: answer(
-          "SnFznkzqot TOMI Will use puzzle by Satoshi for block 77 L5KYypSnFznkzqotEVAWTaMvhDXjAqYYejKF8pDw8TgtGEx1mxfe",
-          PLAYER_COMMENT,
-        ),
-      },
-    ),
+    official("Format: [solution] TOMI Will use puzzle by Satoshi for block 77 [link]", THREAD, {
+      answer: answer(
+        "SnFznkzqot TOMI Will use puzzle by Satoshi for block 77 L5KYypSnFznkzqotEVAWTaMvhDXjAqYYejKF8pDw8TgtGEx1mxfe",
+        PLAYER_COMMENT,
+      ),
+    }),
     official("Link is full private key from previous block 67 (Why Nakamoto?).", THREAD),
   ],
   solvedAt: "2019-04-28 01:21:18",

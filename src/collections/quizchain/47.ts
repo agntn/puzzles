@@ -42,7 +42,7 @@ export const quizchainBlock47 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.011,
   hints: [
-    official("Question: Another difficult math problem. 1231", THREAD, undefined, {
+    official("Question: Another difficult math problem. 1231", THREAD, {
       answer: answer(
         "The solution was rather simple. Only one digit, the number 7, as the cross sum of the number posted in the question.",
         THREAD,
@@ -51,10 +51,7 @@ export const quizchainBlock47 = puzzle({
     official(
       "BFUB will be four or less words, all of them lower case and seperated by one space, if there are two or more.",
       THREAD,
-      undefined,
-      {
-        answer: answer('"7 BFUB cross sum adyH5bR"', PLAYER_COMMENT),
-      },
+      { answer: answer('"7 BFUB cross sum adyH5bR"', PLAYER_COMMENT) },
     ),
     official("First two digits of hash: b9", THREAD),
   ],

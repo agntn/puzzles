@@ -42,7 +42,7 @@ export const quizchainBlock75 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.012,
   hints: [
-    official("Question: No one knows how to pronounce this four letter word.", THREAD, undefined, {
+    official("Question: No one knows how to pronounce this four letter word.", THREAD, {
       answer: answer("It was YHWH and the TOMI field was Tetragrammaton.", THREAD),
     }),
     official(

@@ -39,10 +39,10 @@ export const quizchainBlock3 = puzzle({
   techniques: [technique("sha256-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("First part: Pick a random 3 digit number.", THREAD, undefined, {
+    official("First part: Pick a random 3 digit number.", THREAD, {
       answer: answer("777", THREAD),
     }),
-    official("Second part: Last three digits of the private key of block 2.", THREAD, undefined, {
+    official("Second part: Last three digits of the private key of block 2.", THREAD, {
       answer: answer("hBF", THREAD),
     }),
     official(

@@ -42,7 +42,6 @@ export const quizchainBlock16 = puzzle({
     official(
       "The question for block 16: 40 is an illegal number. Fix it. Format for the answer: [solution] [linking three digits from block 15]. Exactly one space between solution and chain link.",
       THREAD,
-      undefined,
       {
         answer: answer(
           'Solution was derived from the handle name of my 16th follower at the Twitter feed, which is HE4OBEK. The "4O" in the middle is illegal in the Bitcoin address space, since people may be unable to distinguish "0" from "O". To fix it, replace it with lowercase o, for a solution string "HE4oBEK".',

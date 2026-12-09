@@ -42,7 +42,7 @@ export const quizchainBlock38 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Villain in the first James Bond novel", THREAD, undefined, {
+    official("Question: Villain in the first James Bond novel", THREAD, {
       answer: answer("Le Chiffre BFUB eh.", SOLUTIONS),
     }),
     official(

@@ -31,27 +31,24 @@ export const quizchain2Block29 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Great deeds", THREAD, undefined, {
+    official("Question: Great deeds", THREAD, {
       answer: answer('Solution for this classic riddle and for this block is "Key".', THREAD),
     }),
     official(
       'Format: [solution] TOMI [TOMI]. Solution is one word, with first letter only capital, like "Solution".',
       THREAD,
-      undefined,
-      {
-        answer: answer("Update: As noted in comments, correct name is Symphosius.", THREAD),
-      },
+      { answer: answer("Update: As noted in comments, correct name is Symphosius.", THREAD) },
     ),
     official("First three digits of MD5 hash are 72f", THREAD),
     official("First digit of solution only MD5 hash is 8.", THREAD),
     official("First digit of TOMI only MD5 hash is c.", THREAD),
-    official("Hint: with little", THREAD, undefined, {
+    official("Hint: with little", THREAD, {
       answer: answer(
         "This was a classic, number 4 in a collection of 100 riddles by Symphonius.",
         THREAD,
       ),
     }),
-    official("TOMI field format is [name] [number]", THREAD, undefined, {
+    official("TOMI field format is [name] [number]", THREAD, {
       answer: answer(
         "The TOMI field was the name of the author (Symphonius) and the number 4 since this is the number of this riddle in his collection.",
         THREAD,

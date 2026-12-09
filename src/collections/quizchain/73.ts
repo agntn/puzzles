@@ -40,10 +40,10 @@ export const quizchainBlock73 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.01,
   hints: [
-    official("Question: Looking for a 10 digit number.", THREAD, undefined, {
+    official("Question: Looking for a 10 digit number.", THREAD, {
       answer: answer("Solution was the Fibonacci sequence 1123581321.", THREAD),
     }),
-    official("Format:[solution] TOMI [TOMI] [link]", THREAD, undefined, {
+    official("Format:[solution] TOMI [TOMI] [link]", THREAD, {
       answer: answer(
         "Solution: 1123581321 TOMI Fibonacci L1NvACvyh4cNS5mTM4k8PnJphdBcdBWrU1EzcPZttaj9UHWD2xAT",
         PLAYER_COMMENT,

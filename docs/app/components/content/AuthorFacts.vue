@@ -16,12 +16,10 @@ const { data } = await useAsyncData(
     }
     const collections = await Promise.all(entry.collections.map((key) => requireCollection(key)));
     return {
-      ...authorFacts(
-        entry,
-        collections,
-        await authors(),
-        (key) => collectionEntry(key)?.title ?? key,
-      ),
+      ...authorFacts(entry, collections, {
+        roster: await authors(),
+        title: (key) => collectionEntry(key)?.title ?? key,
+      }),
       dataVersion: await dataVersion(),
     };
   },

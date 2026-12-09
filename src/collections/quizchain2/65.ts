@@ -31,10 +31,10 @@ export const quizchain2Block65 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Second", THREAD, undefined, {
+    official("Question: Second", THREAD, {
       answer: answer('Solution was "layer" and TOMI was "Grycoin".', THREAD),
     }),
-    official("Format: [solution] TOMI [TOMI]", THREAD, undefined, {
+    official("Format: [solution] TOMI [TOMI]", THREAD, {
       answer: answer('full solution is: "layer TOMI Grycoin"', PLAYER_COMMENT),
     }),
     official(

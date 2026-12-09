@@ -41,10 +41,7 @@ export const quizchainBlock48 = puzzle({
     official(
       "Question: Like in that story, you want to send me a bribe. But you want to use Bitcoin. What amount in mbtc do you send to what address?",
       THREAD,
-      undefined,
-      {
-        answer: answer("Solution was 0.777 mbtc 1AndrewYangforPresident2o2ozm6Pzd.", THREAD),
-      },
+      { answer: answer("Solution was 0.777 mbtc 1AndrewYangforPresident2o2ozm6Pzd.", THREAD) },
     ),
     official(
       "Format: [solution] TOMI This one is really easy. No need to bribe anyone to get it. [link]",

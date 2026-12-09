@@ -24,4 +24,6 @@ class SerializedPuzzle extends BitcoinPuzzle {
   }
 }
 
-export default new NamedCollection("serializer", party("Serializer"), [new SerializedPuzzle()]);
+export default new NamedCollection("serializer", party("Serializer"), {
+  puzzles: [new SerializedPuzzle()],
+});

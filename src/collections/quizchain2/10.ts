@@ -42,7 +42,6 @@ export const quizchain2Block10 = puzzle({
     official(
       'Question: There are three common words in the English language ending in "gry". Angry, hungry, and one other word. What is the third word?',
       THREAD,
-      undefined,
       {
         answer: answer(
           "Solution was ghost, method was to look in the mnemonic of the previous block, which was also used in block 6 of this second run. TOMI field was previous block mnemonic.",
@@ -50,14 +49,13 @@ export const quizchain2Block10 = puzzle({
         ),
       },
     ),
-    official("Format: [solution] TOMI [TOMI]", THREAD, undefined, {
+    official("Format: [solution] TOMI [TOMI]", THREAD, {
       answer: answer("ghost TOMI previous block mnemonic", PLAYER_COMMENT),
     }),
     official("Format for TOMI field is [word1 word2 word3], all in lower case letters.", THREAD),
     official(
       "Would be solved at sight except for the slight extra twist that I included.",
       THREAD,
-      undefined,
       {
         answer: answer(
           "The twist was not taking the obvious choice (third word from the beginning), but the third word from the end of the list.",

@@ -7,6 +7,13 @@ import { closestPuzzle } from "./suggest.ts";
 import { type Balance } from "./types.ts";
 import { verify, type VerifyResult } from "./verify.ts";
 
+/** The puzzles in a collection, with any hints and techniques they share. */
+export interface CollectionOptions {
+  readonly puzzles: readonly Puzzle[];
+  readonly hints?: readonly Hint[];
+  readonly techniques?: readonly TechniqueTag[];
+}
+
 /**
  * A named set of puzzles. The subclass supplies identity, author, the list and the hints and
  * techniques every puzzle in it inherits. Everything a caller does with them lives here, once.
@@ -27,14 +34,15 @@ export abstract class Collection<Query> {
   readonly #byId: ReadonlyMap<string, Puzzle>;
   readonly #puzzles: readonly Puzzle[];
 
-  /** Freezes the author, the hints, the techniques and the puzzle list, then indexes the list. */
-  constructor(
-    key: string,
-    author: Party,
-    puzzles: readonly Puzzle[],
-    hints: readonly Hint[] = [],
-    techniques: readonly TechniqueTag[] = [],
-  ) {
+  /**
+   * Freezes the author, the hints, the techniques and the puzzle list, then indexes the list.
+   *
+   * @param {string} key - The collection key.
+   * @param {Party} author - The collection author.
+   * @param {CollectionOptions} options - Puzzles, shared hints and shared techniques.
+   */
+  constructor(key: string, author: Party, options: CollectionOptions) {
+    const { puzzles, hints = [], techniques = [] } = options;
     this.key = key;
     this.author = frozen(author);
     this.hints = frozen(hints);
@@ -304,15 +312,15 @@ export class NumericCollection extends Collection<number | string> {
 
 /** A collection holding one puzzle whose ID equals the collection key. */
 export class SingletonCollection extends Collection<void | string> {
-  /** Builds a singleton collection and rejects anything that isn't one. */
-  constructor(
-    key: string,
-    author: Party,
-    puzzles: readonly Puzzle[],
-    hints?: readonly Hint[],
-    techniques?: readonly TechniqueTag[],
-  ) {
-    super(key, author, puzzles, hints, techniques);
+  /**
+   * Builds a singleton collection and rejects anything that isn't one.
+   *
+   * @param {string} key - The collection key.
+   * @param {Party} author - The collection author.
+   * @param {CollectionOptions} options - The singleton puzzle, shared hints and shared techniques.
+   */
+  constructor(key: string, author: Party, options: CollectionOptions) {
+    super(key, author, options);
     const only = this.all()[0];
     if (this.count() !== 1 || only?.id() !== key) {
       throw new TypeError(`Singleton collection ${key} must contain exactly its canonical puzzle`);

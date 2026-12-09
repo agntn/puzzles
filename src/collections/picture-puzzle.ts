@@ -61,28 +61,21 @@ export const picturePuzzleRecord = puzzle({
     official(
       "Everything you need to get the 1mBTC is contained in the picture. It's a very easy puzzle, but it may be a little harder than it first appears.",
       THREAD,
-      undefined,
-      {
-        date: "2013-12-23",
-        answer: answer(SOLUTION, THREAD, { date: "2013-12-23" }),
-      },
+      { date: "2013-12-23", answer: answer(SOLUTION, THREAD, { date: "2013-12-23" }) },
     ),
     official(
       'Every CLUE that you need is in the picture. Just realized my OP may be confusing. To rephrase, "the picture will lead you to the private key".',
       THREAD,
-      undefined,
       { date: "2013-12-23" },
     ),
     official(
       "The QR code needs to be used two different ways. Firstly it must be used \"as is\". This is important to get you to where you need to go. Once you're there use the decoded instruction to point you in the right direction. Hopefully now we're all on the same *page*.",
       THREAD,
-      undefined,
       { date: "2013-12-23" },
     ),
     official(
       "You're on the right track. It's not a book though. Think of another word :)",
       comment("ce8dx3n"),
-      undefined,
       {
         date: "2013-12-23",
         answer: answer("1 = Directory 2 = Eye 3 = 'O' 4 = QR Code", THREAD, { date: "2013-12-23" }),
@@ -91,16 +84,14 @@ export const picturePuzzleRecord = puzzle({
     official(
       "Not exactly. When you get to where you need to go, follow the clue ;)",
       comment("ce8der1"),
-      undefined,
       { date: "2013-12-23" },
     ),
     official(
       "Try throwing the binary in your browser, you'll never know where you end up ;)",
       comment("ce8ecx8"),
-      undefined,
       { date: "2013-12-23" },
     ),
-    community("Book, Eye, Letter O, 36 Down... interesting", comment("ce8dw8t"), undefined, {
+    community("Book, Eye, Letter O, 36 Down... interesting", comment("ce8dw8t"), {
       date: "2013-12-23",
     }),
   ],
@@ -139,15 +130,11 @@ export const picturePuzzleRecord = puzzle({
     puzzle: "puzzle.png",
     sourceUrl: PICTURE,
     digests: [
-      digest(
-        "puzzle.png",
-        "96902280c3f621d35e4741bcc054a06d7472f7ca8b65dc2d76c10db734890a9e",
-        144716,
-        {
-          url: "https://i.imgur.com/Gm9ldPp.png",
-          archive: "https://web.archive.org/web/20230508085216id_/https://i.imgur.com/Gm9ldPp.png",
-        },
-      ),
+      digest("puzzle.png", "96902280c3f621d35e4741bcc054a06d7472f7ca8b65dc2d76c10db734890a9e", {
+        bytes: 144716,
+        url: "https://i.imgur.com/Gm9ldPp.png",
+        archive: "https://web.archive.org/web/20230508085216id_/https://i.imgur.com/Gm9ldPp.png",
+      }),
     ],
   }),
 });
@@ -183,11 +170,9 @@ export class PicturePuzzleCollection extends SingletonCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(
-      PicturePuzzleCollection.key,
-      PicturePuzzleCollection.author,
-      PicturePuzzleCollection.puzzles,
-    );
+    super(PicturePuzzleCollection.key, PicturePuzzleCollection.author, {
+      puzzles: PicturePuzzleCollection.puzzles,
+    });
   }
 }
 

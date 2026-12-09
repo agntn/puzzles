@@ -31,10 +31,10 @@ export const quizchain2Block20 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question : 1AndrewYangForPresident2o2o6zmPzd", THREAD, undefined, {
+    official("Question : 1AndrewYangForPresident2o2o6zmPzd", THREAD, {
       answer: answer('Solution was just "burn address".', THREAD),
     }),
-    official("Format: [solution]", THREAD, undefined, {
+    official("Format: [solution]", THREAD, {
       answer: answer('The solution is simply "burn address".', PLAYER_COMMENT),
     }),
     official("First three digits of MD5 hash are 497.", THREAD),

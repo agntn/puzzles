@@ -41,7 +41,7 @@ export const quizchainBlock40 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: three letter word starting with h and ending with t", THREAD, undefined, {
+    official("Question: three letter word starting with h and ending with t", THREAD, {
       answer: answer(
         'The solution was the word "hit", since I noticed again that this word turned up in the private key of block 40.',
         THREAD,
@@ -50,7 +50,6 @@ export const quizchainBlock40 = puzzle({
     official(
       "BFUB is three capital letters. If you found the solution the correct way, you will find those three letters easily.",
       THREAD,
-      undefined,
       {
         answer: answer(
           'Three digits of previous block private key following "hit" found there.',

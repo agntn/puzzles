@@ -21,19 +21,20 @@ pubkeyReveal(txid, date, amount);
 claim(txid, date, amount);
 sweep(txid, date, amount);
 
-assets({ puzzle, solution, hints, sourceUrl });
-stage(name, about, artifacts, answer?); // one stage of a puzzle that runs in several, in the author's order; about describes it on one line, answer is the published solution with its own source
+assets({ puzzle, solution, hints, sourceUrl, digests });
+digest(file, sha256, { bytes, url?, archive? }); // the shipped file's size and hash, with its source and capture when known
+stage(name, about, { artifacts, solution?, used? }); // one stage in the author's order; about describes it, solution holds the published answer, and used lists techniques
 artifact(name, url, file?); // what the author published for a stage; file is its copy under assets/<collection>/
 party(name, { key, kind, aliases, about, addresses, profiles, facts }); // an author; a solver takes name, addresses, profiles
 profile(name, url);
 fact(text, source, { date? }); // one sentence a public page states about a party
-official(text, source, confirmation?, { date?, answer? }); // from the author
-community(text, source, confirmation?, { date?, answer? }); // from anyone else, right or not
+official(text, source, { confirmation?, date?, answer? }?); // from the author
+community(text, source, { confirmation?, date?, answer? }?); // from anyone else, right or not
 confirmation(url, description?); // optional, an archive or the author's republication of the same hint
 answer(text, source, { date? }); // a published answer to that one hint
 ```
 
-A hint's `source` is where it was published. The optional `confirmation` links to an archive of that page or to another place the author published the same hint, not to a solver's reconstruction or general context about the puzzle. An `answer` is a published response to that hint with its own source, not a verified solution, and it never goes into the hint text. None of them says the hint is right; `kind` says who gave it. A hint shared by a whole collection sits on the collection once, `super(key, author, puzzles, hints)`, and a puzzle inherits it:
+A hint's `source` is where it was published. The optional `confirmation` links to an archive of that page or to another place the author published the same hint, not to a solver's reconstruction or general context about the puzzle. An `answer` is a published response to that hint with its own source, not a verified solution, and it never goes into the hint text. None of them says the hint is right; `kind` says who gave it. A hint shared by a whole collection sits on the collection once, `super(key, author, { puzzles, hints })`, and a puzzle inherits it:
 
 ```ts
 collection.hints; // readonly Hint[], the shared ones

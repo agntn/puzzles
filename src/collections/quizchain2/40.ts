@@ -28,7 +28,7 @@ export const quizchain2Block40 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Famous mistake.", THREAD, undefined, {
+    official("Question: Famous mistake.", THREAD, {
       answer: answer("Solultion was hodl, TOMI field was hold.", THREAD),
     }),
     official("Format: [solution] TOMI [TOMI]", THREAD),

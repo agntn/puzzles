@@ -48,11 +48,7 @@ export const moveOverBrokersEnEasy2 = puzzle({
     community(
       'The book signposts it twice, in the Merkle-tree analogy ("something similar to an ISBN number") and in the "familiar numbers" figure that shows a supermarket barcode.',
       SOLUTION,
-      undefined,
-      {
-        date: "2026-09-01",
-        answer: answer("9781688289970", SOLUTION, { date: "2026-09-01" }),
-      },
+      { date: "2026-09-01", answer: answer("9781688289970", SOLUTION, { date: "2026-09-01" }) },
     ),
   ],
   solvedAt: "2021-01-04 21:33:35",

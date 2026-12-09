@@ -47,8 +47,8 @@ export const bookQuizPuzzle = puzzle({
     official(
       "To claim the funds, paste together all correct answers (omitting the leading a) b) etc) with exactly one space between characters. Take a SHA 256 hash of that, then feed it as entropy in a brain wallet generating tool. This will show you the address I sent 7 million satoshis to as well as the private key needed to sweep it.",
       THREAD,
-      confirmation(CAPTURE, "Wayback capture of the thread, post and comments"),
       {
+        confirmation: confirmation(CAPTURE, "Wayback capture of the thread, post and comments"),
         answer: answer(
           "He is unable to predict what happens after the superintelligence explosion. American policy needs to think of all of humanity first, not only American citizens. What discussion? The book ignores the Green New Deal. The Democrats in the Senate blocked the legislation. Introducing a value added tax, shifting taxation from income to spending. Buy the book in bulk and distribute to friends, to help with the bestseller ranking and with spreading the message. Challenge Fucking Accepted.",
           THREAD,
@@ -103,7 +103,9 @@ export class BookQuizCollection extends SingletonCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(BookQuizCollection.key, BookQuizCollection.author, BookQuizCollection.puzzles);
+    super(BookQuizCollection.key, BookQuizCollection.author, {
+      puzzles: BookQuizCollection.puzzles,
+    });
   }
 }
 

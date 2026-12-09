@@ -40,20 +40,15 @@ export const quizchain2Block8 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Eight words.", THREAD, undefined, {
+    official("Question: Eight words.", THREAD, {
       answer: answer(
         'I used the famous passphrase "correct horse battery staple" for this one as a challenge to the players that rely on scripts to get their solution.',
         THREAD,
       ),
     }),
-    official(
-      "Format: [word1 word2 word3 word4 word5 word6 word7 word8] [link]",
-      THREAD,
-      undefined,
-      {
-        answer: answer("correct horse battery staple correct horse battery staple", PLAYER_COMMENT),
-      },
-    ),
+    official("Format: [word1 word2 word3 word4 word5 word6 word7 word8] [link]", THREAD, {
+      answer: answer("correct horse battery staple correct horse battery staple", PLAYER_COMMENT),
+    }),
     official(
       "All words in all letters lower case and one space between words, no period at the end.",
       THREAD,
