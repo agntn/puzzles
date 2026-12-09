@@ -103,7 +103,11 @@ interface Hint {
 ## Chain
 
 ```ts
-const Chain: Record<string, string>; // every chain the dataset uses, e.g. Chain.Bitcoin === "bitcoin"
+const Chain: {
+  Bitcoin: "bitcoin";
+  Ethereum: "ethereum"; /* one entry per chain the dataset records */
+};
+// Chain.Bitcoin === "bitcoin"
 
 chainSymbol(chain); // e.g. "BTC"
 chainName(chain); // e.g. "Bitcoin"
