@@ -3,7 +3,6 @@ name: puzzles-records
 description: Add or correct puzzle records in the agntn/puzzles repository. Use when a public crypto puzzle or bounty is missing from the dataset, a record's status, address, key, transaction or hint is wrong or out of date, or a new collection needs registering. For reading the data use puzzles; for consuming the package in code use puzzles-library.
 metadata:
   author: oritwoen
-  version: "0.21.2"
 ---
 
 # puzzles-records
@@ -54,7 +53,7 @@ Every X/Twitter URL a record cites needs an `assets/sources/<collection>/<handle
 ## Proof
 
 ```bash
-pnpm test                   # identifiers, formats, key derivation, BIP38, pubkeys, assets, no nulls
+pnpm test                   # the dataset invariants
 node src/cli.ts verify <id> # the key you recorded derives the address
 pnpm fixtures --check       # landing samples and counts still match
 ```

@@ -3,7 +3,6 @@ name: puzzles-library
 description: Write TypeScript against the @agntn/puzzles library. Use when code imports `@agntn/puzzles` or `@agntn/puzzles/collections/<key>`, reads puzzle records, filters the registry, fetches balances, verifies key material, or registers its own collection. For answering a question about the data use puzzles; for changing the records in the repository use puzzles-records.
 metadata:
   author: oritwoen
-  version: "0.21.2"
 ---
 
 # puzzles-library
@@ -12,7 +11,7 @@ metadata:
 pnpm add @agntn/puzzles
 ```
 
-Node.js 26 or newer, or any runtime that runs neutral ESM: browsers and edge workers too.
+Any runtime that runs neutral ESM: browsers and edge workers too. The Node floor is the package's `engines`.
 
 ## Discover, don't hardcode
 
@@ -22,7 +21,7 @@ The registry is the list of collections. Code that needs one should get it from 
 import { collectionKeys, collectionSummaries, get, selectPuzzles } from "@agntn/puzzles";
 
 collectionKeys(); // synchronous, from the manifest, nothing loaded
-await collectionSummaries(); // { key, author, total, solved, unsolved, ... }[]
+await collectionSummaries(); // { key, author, total, one count per status }[]
 await selectPuzzles({ chain: "ethereum", status: "unsolved" }); // filtered across every collection
 await selectPuzzles({ address: "1FLAMEN6rq2BqMnkUmsJBqCGWdwgVKcegd" }); // the puzzle paying there
 await get("bits/66"); // Puzzle | undefined, loads one collection
@@ -49,7 +48,7 @@ Every collection has the same methods from `Collection`: `get`, `require`, `all`
 
 ## Network and crypto load late
 
-- `puzzle.balance(options)` goes through `@agntn/explorers` and loads the provider on the first call. Amounts are `bigint` base units. Ethereum reads Blockscout, or Etherscan when `apiKey` holds a key. A Bitcoin lookup that mempool.space leaves unanswered goes once to Blockstream, a Litecoin one that litecoinspace.org leaves unanswered to Blockchair, and the spare then goes first for ten minutes; nothing else retries.
+- `puzzle.balance(options)` goes through `@agntn/explorers` and loads the provider on the first call. Amounts are `bigint` base units. Providers, keys and fallbacks per chain are in `BalanceOptions` and the explorers package; the call itself has no retry loop.
 - `collection.verify(query)` loads the key derivation on the first call. An expected failure is a `VerifyResult` with `verified: false`, not an exception. `verify(puzzle)` does the same for a puzzle already in hand.
 - `dataVersion()` serializes the whole dataset once, then caches. Fine at startup, wasteful in a loop.
 
