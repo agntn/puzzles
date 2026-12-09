@@ -34,10 +34,10 @@ export const quizchain2Block35 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: In what month will the first Grycoin be mined?", THREAD, undefined, {
+    official("Question: In what month will the first Grycoin be mined?", THREAD, {
       answer: answer("Solution was May 2020 and TOMI field was Halvening 630000.", THREAD),
     }),
-    official("Format: [solution] TOMI [TOMI]", THREAD, undefined, {
+    official("Format: [solution] TOMI [TOMI]", THREAD, {
       answer: answer('Answer is "May 2020 TOMI Halvening 630000"', PLAYER_COMMENT),
     }),
     official('The format for the solution is [month] [year], like "June 2019".', THREAD),

@@ -89,11 +89,9 @@ export const movieEnigmaPuzzle = puzzle({
     solution: "solution.md",
     sourceUrl: "https://github.com/floflo777/open-crypto-puzzles/issues/24",
     digests: [
-      digest(
-        "solution.md",
-        "53cd9f6e291a6ed137538d0be2c8d93720b7391f25b8e6927f9b28dda884ef3a",
-        2001,
-      ),
+      digest("solution.md", "53cd9f6e291a6ed137538d0be2c8d93720b7391f25b8e6927f9b28dda884ef3a", {
+        bytes: 2001,
+      }),
     ],
   }),
 });
@@ -145,7 +143,9 @@ export class MovieEnigmaCollection extends SingletonCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(MovieEnigmaCollection.key, MovieEnigmaCollection.author, MovieEnigmaCollection.puzzles);
+    super(MovieEnigmaCollection.key, MovieEnigmaCollection.author, {
+      puzzles: MovieEnigmaCollection.puzzles,
+    });
   }
 }
 

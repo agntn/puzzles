@@ -49,17 +49,22 @@ export class DugCollection extends NamedCollection {
     official(
       "Twelfth and Final Treasure Hunt Word: 12. Kingdom",
       "https://njump.me/note157473tjlhl8046c4uhxk6889nwgflwsjtlpwgzfuqp0lmq8vvzas0km4hc",
-      confirmation(
-        "https://blossom.primal.net/394004c70b8907504a2424865e866b10fe5746c89122899a968f3dbcd18ad6b3.jpg",
-        "The lecture slide attached to Dug's signed Nostr event.",
-      ),
-      { date: "2025-10-07" },
+      {
+        confirmation: confirmation(
+          "https://blossom.primal.net/394004c70b8907504a2424865e866b10fe5746c89122899a968f3dbcd18ad6b3.jpg",
+          "The lecture slide attached to Dug's signed Nostr event.",
+        ),
+        date: "2025-10-07",
+      },
     ),
   ];
 
   /** Builds the canonical collection. */
   constructor() {
-    super(DugCollection.key, DugCollection.author, DugCollection.puzzles, DugCollection.hints);
+    super(DugCollection.key, DugCollection.author, {
+      puzzles: DugCollection.puzzles,
+      hints: DugCollection.hints,
+    });
   }
 }
 

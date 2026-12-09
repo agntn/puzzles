@@ -17,7 +17,7 @@ export const teikhos1 = puzzle({
     stage(
       "authenticate",
       "Two 32-byte words sit in storage. XOR them with the two halves of the right 64-byte public key and you get the r and s of a signature that key made over itself. authenticate() checks it with ecrecover and self-destructs to whoever sent it.",
-      [artifact("verified contract source", source)],
+      { artifacts: [artifact("verified contract source", source)] },
     ),
   ],
   transactions: [

@@ -38,7 +38,6 @@ export const quizchain2Block11 = puzzle({
     official(
       "This will be a simple block similar to block 11 of the first round with a very simple solution. It will be so simple and obvious that I don't even need a question for the block.",
       THREAD,
-      undefined,
       {
         answer: answer(
           'Starting from nothing, the two alternatives are one space and one line break. For this block I chose the first alternative, with "one space" as the TOMI field.',
@@ -46,7 +45,7 @@ export const quizchain2Block11 = puzzle({
         ),
       },
     ),
-    official("Format: [solution] TOMI [TOMI]", THREAD, undefined, {
+    official("Format: [solution] TOMI [TOMI]", THREAD, {
       answer: answer(
         "Got it. There is one space for solution and one space before TOMI.",
         PLAYER_COMMENT,

@@ -43,8 +43,8 @@ export const zdenPuzzleXixoio = puzzle({
       digest(
         "xixoio/puzzle.png",
         "2c06602dffe6398ea1fc46609c16c493e4f3b08f4f2a28a3f7fc620f4836bfc8",
-        40624,
         {
+          bytes: 40624,
           url: "https://crypto.haluska.sk/xixoio_puzzle.png",
           archive:
             "https://web.archive.org/web/20250929202710id_/https://crypto.haluska.sk/xixoio_puzzle.png",
@@ -53,8 +53,8 @@ export const zdenPuzzleXixoio = puzzle({
       digest(
         "xixoio/solver.png",
         "8500c68bfec5fb9dd3078104405a30d645c46c90a71d09e0827fcca99af6b099",
-        241224,
         {
+          bytes: 241224,
           url: "https://crypto.haluska.sk/xixoio_puzzle-solver.png",
           archive:
             "https://web.archive.org/web/20250929202710id_/https://crypto.haluska.sk/xixoio_puzzle-solver.png",
@@ -66,11 +66,13 @@ export const zdenPuzzleXixoio = puzzle({
     official(
       "Byte 0x77 is part of the private key.",
       "https://twitter.com/Zd3N/status/1077146640090316800",
-      confirmation(
-        "https://web.archive.org/web/20220129183939/https://twitter.com/Zd3N/status/1077146640090316800",
-        "Wayback capture of the tweet, the XIXOIO part of a hints bundle",
-      ),
-      { date: "2018-12-24 10:19:06" },
+      {
+        confirmation: confirmation(
+          "https://web.archive.org/web/20220129183939/https://twitter.com/Zd3N/status/1077146640090316800",
+          "Wayback capture of the tweet, the XIXOIO part of a hints bundle",
+        ),
+        date: "2018-12-24 10:19:06",
+      },
     ),
   ],
 });

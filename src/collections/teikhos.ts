@@ -46,7 +46,7 @@ export class TeikhosCollection extends NumericCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(TeikhosCollection.key, TeikhosCollection.author, TeikhosCollection.puzzles);
+    super(TeikhosCollection.key, TeikhosCollection.author, { puzzles: TeikhosCollection.puzzles });
   }
 }
 

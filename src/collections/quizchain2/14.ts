@@ -31,13 +31,13 @@ export const quizchain2Block14 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.077,
   hints: [
-    official("Question: 14 from 7.", THREAD, undefined, {
+    official("Question: 14 from 7.", THREAD, {
       answer: answer(
         "As indicated by the winner, who is totally not me, solution was the first and the last seven digits of the genesis block address, not counting the prefix 1. A1zP1eP7DivfNa.",
         THREAD,
       ),
     }),
-    official("Format: [solution]", THREAD, undefined, {
+    official("Format: [solution]", THREAD, {
       answer: answer("Solution was A1zP1eP7DivfNa.", PLAYER_COMMENT),
     }),
     official(

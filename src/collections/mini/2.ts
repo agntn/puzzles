@@ -40,7 +40,6 @@ export const mini2 = puzzle({
     official(
       "The key fell and shattered into 12 pieces: 804 E09 77 1C5 225 AC 960 33B 7F0 E4 6BB 48. The order of the pieces is unknown, assemble the key back together!",
       `${THREAD}.msg64739119#msg64739119`,
-      undefined,
       {
         date: "2024-11-14",
         answer: answer(

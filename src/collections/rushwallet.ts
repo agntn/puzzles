@@ -109,10 +109,12 @@ export class RushwalletCollection extends NamedCollection {
     official(
       "Search for clues in the RushWallet Fundraiser video to unlock each wallet and claim the bitcoins.",
       "https://rushwallet.com/contest",
-      confirmation(
-        "https://web.archive.org/web/20150208172337/https://rushwallet.com/contest",
-        "The contest page gives this instruction and embeds the Fundraiser video (https://www.youtube.com/watch?v=sr8lBrtd9U4).",
-      ),
+      {
+        confirmation: confirmation(
+          "https://web.archive.org/web/20150208172337/https://rushwallet.com/contest",
+          "The contest page gives this instruction and embeds the Fundraiser video (https://www.youtube.com/watch?v=sr8lBrtd9U4).",
+        ),
+      },
     ),
   ];
 
@@ -126,13 +128,11 @@ export class RushwalletCollection extends NamedCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(
-      RushwalletCollection.key,
-      RushwalletCollection.author,
-      RushwalletCollection.puzzles,
-      RushwalletCollection.hints,
-      RushwalletCollection.techniques,
-    );
+    super(RushwalletCollection.key, RushwalletCollection.author, {
+      puzzles: RushwalletCollection.puzzles,
+      hints: RushwalletCollection.hints,
+      techniques: RushwalletCollection.techniques,
+    });
   }
 }
 

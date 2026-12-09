@@ -41,11 +41,9 @@ export class SmithLyleMooreCollection extends NamedCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(
-      SmithLyleMooreCollection.key,
-      SmithLyleMooreCollection.author,
-      SmithLyleMooreCollection.puzzles,
-    );
+    super(SmithLyleMooreCollection.key, SmithLyleMooreCollection.author, {
+      puzzles: SmithLyleMooreCollection.puzzles,
+    });
   }
 }
 

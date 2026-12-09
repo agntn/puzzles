@@ -31,7 +31,7 @@ export const quizchain2Block34 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD), technique("atbash", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: HI there", THREAD, undefined, {
+    official("Question: HI there", THREAD, {
       answer: answer(
         'Solution was "HQ IP" and the whole TOMI field was "Atbash foldover two to the right".',
         THREAD,

@@ -43,7 +43,7 @@ export const quizchainBlock28 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: What is BFU?", THREAD, undefined, {
+    official("Question: What is BFU?", THREAD, {
       answer: answer("Solution was BruteFUFUFUFUFUFUFUFUFU", THREAD),
     }),
     official("Format: [solution] [link] with one space between.", THREAD),

@@ -30,7 +30,7 @@ describe("registry consistency", () => {
       load: () => {
         loads += 1;
         return Promise.resolve(
-          new lib.NamedCollection("lazyfixture", lib.party("fixture"), [puzzle]),
+          new lib.NamedCollection("lazyfixture", lib.party("fixture"), { puzzles: [puzzle] }),
         );
       },
     });
@@ -50,15 +50,17 @@ describe("registry consistency", () => {
   it("caches nothing for a loader that replaces its own key while running", async () => {
     const lib = await freshLibrary();
     const build = (name: string) =>
-      new lib.NamedCollection("selffixture", lib.party(name), [
-        lib.puzzle({
-          id: `selffixture/${name}`,
-          chain: "bitcoin",
-          address: lib.p2pkh("1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH"),
-          sourceUrl: "https://example.com/puzzle",
-          startedAt: "2026-01-01",
-        }),
-      ]);
+      new lib.NamedCollection("selffixture", lib.party(name), {
+        puzzles: [
+          lib.puzzle({
+            id: `selffixture/${name}`,
+            chain: "bitcoin",
+            address: lib.p2pkh("1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH"),
+            sourceUrl: "https://example.com/puzzle",
+            startedAt: "2026-01-01",
+          }),
+        ],
+      });
     lib.registerCollection({
       key: "selffixture",
       load: () => {
@@ -76,8 +78,8 @@ describe("registry consistency", () => {
 
   it("invalidates the aggregate when a loader registers another collection", async () => {
     const lib = await freshLibrary();
-    const added = new lib.NamedCollection("addedfixture", lib.party("Added"), []);
-    const loader = new lib.NamedCollection("loaderfixture", lib.party("Loader"), []);
+    const added = new lib.NamedCollection("addedfixture", lib.party("Added"), { puzzles: [] });
+    const loader = new lib.NamedCollection("loaderfixture", lib.party("Loader"), { puzzles: [] });
     lib.registerCollection({
       key: loader.key,
       load: () => {
@@ -102,8 +104,8 @@ describe("registry consistency", () => {
 
   it("refreshes the aggregate when a loader replaces its own collection", async () => {
     const lib = await freshLibrary();
-    const first = new lib.NamedCollection("selffixture", lib.party("First"), []);
-    const second = new lib.NamedCollection("selffixture", lib.party("Second"), []);
+    const first = new lib.NamedCollection("selffixture", lib.party("First"), { puzzles: [] });
+    const second = new lib.NamedCollection("selffixture", lib.party("Second"), { puzzles: [] });
     lib.registerCollection({
       key: first.key,
       load: () => {
@@ -155,7 +157,7 @@ describe("registry consistency", () => {
         startedAt: "2026-01-01",
       });
     const first = makePuzzle("first");
-    const added = new lib.NamedCollection("fixture", lib.party("Fixture"), [first]);
+    const added = new lib.NamedCollection("fixture", lib.party("Fixture"), { puzzles: [first] });
     lib.registerCollection(added);
 
     expect(lib.hasCollection("fixture")).toBe(true);
@@ -185,7 +187,9 @@ describe("registry consistency", () => {
     expect(await lib.datasetCollections()).toBe(snapshot.collections);
 
     const second = makePuzzle("second");
-    const replacement = new lib.NamedCollection("fixture", lib.party("Fixture"), [second]);
+    const replacement = new lib.NamedCollection("fixture", lib.party("Fixture"), {
+      puzzles: [second],
+    });
     lib.registerCollection(replacement);
     expect(await lib.get("fixture/first")).toBeUndefined();
     expect(await lib.get("fixture/second")).toBe(second);
@@ -199,7 +203,7 @@ describe("registry consistency", () => {
     expect((await lib.dataset()).collections.at(-1)?.puzzles[0]?.id).toBe("fixture/second");
 
     for (const key of ["constructor", "toString", "__proto__", "hasOwnProperty"]) {
-      const collection = new lib.NamedCollection(key, lib.party("Fixture"), []);
+      const collection = new lib.NamedCollection(key, lib.party("Fixture"), { puzzles: [] });
       lib.registerCollection(collection);
       expect(await lib.getCollection(key)).toBe(collection);
     }
@@ -219,7 +223,9 @@ describe("registry consistency", () => {
       }
 
       const pending = lib.dataset();
-      lib.registerCollection(new lib.NamedCollection("fixture", lib.party("Fixture"), []));
+      lib.registerCollection(
+        new lib.NamedCollection("fixture", lib.party("Fixture"), { puzzles: [] }),
+      );
       const exported = await pending;
 
       expect(exported.collections).toBe(original);
@@ -246,7 +252,9 @@ describe("registry consistency", () => {
       startedAt: "2026-01-01",
       prize: 2,
     });
-    lib.registerCollection(new lib.NamedCollection("fixture", lib.party("Fixture"), [puzzle]));
+    lib.registerCollection(
+      new lib.NamedCollection("fixture", lib.party("Fixture"), { puzzles: [puzzle] }),
+    );
     expect(await pending).toBe(original);
     const current = await lib.stats();
     expect(current.total).toBe(original.total + 1);
@@ -263,7 +271,9 @@ describe("registry consistency", () => {
       .slice(0, 12);
 
     const pending = lib.dataVersion();
-    lib.registerCollection(new lib.NamedCollection("fixture", lib.party("Fixture"), []));
+    lib.registerCollection(
+      new lib.NamedCollection("fixture", lib.party("Fixture"), { puzzles: [] }),
+    );
 
     expect(await pending).toBe(expectedVersion);
     expect(await lib.dataVersion()).not.toBe(expectedVersion);
@@ -275,13 +285,12 @@ describe("registry consistency", () => {
     const shared = lib.official(
       "Every key is a consecutive one from a deterministic wallet.",
       "https://example.com/thread",
-      lib.confirmation("https://archive.ph/thread"),
+      { confirmation: lib.confirmation("https://archive.ph/thread") },
     );
     const own = lib.community(
       "Number one sits in the upper half.",
       "https://example.com/thread#reply",
-      lib.confirmation("https://archive.ph/thread#reply"),
-      { date: "2026-01-02" },
+      { confirmation: lib.confirmation("https://archive.ph/thread#reply"), date: "2026-01-02" },
     );
     const puzzle = lib.puzzle({
       id: "hinted/one",
@@ -292,7 +301,10 @@ describe("registry consistency", () => {
       hints: [own],
     });
     lib.registerCollection(
-      new lib.NamedCollection("hinted", lib.party("Fixture"), [puzzle], [shared]),
+      new lib.NamedCollection("hinted", lib.party("Fixture"), {
+        puzzles: [puzzle],
+        hints: [shared],
+      }),
     );
 
     const serialized = await lib.datasetCollections();
@@ -332,15 +344,17 @@ describe("registry consistency", () => {
       load: () => {
         loads += 1;
         return Promise.resolve(
-          new lib.NamedCollection("lazy", lib.party("Lazy"), [
-            lib.puzzle({
-              id: "lazy/one",
-              chain: "bitcoin",
-              address: lib.p2pkh("1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH"),
-              sourceUrl: "https://example.com/puzzle",
-              startedAt: "2026-01-01",
-            }),
-          ]),
+          new lib.NamedCollection("lazy", lib.party("Lazy"), {
+            puzzles: [
+              lib.puzzle({
+                id: "lazy/one",
+                chain: "bitcoin",
+                address: lib.p2pkh("1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH"),
+                sourceUrl: "https://example.com/puzzle",
+                startedAt: "2026-01-01",
+              }),
+            ],
+          }),
         );
       },
     });
@@ -357,7 +371,7 @@ describe("registry consistency", () => {
       key: "wrapper",
       load: async () => {
         const gsmg = await lib.requireCollection("gsmg");
-        return new lib.NamedCollection("wrapper", gsmg.author, gsmg.all());
+        return new lib.NamedCollection("wrapper", gsmg.author, { puzzles: gsmg.all() });
       },
     });
 

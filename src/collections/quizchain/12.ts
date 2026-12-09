@@ -42,10 +42,7 @@ export const quizchainBlock12 = puzzle({
     official(
       "Two words in harmony. Format: word1 word2 gFm (last block private key link).",
       THREAD,
-      undefined,
-      {
-        answer: answer('The two words were "rice" and "mouth", which form the kanji 和.', THREAD),
-      },
+      { answer: answer('The two words were "rice" and "mouth", which form the kanji 和.', THREAD) },
     ),
   ],
   solvedAt: "2019-04-09 04:50:58",

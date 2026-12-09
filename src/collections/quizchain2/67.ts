@@ -34,13 +34,13 @@ export const quizchain2Block67 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.077,
   hints: [
-    official("Question: Satoshi is an almost perfect anagram of which name?", THREAD, undefined, {
+    official("Question: Satoshi is an almost perfect anagram of which name?", THREAD, {
       answer: answer(
         "Solution was Thomas and TOMI field was the complete name of Hal FInney as given at WIkipedia, which is Harold Thomas Finney II.",
         THREAD,
       ),
     }),
-    official("Format: [solution] TOMI [TOMI]", THREAD, undefined, {
+    official("Format: [solution] TOMI [TOMI]", THREAD, {
       answer: answer('Solution was "Thomas TOMI Harold Thomas Finney II"', PLAYER_COMMENT),
     }),
     official("FIrst three digits of MD5 hash are f47.", THREAD),

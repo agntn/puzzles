@@ -55,13 +55,13 @@ export const quizchain2Block12 = puzzle({
       "The question uses four words, with three of them in brackets. That means those three are supposed to be replaced by one word and then the resulting two words are supposed to be transformed into a one word solution.",
       THREAD,
     ),
-    official("Question: (intentionally keeping secret) ring", THREAD, undefined, {
+    official("Question: (intentionally keeping secret) ring", THREAD, {
       answer: answer(
         'Solution: The three words in brackets are one of the meanings for the word "coy" I found online. I thought that was a nice match for a puzzle. The words "coy ring" resolve as an anagram to Grycoin. So solution was Grycoin, TOMI field was coy ring anagram.',
         THREAD,
       ),
     }),
-    official("Format: [solution] TOMI [TOMI]", THREAD, undefined, {
+    official("Format: [solution] TOMI [TOMI]", THREAD, {
       answer: answer("grycoin TOMI coy ring anagram", PLAYER_COMMENT),
     }),
     official("TOMI field is three words, the last one of them is anagram.", THREAD),
@@ -71,7 +71,6 @@ export const quizchain2Block12 = puzzle({
     official(
       "All three words in TOMI field are all lower case, no upper case letter in TOMI field. One word solution has first letter only in upper case, like this example: Upper.",
       CAPITALIZATION,
-      undefined,
       {
         answer: answer(
           "As noted in comments, solution was grycoin, not Grycoin. First mistake of this round.",

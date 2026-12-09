@@ -46,7 +46,7 @@ export const quizchainBlock56 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: AOI Second", THREAD, undefined, {
+    official("Question: AOI Second", THREAD, {
       answer: answer(
         'Solution to this was AOH, with TOMI field I after H. So I should have hashed with "AOH TOMI I after H 64bSJfY" but actually hashed with "AOH TOMI I after H *link* 64bSJfY".',
         THREAD,

@@ -156,25 +156,29 @@ function redact(message: string, apiKey: string | undefined): string {
 /** What one lookup reads, named in the message of its failure. */
 type Lookup = "Balance" | "Public key" | "Transaction history";
 
+interface ProviderLookup {
+  readonly chain: Chain;
+  readonly lookup: Lookup;
+  readonly address: string;
+  readonly config: Readonly<ProviderConfig>;
+}
+
 /**
  * Maps provider failures onto the balance errors; the original error is dropped so a key never leaks through `cause`.
  * A 400 or 422 means a refused address only for a balance: a history query can fail that way on
  * its own, and Arweave's gateway answers 400 to a GraphQL query it no longer takes.
  *
- * @param {Lookup} lookup - What the failed lookup read.
+ * @param {ProviderLookup} request - The failed lookup, its address and provider config.
  * @param {unknown} error - The thrown value.
- * @param {string} address - Address to describe.
- * @param {string | undefined} apiKey - Provider API key, when the chain needs one.
  * @param {unknown} first - The first provider's failure, when this one comes from the fallback.
  * @returns {BalanceError} The balance error that stands in for the provider failure.
  */
-function translate(
-  lookup: Lookup,
-  error: unknown,
-  address: string,
-  apiKey: string | undefined,
-  first?: unknown,
-): BalanceError {
+function translate(request: ProviderLookup, error: unknown, first?: unknown): BalanceError {
+  const {
+    lookup,
+    address,
+    config: { apiKey },
+  } = request;
   if (error instanceof BalanceError) {
     return error;
   }
@@ -205,22 +209,27 @@ export function forgetFailedHosts(): void {
   benched.clear();
 }
 
+interface ReadWithFallback<T> {
+  readonly read: (open: Explorer) => Promise<T>;
+  readonly fail: (error: unknown, first?: unknown) => BalanceError;
+}
+
 /**
  * Asks both hosts, a benched primary last. Missing a read benches it, and answering frees it, as
  * does any failure of the fallback that went first.
  *
  * @param {Chain} chain - Chain of the address.
  * @param {Readonly<[Explorer, Explorer]>} hosts - The chain's primary, then its fallback.
- * @param {(open: Explorer) => Promise<T>} read - The read itself, given the provider to open.
- * @param {(error: unknown, first?: unknown) => BalanceError} fail - Turns a failure into its error.
+ * @param {ReadWithFallback<T>} attempt - The read itself and how to turn failures into errors.
  * @returns {Promise<T>} What the first host to answer returned.
  */
 async function inTurn<T>(
   chain: Chain,
-  [primary, fallback]: Readonly<[Explorer, Explorer]>,
-  read: (open: Explorer) => Promise<T>,
-  fail: (error: unknown, first?: unknown) => BalanceError,
+  hosts: readonly [Explorer, Explorer],
+  attempt: ReadWithFallback<T>,
 ): Promise<T> {
+  const [primary, fallback] = hosts;
+  const { read, fail } = attempt;
   const primaryFirst = (benched.get(chain) ?? 0) <= Date.now();
   const [first, second] = primaryFirst ? [primary, fallback] : [fallback, primary];
   try {
@@ -247,29 +256,20 @@ async function inTurn<T>(
  * Reads one address through the chain's provider, and once through its fallback when that provider
  * gets no answer through.
  *
- * @param {Chain} chain - Chain of the address.
- * @param {Lookup} lookup - What the read is, for the message of its failure.
- * @param {string} address - Address to read.
- * @param {Readonly<ProviderConfig>} config - Provider configuration.
+ * @param {ProviderLookup} request - The lookup, its chain and address, and provider config.
  * @param {(open: Explorer) => Promise<T>} read - The read itself, given the provider to open.
  * @returns {Promise<T>} What the read returned.
  */
-async function ask<T>(
-  chain: Chain,
-  lookup: Lookup,
-  address: string,
-  config: Readonly<ProviderConfig>,
-  read: (open: Explorer) => Promise<T>,
-): Promise<T> {
+async function ask<T>(request: ProviderLookup, read: (open: Explorer) => Promise<T>): Promise<T> {
+  const { chain, lookup, config } = request;
   const explorer = explorers[chain];
   if (explorer === undefined) {
     throw new UnsupportedChainError(`Unsupported ${lookup.toLowerCase()} chain: ${chain}`);
   }
-  const fail = (error: unknown, first?: unknown) =>
-    translate(lookup, error, address, config.apiKey, first);
+  const fail = (error: unknown, first?: unknown) => translate(request, error, first);
   const fallback = fallbackFor(chain, lookup, config);
   if (fallback !== undefined) {
-    return inTurn(chain, [explorer, fallback], read, fail);
+    return inTurn(chain, [explorer, fallback], { read, fail });
   }
   try {
     return await read(explorer);
@@ -351,7 +351,7 @@ export async function lookupAddress(
   options: BalanceOptions,
 ): Promise<AddressState> {
   const config = configOf(options);
-  return ask(chain, "Balance", address, config, async (open) => {
+  return ask({ chain, lookup: "Balance", address, config }, async (open) => {
     const provider = open(config);
     const snapshot = await provider.getBalance(address, chain);
     const { confirmed, unconfirmed } = toBalance(chain, snapshot);
@@ -483,7 +483,7 @@ async function readHistory(
   for (let page = 1; page * HISTORY_PAGE <= HISTORY_LIMIT; page += 1) {
     let rows: ExplorerTransaction[];
     try {
-      rows = await ask(chain, "Transaction history", address, config, async (open) =>
+      rows = await ask({ chain, lookup: "Transaction history", address, config }, async (open) =>
         open(config).getTxHistory(address, chain, { limit: HISTORY_PAGE, page }),
       );
     } catch (error) {
@@ -548,7 +548,7 @@ export async function lookupPubkey(
   options: BalanceOptions,
 ): Promise<PubkeySighting | undefined> {
   const config = configOf(options);
-  return ask(chain, "Public key", address, config, async (open) => {
+  return ask({ chain, lookup: "Public key", address, config }, async (open) => {
     const provider = open(config);
     if (!provider.capabilities.pubkeys || provider.getPubkey === undefined) {
       return undefined;

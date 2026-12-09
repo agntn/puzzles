@@ -38,7 +38,7 @@ export const quizchain2Block9 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.014,
   hints: [
-    official("Question: 11-9", THREAD, undefined, {
+    official("Question: 11-9", THREAD, {
       answer: answer(
         'Solution was K-9, TOMI field was police dog. Method was replacing the "K" by the number 11 because that is the place of K in the alphabet. K-9 is pronounced like "canine", which is why this code is used in many police forces.',
         THREAD,

@@ -45,12 +45,9 @@ export const quizchain2Block7 = puzzle({
     official(
       'The question is to find the name for that altcoin, starting out from the name "Bitcoin".',
       THREAD,
-      undefined,
-      {
-        answer: answer("Atbash of BIT is YRG. YRG can be rearranged to GRY.", PLAYER_COMMENT),
-      },
+      { answer: answer("Atbash of BIT is YRG. YRG can be rearranged to GRY.", PLAYER_COMMENT) },
     ),
-    official("Format: [solution] TOMI [TOMI]", THREAD, undefined, {
+    official("Format: [solution] TOMI [TOMI]", THREAD, {
       answer: answer("Grycoin TOMI angry Atbash hungry", PLAYER_COMMENT),
     }),
     official(
@@ -60,7 +57,6 @@ export const quizchain2Block7 = puzzle({
     official(
       "[Tomi] are three words in alphabetical order [word1 word2 word3], with one of them starting with a capital letter like the solution and the other two in all lower case.",
       THREAD,
-      undefined,
       {
         answer: answer(
           "For the TOMI, the two words that end in -gry are angry and hungry. Since I got to Gry using Atbash, I tried the word Atbash as well, and I organized these words in alphabetical order.",

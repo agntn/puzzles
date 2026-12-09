@@ -48,7 +48,7 @@ export const quizchainBlock77 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", AUTHOR_COMMENT)],
   prize: 0.077,
   hints: [
-    official("Question: The solution is the puzzle.", THREAD, undefined, {
+    official("Question: The solution is the puzzle.", THREAD, {
       answer: answer("1A1 efi2DM Hal Finney TS mN ihsotaS otomakaN", PLAYER_COMMENT),
     }),
     official(

@@ -44,7 +44,9 @@ export class CoinGamesCollection extends NamedCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(CoinGamesCollection.key, CoinGamesCollection.author, CoinGamesCollection.puzzles);
+    super(CoinGamesCollection.key, CoinGamesCollection.author, {
+      puzzles: CoinGamesCollection.puzzles,
+    });
   }
 }
 

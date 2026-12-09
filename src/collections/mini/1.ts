@@ -40,7 +40,6 @@ export const mini1 = puzzle({
     official(
       "Here is a priv key for puzzle #120, but I changed three characters randomly. It's easy to find correct key even if you have minimal skills. 0xB50F22572A497A836EA18AF2E1FC23",
       `${THREAD}.msg64633165#msg64633165`,
-      undefined,
       {
         date: "2024-10-14",
         answer: answer(
@@ -53,7 +52,6 @@ export const mini1 = puzzle({
     official(
       "It's a strange question, all addresses in original puzzles are from compressed pubkeys. BCH is the same, of course.",
       `${THREAD}.msg64633797#msg64633797`,
-      undefined,
       { date: "2024-10-14" },
     ),
   ],

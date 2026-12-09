@@ -37,13 +37,12 @@ export const quizchainBlock66 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Multiple choice. a) Second b) SECOND", THREAD, undefined, {
+    official("Question: Multiple choice. a) Second b) SECOND", THREAD, {
       answer: answer("SECOND", SOLUTIONS),
     }),
     official(
       "TOMI is unknown until the Tweet tomorrow. It is the full text of that Tweet. And [link] is the full private key of the previous block 65.",
       THREAD,
-      undefined,
       {
         answer: answer(
           'Update: TOMI field for this is "The race starts now" (with no quotation marks).',

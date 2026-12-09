@@ -28,7 +28,7 @@ export const quizchain2Block51 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Format: [solution]", THREAD, undefined, {
+    official("Format: [solution]", THREAD, {
       answer: answer(
         'Solution was simply "51 percent attack" and winner explained in comments that he already anticipated that, so the only time he needed was to run the Coleman tool.',
         THREAD,

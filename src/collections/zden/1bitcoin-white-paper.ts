@@ -58,8 +58,8 @@ export const zdenPuzzle1bitcoinWhitePaper = puzzle({
       digest(
         "1bitcoin-white-paper/puzzle.png",
         "5d3a6d707b653c0e95c9d192b6f5cf55ea54ae84ad6608fe0607a4e27896175e",
-        5994872,
         {
+          bytes: 5994872,
           url: "https://ipfs.io/ipfs/Qmdm7SxhVGDVt9krbNpwAxkQGwH5a74FVW1sKNXxCjzmBq",
           archive:
             "https://web.archive.org/web/20210520071838id_/https://ipfs.io/ipfs/Qmdm7SxhVGDVt9krbNpwAxkQGwH5a74FVW1sKNXxCjzmBq",
@@ -71,10 +71,12 @@ export const zdenPuzzle1bitcoinWhitePaper = puzzle({
     official(
       "Artwork is also notarized on the Bitcoin blockchain by a transaction of 777 Satoshis from the puzzle's address. The SHA-256 fingerprint from this image creates the private key of the notarization wallet.",
       "https://crypto.haluska.sk/",
-      confirmation(
-        "https://web.archive.org/web/20210729030148/https://crypto.haluska.sk/",
-        "Wayback capture of the puzzle page",
-      ),
+      {
+        confirmation: confirmation(
+          "https://web.archive.org/web/20210729030148/https://crypto.haluska.sk/",
+          "Wayback capture of the puzzle page",
+        ),
+      },
     ),
   ],
 });

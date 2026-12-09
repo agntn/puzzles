@@ -45,7 +45,7 @@ export const quizchainBlock50 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Multiple choice a) blue b) green c) red d) yellow", THREAD, undefined, {
+    official("Question: Multiple choice a) blue b) green c) red d) yellow", THREAD, {
       answer: answer("Solution: blue BFUB key on cover", SOLUTIONS),
     }),
     official("Format: [solution] TOMI [TOMI] [link]", THREAD),

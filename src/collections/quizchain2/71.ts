@@ -35,13 +35,13 @@ export const quizchain2Block71 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.008,
   hints: [
-    official("Question: not zero", THREAD, undefined, {
+    official("Question: not zero", THREAD, {
       answer: answer(
         'Solution was "net zero" which was almost exactly the same as the question and is a goal of climate policy. TOMI field was "carbon neutral", which is another way of saying this.',
         THREAD,
       ),
     }),
-    official("Format: [solution] TOMI [TOMI]", THREAD, undefined, {
+    official("Format: [solution] TOMI [TOMI]", THREAD, {
       answer: answer("Got it: net zero TOMI carbon neutral", PLAYER_COMMENT),
     }),
     official("FIrst three digits of MD5 hash are 4bc.", THREAD),

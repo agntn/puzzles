@@ -40,7 +40,7 @@ export const quizchainBlock59 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: God", THREAD, undefined, {
+    official("Question: God", THREAD, {
       answer: answer(
         "Note the last seven digits. They start almost with the name of Zeus, one of the Greek gods.",
         THREAD,
@@ -49,10 +49,7 @@ export const quizchainBlock59 = puzzle({
     official(
       "Link is complete private key of last block for this one, not only last seven digits.",
       THREAD,
-      undefined,
-      {
-        answer: answer("And TOMI for this was just these seven digits.", THREAD),
-      },
+      { answer: answer("And TOMI for this was just these seven digits.", THREAD) },
     ),
     official("One item, but not necessarily a word...", AUTHOR_COMMENT),
   ],

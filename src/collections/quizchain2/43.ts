@@ -34,13 +34,13 @@ export const quizchain2Block43 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Two words.", THREAD, undefined, {
+    official("Question: Two words.", THREAD, {
       answer: answer(
         'That results in "rather between" as the solution and "block 42 mnemonic" as the TOMI field.',
         THREAD,
       ),
     }),
-    official("Format: [solution] TOMI [TOMI]", THREAD, undefined, {
+    official("Format: [solution] TOMI [TOMI]", THREAD, {
       answer: answer("Solution : rather between TOMI block 42 mnemonic", PLAYER_COMMENT),
     }),
     official("Solution format is [word1] [word2] with both in all lower case.", THREAD),

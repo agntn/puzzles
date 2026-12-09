@@ -37,13 +37,13 @@ export const quizchain2Block3 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD), technique("atbash", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: dirty word with XA", THREAD, undefined, {
+    official("Question: dirty word with XA", THREAD, {
       answer: answer(
         'Solution was "reorg" and TOMI field was "CZ Binance". This used the recent news on the Binance hack and the discussion on doing a BItcoin chain reorg. CZ apologized for using this "dirty word". I have not much to add, except that the "XA" in the question was "CZ" in Atbash code.',
         THREAD,
       ),
     }),
-    official("Format: [solution] TOMI [TOMI] [link]", THREAD, undefined, {
+    official("Format: [solution] TOMI [TOMI] [link]", THREAD, {
       answer: answer(
         "reorg TOMI CZ Binance L2e6gPSXnq7KJBfkoD7cHGVZuhRUDARJz2Cc9JcSNLsKRZhH552F",
         PLAYER_COMMENT,

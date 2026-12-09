@@ -34,13 +34,13 @@ export const quizchain2Block63 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: IAOAOI", THREAD, undefined, {
+    official("Question: IAOAOI", THREAD, {
       answer: answer(
         'solution was "I am omnipotent Aoi", which would be a good message for Cariga Bright to sign in 2029',
         THREAD,
       ),
     }),
-    official("Format: (solution).", THREAD, undefined, {
+    official("Format: (solution).", THREAD, {
       answer: answer('Solved! solution was "I am omnipotent Aoi".', PLAYER_COMMENT),
     }),
     official("FIrst three digits of MD5 hash are 561 (copypasted).", THREAD),

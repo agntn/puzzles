@@ -34,13 +34,13 @@ export const quizchain2Block24 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Reusable", THREAD, undefined, {
+    official("Question: Reusable", THREAD, {
       answer: answer(
         'Solution was "RPOW", which is "Reusable proof of work", a previous attempt to build private Internet cash. TOMI was just "proof of work".',
         THREAD,
       ),
     }),
-    official("Format: [solution] TOMI [TOMI]", THREAD, undefined, {
+    official("Format: [solution] TOMI [TOMI]", THREAD, {
       answer: answer(
         "I solved this one. Solution is RPOW, and TOMI is proof of work.",
         PLAYER_COMMENT,

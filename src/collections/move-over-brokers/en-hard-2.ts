@@ -49,7 +49,6 @@ export const moveOverBrokersEnHard2 = puzzle({
     community(
       'Figure 10, "A hash function-generated one-time password pad", prints 7 SHA-256 values built from a deliberately altered pangram.',
       SOLUTION,
-      undefined,
       {
         date: "2026-08-16",
         answer: answer(

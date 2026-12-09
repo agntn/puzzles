@@ -28,7 +28,7 @@ export const quizchain2Block15 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Thinking only method.", THREAD, undefined, {
+    official("Question: Thinking only method.", THREAD, {
       answer: answer("Solution was TOMI. And that was all.", THREAD),
     }),
     official("Format: [solution]", THREAD),

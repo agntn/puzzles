@@ -43,10 +43,7 @@ export const quizchainBlock42 = puzzle({
     official(
       "Question: Of course you all knew the solution to this for a long time. But do you guess the slight twist on it?",
       THREAD,
-      undefined,
-      {
-        answer: answer('"42" BFUB quotation marks', SOLUTIONS),
-      },
+      { answer: answer('"42" BFUB quotation marks', SOLUTIONS) },
     ),
     official(
       "BFUB is in the format [word1] [word2] both in lowercase, with one space in between. If you guess the twist on the solution, BFUB should be easy.",

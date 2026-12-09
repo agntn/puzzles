@@ -48,11 +48,7 @@ export const moveOverBrokersEnEasy1 = puzzle({
     community(
       'The book plants the number 221 with a "check it on your calculator" nudge in one chapter and titles a section "Elementary, my dear Watson" in another.',
       SOLUTION,
-      undefined,
-      {
-        date: "2026-08-16",
-        answer: answer("221B Baker Street", SOLUTION, { date: "2026-08-16" }),
-      },
+      { date: "2026-08-16", answer: answer("221B Baker Street", SOLUTION, { date: "2026-08-16" }) },
     ),
   ],
   solvedAt: "2022-01-15 06:48:31",

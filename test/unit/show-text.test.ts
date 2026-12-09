@@ -42,14 +42,10 @@ describe("puzzles_show text", () => {
       "\tanswer: visit\tanswer source: https://luckylurker.com/bitcoin-vault/",
     );
     expect(published).not.toContain("answer date:");
-    const hint = official(
-      "Original clue",
-      "https://example.com/clue",
-      confirmation("https://archive.ph/clue"),
-      {
-        answer: answer("Published answer", "https://example.com/answer", { date: "2026-04-01" }),
-      },
-    );
+    const hint = official("Original clue", "https://example.com/clue", {
+      confirmation: confirmation("https://archive.ph/clue"),
+      answer: answer("Published answer", "https://example.com/answer", { date: "2026-04-01" }),
+    });
     const record = puzzle({
       id: "fixture/answer",
       chain: "bitcoin",
@@ -299,7 +295,7 @@ describe("puzzles_show text", () => {
       sourceUrl: "https://example.com/puzzle",
       startedAt: "2026-01-01",
       hints: [
-        community("The top is a decoy.", "https://example.com/thread", undefined, {
+        community("The top is a decoy.", "https://example.com/thread", {
           date: "2026-01-03",
           answer: answer("Start below.", "https://example.com/answer"),
         }),
@@ -312,7 +308,7 @@ describe("puzzles_show text", () => {
       "\tcommunity\t2026-01-03\tThe top is a decoy.\tsource: https://example.com/thread\tanswer: Start below.\tanswer source: https://example.com/answer",
     ];
     expect(formatHintReport(record, [shared])).toEqual(["fixture/hinted: 2 hints", ...expected]);
-    const text = formatPuzzleRecord(record, [shared]);
+    const text = formatPuzzleRecord(record, { inherited: [shared] });
     expect(text).toContain(expected.join("\n"));
     expect(text).not.toContain("confirmation:");
   });
@@ -325,12 +321,10 @@ describe("puzzles_show text", () => {
       sourceUrl: "https://example.com/puzzle",
       startedAt: "2026-01-01",
       hints: [
-        community(
-          "The top is a decoy.",
-          "https://example.com/thread",
-          confirmation("https://archive.ph/thread"),
-          { date: "2026-01-03 12:00:00" },
-        ),
+        community("The top is a decoy.", "https://example.com/thread", {
+          confirmation: confirmation("https://archive.ph/thread"),
+          date: "2026-01-03 12:00:00",
+        }),
       ],
     });
     const text = formatPuzzleRecord(record).split("\n");
@@ -350,12 +344,10 @@ describe("puzzles_show text", () => {
       sourceUrl: "https://example.com/puzzle",
       startedAt: "2026-01-01",
     });
-    const shared = official(
-      "Start at the top.",
-      "https://example.com/puzzle",
-      confirmation("https://web.archive.org/web/2026/https://example.com/puzzle"),
-    );
-    const text = formatPuzzleRecord(record, [shared]).split("\n");
+    const shared = official("Start at the top.", "https://example.com/puzzle", {
+      confirmation: confirmation("https://web.archive.org/web/2026/https://example.com/puzzle"),
+    });
+    const text = formatPuzzleRecord(record, { inherited: [shared] }).split("\n");
 
     expect(text).toContain("collection hints: 1");
     expect(text.some((line) => line.startsWith("hints:"))).toBe(false);
@@ -379,13 +371,13 @@ describe("puzzles_show text", () => {
     });
     const shared = clues(3, "shared");
 
-    const person = formatPuzzleRecord(record, shared).split("\n");
+    const person = formatPuzzleRecord(record, { inherited: shared }).split("\n");
     expect(person).toContain("hints: 4, folded, puzzles hints fixture/chatty lists them");
     expect(person).toContain("collection hints: 3");
     expect(person).toContain("\tofficial\t-\tshared clue 2\tsource: https://example.com/shared/2");
     expect(person.some((line) => line.includes("own clue"))).toBe(false);
 
-    const model = formatPuzzleRecord(record, shared, [], false, "path").split("\n");
+    const model = formatPuzzleRecord(record, { inherited: shared, files: "path" }).split("\n");
     expect(model).toContain(`hints: 4, folded, ${facts.tools.hints.name} lists them`);
 
     const report = formatHintReport(record, shared);
@@ -560,11 +552,9 @@ describe("puzzles_show text", () => {
 
 describe("puzzles_hints text", () => {
   it("counts the hints and the hint files apart and prints the files last", () => {
-    const shared = official(
-      "Start at the top.",
-      "https://example.com/puzzle",
-      confirmation("https://web.archive.org/web/2026/https://example.com/puzzle"),
-    );
+    const shared = official("Start at the top.", "https://example.com/puzzle", {
+      confirmation: confirmation("https://web.archive.org/web/2026/https://example.com/puzzle"),
+    });
     const record = puzzle({
       id: "fixture/both",
       chain: "bitcoin",
@@ -573,11 +563,9 @@ describe("puzzles_hints text", () => {
       startedAt: "2026-01-01",
       assets: assets({ puzzle: "both.png", hints: ["hint-1.png", "hint-2.svg"] }),
       hints: [
-        community(
-          "The top is a decoy.",
-          "https://example.com/thread",
-          confirmation("https://archive.ph/thread"),
-        ),
+        community("The top is a decoy.", "https://example.com/thread", {
+          confirmation: confirmation("https://archive.ph/thread"),
+        }),
       ],
     });
 

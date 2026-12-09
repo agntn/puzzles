@@ -39,13 +39,12 @@ export const quizchainBlock31 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: BItcoin Second", THREAD, undefined, {
+    official("Question: BItcoin Second", THREAD, {
       answer: answer("Solution:  A.   (one capital letter).", THREAD),
     }),
     official(
       "Format: [solution] BFUB [BFUB] [link] with exactly one space between them and all words in answer capitalized.",
       THREAD,
-      undefined,
       {
         answer: answer(
           "Finding BFUB:  working from solution, develop hint. In this case Before B.",

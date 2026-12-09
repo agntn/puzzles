@@ -41,10 +41,7 @@ export const quizchainBlock18 = puzzle({
     official(
       'Question: Start with "offs". Add the missing letters to get the solution string. Format: [solution] [link]. with exactly one space between them. Use MD5 as hash algorithm (changed from SHA 256 for all blocks after 15).',
       THREAD,
-      undefined,
-      {
-        answer: answer("Kerckhoffs", THREAD),
-      },
+      { answer: answer("Kerckhoffs", THREAD) },
     ),
     official(
       "There are no letters in between, but these four may be at any position in the solution string. As I mentioned in my Twitter feed @NakamotoAoi, another letter is e, the only other vowel.",

@@ -84,105 +84,108 @@ export const liberteGuidantLePeuple = puzzle({
     stage(
       "seed 12 words",
       "Black paint on black at the far right of the mural says what to look for.",
-      [
-        artifact(
-          "black on black inscription",
-          photo("61405b_e3b80810d6c94564a501350dfd6bc791~mv2"),
+      {
+        artifacts: [
+          artifact(
+            "black on black inscription",
+            photo("61405b_e3b80810d6c94564a501350dfd6bc791~mv2"),
+          ),
+        ],
+        solution: answer(
+          'Tout à droite de la fresque, en noir sur noir, il est écrit "Seed 12 words" (en français "graine 12 mots"), qui nous indique qu\'on doit chercher une "Seed" de 12 mots dans l\'ordre qui permettent de restaurer un portefeuille Bitcoin afin d\'avoir accès aux fonds.',
+          SOLUTION,
+          { date: "2019-01-13" },
         ),
-      ],
-      answer(
-        'Tout à droite de la fresque, en noir sur noir, il est écrit "Seed 12 words" (en français "graine 12 mots"), qui nous indique qu\'on doit chercher une "Seed" de 12 mots dans l\'ordre qui permettent de restaurer un portefeuille Bitcoin afin d\'avoir accès aux fonds.',
-        SOLUTION,
-        { date: "2019-01-13" },
-      ),
+      },
     ),
     stage(
       "colour strokes",
       "Six zones of coloured strokes in the background, six base colours, two strokes per letter.",
-      [
-        artifact(
-          "colour zones 1 to 4",
-          photo("61405b_c5c174eba24942fdb6da04d873949dce~mv2_d_1649_1291_s_2"),
-        ),
-        artifact(
-          "colour zones 5 and 6",
-          photo("61405b_ac11f93b7bef4f01a43b859fdf910676~mv2_d_1649_1296_s_2"),
-        ),
-        artifact(
-          "the author's colour table",
-          photo("61405b_d363efc4ed9a4a818cfccc2fadee82c5~mv2_d_3024_3336_s_4_2"),
-        ),
-      ],
-      answer("banquier usure mensonge peuple combat espoir", SOLUTION, { date: "2019-01-13" }),
+      {
+        artifacts: [
+          artifact(
+            "colour zones 1 to 4",
+            photo("61405b_c5c174eba24942fdb6da04d873949dce~mv2_d_1649_1291_s_2"),
+          ),
+          artifact(
+            "colour zones 5 and 6",
+            photo("61405b_ac11f93b7bef4f01a43b859fdf910676~mv2_d_1649_1296_s_2"),
+          ),
+          artifact(
+            "the author's colour table",
+            photo("61405b_d363efc4ed9a4a818cfccc2fadee82c5~mv2_d_3024_3336_s_4_2"),
+          ),
+        ],
+        solution: answer("banquier usure mensonge peuple combat espoir", SOLUTION, {
+          date: "2019-01-13",
+        }),
+      },
     ),
     stage(
       "caesar",
       "ATOUT and JPAVFLU, painted in ink that glows under black light above Marianne's head.",
-      [artifact("black light inscriptions", BLACK_LIGHT)],
-      answer(
-        "Les deux premiers mots sont codés en chiffrement de César. Avec respectivement un décalage de 20 et 19, ce qui nous donne : union citoyen",
-        SOLUTION,
-        { date: "2019-01-13" },
-      ),
-      [technique("caesar", SOLUTION)],
+      {
+        artifacts: [artifact("black light inscriptions", BLACK_LIGHT)],
+        solution: answer(
+          "Les deux premiers mots sont codés en chiffrement de César. Avec respectivement un décalage de 20 et 19, ce qui nous donne : union citoyen",
+          SOLUTION,
+          { date: "2019-01-13" },
+        ),
+        used: [technique("caesar", SOLUTION)],
+      },
     ),
-    stage(
-      "base64",
-      "Y29uZHVpcmU= and dHJpb21waGU=, in the same fluorescent paint.",
-      [artifact("black light inscriptions", BLACK_LIGHT)],
-      answer(
+    stage("base64", "Y29uZHVpcmU= and dHJpb21waGU=, in the same fluorescent paint.", {
+      artifacts: [artifact("black light inscriptions", BLACK_LIGHT)],
+      solution: answer(
         "Les deux suivants sont codés en Base64, ce qui nous donne : conduire triomphe",
         SOLUTION,
         {
           date: "2019-01-13",
         },
       ),
-      [technique("base64", SOLUTION)],
-    ),
+      used: [technique("base64", SOLUTION)],
+    }),
     stage(
       "aes",
       "mq+cC6Ax2+8R8LAnEWgQnA==, AES-128, with a key the author emailed to whoever found the inscriptions.",
-      [artifact("black light inscriptions", BLACK_LIGHT)],
-      answer(
-        "Cette clé est : 03012009 (date du Bloc Genesis de Bitcoin). Une fois déchiffré, le code nous donne : horizon jaune",
-        SOLUTION,
-        { date: "2019-01-13" },
-      ),
-      [technique("aes", SOLUTION)],
+      {
+        artifacts: [artifact("black light inscriptions", BLACK_LIGHT)],
+        solution: answer(
+          "Cette clé est : 03012009 (date du Bloc Genesis de Bitcoin). Une fois déchiffré, le code nous donne : horizon jaune",
+          SOLUTION,
+          { date: "2019-01-13" },
+        ),
+        used: [technique("aes", SOLUTION)],
+      },
     ),
   ],
   hints: [
     official(
       "Pour résoudre l'énigme entièrement, il faut impérativement se trouver devant la fresque.",
       ANNOUNCEMENT,
-      confirmation(
-        comment("edfn12g"),
-        "The same rule in English, in the author's first reply under the r/Bitcoin post.",
-      ),
-      { date: "2019-01-06" },
+      {
+        confirmation: confirmation(
+          comment("edfn12g"),
+          "The same rule in English, in the author's first reply under the r/Bitcoin post.",
+        ),
+        date: "2019-01-06",
+      },
     ),
     official(
       "I keep it secret but it's in Paris intra muros. And it's not very hard to find",
       comment("edgq5nu"),
-      undefined,
       { date: "2019-01-07" },
     ),
-    official("You can solve a part from your home", comment("edp94qu"), undefined, {
-      date: "2019-01-10",
-    }),
+    official("You can solve a part from your home", comment("edp94qu"), { date: "2019-01-10" }),
     official(
       "You can solve a part from your desk and other part you must see the wall in real life",
       comment("edu2t6g"),
-      undefined,
       { date: "2019-01-11" },
     ),
-    official("there's a clue on the hq pic", comment("edwblx4"), undefined, {
-      date: "2019-01-12",
-    }),
+    official("there's a clue on the hq pic", comment("edwblx4"), { date: "2019-01-12" }),
     community(
       "Apparently there's some words that are visible when exposed to a blacklight",
       comment("edx9qbr"),
-      undefined,
       { date: "2019-01-12" },
     ),
   ],
@@ -303,15 +306,11 @@ export const liberteGuidantLePeuple = puzzle({
     puzzle: "puzzle.jpg",
     sourceUrl: comment("edfn12g"),
     digests: [
-      digest(
-        "puzzle.jpg",
-        "b84df883464cef85a69169a43435cc8446a44cc0134b06abc5296c74d9c95889",
-        2340685,
-        {
-          url: HD_PICTURE,
-          archive: `https://web.archive.org/web/20190207083730id_/${HD_PICTURE}`,
-        },
-      ),
+      digest("puzzle.jpg", "b84df883464cef85a69169a43435cc8446a44cc0134b06abc5296c74d9c95889", {
+        bytes: 2340685,
+        url: HD_PICTURE,
+        archive: `https://web.archive.org/web/20190207083730id_/${HD_PICTURE}`,
+      }),
     ],
   }),
 });
@@ -357,11 +356,9 @@ export class LiberteGuidantLePeupleCollection extends SingletonCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(
-      LiberteGuidantLePeupleCollection.key,
-      LiberteGuidantLePeupleCollection.author,
-      LiberteGuidantLePeupleCollection.puzzles,
-    );
+    super(LiberteGuidantLePeupleCollection.key, LiberteGuidantLePeupleCollection.author, {
+      puzzles: LiberteGuidantLePeupleCollection.puzzles,
+    });
   }
 }
 

@@ -43,7 +43,7 @@ export const quizchainBlock67 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD), technique("atbash", SOLUTIONS)],
   prize: 0.067,
   hints: [
-    official("Question: Why Nakamoto?", THREAD, undefined, {
+    official("Question: Why Nakamoto?", THREAD, {
       answer: answer('The solution was "Atbash Middle Origin".', SOLUTIONS),
     }),
     official("Format: [solution] TOMI Try your best shot first [link]", THREAD),

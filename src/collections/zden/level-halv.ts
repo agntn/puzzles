@@ -74,8 +74,8 @@ export const zdenPuzzleLevelHalv = puzzle({
       digest(
         "level-halv/puzzle.png",
         "3a487ebaeb4801137f09159a2d533046936cd395f4e2f7d115ac554607790e95",
-        61566,
         {
+          bytes: 61566,
           url: "https://crypto.haluska.sk/cryptoHALV.png",
           archive:
             "https://web.archive.org/web/20250907231738id_/https://crypto.haluska.sk/cryptoHALV.png",
@@ -87,11 +87,11 @@ export const zdenPuzzleLevelHalv = puzzle({
     official(
       "Level HALV - my new crypto puzzle to celebrate the fourth Bitcoin Halving. This level is way easier than LVL 5. It shouldn't take long until it's solved.",
       "https://crypto.haluska.sk/",
-      confirmation(
-        "https://web.archive.org/web/20240519071031/https://crypto.haluska.sk/",
-        "Wayback capture of the puzzle page",
-      ),
       {
+        confirmation: confirmation(
+          "https://web.archive.org/web/20240519071031/https://crypto.haluska.sk/",
+          "Wayback capture of the puzzle page",
+        ),
         answer: answer(
           "The puzzle was funded with 312,500 sats, exactly one-thousandth of the block subsidy after the 4th bitcoin halving, which Zden explicitly said the puzzle was designed to celebrate.",
           SOLUTION,

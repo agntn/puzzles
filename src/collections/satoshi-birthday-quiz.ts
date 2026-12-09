@@ -51,8 +51,8 @@ export const satoshiBirthdayQuizPuzzle = puzzle({
     official(
       "To find the seed, answer the following 7 quiz questions (multiple choice). The SHA 256 hash of all correct answers combined is the wallet seed. Insert one space between answers.",
       THREAD,
-      confirmation(CAPTURE, "Wayback capture of the thread, post and comments"),
       {
+        confirmation: confirmation(CAPTURE, "Wayback capture of the thread, post and comments"),
         answer: answer("1 c) 2 a) 3 d) 4 a) 5 b) 6 d) and 7 a)", THREAD),
       },
     ),
@@ -130,11 +130,9 @@ export class SatoshiBirthdayQuizCollection extends SingletonCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(
-      SatoshiBirthdayQuizCollection.key,
-      SatoshiBirthdayQuizCollection.author,
-      SatoshiBirthdayQuizCollection.puzzles,
-    );
+    super(SatoshiBirthdayQuizCollection.key, SatoshiBirthdayQuizCollection.author, {
+      puzzles: SatoshiBirthdayQuizCollection.puzzles,
+    });
   }
 }
 

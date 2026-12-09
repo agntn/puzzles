@@ -174,7 +174,7 @@ describe("landing fixture refresh", () => {
       startedAt: "2026-09-21",
     });
     library.registerCollection(
-      new library.NamedCollection("fixture", library.party("Fixture"), [puzzle]),
+      new library.NamedCollection("fixture", library.party("Fixture"), { puzzles: [puzzle] }),
     );
 
     const after = await buildLandingFixtures(["fixture/one"]);

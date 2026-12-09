@@ -37,18 +37,12 @@ export const cryptoPuzzles1 = puzzle({
   solveTime: 112785,
   solver: party(undefined, { addresses: ["0xc9089cb949ddb182692f29cd57dfe8c3404c8171"] }),
   hints: [
-    official(
-      "Part 1 of the crypto puzzle. Good luck. Part 2 includes the final part.",
-      PART_1,
-      undefined,
-      {
-        date: "2018-07-25",
-      },
-    ),
+    official("Part 1 of the crypto puzzle. Good luck. Part 2 includes the final part.", PART_1, {
+      date: "2018-07-25",
+    }),
     official(
       "2 parts, 1 answer. Do you have the ability to solve the crypto puzzle? Just be the first and you'll win 0.05 Ethereum.",
       PART_2,
-      undefined,
       {
         date: "2018-07-26",
         answer: answer(
@@ -80,11 +74,9 @@ export const cryptoPuzzles1 = puzzle({
     solution: "1/solution.png",
     sourceUrl: SOLVED,
     digests: [
-      digest(
-        "1/solution.png",
-        "107ec596f29e2d9b33eb8f0fbd8beb2e142ae9c95a625155e56cd0f062bf5ae3",
-        104_406,
-      ),
+      digest("1/solution.png", "107ec596f29e2d9b33eb8f0fbd8beb2e142ae9c95a625155e56cd0f062bf5ae3", {
+        bytes: 104_406,
+      }),
     ],
   }),
 });

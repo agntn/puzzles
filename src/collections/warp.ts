@@ -57,13 +57,11 @@ export class WarpCollection extends NamedCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(
-      WarpCollection.key,
-      WarpCollection.author,
-      WarpCollection.puzzles,
-      [],
-      WarpCollection.techniques,
-    );
+    super(WarpCollection.key, WarpCollection.author, {
+      puzzles: WarpCollection.puzzles,
+      hints: [],
+      techniques: WarpCollection.techniques,
+    });
   }
 }
 

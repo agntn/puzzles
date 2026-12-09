@@ -37,18 +37,24 @@ function commit(sha: string, clue: string): Confirmation {
   return confirmation(`${REPO}/commit/${sha}`, `The commit that added clue ${clue} to the site`);
 }
 
+interface ServedCapture {
+  readonly bytes: number;
+  readonly captured: string;
+}
+
 /**
  * One file the site serves, pinned with the Wayback capture of the same bytes.
  *
  * @param {string} path - Its path on the site, which is also its name under `assets/`.
  * @param {string} sha256 - Its SHA-256.
- * @param {number} bytes - Its size.
- * @param {string} captured - The capture's timestamp, 14 digits.
+ * @param {ServedCapture} capture - The file size and the capture's 14-digit timestamp.
  * @returns {Digest} The digest.
  */
-function served(path: string, sha256: string, bytes: number, captured: string): Digest {
+function served(path: string, sha256: string, capture: ServedCapture): Digest {
+  const { bytes, captured } = capture;
   const url = `${SITE}${path}`;
-  return digest(path.replace("img/", ""), sha256, bytes, {
+  return digest(path.replace("img/", ""), sha256, {
+    bytes,
     url,
     archive: `https://web.archive.org/web/${captured}id_/${url}`,
   });
@@ -74,78 +80,81 @@ export const seedPhrasePuzzle = puzzle({
     official(
       "Solve puzzles to uncover a secret recovery phrase that unlocks a Bitcoin wallet. The first person to decode the entire phrase will control its contents. Visit back here for additional clues and updates.",
       SITE,
-      LAUNCH,
-      { date: "2024-07-12" },
+      { confirmation: LAUNCH, date: "2024-07-12" },
     ),
-    official("There will be red herrings.", SITE, LAUNCH, { date: "2024-07-12" }),
+    official("There will be red herrings.", SITE, { confirmation: LAUNCH, date: "2024-07-12" }),
     official(
       "Speed is critical. Be the first to discover the seed phrase and then control the 🏆 at the end of the 🌈.",
       SITE,
-      LAUNCH,
-      { date: "2024-07-12" },
+      { confirmation: LAUNCH, date: "2024-07-12" },
     ),
-    official(
-      "These words will be useful:",
-      SITE,
-      commit("8f6324332fd7a5251de39ef23cb915a86d0c300d", "2024071202"),
-      { date: "2024-07-12" },
-    ),
+    official("These words will be useful:", SITE, {
+      confirmation: commit("8f6324332fd7a5251de39ef23cb915a86d0c300d", "2024071202"),
+      date: "2024-07-12",
+    }),
     official(
       "Beneath the surface, truths do sleep, In the dark, their secrets keep. Lift the veil, and you will see, To reveal, expose, and set them free. What word embodies this quest?",
       SITE,
-      commit("8e39e894d07fd7eec11215ea0c185ca2a5304dae", "2024071401"),
-      { date: "2024-07-14" },
+      {
+        confirmation: commit("8e39e894d07fd7eec11215ea0c185ca2a5304dae", "2024071401"),
+        date: "2024-07-14",
+      },
     ),
-    official(
-      "The link to this clue will only open one time ever.",
-      SITE,
-      commit("061b99f1ae8f9d9e3e5a06a111dd62c6c3dfd1fe", "2024071402"),
-      { date: "2024-07-14" },
-    ),
+    official("The link to this clue will only open one time ever.", SITE, {
+      confirmation: commit("061b99f1ae8f9d9e3e5a06a111dd62c6c3dfd1fe", "2024071402"),
+      date: "2024-07-14",
+    }),
     official(
       "Picture whatafeeling.png. Alt: You gotta see it to believe it. Title: Don't be shocked, it's a fake.",
       SITE,
-      commit("22f5c1d32de572197c088512f80fec156d13bbc6", "2024071601"),
-      { date: "2024-07-16" },
+      {
+        confirmation: commit("22f5c1d32de572197c088512f80fec156d13bbc6", "2024071601"),
+        date: "2024-07-16",
+      },
     ),
     official(
       "The month in which the world celebrates the harvest and prepares for the coming winter also saw the release of a transformative paper announcing a peer-to-peer electronic cash system.",
       SITE,
-      commit("472b950d06da06d71dfef5339542d6ee5beb88fa", "2024071901"),
-      { date: "2024-07-19" },
+      {
+        confirmation: commit("472b950d06da06d71dfef5339542d6ee5beb88fa", "2024071901"),
+        date: "2024-07-19",
+      },
     ),
-    official(
-      "web favorite icon",
-      SITE,
-      commit("601bcdece6d7d100b989df252172483516760361", "2024072001"),
-      { date: "2024-07-20" },
-    ),
-    official("🤢", SITE, commit("4a7f6003d9f4ee15775fcd93dcb6100c9d5830d3", "2024072401"), {
+    official("web favorite icon", SITE, {
+      confirmation: commit("601bcdece6d7d100b989df252172483516760361", "2024072001"),
+      date: "2024-07-20",
+    }),
+    official("🤢", SITE, {
+      confirmation: commit("4a7f6003d9f4ee15775fcd93dcb6100c9d5830d3", "2024072401"),
       date: "2024-07-24",
     }),
     official(
       "Summation of x_i from i=1 to n equals 29,045, given that each x_i is between 1 and 2,048.",
       SITE,
-      commit("15d33dff96bc4837d98ce77d36826cf2392facf1", "2024072801"),
-      { date: "2024-07-28" },
+      {
+        confirmation: commit("15d33dff96bc4837d98ce77d36826cf2392facf1", "2024072801"),
+        date: "2024-07-28",
+      },
     ),
-    official(
-      "m/84'/0'/0'/0/0",
-      SITE,
-      commit("b77ed999cf3596e9f621d41ee0da84294d2d9d5f", "2024073001"),
-      { date: "2024-07-30" },
-    ),
+    official("m/84'/0'/0'/0/0", SITE, {
+      confirmation: commit("b77ed999cf3596e9f621d41ee0da84294d2d9d5f", "2024073001"),
+      date: "2024-07-30",
+    }),
     official(
       "Picture illusionsmichael.png. Alt: Magician pulling back a large black cloth, mid-motion, revealing something hidden, while an astonished audience looks on in wonder. Title: Illusions Michael",
       SITE,
-      commit("77ce96e587a35b3a1deed9e45f97805a5a859380", "2024080901"),
-      { date: "2024-08-09" },
+      {
+        confirmation: commit("77ce96e587a35b3a1deed9e45f97805a5a859380", "2024080901"),
+        date: "2024-08-09",
+      },
     ),
     official(
       "Encrypted Text: af12ff6a02e571eae376e579a00bfdd318afee92 IV: 4faf05ee74196a6062d383e6 Password: answer to 2024-07-19 clue (lc) Salt: salt",
       SITE,
-      commit("372f4df65f850606c9ccaa59b93840ce60f24c04", "2024081401"),
-      { date: "2024-08-14" },
+      {
+        confirmation: commit("372f4df65f850606c9ccaa59b93840ce60f24c04", "2024081401"),
+        date: "2024-08-14",
+      },
     ),
   ],
   transactions: [
@@ -173,32 +182,27 @@ export const seedPhrasePuzzle = puzzle({
       served(
         "bip-0039-wordlist-en-CN.pdf",
         "18336786ef2909490b5c4f6ccda7a9ba38a0c176a61aa2eaa4a526110e707700",
-        27529,
-        "20260209175939",
+        { bytes: 27529, captured: "20260209175939" },
       ),
       served(
         "img/whatafeeling.png",
         "b4f9ad85abbd6105aef8d79110b2be242c08294c13a1ad66d3a73883c96b7d78",
-        2244247,
-        "20241220094525",
+        { bytes: 2244247, captured: "20241220094525" },
       ),
       served(
         "img/SPfavicon-256x256.png",
         "1cdf7207e6d70d8e15036733ec4644b1448768c98bb74d68d6ee27aa6623755d",
-        52892,
-        "20241220094525",
+        { bytes: 52892, captured: "20241220094525" },
       ),
       served(
         "img/sumofwords.png",
         "1cba74a2d97ab7641e64029aa0b171699838e41e0eac835ffd2cf82696c82cb1",
-        35150,
-        "20241220094525",
+        { bytes: 35150, captured: "20241220094525" },
       ),
       served(
         "img/illusionsmichael.png",
         "641be431035c90b55ac98165518c70b2b6d75864ae38a401df4d0fbdd1186aa2",
-        1214522,
-        "20241220094525",
+        { bytes: 1214522, captured: "20241220094525" },
       ),
     ],
   }),
@@ -243,7 +247,9 @@ export class SeedPhraseCollection extends SingletonCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(SeedPhraseCollection.key, SeedPhraseCollection.author, SeedPhraseCollection.puzzles);
+    super(SeedPhraseCollection.key, SeedPhraseCollection.author, {
+      puzzles: SeedPhraseCollection.puzzles,
+    });
   }
 }
 

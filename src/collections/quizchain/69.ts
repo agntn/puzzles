@@ -38,7 +38,7 @@ export const quizchainBlock69 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Upside down.", THREAD, undefined, {
+    official("Question: Upside down.", THREAD, {
       answer: answer(
         'Solution was WM and TOMI was "When them", which were the first and last words in the second sentence above.',
         THREAD,

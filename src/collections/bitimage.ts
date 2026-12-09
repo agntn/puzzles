@@ -47,7 +47,9 @@ export class BitimageCollection extends NamedCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(BitimageCollection.key, BitimageCollection.author, BitimageCollection.puzzles);
+    super(BitimageCollection.key, BitimageCollection.author, {
+      puzzles: BitimageCollection.puzzles,
+    });
   }
 }
 

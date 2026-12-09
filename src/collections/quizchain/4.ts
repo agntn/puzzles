@@ -44,34 +44,24 @@ export const quizchainBlock4 = puzzle({
   techniques: [technique("sha256-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official(
-      'Do you know two words? They are in the word "know".',
-      THREAD,
-      confirmation(CAPTURE, "Wayback capture of the post with the solution edit"),
-      {
-        answer: answer(
-          'The Chinese symbol (Kanji) for "know" is composed of the two elements "arrow" (to the left) and "mouth" (to the right).',
-          THREAD,
-        ),
-      },
-    ),
+    official('Do you know two words? They are in the word "know".', THREAD, {
+      confirmation: confirmation(CAPTURE, "Wayback capture of the post with the solution edit"),
+      answer: answer(
+        'The Chinese symbol (Kanji) for "know" is composed of the two elements "arrow" (to the left) and "mouth" (to the right).',
+        THREAD,
+      ),
+    }),
     official(
       "As always, take the solution string (no space between the two words), append the last three digits from the private key of the third block, run a SHA 256 hash on that and then use as entropy for brain wallet.",
       THREAD,
-      undefined,
       { answer: answer("arrowmouth83S", THREAD) },
     ),
-    official(
-      "This one is difficult, so here is one extra hint. Look at my handle name.",
-      THREAD,
-      undefined,
-      {
-        answer: answer(
-          "The hint about my handlename was to point to the fact that it is a Japanese name.",
-          THREAD,
-        ),
-      },
-    ),
+    official("This one is difficult, so here is one extra hint. Look at my handle name.", THREAD, {
+      answer: answer(
+        "The hint about my handlename was to point to the fact that it is a Japanese name.",
+        THREAD,
+      ),
+    }),
   ],
   solvedAt: "2019-04-07 10:45:28",
   solveTime: 5373,

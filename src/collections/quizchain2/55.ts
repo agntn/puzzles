@@ -34,10 +34,10 @@ export const quizchain2Block55 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.077,
   hints: [
-    official("Question: Be afraid. Be very afraid.", THREAD, undefined, {
+    official("Question: Be afraid. Be very afraid.", THREAD, {
       answer: answer("Solved at sight, solution was FOMO, TOMI was fear of missing out.", THREAD),
     }),
-    official("Format: [solution] TOMI [TOMI]", THREAD, undefined, {
+    official("Format: [solution] TOMI [TOMI]", THREAD, {
       answer: answer("FOMO TOMI fear of missing out", PLAYER_COMMENT),
     }),
     official("FIrst three digits of MD5 hash are 48a.", THREAD),

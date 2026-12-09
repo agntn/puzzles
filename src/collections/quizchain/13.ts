@@ -51,10 +51,7 @@ export const quizchainBlock13 = puzzle({
     official(
       "Question: What are the first seven words in the hint to block 77? Format: word1 word2 word3 word4 word5 word6 word7 xXJ.",
       THREAD,
-      undefined,
-      {
-        answer: answer("Second Second Life Second Coming I thought xXJ", PLAYER_COMMENT),
-      },
+      { answer: answer("Second Second Life Second Coming I thought xXJ", PLAYER_COMMENT) },
     ),
     official(
       "Update: It will be impossible until the whole experiment ends, which will be shortly after the second run to block 77 finishes.",

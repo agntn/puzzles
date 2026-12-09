@@ -34,10 +34,10 @@ export const quizchain2Block47 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.011,
   hints: [
-    official("Question: 115257", THREAD, undefined, {
+    official("Question: 115257", THREAD, {
       answer: answer('Solution was "21" and TOMI field was "cross sum".', THREAD),
     }),
-    official("Format: [solution] TOMI [TOMI]", THREAD, undefined, {
+    official("Format: [solution] TOMI [TOMI]", THREAD, {
       answer: answer("21 TOMI cross sum", PLAYER_COMMENT),
     }),
     official("First three digits of MD5 hash are f25.", THREAD),

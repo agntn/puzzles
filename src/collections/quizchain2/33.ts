@@ -34,13 +34,13 @@ export const quizchain2Block33 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Can you find the answer?", THREAD, undefined, {
+    official("Question: Can you find the answer?", THREAD, {
       answer: answer(
         'Solution was 0078 which is the four digit number for the word "answer" in the "BIP 39 word list", which in turn was the TOMI field.',
         THREAD,
       ),
     }),
-    official("Format: [solution] TOMI [TOMI]", THREAD, undefined, {
+    official("Format: [solution] TOMI [TOMI]", THREAD, {
       answer: answer(
         'The answer was 0078 TOMI BIP 39 word list - "answer" being the 78th word in the BIP-39 wordlist.',
         PLAYER_COMMENT,

@@ -78,56 +78,54 @@ export const powerfulMossAlbum = puzzle({
     stage(
       "seed",
       "Find the twelve words hidden in the album and put them in order. The phrase derives the winner wallet.",
-      [artifact("full album video", ALBUM), artifact("puzzle page", PAGE)],
+      { artifacts: [artifact("full album video", ALBUM), artifact("puzzle page", PAGE)] },
     ),
     stage(
       "withdraw",
       "Only the winner wallet may withdraw the prize from the contract. It starts at 0.25 ETH and grows to the whole contract balance over two months, and an early withdrawal forfeits the rest to the creator.",
-      [artifact("puzzle page", PAGE)],
+      { artifacts: [artifact("puzzle page", PAGE)] },
     ),
   ],
   hints: [
     official(
       "Using DonkeyKongCountry2 midi sound-fonts, iykyk ;] This will once again be released as a crypto puzzle with baffling concepts. I'm aiming to create a puzzle that requires uncommon knowledge, but won't take a genius, to solve.",
       ANNOUNCEMENT,
-      undefined,
       { date: "2024-03-26" },
     ),
     official(
       "I'm working on the music still, but have a few of the 12 words already baked in ;)",
       cast("0x0a3431a4"),
-      undefined,
       { date: "2024-04-14" },
     ),
     official(
       "It'll be similar to this one https://cointelegraph.com/news/treasure-hunters-race-to-claim-btc-prize-hidden-in-new-music-album Solution: https://elronvhubbard.medium.com/logic-beach-bifurcations-album-puzzle-write-up-1e1094d41038",
       cast("0x7e781ad1"),
-      undefined,
       { date: "2024-04-14" },
     ),
     official(
       "Ya know, I've tried really hard in the past to make the puzzles technically difficult and it gets solved way too fast, so I am taking care to make this one more creative.",
       cast("0x6ac613af"),
-      undefined,
       { date: "2024-09-02" },
     ),
     official(
       "Like a clock, year, or seed phrase, this album has 12 of 'em. 12 songs... and all that implies. There's more waiting for those who pay attention and fall through the surface cracks.",
       PAGE,
-      LAUNCH_PAGE,
+      { confirmation: LAUNCH_PAGE },
     ),
     official(
       "Hidden across the tracks are 12 secret seed words, essential components of a cryptocurrency wallet.",
       PAGE,
-      LAUNCH_PAGE,
+      { confirmation: LAUNCH_PAGE },
     ),
     official(
       "To solve the puzzle, you must: Find all twelve words hidden in the album. Determine the correct order of these words.",
       PAGE,
-      LAUNCH_PAGE,
+      { confirmation: LAUNCH_PAGE },
     ),
-    official("The Puzzle will require the actual lossless .wav files so...", PAGE, LAUNCH_PAGE),
-    official("8 people have discovered the /poap This is a good sign ;]", FIRST_WEEK, undefined, {
+    official("The Puzzle will require the actual lossless .wav files so...", PAGE, {
+      confirmation: LAUNCH_PAGE,
+    }),
+    official("8 people have discovered the /poap This is a good sign ;]", FIRST_WEEK, {
       date: "2025-01-24",
     }),
   ],
@@ -317,11 +315,9 @@ export class PowerfulMossCollection extends SingletonCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(
-      PowerfulMossCollection.key,
-      PowerfulMossCollection.author,
-      PowerfulMossCollection.puzzles,
-    );
+    super(PowerfulMossCollection.key, PowerfulMossCollection.author, {
+      puzzles: PowerfulMossCollection.puzzles,
+    });
   }
 }
 

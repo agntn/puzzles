@@ -28,13 +28,13 @@ export const quizchain2Block64 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD), technique("atbash", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: JD6", THREAD, undefined, {
+    official("Question: JD6", THREAD, {
       answer: answer(
         "The solution required to use Atbash on the JD part, which results in QW, then note that the popular QWERTY format has six letters. QWERTY was the solution.",
         THREAD,
       ),
     }),
-    official("Format: [solution] TOMI [TOMI]", THREAD, undefined, {
+    official("Format: [solution] TOMI [TOMI]", THREAD, {
       answer: answer(
         'TOMI was "keyboard", but I have no idea how much resistance that provided to robots.',
         THREAD,

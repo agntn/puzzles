@@ -998,16 +998,18 @@ describe("verifyTool over filters", () => {
       startedAt: "2020-01-01 00:00:00",
     } as const;
     lib.registerCollection(
-      new lib.NamedCollection("fixture", lib.party("Fixture"), [
-        lib.puzzle({ ...base, id: "fixture/good", key: lib.wif(wif) }),
-        lib.puzzle({ ...base, id: "fixture/open" }),
-        lib.puzzle({
-          ...base,
-          id: "fixture/typo",
-          key: lib.wif(wif).entropy("0a7c902815f9dc9d26057280592b2554"),
-        }),
-        lib.puzzle({ ...base, id: "fixture/shut" }),
-      ]),
+      new lib.NamedCollection("fixture", lib.party("Fixture"), {
+        puzzles: [
+          lib.puzzle({ ...base, id: "fixture/good", key: lib.wif(wif) }),
+          lib.puzzle({ ...base, id: "fixture/open" }),
+          lib.puzzle({
+            ...base,
+            id: "fixture/typo",
+            key: lib.wif(wif).entropy("0a7c902815f9dc9d26057280592b2554"),
+          }),
+          lib.puzzle({ ...base, id: "fixture/shut" }),
+        ],
+      }),
     );
 
     const result = await tools.verifyTool({ collection: "fixture" });

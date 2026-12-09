@@ -45,13 +45,12 @@ export const quizchainBlock1 = puzzle({
     official(
       "Solve this multiple choice question: a) Satoshi is CEO of Bitcoin and holds the Bitcoin patent. b) Satoshi is an anonymous cypherpunk and the first one to succed building private Internet cash.",
       THREAD,
-      confirmation(CAPTURE, "Wayback capture of the thread, post and comments"),
+      { confirmation: confirmation(CAPTURE, "Wayback capture of the thread, post and comments") },
     ),
     official("Hint: The correct answer is b).", THREAD),
     official(
       'Add the last 3 digits of my favorite Bitcoin address to the text of alternative b). For example, if that address ends in "abc" take the string "Satoshi is an anonymous cypherpunk and the first one to succed building private Internet cash.abc".',
       THREAD,
-      undefined,
       {
         answer: answer(
           "Satoshi is an anonymous cypherpunk and the first one to succed building private Internet cash.Pzd",
@@ -63,7 +62,7 @@ export const quizchainBlock1 = puzzle({
       "Take a SHA 256 hash of that and use it as entropy in the Ian Coleman BIP 39 tool. Find the private key in the first address of that wallet at the bottom.",
       THREAD,
     ),
-    official("Good luck finding my favorite Bitcoin address.", THREAD, undefined, {
+    official("Good luck finding my favorite Bitcoin address.", THREAD, {
       answer: answer("1AndrewYangForPresident2o2o6zmPzd", SOLUTION),
     }),
     official(

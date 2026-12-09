@@ -38,25 +38,25 @@ export interface SourceChange {
   readonly url: string;
 }
 
+interface CaptureOptions {
+  readonly timeout?: number;
+  readonly timestamp?: string;
+}
+
 /**
  * Reads one capture, the newest at or before `timestamp`, or the newest of all without it.
  *
  * @param {Readonly<WaybackProvider>} wayback - The archive.
  * @param {string} url - The source page.
- * @param {number | undefined} timeout - Request timeout in milliseconds.
- * @param {string} [timestamp] - The newest moment the capture may come from.
+ * @param {CaptureOptions} options - Request timeout and the newest moment the capture may come from.
  * @returns {Promise<ArchivedContent>} The capture and its body.
  */
 async function capture(
   wayback: Readonly<WaybackProvider>,
   url: string,
-  timeout: number | undefined,
-  timestamp?: string,
+  options: CaptureOptions,
 ): Promise<ArchivedContent> {
-  const response = await wayback.content(url, {
-    ...(timestamp === undefined ? {} : { timestamp }),
-    ...(timeout === undefined ? {} : { timeout }),
-  });
+  const response = await wayback.content(url, options);
   if (!response.success || response.content === undefined) {
     throw new SourceLookupError(`Source lookup failed: ${response.error ?? "no capture"}`);
   }
@@ -79,11 +79,12 @@ export async function sourceChange(
   timeout?: number,
 ): Promise<SourceChange | undefined> {
   const wayback = new WaybackProvider();
-  const after = await capture(wayback, url, timeout);
+  const options = timeout === undefined ? {} : { timeout };
+  const after = await capture(wayback, url, options);
   if (Date.parse(after.timestamp) <= since.getTime()) {
     return undefined;
   }
-  const before = await capture(wayback, url, timeout, since.toISOString());
+  const before = await capture(wayback, url, { ...options, timestamp: since.toISOString() });
   if (Date.parse(before.timestamp) > since.getTime()) {
     return undefined;
   }

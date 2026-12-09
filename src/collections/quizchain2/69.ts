@@ -31,10 +31,10 @@ export const quizchain2Block69 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official('Question: "Waste of time, sir."', THREAD, undefined, {
+    official('Question: "Waste of time, sir."', THREAD, {
       answer: answer('Solution was "madam" and TOMI field was again "palindrome".', THREAD),
     }),
-    official("Anyway, format for this block is: [solution] TOMI [TOMI]", THREAD, undefined, {
+    official("Anyway, format for this block is: [solution] TOMI [TOMI]", THREAD, {
       answer: answer('full solution is: "madam TOMI palindrome"', PLAYER_COMMENT),
     }),
     official("First three digits of MD5 hash are a8f.", THREAD),

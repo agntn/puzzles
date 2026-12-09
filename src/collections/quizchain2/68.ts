@@ -37,15 +37,10 @@ export const quizchain2Block68 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official(
-      'Question: Book title from a number. No, "Second" is not the answer.',
-      THREAD,
-      undefined,
-      {
-        answer: answer('Solution was "Seveneves", TOMI field was "palindrome".', THREAD),
-      },
-    ),
-    official("Format: [solution] TOMI [TOMI]", THREAD, undefined, {
+    official('Question: Book title from a number. No, "Second" is not the answer.', THREAD, {
+      answer: answer('Solution was "Seveneves", TOMI field was "palindrome".', THREAD),
+    }),
+    official("Format: [solution] TOMI [TOMI]", THREAD, {
       answer: answer("Seveneves TOMI palindrome", PLAYER_COMMENT),
     }),
     official("TOMI format is one word in all lowercase.", THREAD),

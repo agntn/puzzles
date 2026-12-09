@@ -37,7 +37,7 @@ export const quizchainBlock76 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.076,
   hints: [
-    official("Question: Jesus", THREAD, undefined, {
+    official("Question: Jesus", THREAD, {
       answer: answer("Solution was Easter, TOMI field was Second Life.", THREAD),
     }),
     official("Format: [solution] TOMI [TOMI] [link]", THREAD),

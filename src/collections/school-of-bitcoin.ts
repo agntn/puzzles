@@ -42,46 +42,37 @@ export const businessCard = puzzle({
     official(
       "Hidden on this card... is every clue needed to find a treasure of... 1 Million Sats",
       CARD,
-      undefined,
       { date: "2024-11-23" },
     ),
     official(
       "at 2000 followers I said I would share the back of my business card... on which I have hidden all the clues you need to find and claim 1 MILLION sats",
       CARD,
-      undefined,
       { date: "2024-11-23" },
     ),
     official(
       "Oh, and when I get to 10,000 followers if it hasn't been claimed I will reveal a big clue to the treasure!",
       CARD,
-      undefined,
       { date: "2024-11-23" },
     ),
-    official("I've designed it to be a.i proof... prove me wrong", REPOST, undefined, {
-      date: "2025-03-07",
-    }),
+    official("I've designed it to be a.i proof... prove me wrong", REPOST, { date: "2025-03-07" }),
     official(
       "You need a touchscreen to zoom... either phone, tablet or laptop/desktop with touchscreen",
       comment("921244"),
-      undefined,
       { date: "2025-03-22" },
     ),
     community(
       "The morse code translates to ZEROBONEZEROONEZERO FINGZ KNEE DID 4D A DRESS 2Z PRIES. 0b1010 is binary for decimal 10, so 10 things needed for the address to see prize",
       comment("908393"),
-      undefined,
       { date: "2025-03-09" },
     ),
     community(
       "Wingdings, what a font! But it is the black characters you want :)",
       comment("908489"),
-      undefined,
       { date: "2025-03-09" },
     ),
     community(
       'Decoding it to ASCII characters gives: "You found a clue to the hidden treasure of 1 FULL BITCOIN! :) abstract". First seed word is abstract.',
       comment("908556"),
-      undefined,
       { date: "2025-03-09" },
     ),
   ],
@@ -96,12 +87,10 @@ export const businessCard = puzzle({
     puzzle: "puzzle.jpg",
     sourceUrl: CARD,
     digests: [
-      digest(
-        "puzzle.jpg",
-        "cc58d233151dfed747368a452c08651b5cd2e308a1180407c8c1c503bd22af21",
-        1081755,
-        { url: "https://pbs.twimg.com/media/GdC6pxMagAAy0ri.jpg?name=orig" },
-      ),
+      digest("puzzle.jpg", "cc58d233151dfed747368a452c08651b5cd2e308a1180407c8c1c503bd22af21", {
+        bytes: 1081755,
+        url: "https://pbs.twimg.com/media/GdC6pxMagAAy0ri.jpg?name=orig",
+      }),
     ],
   }),
 });
@@ -145,11 +134,9 @@ export class SchoolOfBitcoinCollection extends SingletonCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(
-      SchoolOfBitcoinCollection.key,
-      SchoolOfBitcoinCollection.author,
-      SchoolOfBitcoinCollection.puzzles,
-    );
+    super(SchoolOfBitcoinCollection.key, SchoolOfBitcoinCollection.author, {
+      puzzles: SchoolOfBitcoinCollection.puzzles,
+    });
   }
 }
 

@@ -593,9 +593,9 @@ describe("balanceTool", () => {
     const lib: typeof Library = await import("../../src/index.ts");
     const tools: typeof Tools = await import("../../src/tool-operations.ts");
     lib.registerCollection(
-      new lib.NamedCollection("fixture", lib.party("Fixture"), [
-        lib.puzzle({ ...bitcoinCash, id: "fixture/cash" }),
-      ]),
+      new lib.NamedCollection("fixture", lib.party("Fixture"), {
+        puzzles: [lib.puzzle({ ...bitcoinCash, id: "fixture/cash" })],
+      }),
     );
     return tools;
   }

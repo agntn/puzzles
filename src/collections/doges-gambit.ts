@@ -57,7 +57,9 @@ export class DogesGambitCollection extends NamedCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(DogesGambitCollection.key, DogesGambitCollection.author, DogesGambitCollection.puzzles);
+    super(DogesGambitCollection.key, DogesGambitCollection.author, {
+      puzzles: DogesGambitCollection.puzzles,
+    });
   }
 }
 

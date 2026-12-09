@@ -112,8 +112,8 @@ export const zdenPuzzleDecredAutonomy = puzzle({
       digest(
         "decred-autonomy/puzzle.jpg",
         "71a594766a6dfd8f11159ccc1555bedc675632af22ec3d9878c85e4eca606dc8",
-        8489474,
         {
+          bytes: 8489474,
           url: "https://crypto.haluska.sk/gate_full.jpg",
           archive:
             "https://web.archive.org/web/20250929202710id_/https://crypto.haluska.sk/gate_full.jpg",

@@ -61,7 +61,7 @@ export const dug2025Index1 = puzzle({
       digest(
         "2025-solution.md",
         "43a6eb1ba1b81db1898d80f7ed1efa008d8b738f9ff7866d8b2534ca051fd534",
-        3887,
+        { bytes: 3887 },
       ),
     ],
   }),

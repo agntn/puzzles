@@ -36,23 +36,18 @@ export const quizchainBlock70 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Looking for yet another Bitcoin address.", THREAD, undefined, {
+    official("Question: Looking for yet another Bitcoin address.", THREAD, {
       answer: answer(
         "As already explained in comments, solution was the coinbase funding address of the other chain block 70.",
         THREAD,
       ),
     }),
-    official(
-      "Format: [solution] TOMI Anyone find Satoshi's puzzle yet? [link]",
-      THREAD,
-      undefined,
-      {
-        answer: answer(
-          "Solution is address 1NnYa2jL24hLgXBbk3TAXHANUQEzXNnSHg which is the address of Block #70 on the Bitcoin blockchain",
-          PLAYER_COMMENT,
-        ),
-      },
-    ),
+    official("Format: [solution] TOMI Anyone find Satoshi's puzzle yet? [link]", THREAD, {
+      answer: answer(
+        "Solution is address 1NnYa2jL24hLgXBbk3TAXHANUQEzXNnSHg which is the address of Block #70 on the Bitcoin blockchain",
+        PLAYER_COMMENT,
+      ),
+    }),
     official("Link is the full private key from block 69.", THREAD),
   ],
   solvedAt: "2019-04-29 17:15:52",

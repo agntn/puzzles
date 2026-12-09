@@ -39,7 +39,7 @@ export const quizchainBlock71 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.008,
   hints: [
-    official("Question: merry idea", THREAD, undefined, {
+    official("Question: merry idea", THREAD, {
       answer: answer('The solution was "Mellon TOMI Gandalf".', SOLUTIONS),
     }),
     official("Format [solution] TOMI [TOMI] [link]", THREAD),

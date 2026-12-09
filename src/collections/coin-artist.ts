@@ -42,7 +42,9 @@ export class CoinArtistCollection extends NamedCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(CoinArtistCollection.key, CoinArtistCollection.author, CoinArtistCollection.puzzles);
+    super(CoinArtistCollection.key, CoinArtistCollection.author, {
+      puzzles: CoinArtistCollection.puzzles,
+    });
   }
 }
 

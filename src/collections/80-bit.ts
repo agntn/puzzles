@@ -43,13 +43,11 @@ export const kTimesG80Bit = puzzle({
     official(
       "The Hamming length of the range will therefore be 80 contiguous bits, but they may start anywhere.",
       ANNOUNCEMENT,
-      undefined,
       { date: "2024-10-16" },
     ),
     official(
       "minKey = 0x659756abf6c17ca70e0000000000000000000140be6ddd93e441f8d4b4a85653b20b4cdcc5c748207a0daa16191d07a425d8080c276f9412472e0429e61bc355 maxKey = 0x659756abf6c17ca70fffffffffffffffffffff40be6ddd93e441f8d4b4a85653b20b4cdcc5c748207a0daa16191d07a425d8080c276f9412472e0429e61bc355",
       RANGE,
-      undefined,
       {
         date: "2024-11-01",
         answer: answer(
@@ -62,7 +60,6 @@ export const kTimesG80Bit = puzzle({
     official(
       "The challenge involves correctly extracting pubkey from the raw TX, otherwise it's a no brainer.",
       RANGE,
-      undefined,
       { date: "2024-11-01" },
     ),
   ],
@@ -126,7 +123,9 @@ export class EightyBitCollection extends SingletonCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(EightyBitCollection.key, EightyBitCollection.author, EightyBitCollection.puzzles);
+    super(EightyBitCollection.key, EightyBitCollection.author, {
+      puzzles: EightyBitCollection.puzzles,
+    });
   }
 }
 

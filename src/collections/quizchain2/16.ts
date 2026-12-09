@@ -34,7 +34,7 @@ export const quizchain2Block16 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Difficult name found in 2012.", THREAD, undefined, {
+    official("Question: Difficult name found in 2012.", THREAD, {
       answer: answer(
         "Solution was: ELiZABETH TOMI dzGTuQeg2 from a vanity address 1ELiZABETHdzGTuQeg2RnCcWBMVo3ySfTz that was a record 9 characters long found in 2012.",
         PLAYER_COMMENT,
@@ -44,7 +44,6 @@ export const quizchain2Block16 = puzzle({
     official(
       "Capitalization of solution will be obvious if you find the correct method. TOMI will be a string of 9 random characters, also obvious from the method.",
       THREAD,
-      undefined,
       {
         answer: answer(
           "(the 9 characters for the TOMI are the random characters after ELiZABETH)",

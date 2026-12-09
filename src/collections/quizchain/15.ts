@@ -43,7 +43,6 @@ export const quizchainBlock15 = puzzle({
     official(
       "The longest chain not only serves as proof of the sequence of the events witnessed",
       THREAD,
-      undefined,
       {
         answer: answer(
           "The lngest chn nt nly serves s prf f the sequence f the events wtnessed ZNb",

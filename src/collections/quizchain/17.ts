@@ -42,7 +42,6 @@ export const quizchainBlock17 = puzzle({
     official(
       'No hint. And no, "No hint" is not the answer this time. Already used that idea in block 11. Format: [solution] [link], with exactly one space between them.',
       THREAD,
-      undefined,
       {
         answer: answer(
           "The correct solution was to go back in my posting history to the first post, which was a link to this Bitcoin address: 1AndrewYangForPresident2o2ozm6Pzd",

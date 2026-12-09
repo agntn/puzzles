@@ -169,7 +169,9 @@ export class QuizchainCollection extends NumericCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(QuizchainCollection.key, QuizchainCollection.author, QuizchainCollection.puzzles);
+    super(QuizchainCollection.key, QuizchainCollection.author, {
+      puzzles: QuizchainCollection.puzzles,
+    });
   }
 }
 

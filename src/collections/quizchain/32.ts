@@ -39,16 +39,13 @@ export const quizchainBlock32 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Satoshi Nakamoto is a) human b) AI c) no way to know", THREAD, undefined, {
+    official("Question: Satoshi Nakamoto is a) human b) AI c) no way to know", THREAD, {
       answer: answer("Solution: human", THREAD),
     }),
     official(
       "Format: [solution] BFUB [BFUB text] [link] BFUB text first word only capitalized.",
       THREAD,
-      undefined,
-      {
-        answer: answer("BUFB Before artificial intelligence explosion", THREAD),
-      },
+      { answer: answer("BUFB Before artificial intelligence explosion", THREAD) },
     ),
     official("It requires reading the Wattpad story to solve the BFUB.", THREAD),
     official("Link from previous block: 3NJ First two digits of hash:8b", THREAD),

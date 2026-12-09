@@ -40,7 +40,7 @@ export const quizchainBlock29 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.0077,
   hints: [
-    official("Question: Second version.", THREAD, undefined, {
+    official("Question: Second version.", THREAD, {
       answer: answer(
         'Solution: just change the o and i in "voice" in the second sentence to "O" and "I", same method as in Block 2.',
         THREAD,

@@ -51,28 +51,25 @@ export const bruteForce = puzzle({
   techniques: [technique("bip38", THREAD)],
   prize: 0.005297,
   hints: [
-    official("I suspect the passphrase is not more than 30 characters.", THREAD, undefined, {
+    official("I suspect the passphrase is not more than 30 characters.", THREAD, {
       date: "2023-10-06",
     }),
-    official("Which i generated on this site https://www.bitaddress.org/", THREAD, undefined, {
+    official("Which i generated on this site https://www.bitaddress.org/", THREAD, {
       date: "2023-10-06",
     }),
     official(
       "I don't remember, I have tested my passwords I used during that time, so probably it is not with special characters",
       comment("276117"),
-      undefined,
       { date: "2023-10-06" },
     ),
     official(
       "Most likely I did not use a passphrase of the length 30. But I remeber that I used to combine 3 different passwords to secure wallets which is about that length. I have withdrawn funds from the wallet once so it cannot be an imposible passpharse and most likely I did not used a password manager for it.",
       comment("276305"),
-      undefined,
       { date: "2023-10-06" },
     ),
     community(
       "The private key starts with '6Pf', though. That gives you some indication of the encryption algorithm used: EC multiply, no compression, no lot/sequence numbers, according to BIP38.",
       comment("276026"),
-      undefined,
       { date: "2023-10-06" },
     ),
   ],
@@ -97,12 +94,10 @@ export const bruteForce = puzzle({
     puzzle: "puzzle.png",
     sourceUrl: PICTURE,
     digests: [
-      digest(
-        "puzzle.png",
-        "07d729b09d2757cefff0a2f104ed3d7fc7e60d43822dc86038b122a68c81cc64",
-        215666,
-        { url: "https://i.imgur.com/3RSb8MH.png" },
-      ),
+      digest("puzzle.png", "07d729b09d2757cefff0a2f104ed3d7fc7e60d43822dc86038b122a68c81cc64", {
+        bytes: 215666,
+        url: "https://i.imgur.com/3RSb8MH.png",
+      }),
     ],
   }),
 });
@@ -143,7 +138,9 @@ export class BitaddressCollection extends SingletonCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(BitaddressCollection.key, BitaddressCollection.author, BitaddressCollection.puzzles);
+    super(BitaddressCollection.key, BitaddressCollection.author, {
+      puzzles: BitaddressCollection.puzzles,
+    });
   }
 }
 

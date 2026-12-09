@@ -40,8 +40,8 @@ export const iAmABananaAmaaCaesar = puzzle({
     official(
       '"FOUR IS SIX / THREE IS SEVEN / TWO IS NINE / ONE IS FOUR" - CAESAR\'S LAST WORDS',
       THREAD,
-      confirmation(CAPTURE, "Wayback capture of the post and its comments"),
       {
+        confirmation: confirmation(CAPTURE, "Wayback capture of the post and its comments"),
         date: "2013-12-23",
         answer: answer(
           "The info given to you was an encrypted key in four parts. According to CAESAR'S last words, you can decrypt each part. I don't remember it off the top of my head, but whatever the second number in each line is the Caesar Shift amount. So if \"one is four\", the first line can be decrypted using a Caesar shift of 4.",
@@ -50,14 +50,9 @@ export const iAmABananaAmaaCaesar = puzzle({
         ),
       },
     ),
-    official(
-      "This one is easy/medium. It doesn't involve any images or videos.",
-      THREAD,
-      undefined,
-      {
-        date: "2013-12-23",
-      },
-    ),
+    official("This one is easy/medium. It doesn't involve any images or videos.", THREAD, {
+      date: "2013-12-23",
+    }),
   ],
   solvedAt: "2013-12-23 15:18:26",
   solveTime: 37467,

@@ -38,14 +38,9 @@ export const quizchainBlock52 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official(
-      "Question: Six three letter words. They need to be in the right order.",
-      THREAD,
-      undefined,
-      {
-        answer: answer("Solution was hat hot hit bat bot bit.", THREAD),
-      },
-    ),
+    official("Question: Six three letter words. They need to be in the right order.", THREAD, {
+      answer: answer("Solution was hat hot hit bat bot bit.", THREAD),
+    }),
     official("Format: [solution] TOMI means wealth. I hope you find it. [link]", THREAD),
   ],
   solvedAt: "2019-04-19 15:20:49",

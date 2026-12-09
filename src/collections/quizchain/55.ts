@@ -40,20 +40,15 @@ export const quizchainBlock55 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Do you know another four letter word?", THREAD, undefined, {
+    official("Question: Do you know another four letter word?", THREAD, {
       answer: answer("Hoax TOMI No, not that kind of four letter word", SOLUTIONS),
     }),
-    official(
-      "Format: [solution] TOMI No, not that kind of four letter word. [link]",
-      THREAD,
-      undefined,
-      {
-        answer: answer(
-          'I somehow managed to drop the "TOMI" part, hashed with the string "Hoax No, not that kind of four letter word. 9iSUoC9".',
-          THREAD,
-        ),
-      },
-    ),
+    official("Format: [solution] TOMI No, not that kind of four letter word. [link]", THREAD, {
+      answer: answer(
+        'I somehow managed to drop the "TOMI" part, hashed with the string "Hoax No, not that kind of four letter word. 9iSUoC9".',
+        THREAD,
+      ),
+    }),
     official("Link not provided, you need to solve 54 to get it.", THREAD),
   ],
   solvedAt: "2019-04-21 00:42:47",

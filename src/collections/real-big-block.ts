@@ -87,7 +87,12 @@ export const realBigBlockChapter = puzzle({
     official(
       "Prize will be sent to charity and solution disclosed if not solved before July 7th, 2022 or Mayer multiple goes to $100 per mbtc. Hints will be provided later.",
       ANNOUNCEMENT,
-      confirmation(ANNOUNCEMENT_CAPTURE, "Wayback capture of the post with the author's comment"),
+      {
+        confirmation: confirmation(
+          ANNOUNCEMENT_CAPTURE,
+          "Wayback capture of the post with the author's comment",
+        ),
+      },
     ),
   ],
   transactions: [
@@ -112,11 +117,9 @@ export class RealBigBlockCollection extends SingletonCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(
-      RealBigBlockCollection.key,
-      RealBigBlockCollection.author,
-      RealBigBlockCollection.puzzles,
-    );
+    super(RealBigBlockCollection.key, RealBigBlockCollection.author, {
+      puzzles: RealBigBlockCollection.puzzles,
+    });
   }
 }
 

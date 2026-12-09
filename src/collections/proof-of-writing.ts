@@ -59,16 +59,14 @@ export const ecashCommunity = puzzle({
   techniques: [technique("hidden-seed-words", ARTICLE)],
   prize: 30068000.94,
   hints: [
-    official("Revelations 22:13", ARTICLE, undefined, {
+    official("Revelations 22:13", ARTICLE, {
       answer: answer(
         'The clue "Alpha and Omega" defines paragraphs from matter to believe. From the next 12 paragraphs, I take words 1, 2, ... 12 and convert the three forms into the BIP39 dictionary. Cashtab Path1899 gives an exact match.',
         SOLUTION,
         { date: "2026-08-27" },
       ),
     }),
-    official("It can be solved without ai or a computer", ARTICLE, undefined, {
-      date: "2026-04-14",
-    }),
+    official("It can be solved without ai or a computer", ARTICLE, { date: "2026-04-14" }),
   ],
   solvedAt: "2026-08-26 23:41:30",
   solveTime: 46969731,
@@ -137,11 +135,9 @@ export const ecashCommunity = puzzle({
     puzzle: "puzzle.txt",
     sourceUrl: CAPTURE,
     digests: [
-      digest(
-        "puzzle.txt",
-        "e421d1f38196643c9c753cb9b3cffb160de499467e8861e1fa45d0818256e245",
-        4783,
-      ),
+      digest("puzzle.txt", "e421d1f38196643c9c753cb9b3cffb160de499467e8861e1fa45d0818256e245", {
+        bytes: 4783,
+      }),
     ],
   }),
 });
@@ -185,11 +181,9 @@ export class ProofOfWritingCollection extends SingletonCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(
-      ProofOfWritingCollection.key,
-      ProofOfWritingCollection.author,
-      ProofOfWritingCollection.puzzles,
-    );
+    super(ProofOfWritingCollection.key, ProofOfWritingCollection.author, {
+      puzzles: ProofOfWritingCollection.puzzles,
+    });
   }
 }
 

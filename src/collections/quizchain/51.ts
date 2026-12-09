@@ -39,7 +39,7 @@ export const quizchainBlock51 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: What is my favorite block?", THREAD, undefined, {
+    official("Question: What is my favorite block?", THREAD, {
       answer: answer(
         'Solution was block 21 with "Second" as a solution, and the TOMI field was "title on cover".',
         THREAD,

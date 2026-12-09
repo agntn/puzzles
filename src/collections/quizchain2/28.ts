@@ -31,7 +31,7 @@ export const quizchain2Block28 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Verb Noun", THREAD, undefined, {
+    official("Question: Verb Noun", THREAD, {
       answer: answer('Solution was "Running bitcoin", the famous tweet by Hal Finney.', THREAD),
     }),
     official("Format: [solution] TOMI obvious at first sight", THREAD),

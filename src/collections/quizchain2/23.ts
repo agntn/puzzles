@@ -31,7 +31,7 @@ export const quizchain2Block23 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: PG", THREAD, undefined, {
+    official("Question: PG", THREAD, {
       answer: answer(
         'Solution was "P" and TOMI field was "Pretty Good Privacy". I wanted to use this idea because the link to Bitcoin\'s cypherpunk roots.',
         THREAD,

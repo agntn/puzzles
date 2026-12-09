@@ -33,7 +33,7 @@ export const quizchainBlock62 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD), technique("atbash", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Six letter word.", THREAD, undefined, {
+    official("Question: Six letter word.", THREAD, {
       answer: answer(
         "The hint to the Wattpad story was relevant because of the word I was looking for was wizard. But the TOMI field was exactly the same as in block 61.",
         THREAD,

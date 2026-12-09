@@ -311,11 +311,13 @@ export class BitsCollection extends NumericCollection {
     official(
       "There is no pattern. It is just consecutive keys from a deterministic wallet (masked with leading 000...0001 to set difficulty).",
       "https://bitcointalk.org/index.php?topic=1306983.msg18765941#msg18765941",
-      confirmation(
-        "https://web.archive.org/web/20200509045914/https://bitcointalk.org/index.php?topic=1306983.msg18765941",
-        "Wayback capture of the thread page",
-      ),
-      { date: "2017-04-27 06:41:08" },
+      {
+        confirmation: confirmation(
+          "https://web.archive.org/web/20200509045914/https://bitcointalk.org/index.php?topic=1306983.msg18765941",
+          "Wayback capture of the thread page",
+        ),
+        date: "2017-04-27 06:41:08",
+      },
     ),
   ];
 
@@ -589,13 +591,11 @@ export class BitsCollection extends NumericCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(
-      BitsCollection.key,
-      BitsCollection.author,
-      BitsCollection.puzzles,
-      BitsCollection.hints,
-      BitsCollection.techniques,
-    );
+    super(BitsCollection.key, BitsCollection.author, {
+      puzzles: BitsCollection.puzzles,
+      hints: BitsCollection.hints,
+      techniques: BitsCollection.techniques,
+    });
   }
 }
 

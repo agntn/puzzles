@@ -53,8 +53,8 @@ export const zdenPuzzleDemobit2018 = puzzle({
       digest(
         "demobit-2018/puzzle.png",
         "354f91405317761ac185bb41d9e734e3de433986758c58fb45a4c4594596b0ae",
-        81511,
         {
+          bytes: 81511,
           url: "https://crypto.haluska.sk/crypto_db18.png",
           archive:
             "https://web.archive.org/web/20201109013648id_/http://crypto.haluska.sk/crypto_db18.png",
@@ -66,25 +66,28 @@ export const zdenPuzzleDemobit2018 = puzzle({
     official(
       "oh it was just enough to visit the website written at the bottom, there you have also a link to the public address",
       THREAD,
-      confirmation(
-        "https://web.archive.org/web/20230610082443/https://old.reddit.com/r/bitcoinpuzzles/comments/7wcrdz/ongoing_bitcoin_crypto_puzzle_reward_0034_btc/",
-        "Wayback capture of the thread, with this reply to EugeneJudo",
-      ),
-      { date: "2018-02-13 08:06:12" },
+      {
+        confirmation: confirmation(
+          "https://web.archive.org/web/20230610082443/https://old.reddit.com/r/bitcoinpuzzles/comments/7wcrdz/ongoing_bitcoin_crypto_puzzle_reward_0034_btc/",
+          "Wayback capture of the thread, with this reply to EugeneJudo",
+        ),
+        date: "2018-02-13 08:06:12",
+      },
     ),
     official(
       "Hint #1 for the unsolved Demobit puzzle is the hash of inner data block with lines overlap. It is not the hash of the private key! SHA-256: 1c10494cf872ac2b896f52b2c93f58c23049f5be9455fef3ed4f9d9bf84fe600",
       "https://twitter.com/Zd3N/status/966275899757879298",
-      confirmation(
-        "https://web.archive.org/web/20180316114954/http://crypto.haluska.sk/",
-        "Wayback capture of the puzzle page, which links Hint #1 to this tweet",
-      ),
-      { date: "2018-02-21 11:38:21" },
+      {
+        confirmation: confirmation(
+          "https://web.archive.org/web/20180316114954/http://crypto.haluska.sk/",
+          "Wayback capture of the puzzle page, which links Hint #1 to this tweet",
+        ),
+        date: "2018-02-21 11:38:21",
+      },
     ),
     community(
       "For me there is 7 characters shown on the sides, and 44 in the middle.",
       `${THREAD}dv5wgzj/`,
-      undefined,
       { date: "2018-03-04 13:01:52" },
     ),
   ],

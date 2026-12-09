@@ -45,14 +45,13 @@ export const zdenPuzzleLevelSfx = puzzle({
       digest(
         "level-sfx/puzzle.png",
         "a0494fc9794b6ad8e9d1f76c043f4b1f21720f8399704d8ac0dff1750a403595",
-        108822,
-        { url: "https://crypto.haluska.sk/cryptoSFX.png" },
+        { bytes: 108822, url: "https://crypto.haluska.sk/cryptoSFX.png" },
       ),
       digest(
         "level-sfx/solver.png",
         "fb4f9da4254f286250fc83feea84e79cae3f24ad98a710282c11b1006723da3a",
-        469281,
         {
+          bytes: 469281,
           url: "https://crypto.haluska.sk/cryptoSFX_solver.png",
           archive:
             "https://web.archive.org/web/20250929202710id_/https://crypto.haluska.sk/cryptoSFX_solver.png",

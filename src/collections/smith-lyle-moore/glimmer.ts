@@ -90,8 +90,8 @@ export const smithLyleMooreGlimmer = puzzle({
     official(
       "Woven into our next single, Glimmer, is a story. Uncover the story... it will lead you to .031777 Bitcoin.",
       MORE_INFO,
-      FIRST_MORE_INFO,
       {
+        confirmation: FIRST_MORE_INFO,
         answer: answer(
           "Mnemonic: when you depart find mystery discover music need love fortune safe sea. Passphrase: immortal. The phrase fails the BIP39 checksum.",
           SOLUTION,
@@ -102,33 +102,31 @@ export const smithLyleMooreGlimmer = puzzle({
     official(
       "This is a digital treasure hunt. The treasure is buried with riddles, cyphers, analogies and references to historical events or epic nautical stories.",
       MORE_INFO,
-      FIRST_MORE_INFO,
+      { confirmation: FIRST_MORE_INFO },
     ),
     official(
       "There are red herrings and incorrect paths. Some lead back to the main journey, some lead elsewhere.",
       MORE_INFO,
-      FIRST_MORE_INFO,
+      { confirmation: FIRST_MORE_INFO },
     ),
     official(
       "This is the second digital treasure hunt we've created, and it picks up where the last one left off. Watch the Born to Be Wild video to better understand where you are starting from.",
       MORE_INFO,
-      FIRST_MORE_INFO,
+      { confirmation: FIRST_MORE_INFO },
     ),
     official(
       "There is also a shortcut in this journey if you know where/how to look and are willing to take the baby steps that lead to one giant leap.",
       MORE_INFO,
-      FIRST_MORE_INFO,
+      { confirmation: FIRST_MORE_INFO },
     ),
     official(
       "P.S. X Marks the spot — find the X (not on the flag), and we'll help you solve the first clue.",
       PAGE,
-      FIRST_PAGE,
+      { confirmation: FIRST_PAGE },
     ),
-    official(
-      "click below and enter first word of key... just like last time ;)",
-      KEY_CHECKER,
-      FIRST_KEY_CHECKER,
-    ),
+    official("click below and enter first word of key... just like last time ;)", KEY_CHECKER, {
+      confirmation: FIRST_KEY_CHECKER,
+    }),
   ],
   transactions: [
     funding(

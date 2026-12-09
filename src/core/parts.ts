@@ -180,6 +180,7 @@ export interface Answer {
 
 /** Optional hint metadata; an answer has its own source and publication date. */
 export interface HintOptions {
+  readonly confirmation?: Confirmation;
   readonly date?: string;
   readonly answer?: Answer;
 }
@@ -958,13 +959,8 @@ export function source(url: string, description?: string): EntropySource {
   return defined({ url, description });
 }
 
-function transaction(
-  tx_type: TransactionType,
-  txid: string,
-  date: string,
-  amount: number,
-): Transaction {
-  return { tx_type, txid, date, amount };
+function transaction(tx_type: TransactionType, details: Omit<Transaction, "tx_type">): Transaction {
+  return { tx_type, ...details };
 }
 
 /**
@@ -976,7 +972,7 @@ function transaction(
  * @returns {Transaction} The funding transaction.
  */
 export function funding(txid: string, date: string, amount: number): Transaction {
-  return transaction(TransactionType.Funding, txid, date, amount);
+  return transaction(TransactionType.Funding, { txid, date, amount });
 }
 
 /**
@@ -988,7 +984,7 @@ export function funding(txid: string, date: string, amount: number): Transaction
  * @returns {Transaction} The top-up transaction.
  */
 export function increase(txid: string, date: string, amount: number): Transaction {
-  return transaction(TransactionType.Increase, txid, date, amount);
+  return transaction(TransactionType.Increase, { txid, date, amount });
 }
 
 /**
@@ -1000,7 +996,7 @@ export function increase(txid: string, date: string, amount: number): Transactio
  * @returns {Transaction} The withdrawal transaction.
  */
 export function decrease(txid: string, date: string, amount: number): Transaction {
-  return transaction(TransactionType.Decrease, txid, date, amount);
+  return transaction(TransactionType.Decrease, { txid, date, amount });
 }
 
 /**
@@ -1012,7 +1008,7 @@ export function decrease(txid: string, date: string, amount: number): Transactio
  * @returns {Transaction} The public key reveal transaction.
  */
 export function pubkeyReveal(txid: string, date: string, amount: number): Transaction {
-  return transaction(TransactionType.PubkeyReveal, txid, date, amount);
+  return transaction(TransactionType.PubkeyReveal, { txid, date, amount });
 }
 
 /**
@@ -1024,7 +1020,7 @@ export function pubkeyReveal(txid: string, date: string, amount: number): Transa
  * @returns {Transaction} The claim transaction.
  */
 export function claim(txid: string, date: string, amount: number): Transaction {
-  return transaction(TransactionType.Claim, txid, date, amount);
+  return transaction(TransactionType.Claim, { txid, date, amount });
 }
 
 /**
@@ -1036,7 +1032,7 @@ export function claim(txid: string, date: string, amount: number): Transaction {
  * @returns {Transaction} The sweep transaction.
  */
 export function sweep(txid: string, date: string, amount: number): Transaction {
-  return transaction(TransactionType.Sweep, txid, date, amount);
+  return transaction(TransactionType.Sweep, { txid, date, amount });
 }
 
 /**
@@ -1048,7 +1044,7 @@ export function sweep(txid: string, date: string, amount: number): Transaction {
  * @returns {Transaction} The transfer transaction.
  */
 export function transfer(txid: string, date: string, amount: number): Transaction {
-  return transaction(TransactionType.Transfer, txid, date, amount);
+  return transaction(TransactionType.Transfer, { txid, date, amount });
 }
 
 /**
@@ -1128,17 +1124,21 @@ export function assets(
  *
  * @param {string} file - The file name under the collection's asset directory.
  * @param {string} sha256 - Its SHA-256 in lowercase hex.
- * @param {number} bytes - Its size.
- * @param {Readonly<{ archive?: string; url?: string }>} [origin] - The author's URL that served these bytes, and an archive capture of them.
+ * @param {Readonly<{ archive?: string; bytes: number; url?: string }>} options - Its size in `bytes`, the author's `url` that served these bytes, and an `archive` capture of them.
  * @returns {Digest} The digest.
  */
 export function digest(
   file: string,
   sha256: string,
-  bytes: number,
-  origin: Readonly<{ archive?: string; url?: string }> = {},
+  options: Readonly<{ archive?: string; bytes: number; url?: string }>,
 ): Digest {
-  return defined({ file, sha256, bytes, url: origin.url, archive: origin.archive });
+  return defined({
+    file,
+    sha256,
+    bytes: options.bytes,
+    url: options.url,
+    archive: options.archive,
+  });
 }
 
 /**
@@ -1158,23 +1158,24 @@ export function artifact(name: string, url: string, file?: string): Artifact {
  *
  * @param {string} name - The stage's name, in the author's words when the author gives one.
  * @param {string} about - What the stage puts in front of you, on one line, without its answer.
- * @param {readonly Artifact[]} artifacts - What the author published for it.
- * @param {Answer} [solution] - The published answer that gets you past it, with its own source.
- * @param {readonly TechniqueTag[]} [used] - The techniques the stage was built with.
+ * @param {Readonly<{ artifacts: readonly Artifact[]; solution?: Answer; used?: readonly TechniqueTag[] }>} options - What the author published for it, the published `solution` that gets you past it with its own source, and the techniques the stage was `used` with.
  * @returns {Stage} The stage.
  */
 export function stage(
   name: string,
   about: string,
-  artifacts: readonly Artifact[],
-  solution?: Answer,
-  used: readonly TechniqueTag[] = [],
+  options: Readonly<{
+    artifacts: readonly Artifact[];
+    solution?: Answer;
+    used?: readonly TechniqueTag[];
+  }>,
 ): Stage {
+  const used = options.used ?? [];
   return defined({
     name,
     about,
-    artifacts,
-    answer: solution,
+    artifacts: options.artifacts,
+    answer: options.solution,
     techniques: used.length === 0 ? undefined : used,
   });
 }
@@ -1219,12 +1220,16 @@ export function answer(
 
 function hint(
   kind: HintKind,
-  text: string,
-  source: string,
-  confirmation: Confirmation | undefined,
-  options: HintOptions,
+  hint: HintOptions & Readonly<{ text: string; source: string }>,
 ): Hint {
-  return defined({ kind, text, source, confirmation, date: options.date, answer: options.answer });
+  return defined({
+    kind,
+    text: hint.text,
+    source: hint.source,
+    confirmation: hint.confirmation,
+    date: hint.date,
+    answer: hint.answer,
+  });
 }
 
 /**
@@ -1232,17 +1237,11 @@ function hint(
  *
  * @param {string} text - The hint as the source states it, on one line.
  * @param {string} source - Where the author published it.
- * @param {Confirmation} [confirmation] - An optional archive or republication of this hint.
- * @param {HintOptions} [options] - The hint's publication date and any separately published answer.
+ * @param {HintOptions} [options] - An archive or republication of this hint, its publication date and any separately published answer.
  * @returns {Hint} The hint.
  */
-export function official(
-  text: string,
-  source: string,
-  confirmation?: Confirmation,
-  options: HintOptions = {},
-): Hint {
-  return hint(HintKind.Official, text, source, confirmation, options);
+export function official(text: string, source: string, options: HintOptions = {}): Hint {
+  return hint(HintKind.Official, { ...options, text, source });
 }
 
 /**
@@ -1250,15 +1249,9 @@ export function official(
  *
  * @param {string} text - The hint as the source states it, on one line.
  * @param {string} source - Where it was published.
- * @param {Confirmation} [confirmation] - An optional archive or republication of this hint.
- * @param {HintOptions} [options] - The hint's publication date and any separately published answer.
+ * @param {HintOptions} [options] - An archive or republication of this hint, its publication date and any separately published answer.
  * @returns {Hint} The hint.
  */
-export function community(
-  text: string,
-  source: string,
-  confirmation?: Confirmation,
-  options: HintOptions = {},
-): Hint {
-  return hint(HintKind.Community, text, source, confirmation, options);
+export function community(text: string, source: string, options: HintOptions = {}): Hint {
+  return hint(HintKind.Community, { ...options, text, source });
 }

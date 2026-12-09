@@ -8,6 +8,7 @@ export {
   NamedCollection,
   NumericCollection,
   SingletonCollection,
+  type CollectionOptions,
 } from "./core/collection.ts";
 
 export {

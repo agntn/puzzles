@@ -69,11 +69,9 @@ export class MoveOverBrokersCollection extends NamedCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(
-      MoveOverBrokersCollection.key,
-      MoveOverBrokersCollection.author,
-      MoveOverBrokersCollection.puzzles,
-    );
+    super(MoveOverBrokersCollection.key, MoveOverBrokersCollection.author, {
+      puzzles: MoveOverBrokersCollection.puzzles,
+    });
   }
 }
 

@@ -38,18 +38,13 @@ export const quizchain2Block32 = puzzle({
       'The Yang campaign lists 104 specific policy proposals as of today. Number 103 (if my count is correct) is titled "Regulate AI and Other Emerging Technologies". It says there should be a new "Department of Technology" based in Silicon Valley, initially focused on Artificial Intelligence.',
       THREAD,
     ),
-    official(
-      "Question: What word comes to mind when discussing Artificial Intelligence?",
-      THREAD,
-      undefined,
-      {
-        answer: answer(
-          'As noted in comments by the winner, the solution to this was "Omnipotent" and the TOMI field was "block 22".',
-          THREAD,
-        ),
-      },
-    ),
-    official("Format: [solution] TOMI [TOMI]", THREAD, undefined, {
+    official("Question: What word comes to mind when discussing Artificial Intelligence?", THREAD, {
+      answer: answer(
+        'As noted in comments by the winner, the solution to this was "Omnipotent" and the TOMI field was "block 22".',
+        THREAD,
+      ),
+    }),
+    official("Format: [solution] TOMI [TOMI]", THREAD, {
       answer: answer("Solution: Omnipotent TOMI block 22", PLAYER_COMMENT),
     }),
     official('The solution word starts with a capital letter, like "Solution".', THREAD),

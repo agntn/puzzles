@@ -34,7 +34,7 @@ export const quizchain2Block59 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD), technique("atbash", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Famous film.", THREAD, undefined, {
+    official("Question: Famous film.", THREAD, {
       answer: answer(
         "Solution was ET and TOMI field was Atbash foldover two to the right, exactly the same TOMI field as the last time I used this method.",
         THREAD,

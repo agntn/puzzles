@@ -24,7 +24,6 @@ export const mini4 = puzzle({
     official(
       "03C8F139DAD58B4786D3649992849733C2A7626F011089E87508CCDF8B0758C493 Hint: It's a strong point so you cannot solve it by kangaroos. But it's a special point, you can solve it easily if you use some feature of secp256k1.",
       `${THREAD}.msg64953111#msg64953111`,
-      undefined,
       {
         date: "2025-01-14",
         answer: answer(
@@ -37,13 +36,11 @@ export const mini4 = puzzle({
     official(
       "It's not difficult, really. And you don't even need GPUs or fast PC.",
       `${THREAD}.msg64953121#msg64953121`,
-      undefined,
       { date: "2025-01-14" },
     ),
     official(
       "ECDSA already was in previous puzzle, so probably I won't use it again",
       `${THREAD}.msg64953401#msg64953401`,
-      undefined,
       { date: "2025-01-14" },
     ),
   ],

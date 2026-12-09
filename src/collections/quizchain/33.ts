@@ -48,7 +48,7 @@ export const quizchainBlock33 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: An easy math problem. 4231 minus 132.", THREAD, undefined, {
+    official("Question: An easy math problem. 4231 minus 132.", THREAD, {
       answer: answer('Solution was "Think harder BFUB Yang hat".', SOLUTIONS),
     }),
     official(

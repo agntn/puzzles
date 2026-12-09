@@ -43,7 +43,7 @@ export const quizchainBlock43 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Year of first Internet scam", SOLUTIONS, undefined, {
+    official("Question: Year of first Internet scam", SOLUTIONS, {
       answer: answer("1604 BFUB Book of Swindles", SOLUTIONS),
     }),
     official("Format: [solution] BFUB [BFUB] [link]", SOLUTIONS),

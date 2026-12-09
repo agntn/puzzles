@@ -39,7 +39,7 @@ export const quizchainBlock65 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: I am looking for the time of the day.", THREAD, undefined, {
+    official("Question: I am looking for the time of the day.", THREAD, {
       answer: answer(
         'Solution was found in the timestamp of "blockchain block 65", which was 21:55:03, and the TOMI field was what I just put in quotation marks.',
         THREAD,

@@ -91,80 +91,73 @@ export const huntingTime = puzzle({
     official(
       "I wonder if anyone has found the other hidden code yet...",
       post("2066614083105738752"),
-      undefined,
       { date: "2026-06-15" },
     ),
     official(
       "Hidden within the pages of Hunting Time is a genuine Bitcoin seed phrase.",
       ANNOUNCEMENT,
-      undefined,
       { date: "2026-06-29", answer: solved("1 - Page 24 → 12:24 → BIP39 #1224 → ocean") },
     ),
-    official("Time for another clue.", post("2074168998938210563"), undefined, {
+    official("Time for another clue.", post("2074168998938210563"), {
       date: "2026-07-06",
       answer: solved("2 - Electrical panel → electric"),
     }),
-    official("Clue number three.", post("2076705716501610744"), undefined, {
+    official("Clue number three.", post("2076705716501610744"), {
       date: "2026-07-13",
       answer: solved("3 - Page 19 → 378 meters/connection → connect"),
     }),
-    official("It's time for four.", post("2079242430499487893"), undefined, {
+    official("It's time for four.", post("2079242430499487893"), {
       date: "2026-07-20",
       answer: solved("4 - Page 210 → 07:20 → #720 → fly"),
     }),
-    official("Clue Five.", post("2081779146196439527"), undefined, {
+    official("Clue Five.", post("2081779146196439527"), {
       date: "2026-07-27",
       answer: solved("5 - Sign → apology"),
     }),
-    official("Six.", post("2082504700125966650"), undefined, {
+    official("Six.", post("2082504700125966650"), {
       date: "2026-07-29",
       answer: solved("6 - Page 241 → 16:27 → #1627 → slender"),
     }),
     official(
       "Three years ago, when I started writing Hunting Time, I sent 210,000 sats to a fresh electrum wallet.",
       ADDRESS,
-      undefined,
       { date: "2026-08-01" },
     ),
-    official("Here is clue number seven.", ADDRESS, undefined, {
+    official("Here is clue number seven.", ADDRESS, {
       date: "2026-08-01",
       answer: solved("7 - 14 + 60 → #1460 → reopen"),
     }),
     official(
       "After revealing seven seed phrase words, the entropy of the target wallet is 51 bits.",
       post("2083592109647401333"),
-      undefined,
       { date: "2026-08-01" },
     ),
-    official("Time for clue eight.", post("2084315859770872026"), undefined, {
+    official("Time for clue eight.", post("2084315859770872026"), {
       date: "2026-08-03",
       answer: solved("8 - Page 103 → 13:04 → #1304 → pepper"),
     }),
-    official(
-      "Clue number nine. Only three clues remaining.",
-      post("2085434753092653555"),
-      undefined,
-      { date: "2026-08-06", answer: solved("9 - Page 32 → 06:16 → #616 → erupt") },
-    ),
-    official("Clue TEN.", post("2086490186888986672"), undefined, {
+    official("Clue number nine. Only three clues remaining.", post("2085434753092653555"), {
+      date: "2026-08-06",
+      answer: solved("9 - Page 32 → 06:16 → #616 → erupt"),
+    }),
+    official("Clue TEN.", post("2086490186888986672"), {
       date: "2026-08-09",
       answer: solved("10 - Hotel-room image → curtain"),
     }),
-    official("Clue ELEVEN.", post("2087297821921640942"), undefined, {
+    official("Clue ELEVEN.", post("2087297821921640942"), {
       date: "2026-08-11",
       answer: solved("11 - Page 103 → 001704 → #1704 → stay"),
     }),
-    official("FINAL CLUE.", post("2087893684633141356"), undefined, {
+    official("FINAL CLUE.", post("2087893684633141356"), {
       date: "2026-08-13",
       answer: solved("12 - Page 110 → 1992 → #1992 → wedding"),
     }),
     official(
       "The Sats are still out there ready to be claimed, but you will need the paperback to solve the puzzle",
       post("2088547059452235917"),
-      undefined,
       { date: "2026-08-15" },
     ),
-    official("A major clue is in the title of the book...", CLAIMED, undefined, {
+    official("A major clue is in the title of the book...", CLAIMED, {
       date: "2026-08-18",
       answer: solved("'Hunting Time' was actually the biggest clue."),
     }),
@@ -203,84 +196,58 @@ export const huntingTime = puzzle({
       "clue-12.jpg",
     ],
     digests: [
-      digest(
-        "cover.jpg",
-        "031284f1a95986ce0548dd04f4a4380db93d1add5e21fe40ede0e2b814d70607",
-        525768,
-        { url: photo("HK4WjnGXAAAaTYG") },
-      ),
-      digest(
-        "clue-01.jpg",
-        "caed7df9e161f6f02c68fbe168705dd8db7987ffef9710ed3336262fdc32bf6c",
-        271473,
-        { url: photo("HL_pzFfWIAAZ-sl") },
-      ),
-      digest(
-        "clue-02.jpg",
-        "8731aa4b6cd1e4894d595e98849fdb577c9d2f2353b43689ed841ed5dcab5d2c",
-        246768,
-        { url: photo("HMjsVnIXIAErtZa") },
-      ),
-      digest(
-        "clue-03.jpg",
-        "3d7a386cce2b129ffa48632149c93b5013c3a023f7f21cb92a9a3e3be77ed869",
-        177775,
-        { url: photo("HNB1zr_XYAAFE5N") },
-      ),
-      digest(
-        "clue-04.jpg",
-        "01e91542cd6b0fe25cd5223d37ad4976eb0061c294f986fa849ca7eae4e935ef",
-        241617,
-        { url: photo("HNry7JoWMAAWa7k") },
-      ),
-      digest(
-        "clue-05.jpg",
-        "b1ec6f1a17d5619ed5134d38bff2a99895554543d3d1131368e0c57165f8f365",
-        209444,
-        { url: photo("HOPt1B2WkAAPFca") },
-      ),
-      digest(
-        "clue-06.jpg",
-        "0374dc9db48e2a0b076d49a984a50569e6872d6f3679098e9bf33dcce2e86d63",
-        200178,
-        { url: photo("HOaK9QsWUAACSoS") },
-      ),
-      digest(
-        "clue-07.jpg",
-        "2b0aa885fee2709dc14b6dfa56609096c79ccced0fe050c6b0676a24185b69ff",
-        192035,
-        { url: photo("HOoHoo5WwAEwo7W") },
-      ),
-      digest(
-        "clue-08.jpg",
-        "78263fc2ef228d9eb58ecccc325079f020ed8ee696e8879495203acbbcda7bdb",
-        211866,
-        { url: photo("HOz3TvBWQAAL-X-") },
-      ),
-      digest(
-        "clue-09.jpg",
-        "67d5e49c53b818bf36a97087348fb444fa59aa56fd1b24002ac93033c336e7c1",
-        300071,
-        { url: photo("HPDzzLjWQAAf5cZ") },
-      ),
-      digest(
-        "clue-10.jpg",
-        "023093f6540c6c6ca0769c71defb05f370d257e7965f778e9c7ce835f851067c",
-        253446,
-        { url: photo("HPSsyANXMAA553S") },
-      ),
-      digest(
-        "clue-11.jpg",
-        "393bdf01333569d6983a663eae7a1e3ec792929415302046e9601171a576faab",
-        222988,
-        { url: photo("HPeSOYwXwAAk2Wk") },
-      ),
-      digest(
-        "clue-12.jpg",
-        "0474568116e553cab3bd4e5347156623c98ecc1a6bf818bbcd699dd10de26f09",
-        293320,
-        { url: photo("HPlSoVUWgAAr50E") },
-      ),
+      digest("cover.jpg", "031284f1a95986ce0548dd04f4a4380db93d1add5e21fe40ede0e2b814d70607", {
+        bytes: 525768,
+        url: photo("HK4WjnGXAAAaTYG"),
+      }),
+      digest("clue-01.jpg", "caed7df9e161f6f02c68fbe168705dd8db7987ffef9710ed3336262fdc32bf6c", {
+        bytes: 271473,
+        url: photo("HL_pzFfWIAAZ-sl"),
+      }),
+      digest("clue-02.jpg", "8731aa4b6cd1e4894d595e98849fdb577c9d2f2353b43689ed841ed5dcab5d2c", {
+        bytes: 246768,
+        url: photo("HMjsVnIXIAErtZa"),
+      }),
+      digest("clue-03.jpg", "3d7a386cce2b129ffa48632149c93b5013c3a023f7f21cb92a9a3e3be77ed869", {
+        bytes: 177775,
+        url: photo("HNB1zr_XYAAFE5N"),
+      }),
+      digest("clue-04.jpg", "01e91542cd6b0fe25cd5223d37ad4976eb0061c294f986fa849ca7eae4e935ef", {
+        bytes: 241617,
+        url: photo("HNry7JoWMAAWa7k"),
+      }),
+      digest("clue-05.jpg", "b1ec6f1a17d5619ed5134d38bff2a99895554543d3d1131368e0c57165f8f365", {
+        bytes: 209444,
+        url: photo("HOPt1B2WkAAPFca"),
+      }),
+      digest("clue-06.jpg", "0374dc9db48e2a0b076d49a984a50569e6872d6f3679098e9bf33dcce2e86d63", {
+        bytes: 200178,
+        url: photo("HOaK9QsWUAACSoS"),
+      }),
+      digest("clue-07.jpg", "2b0aa885fee2709dc14b6dfa56609096c79ccced0fe050c6b0676a24185b69ff", {
+        bytes: 192035,
+        url: photo("HOoHoo5WwAEwo7W"),
+      }),
+      digest("clue-08.jpg", "78263fc2ef228d9eb58ecccc325079f020ed8ee696e8879495203acbbcda7bdb", {
+        bytes: 211866,
+        url: photo("HOz3TvBWQAAL-X-"),
+      }),
+      digest("clue-09.jpg", "67d5e49c53b818bf36a97087348fb444fa59aa56fd1b24002ac93033c336e7c1", {
+        bytes: 300071,
+        url: photo("HPDzzLjWQAAf5cZ"),
+      }),
+      digest("clue-10.jpg", "023093f6540c6c6ca0769c71defb05f370d257e7965f778e9c7ce835f851067c", {
+        bytes: 253446,
+        url: photo("HPSsyANXMAA553S"),
+      }),
+      digest("clue-11.jpg", "393bdf01333569d6983a663eae7a1e3ec792929415302046e9601171a576faab", {
+        bytes: 222988,
+        url: photo("HPeSOYwXwAAk2Wk"),
+      }),
+      digest("clue-12.jpg", "0474568116e553cab3bd4e5347156623c98ecc1a6bf818bbcd699dd10de26f09", {
+        bytes: 293320,
+        url: photo("HPlSoVUWgAAr50E"),
+      }),
     ],
   }),
 });
@@ -327,7 +294,9 @@ export class HuntingTimeCollection extends SingletonCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(HuntingTimeCollection.key, HuntingTimeCollection.author, HuntingTimeCollection.puzzles);
+    super(HuntingTimeCollection.key, HuntingTimeCollection.author, {
+      puzzles: HuntingTimeCollection.puzzles,
+    });
   }
 }
 

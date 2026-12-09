@@ -41,11 +41,9 @@ export class IAmABananaAmaaCollection extends NamedCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(
-      IAmABananaAmaaCollection.key,
-      IAmABananaAmaaCollection.author,
-      IAmABananaAmaaCollection.puzzles,
-    );
+    super(IAmABananaAmaaCollection.key, IAmABananaAmaaCollection.author, {
+      puzzles: IAmABananaAmaaCollection.puzzles,
+    });
   }
 }
 

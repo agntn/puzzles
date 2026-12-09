@@ -41,7 +41,6 @@ export const dogesGambitEth = puzzle({
     official(
       "This is the first time I put two puzzles in one, any feedback is appreciated!",
       VIDEO,
-      undefined,
       {
         date: "2020-12-11",
         answer: answer(
@@ -74,16 +73,12 @@ export const dogesGambitEth = puzzle({
     solution: "eth-key.png",
     sourceUrl: VIDEO,
     digests: [
-      digest(
-        "puzzle.jpg",
-        "cfb83b47d08d68c27d6526e1b0d4e4b5318eb684de68298ee9cf2e53d4b443c9",
-        90980,
-      ),
-      digest(
-        "eth-key.png",
-        "06479cecbe1757b5cbf62309bc0d9e8c49002151eb300124c9fd978124ccbc7a",
-        78694,
-      ),
+      digest("puzzle.jpg", "cfb83b47d08d68c27d6526e1b0d4e4b5318eb684de68298ee9cf2e53d4b443c9", {
+        bytes: 90980,
+      }),
+      digest("eth-key.png", "06479cecbe1757b5cbf62309bc0d9e8c49002151eb300124c9fd978124ccbc7a", {
+        bytes: 78694,
+      }),
     ],
   }),
 });

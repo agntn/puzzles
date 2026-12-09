@@ -65,7 +65,7 @@ catalogs:
     zod: 4.6.7
   dev:
     "@agntn/curves": 0.2.3
-    "@agntn/ox": 0.1.0
+    "@agntn/ox": 0.2.0
     "@earendil-works/pi-coding-agent": 1.5.2
     "@iconify-json/lucide": 1.2.154
     "@iconify-json/simple-icons": 1.2.102

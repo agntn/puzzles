@@ -42,7 +42,7 @@ export const quizchainBlock14 = puzzle({
   techniques: [technique("sha256-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Two words with harmony. Format: word 1 word 2 xhm.", THREAD, undefined, {
+    official("Question: Two words with harmony. Format: word 1 word 2 xhm.", THREAD, {
       answer: answer(
         "The solution for this block was luminous command. The reason is that the Showa era used the kanji 昭 together with harmony and the Reiwa era is using 令 together with harmony.",
         THREAD,

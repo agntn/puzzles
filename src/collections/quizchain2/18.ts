@@ -31,7 +31,7 @@ export const quizchain2Block18 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Third.", THREAD, undefined, {
+    official("Question: Third.", THREAD, {
       answer: answer("TOMI field was Halvening, the number 6.25.", THREAD),
     }),
     official("Format: [solution] TOMI [TOMI]", THREAD),

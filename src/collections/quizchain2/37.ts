@@ -34,13 +34,13 @@ export const quizchain2Block37 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.01,
   hints: [
-    official("Question: I created a new word. Minmin. What does it mean?", THREAD, undefined, {
+    official("Question: I created a new word. Minmin. What does it mean?", THREAD, {
       answer: answer(
         'Solution was "Quizchain player" and TOMI field was "Mine with your mind".',
         THREAD,
       ),
     }),
-    official("Format: [solution] TOMI [TOMI]", THREAD, undefined, {
+    official("Format: [solution] TOMI [TOMI]", THREAD, {
       answer: answer("Quizchain player TOMI Mine with your mind", PLAYER_COMMENT),
     }),
     official(

@@ -69,47 +69,41 @@ export class WalkingBanksCollection extends NamedCollection {
     official(
       'Nestled within the chapters of "Walking Banks" lie hints to a genuine bitcoin treasure, just waiting for a reader to uncover it.',
       SITE,
-      confirmation(SITE_CAPTURE),
+      { confirmation: confirmation(SITE_CAPTURE) },
     ),
     official(
       "The book holds information that, when pieced together, unveil a seed phrase to a wallet containing real bitcoin; 0.008 BTC, or 800,000 Satoshis to be precise.",
       SITE,
-      confirmation(SITE_CAPTURE),
+      { confirmation: confirmation(SITE_CAPTURE) },
     ),
     official(
       "xiiithirdiiicrystaliiismalliiiadviceiiireflectxxxxxxcrystaliiismalliiiadviceiiireflectxxxxxxcrystaliiismalliiiadviceiiireflectiiithirdiiix",
       BOOK,
-      undefined,
       { date: "2024-09-06" },
     ),
     official(
       "“‘Crystal, small, advice, and reflect’ are words belonging to a list that is used to make up a bitcoin seed phrase which normally consists of twenty four words,” she said, pointing to the words on the screen. “And considering the context, I’d say they are to be entered as the third list of words in a longer seed phrase that will give you access to Liang Wei’s fortune stored on a wallet on the bitcoin blockchain.”",
       BOOK,
-      undefined,
       { date: "2024-09-06" },
     ),
     official(
       "If your up for a treasure hunt, the book contains a real Bitcoin seed phrase hidden within the story. So if you can piece the right string of words together, it leads to a wallet with 800000 sats in it.",
       "https://njump.me/note1vm2c020vsrkvg077m3tptta2n44j2qez20zk65j6eeh3ta652jysd69g2q",
-      undefined,
       { date: "2025-05-19" },
     ),
     official(
       "It's 24 words...if the wallet is not emptied after some time, I'll start dropping some hints from time to time",
       "https://njump.me/note1rmyu92ufwfl2nukzn2njlfynegu6jqyxhejc3207lztm5v3pugrsty535z",
-      undefined,
       { date: "2025-05-19" },
     ),
     official(
       "Did you know that word repetitions are actually allowed in a seed phrase?",
       "https://njump.me/note1s29pn8p95u334wqspvyj2lm8naelfcel02zqxqk9h5t9kxmsq43q39zh0k",
-      undefined,
       { date: "2025-11-21" },
     ),
     official(
       "So here some straightforward clues: the book contains the words to a 24-word see phrase in the right order.",
       RIGHT_ORDER,
-      undefined,
       { date: "2026-03-16" },
     ),
   ];
@@ -119,13 +113,11 @@ export class WalkingBanksCollection extends NamedCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(
-      WalkingBanksCollection.key,
-      WalkingBanksCollection.author,
-      WalkingBanksCollection.puzzles,
-      WalkingBanksCollection.hints,
-      WalkingBanksCollection.techniques,
-    );
+    super(WalkingBanksCollection.key, WalkingBanksCollection.author, {
+      puzzles: WalkingBanksCollection.puzzles,
+      hints: WalkingBanksCollection.hints,
+      techniques: WalkingBanksCollection.techniques,
+    });
   }
 }
 

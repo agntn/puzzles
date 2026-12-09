@@ -37,7 +37,6 @@ export const mini7 = puzzle({
     official(
       "16RGFo6hjq9ym6Pj7N5H7L1NR1rVPJyw2v Message: Thank you Satoshi Nakamoto! Signature: ICVZGMwpPuca4krotcpwEzTyJXBUQF+w25M2TLnFHzIiAKYS+4c6taNLaMM7ZChJ2oMPQXiuzsYDCeF9xZFBMZg=",
       `${THREAD}.msg66991218#msg66991218`,
-      undefined,
       {
         date: "2026-07-29",
         answer: answer(

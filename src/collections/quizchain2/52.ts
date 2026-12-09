@@ -31,13 +31,13 @@ export const quizchain2Block52 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Six words.", THREAD, undefined, {
+    official("Question: Six words.", THREAD, {
       answer: answer(
         "As winner explained in comments, solution was bat bat bot bit bet but.",
         THREAD,
       ),
     }),
-    official("Format: [solution]", THREAD, undefined, {
+    official("Format: [solution]", THREAD, {
       answer: answer("Solution: bat bat bot bit bet but", PLAYER_COMMENT),
     }),
     official("FIrst three digits of MP5 hash are 21b.", THREAD),

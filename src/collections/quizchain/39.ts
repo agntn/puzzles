@@ -36,7 +36,7 @@ export const quizchainBlock39 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Second", THREAD, undefined, {
+    official("Question: Second", THREAD, {
       answer: answer(
         "Solution was the second James Bond villain, Mr Big. And the BFUB field was derived like in the previous block, making it ri.",
         THREAD,

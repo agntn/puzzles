@@ -31,7 +31,7 @@ export const quizchain2Block26 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Magical Crypto Friends", THREAD, undefined, {
+    official("Question: Magical Crypto Friends", THREAD, {
       answer: answer(
         'As noted by several players in comments, this was about the famous Samson riddle in the Bible. The answer to that in the BIble was "What is sweeter than honey? What is stronger than a lion?". I simplified this a bit to "sweet honey strong lion".',
         THREAD,

@@ -31,7 +31,7 @@ export const quizchain2Block45 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Satoshi's real identity is:", THREAD, undefined, {
+    official("Question: Satoshi's real identity is:", THREAD, {
       answer: answer(
         'Solved half a day after first hint, solution was of course a) and TOMI field was "timing of dropout".',
         THREAD,

@@ -37,7 +37,7 @@ export const quizchain2Block46 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Format: [solution] TOMI [TOMI]", THREAD, undefined, {
+    official("Format: [solution] TOMI [TOMI]", THREAD, {
       answer: answer(
         'Solution was "Andrew Yang" and TOMI was "46th President of the United States".',
         THREAD,

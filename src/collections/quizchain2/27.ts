@@ -34,13 +34,13 @@ export const quizchain2Block27 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD), technique("atbash", THREAD)],
   prize: 0.009,
   hints: [
-    official("FOG COOL", THREAD, undefined, {
+    official("FOG COOL", THREAD, {
       answer: answer(
         'Atbash on the question results in ULT XLLO. From there on it is only a question of noting that the letters at the edges form UTXO, which is the solution. TOMI field was just "unspent transaction output", which follows clearly and uniquely from the solution.',
         THREAD,
       ),
     }),
-    official("Format: [solution] TOMI [TOMI]", THREAD, undefined, {
+    official("Format: [solution] TOMI [TOMI]", THREAD, {
       answer: answer("UTXO TOMI unspent transaction output", PLAYER_COMMENT),
     }),
     official(

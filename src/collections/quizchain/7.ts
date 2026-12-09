@@ -49,7 +49,6 @@ export const quizchainBlock7 = puzzle({
     official(
       "Of course as always append also the last three digits of the private key for block 6.",
       THREAD,
-      undefined,
       {
         answer: answer(
           "Here are the last three digits of the private key, so I can move on to block 7. They are MQz.",
@@ -59,7 +58,7 @@ export const quizchainBlock7 = puzzle({
     ),
     official("Four words and a period at the end.", THREAD),
     official("Second clue. My handle name is Aoi Nakamoto.", THREAD),
-    official("Third and last clue: Why did I choose that handle name?", THREAD, undefined, {
+    official("Third and last clue: Why did I choose that handle name?", THREAD, {
       answer: answer(
         'Someone has claimed the prize. Solution was "Satoshi without the consonants." Congrats to the winner of this special block.',
         THREAD,

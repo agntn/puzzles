@@ -34,13 +34,13 @@ export const quizchain2Block31 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: oxen", THREAD, undefined, {
+    official("Question: oxen", THREAD, {
       answer: answer(
         'Solution was "black ink marks" and TOMI field was "Veronese riddle".',
         THREAD,
       ),
     }),
-    official("Format: [solution] TOMI [TOMI]", THREAD, undefined, {
+    official("Format: [solution] TOMI [TOMI]", THREAD, {
       answer: answer(
         'So complete solution is "black ink marks TOMI Veronese riddle"',
         PLAYER_COMMENT,

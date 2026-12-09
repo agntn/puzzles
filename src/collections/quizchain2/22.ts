@@ -29,7 +29,7 @@ export const quizchain2Block22 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: https://en.m.wikipedia.org/wiki/Ninety-five_Theses", THREAD, undefined, {
+    official("Question: https://en.m.wikipedia.org/wiki/Ninety-five_Theses", THREAD, {
       answer: answer(
         'The solution for this was "Bitcoin white paper". I used the fact that Luther posted the 95 theses on October 31, which is the same date as the white paper.',
         THREAD,

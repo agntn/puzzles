@@ -412,7 +412,7 @@ class ExtendedCollection extends Collection<unknown> {
 
   /** Keeps the base's key, author and techniques. */
   constructor(base: AnyCollection, puzzles: readonly Puzzle[], hints: readonly Hint[]) {
-    super(base.key, base.author, puzzles, hints, base.techniques);
+    super(base.key, base.author, { puzzles, hints, techniques: base.techniques });
     this.#base = base;
     const own = new Set(base.all().map((puzzle) => puzzle.id()));
     this.#added = new Set(puzzles.map((puzzle) => puzzle.id()).filter((id) => !own.has(id)));

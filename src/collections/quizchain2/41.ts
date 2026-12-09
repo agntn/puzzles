@@ -34,13 +34,13 @@ export const quizchain2Block41 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Beauty", THREAD, undefined, {
+    official("Question: Beauty", THREAD, {
       answer: answer(
         "Solution was truth rarity and TOMI field was the Bitcoin address 1FLAMEN6rq2BqMnkUmsJBqCGWdwgVKcegd.",
         THREAD,
       ),
     }),
-    official("Format: [solution] TOMI [TOMI]", THREAD, undefined, {
+    official("Format: [solution] TOMI [TOMI]", THREAD, {
       answer: answer("truth rarity TOMI 1FLAMEN6rq2BqMnkUmsJBqCGWdwgVKcegd", PLAYER_COMMENT),
     }),
     official('Solution format is two words both in lower case like "word1 word2"', THREAD),

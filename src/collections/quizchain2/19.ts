@@ -31,13 +31,13 @@ export const quizchain2Block19 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: Before Bitcoin", THREAD, undefined, {
+    official("Question: Before Bitcoin", THREAD, {
       answer: answer(
         "Solution was Cypherpunks, since that is the mindset where Bitcoin comes from.",
         THREAD,
       ),
     }),
-    official("Format: [solution]", THREAD, undefined, {
+    official("Format: [solution]", THREAD, {
       answer: answer('The solution is "Cypherpunks"! :3', PLAYER_COMMENT),
     }),
     official("FIrst three digits of MD5 hash are 147.", THREAD),

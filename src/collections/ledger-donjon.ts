@@ -40,11 +40,9 @@ export class LedgerDonjonCollection extends NamedCollection {
 
   /** Builds the canonical collection. */
   constructor() {
-    super(
-      LedgerDonjonCollection.key,
-      LedgerDonjonCollection.author,
-      LedgerDonjonCollection.puzzles,
-    );
+    super(LedgerDonjonCollection.key, LedgerDonjonCollection.author, {
+      puzzles: LedgerDonjonCollection.puzzles,
+    });
   }
 }
 

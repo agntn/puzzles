@@ -543,26 +543,27 @@ function formatHint(hint: Hint, seen?: Set<string>): string {
   return `\t${hint.kind}\t${hint.date ?? "-"}\t${hint.text}\tsource: ${hint.source}${formatConfirmation(hint.confirmation, seen)}${answer}`;
 }
 
+interface HintFormatOptions {
+  readonly hintLister?: string | undefined;
+  readonly seen?: Set<string> | undefined;
+}
+
 /**
  * The hint count under its label, then one line per hint in record order, or nothing for an
  * empty list.
  *
  * @param {string} label - `collection hints` for the inherited ones, `hints` for the puzzle's own.
  * @param {readonly Hint[]} hints - The hints.
- * @param {string} [hintLister] - What lists them all, which folds a block past `SHOWN`.
- * @param {Set<string>} [seen] - Confirmation URLs printed so far, to print each once.
+ * @param {HintFormatOptions} [options] - A lister for folded blocks and confirmation URLs already printed.
  * @returns {string[]} The count line and the hint lines.
  */
-function formatHints(
-  label: string,
-  hints: readonly Hint[],
-  hintLister?: string,
-  seen?: Set<string>,
-): string[] {
+function formatHints(label: string, hints: readonly Hint[], options?: HintFormatOptions): string[] {
   if (hints.length === 0) return [];
+  const hintLister = options?.hintLister;
   if (hintLister !== undefined && hints.length > SHOWN) {
     return [folded(label, hints.length, hintLister)];
   }
+  const seen = options?.seen;
   return [`${label}: ${hints.length}`, ...hints.map((hint) => formatHint(hint, seen))];
 }
 
@@ -572,19 +573,17 @@ function formatHints(
  *
  * @param {readonly Hint[]} inherited - The hints of the puzzle's collection.
  * @param {readonly Hint[]} own - The puzzle's own hints.
- * @param {string} [hintLister] - What lists them all, given only where a long block folds.
- * @param {Set<string>} [seen] - Confirmation URLs printed so far, to print each once.
+ * @param {HintFormatOptions} [options] - A lister for folded blocks and confirmation URLs already printed.
  * @returns {string[]} The lines, empty when neither list has a hint.
  */
 function formatHintBlocks(
   inherited: readonly Hint[],
   own: readonly Hint[],
-  hintLister?: string,
-  seen?: Set<string>,
+  options?: HintFormatOptions,
 ): string[] {
   return [
-    ...formatHints("collection hints", inherited, hintLister, seen),
-    ...formatHints("hints", own, hintLister, seen),
+    ...formatHints("collection hints", inherited, options),
+    ...formatHints("hints", own, options),
   ];
 }
 
@@ -634,10 +633,16 @@ export function formatStageReport(puzzle: Puzzle, files: FileReference = "url"):
   return [`${puzzle.id()}: ${header}`, ...formatStages(puzzle, files)];
 }
 
+/** Collection hints and techniques, transaction detail, and file references for a puzzle record. */
+export interface PuzzleRecordOptions {
+  readonly inherited?: readonly Hint[];
+  readonly inheritedTechniques?: readonly TechniqueTag[];
+  readonly allTransactions?: boolean;
+  readonly files?: FileReference;
+}
+
 /** Dust, file references and who lists a folded block. */
-interface RecordOptions {
-  readonly allTransactions: boolean;
-  readonly files: FileReference;
+interface RecordOptions extends Required<PuzzleRecordOptions> {
   readonly stageLister?: string;
   readonly hintLister?: string;
   readonly confirmationsOnce?: boolean;
@@ -647,18 +652,19 @@ interface RecordOptions {
  * The record lines; a block folds only when it has a lister.
  *
  * @param {Puzzle} puzzle - The puzzle.
- * @param {readonly Hint[]} inherited - The hints of the puzzle's collection.
- * @param {readonly TechniqueTag[]} inheritedTechniques - The collection's techniques.
- * @param {RecordOptions} options - Transactions, file references and listers.
+ * @param {RecordOptions} options - Collection hints and techniques, transactions, file references and listers.
  * @returns {string[]} The record as lines.
  */
-function recordLines(
-  puzzle: Puzzle,
-  inherited: readonly Hint[],
-  inheritedTechniques: readonly TechniqueTag[],
-  options: RecordOptions,
-): string[] {
-  const { allTransactions, files, stageLister, hintLister, confirmationsOnce } = options;
+function recordLines(puzzle: Puzzle, options: RecordOptions): string[] {
+  const {
+    allTransactions,
+    files,
+    stageLister,
+    hintLister,
+    confirmationsOnce,
+    inherited,
+    inheritedTechniques,
+  } = options;
   const seen = confirmationsOnce === true ? new Set<string>() : undefined;
   const address = puzzle.address();
   const key = puzzle.keyData();
@@ -683,7 +689,7 @@ function recordLines(
     ...formatAssets(puzzle, files),
     ...formatStages(puzzle, files, stageLister),
     ...formatTechniqueBlocks(inheritedTechniques, puzzle.techniques()),
-    ...formatHintBlocks(inherited, puzzle.hints(), hintLister, seen),
+    ...formatHintBlocks(inherited, puzzle.hints(), { hintLister, seen }),
     `explorer: ${puzzle.explorerUrl()}`,
     `source: ${puzzle.sourceUrl()}`,
     ...field("key range", puzzle.keyRange(), (range) => formatRange(range, bits)),
@@ -697,20 +703,19 @@ function recordLines(
  * techniques as `collection techniques`. A stage or hint block past three shrinks to its count.
  *
  * @param {Puzzle} puzzle - The puzzle.
- * @param {readonly Hint[]} [inherited] - The hints of the puzzle's collection.
- * @param {readonly TechniqueTag[]} [inheritedTechniques] - The collection's techniques.
- * @param {boolean} [allTransactions] - List every transaction instead of folding the dust.
- * @param {FileReference} [files] - The shipped files as URLs, or as paths for a model.
+ * @param {PuzzleRecordOptions} [options] - Collection hints and techniques, transaction detail, and whether to show files as paths or URLs.
  * @returns {string} The record as lines.
  */
-export function formatPuzzleRecord(
-  puzzle: Puzzle,
-  inherited: readonly Hint[] = [],
-  inheritedTechniques: readonly TechniqueTag[] = [],
-  allTransactions = false,
-  files: FileReference = "url",
-): string {
-  return recordLines(puzzle, inherited, inheritedTechniques, {
+export function formatPuzzleRecord(puzzle: Puzzle, options: PuzzleRecordOptions = {}): string {
+  const {
+    inherited = [],
+    inheritedTechniques = [],
+    allTransactions = false,
+    files = "url",
+  } = options;
+  return recordLines(puzzle, {
+    inherited,
+    inheritedTechniques,
     allTransactions,
     files,
     stageLister: lister("stages", puzzle, files),
@@ -731,7 +736,9 @@ export function formatUnfoldedRecord(
   inherited: readonly Hint[],
   inheritedTechniques: readonly TechniqueTag[],
 ): string {
-  return recordLines(puzzle, inherited, inheritedTechniques, {
+  return recordLines(puzzle, {
+    inherited,
+    inheritedTechniques,
     allTransactions: false,
     files: "path",
     confirmationsOnce: true,
@@ -750,7 +757,7 @@ export function formatCollectionWorkspace(collection: AnyCollection): string {
     [
       `author: ${formatParty(collection.author)}`,
       ...formatTechniqueBlocks(collection.techniques, []),
-      ...formatHintBlocks(collection.hints, [], undefined, new Set()),
+      ...formatHintBlocks(collection.hints, [], { seen: new Set() }),
       `puzzles: ${collection.count()}, ${open.length} unsolved`,
     ].join("\n"),
     ...open.map((puzzle) => formatUnfoldedRecord(puzzle, [], [])),

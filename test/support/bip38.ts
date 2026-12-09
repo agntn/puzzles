@@ -37,15 +37,16 @@ function sha256d(data: Uint8Array): Uint8Array {
   return sha256(sha256(data));
 }
 
-function scrypt(
-  password: Uint8Array,
-  salt: Uint8Array,
-  length: number,
-  n: number,
-  r: number,
-  p: number,
-): Uint8Array {
-  return new Uint8Array(scryptSync(password, salt, length, { N: n, r, p, maxmem: 256 * n * r }));
+interface ScryptOptions {
+  readonly length: number;
+  readonly N: number;
+  readonly r: number;
+  readonly p: number;
+}
+
+function scrypt(password: Uint8Array, salt: Uint8Array, options: ScryptOptions): Uint8Array {
+  const { length, N, r, p } = options;
+  return new Uint8Array(scryptSync(password, salt, length, { N, r, p, maxmem: 256 * N * r }));
 }
 
 function aesDecrypt(key: Uint8Array, data: Uint8Array): Uint8Array {
@@ -88,7 +89,7 @@ export function isBip38(encrypted: string): boolean {
 }
 
 function decryptDirect(payload: Uint8Array, password: Uint8Array): Uint8Array {
-  const derived = scrypt(password, payload.subarray(3, 7), 64, 16_384, 8, 8);
+  const derived = scrypt(password, payload.subarray(3, 7), { length: 64, N: 16_384, r: 8, p: 8 });
   return xor(
     aesDecrypt(derived.subarray(32, 64), payload.subarray(7, 39)),
     derived.subarray(0, 32),
@@ -100,10 +101,15 @@ function decryptMultiplied(payload: Uint8Array, password: Uint8Array, flag: numb
   const addressHash = payload.subarray(3, 7);
   const ownerEntropy = payload.subarray(7, 15);
   const ownerSalt = hasLotSequence ? ownerEntropy.subarray(0, 4) : ownerEntropy;
-  const prefactor = scrypt(password, ownerSalt, 32, 16_384, 8, 8);
+  const prefactor = scrypt(password, ownerSalt, { length: 32, N: 16_384, r: 8, p: 8 });
   const passFactor = hasLotSequence ? sha256d(concatBytes(prefactor, ownerEntropy)) : prefactor;
   const passPoint = Uint8Array.fromHex(multiplyGenerator(passFactor.toHex()));
-  const derived = scrypt(passPoint, concatBytes(addressHash, ownerEntropy), 64, 1024, 1, 1);
+  const derived = scrypt(passPoint, concatBytes(addressHash, ownerEntropy), {
+    length: 64,
+    N: 1024,
+    r: 1,
+    p: 1,
+  });
   const half1 = derived.subarray(0, 32);
   const half2 = derived.subarray(32, 64);
   const tail = xor(aesDecrypt(half2, payload.subarray(23, 39)), half1.subarray(16, 32));
@@ -136,12 +142,11 @@ export function decryptBip38(encrypted: string, passphrase: string): DecryptedBi
       ? decryptDirect(payload, password)
       : decryptMultiplied(payload, password, flag);
   const hex = privateKey.toHex();
-  const address = addressFromPrivateKey(
-    hex,
-    Chain.Bitcoin,
-    compressed ? PubkeyFormat.Compressed : PubkeyFormat.Uncompressed,
-    AddressKind.P2PKH,
-  );
+  const address = addressFromPrivateKey(hex, {
+    chain: Chain.Bitcoin,
+    format: compressed ? PubkeyFormat.Compressed : PubkeyFormat.Uncompressed,
+    kind: AddressKind.P2PKH,
+  });
   const expectedHash = payload.subarray(3, 7).toHex();
   if (
     address === undefined ||

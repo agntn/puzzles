@@ -34,14 +34,14 @@ export const grycoinBlock1 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: When is this?", THREAD, undefined, {
+    official("Question: When is this?", THREAD, {
       answer: answer(
         'Update: As noted by winner below, solution to this block was "Still 21st Century".',
         THREAD,
         { date: "2019-07-28" },
       ),
     }),
-    official("Format: [solution]", THREAD, undefined, {
+    official("Format: [solution]", THREAD, {
       answer: answer("Still 21st Century", PLAYER_COMMENT, { date: "2019-07-28" }),
     }),
     official("First three digits of MD5 hash are 4c4.", THREAD),

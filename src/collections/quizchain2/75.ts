@@ -31,10 +31,10 @@ export const quizchain2Block75 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.012,
   hints: [
-    official("Question: The purpose of the real big block.", THREAD, undefined, {
+    official("Question: The purpose of the real big block.", THREAD, {
       answer: answer('Solved at sight, solution was "reverse Turing test".', THREAD),
     }),
-    official("Format: [solution]", THREAD, undefined, {
+    official("Format: [solution]", THREAD, {
       answer: answer("reverse Turing test", PLAYER_COMMENT),
     }),
     official("First three digits of MD5 hash are 509 (copypasted).", THREAD),

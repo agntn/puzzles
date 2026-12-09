@@ -31,13 +31,13 @@ export const quizchain2Block70 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: ia", THREAD, undefined, {
+    official("Question: ia", THREAD, {
       answer: answer(
         'Solution was "Victor/Victoria", a film about a female pretending to be a male pretending to be a female, with lots of comedy effects from that setup.',
         THREAD,
       ),
     }),
-    official("Format: [solution]", THREAD, undefined, {
+    official("Format: [solution]", THREAD, {
       answer: answer("The answer was: Victor/Victoria", PLAYER_COMMENT),
     }),
     official("FIrst three digits of MD5 hash are 71a.", THREAD),

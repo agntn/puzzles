@@ -34,13 +34,13 @@ export const quizchain2Block17 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.008,
   hints: [
-    official("Question: 500 years in the right eye", THREAD, undefined, {
+    official("Question: 500 years in the right eye", THREAD, {
       answer: answer(
         "Solved at sight, solution was LV, TOMI field Mona Lisa. It took about 500 years for someone to notice that Leonardo signed his work there...",
         THREAD,
       ),
     }),
-    official("Format: [solution] TOMI [TOMI]", THREAD, undefined, {
+    official("Format: [solution] TOMI [TOMI]", THREAD, {
       answer: answer('Solved! "LV TOMI Mona Lisa"', PLAYER_COMMENT),
     }),
     official("FIrst three digits of MD5 hash are 885.", THREAD),

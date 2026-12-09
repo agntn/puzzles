@@ -31,13 +31,13 @@ export const quizchain2Block56 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.007,
   hints: [
-    official("Question: unlucky", THREAD, undefined, {
+    official("Question: unlucky", THREAD, {
       answer: answer(
         'Method was using the post number 56 (number of this block) Hal as Satoshi on Bitcointalk and using the whole sentence the word "unlucky" appeared in as a solution, which works out to "Maybe you were just unlucky to have an exit node without reverse lookup."',
         THREAD,
       ),
     }),
-    official("Format: [solution]", THREAD, undefined, {
+    official("Format: [solution]", THREAD, {
       answer: answer(
         '"Maybe you were just unlucky to have an exit node without reverse lookup." exactly as Satoshi said in Bitcointalk forum in his own post number of 56, only first statement of it also. (I copy pasted it)',
         PLAYER_COMMENT,

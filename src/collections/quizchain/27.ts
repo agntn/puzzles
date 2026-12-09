@@ -39,7 +39,7 @@ export const quizchainBlock27 = puzzle({
   techniques: [technique("md5-to-bip39-entropy", THREAD)],
   prize: 0.009,
   hints: [
-    official("Question: I am looking for the name of a gambler.", THREAD, undefined, {
+    official("Question: I am looking for the name of a gambler.", THREAD, {
       answer: answer("James Bond.", SOLUTIONS),
     }),
     official("Format: [first name] [family name] [link] with one space between each.", THREAD),

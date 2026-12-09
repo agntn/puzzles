@@ -374,7 +374,7 @@ describe("lazy collection registry", () => {
     ["2025-2", "bc1qnclravnmv7vta9fhnp44hu3y85z3tfgz0n33wl", 0.00020888, "2026-07-08 14:43:50"],
   ] as const)(
     "verifies Dug's %s target and its own prize",
-    async (name, address, prize, solved) => {
+    async (...[name, address, prize, solved]) => {
       const collection = await requireCollection("dug");
       const puzzle = await requirePuzzle(`dug/${name}`);
       expect(puzzle.status()).toBe(Status.Solved);
@@ -761,12 +761,12 @@ describe("lazy collection registry", () => {
     const shared = official(
       "Every key is a consecutive one from a deterministic wallet.",
       "https://example.com/thread",
-      confirmation("https://archive.ph/thread"),
+      { confirmation: confirmation("https://archive.ph/thread") },
     );
     const own = community(
       "Number two sits in the upper half.",
       "https://example.com/thread#reply",
-      confirmation("https://archive.ph/thread#reply"),
+      { confirmation: confirmation("https://archive.ph/thread#reply") },
     );
     const plain = puzzle({
       id: "fixture/1",
@@ -783,16 +783,21 @@ describe("lazy collection registry", () => {
       startedAt: "2026-01-01",
       hints: [own],
     });
-    const collection = new NamedCollection("fixture", party("Fixture"), [plain, hinted], [shared]);
-    const bare = new NamedCollection("bare", party("Bare"), [
-      puzzle({
-        id: "bare/1",
-        chain: "bitcoin",
-        address: p2pkh("1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH"),
-        sourceUrl: "https://example.com/puzzle",
-        startedAt: "2026-01-01",
-      }),
-    ]);
+    const collection = new NamedCollection("fixture", party("Fixture"), {
+      puzzles: [plain, hinted],
+      hints: [shared],
+    });
+    const bare = new NamedCollection("bare", party("Bare"), {
+      puzzles: [
+        puzzle({
+          id: "bare/1",
+          chain: "bitcoin",
+          address: p2pkh("1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH"),
+          sourceUrl: "https://example.com/puzzle",
+          startedAt: "2026-01-01",
+        }),
+      ],
+    });
 
     expect(collection.hints).toEqual([shared]);
     expect(Object.isFrozen(collection.hints)).toBe(true);
@@ -813,9 +818,10 @@ describe("lazy collection registry", () => {
       sourceUrl: "https://example.com/puzzle",
       startedAt: "2026-01-01",
     });
-    expect(new SingletonCollection("single", party("Single"), [single], [shared]).hints).toEqual([
-      shared,
-    ]);
+    expect(
+      new SingletonCollection("single", party("Single"), { puzzles: [single], hints: [shared] })
+        .hints,
+    ).toEqual([shared]);
   });
 
   it("summarizes collections with the fields every discovery surface shares", async () => {
@@ -877,7 +883,9 @@ describe("lazy collection registry", () => {
       sourceUrl: "https://example.com/puzzle",
       startedAt: "2026-01-01",
     });
-    lib.registerCollection(new lib.NamedCollection("keyless", lib.party("Keyless"), [puzzle]));
+    lib.registerCollection(
+      new lib.NamedCollection("keyless", lib.party("Keyless"), { puzzles: [puzzle] }),
+    );
 
     const entry = await lib.getAuthor("keyless");
     expect(entry).toEqual({
@@ -974,27 +982,29 @@ describe("lazy collection registry", () => {
         solver,
       });
     lib.registerCollection(
-      new lib.NamedCollection("joined", lib.party("Joined", { key: "joined" }), [
-        solved("one", lib.party("Solver", { key: "solver", aliases: ["S"] })),
-        solved(
-          "two",
-          lib.party("Solver", {
-            key: "solver",
-            about: "Solves.",
-            aliases: ["S", "T"],
-            profiles: [lib.profile("site", "https://example.com/")],
-            facts: [lib.fact("Solved two.", "https://example.com/two")],
-          }),
-        ),
-        solved(
-          "three",
-          lib.party("Solver", {
-            key: "solver",
-            profiles: [lib.profile("site", "https://example.com/")],
-            facts: [lib.fact("Solved two.", "https://example.com/two")],
-          }),
-        ),
-      ]),
+      new lib.NamedCollection("joined", lib.party("Joined", { key: "joined" }), {
+        puzzles: [
+          solved("one", lib.party("Solver", { key: "solver", aliases: ["S"] })),
+          solved(
+            "two",
+            lib.party("Solver", {
+              key: "solver",
+              about: "Solves.",
+              aliases: ["S", "T"],
+              profiles: [lib.profile("site", "https://example.com/")],
+              facts: [lib.fact("Solved two.", "https://example.com/two")],
+            }),
+          ),
+          solved(
+            "three",
+            lib.party("Solver", {
+              key: "solver",
+              profiles: [lib.profile("site", "https://example.com/")],
+              facts: [lib.fact("Solved two.", "https://example.com/two")],
+            }),
+          ),
+        ],
+      }),
     );
 
     expect(await lib.getSolver("solver")).toEqual({
