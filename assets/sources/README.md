@@ -2,11 +2,11 @@
 
 Reading copies of the pages the records cite and nobody else keeps. Tweets get deleted, Reddit posts get edited, a puzzle page loses half its description. The copy here stays put.
 
-As of December 7, 2026:
+As of December 10, 2026:
 
 | Where        | Copies                      |
 | ------------ | --------------------------- |
-| X            | 63 tweets                   |
+| X            | 69 tweets                   |
 | Reddit       | 168 threads and one comment |
 | Bitcointalk  | 8 threads                   |
 | Farcaster    | 6 casts                     |
@@ -23,7 +23,7 @@ One post per file. No replies, no quote tweets, no other posts about the same pu
 - three announcements and six later posts that the author records cite
 - School of Bitcoin's pinned business card post and its March 2025 repost
 - seventeen VeteranHODL posts behind Hunting Time, from the teaser and the announcement through all twelve clue photos to the claim and the full solution
-- twenty GemfinderOfX posts behind 9vw04, from the puzzle itself to the rainbow table of November 2026
+- twenty-six GemfinderOfX posts behind 9vw04, from the puzzle itself to the rainbow table diagram of December 2026
 - seven posts that the solver records cite
 
 ## Reddit
@@ -133,6 +133,12 @@ Some of these threads matter for more than a clue. That's where the answer key l
 - [Not taking things at face value](9vw04/gemfinderofx-2026-11-21.md)
 - [A rainbow table with a hash on the plate](9vw04/gemfinderofx-2026-11-24-2125092863038124541.md)
 - [The utility of the repeated rainbow hints](9vw04/gemfinderofx-2026-11-24-2125356189613781186.md)
+- [Bingo](9vw04/gemfinderofx-2026-11-27.md)
+- [Good headway on the puzzle](9vw04/gemfinderofx-2026-12-08-2130391382930112544.md)
+- [Rainbow table my friend](9vw04/gemfinderofx-2026-12-08-2130427801325154716.md)
+- [A rainbow table diagram](9vw04/gemfinderofx-2026-12-08-2130433759522791891.md)
+- [Wouldn't be much of a puzzle](9vw04/gemfinderofx-2026-12-09-2130463673206616566.md)
+- [A good starting place](9vw04/gemfinderofx-2026-12-09-2130716105316642937.md)
 - [Brute force and the coins are yours](bitaddress/q-2023-10-06.md)
 - [Doge's Gambit launch post](doges-gambit/cryptopuzzlers-2020-12-11.md)
 - [La Liberté guidant le peuple 2019 on r/Bitcoin](liberte-guidant-le-peuple/pascalboyart-2019-01-07.md)
