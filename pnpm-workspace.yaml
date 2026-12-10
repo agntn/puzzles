@@ -53,7 +53,7 @@ catalogs:
     "@agntn/tools": 0.4.2
     "@modelcontextprotocol/sdk": 1.32.2
     "@modelcontextprotocol/server": 2.4.0
-    "@nuxtjs/mcp-toolkit": 0.24.4
+    "@nuxtjs/mcp-toolkit": 0.24.5
     "@scure/base": 2.4.0
     "@vueuse/core": 15.0.0
     agents: 0.33.0
@@ -76,13 +76,13 @@ catalogs:
     "@nuxt/ui": 4.13.1
     "@oh-my-pi/pi-coding-agent": 18.8.9
     "@types/node": 26.6.11
-    ai: 7.0.183
+    ai: 7.0.189
     jiti: 2.7.0
-    nuxt-og-image: 7.3.0
+    nuxt-og-image: 7.3.1
     obuild: 0.4.45
-    shiki: 4.6.0
+    shiki: 4.6.1
     typescript: 7.0.2
-    vue: 3.5.46
+    vue: 3.5.47
     vue-tsc: 3.3.14
     wrangler: 4.158.0
   # vue-tsc and Nuxt's type generation still need the TypeScript 5 API, which 7 no longer ships.
