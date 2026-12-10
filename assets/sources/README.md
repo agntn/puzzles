@@ -348,7 +348,7 @@ Some tweets were rendered from X's public embed in a local headless Chromium. Th
 - the School of Bitcoin repost
 - the two 2026-10-16 Weave 4 hints
 - the three 2026-12-07 Weave 13 entries
-- the thirteen short Hunting Time posts and eighteen of the 9vw04 posts
+- the thirteen short Hunting Time posts and twenty-four of the 9vw04 posts
 
 Each tweet PNG is a crop of the displayed post: author, text, attached image when present, timestamp and engagement row. Navigation and other posts are cut out. Cropping and PNG conversion don't restore the original attachment bytes, so use the puzzle's own files for image analysis, not these screenshots.
 
