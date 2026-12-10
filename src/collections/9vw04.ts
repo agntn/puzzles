@@ -49,6 +49,15 @@ const TABLE = "https://pbs.twimg.com/media/HX3YslUaAAE5Viu.jpg?name=orig";
 /** The November 21, 2026 reply about the zero Base58 doesn't have. */
 const FACE_VALUE = post("2124012727668748461");
 
+/** The BINGO GIF under a question about lowercase letters, November 27, 2026. */
+const BINGO = "https://video.twimg.com/tweet_video/HYJvv9jaUAEd5Ac.mp4";
+
+/** Three rainbow table chains, posted without a word on December 8, 2026. */
+const CHAINS = "https://pbs.twimg.com/media/HZDSNe1aoAAZnst.jpg?name=orig";
+
+/** The December 9, 2026 post pointing players at privatekeys.pw. */
+const STARTING_PLACE = post("2130716105316642937");
+
 /** A WIF hidden in one post, which holds everything for the key, the author says, rainbows aside. */
 export const gemfinderOfX9vw04 = puzzle({
   id: "9vw04",
@@ -154,6 +163,33 @@ export const gemfinderOfX9vw04 = puzzle({
       post("2125356189613781186"),
       { date: "2026-11-24" },
     ),
+    official(
+      "A BINGO GIF, the reply to how 9vw04 can appear in the WIF when the grid has no lowercase letters",
+      post("2126384850781475133"),
+      { date: "2026-11-27" },
+    ),
+    official(
+      "A few of you guys are making good headway on the puzzle!",
+      post("2130391382930112544"),
+      {
+        date: "2026-12-08",
+      },
+    ),
+    official("Rainbow table my friend 😊", post("2130427801325154716"), { date: "2026-12-08" }),
+    official(
+      "Three rainbow table chains, plaintexts and hashes linked by H and R1 to R3 (picture)",
+      post("2130433759522791891"),
+      { date: "2026-12-08" },
+    ),
+    official(
+      "Wouldn’t be much of a puzzle if I said so, you got it a few people are so so close",
+      post("2130463673206616566"),
+      { date: "2026-12-09" },
+    ),
+    official("This is a good starting place if you are attempting my puzzle!", STARTING_PLACE, {
+      date: "2026-12-09",
+    }),
+    official("https://privatekeys.pw/puzzles/9vw04", STARTING_PLACE, { date: "2026-12-09" }),
   ],
   transactions: [
     funding(
@@ -179,7 +215,7 @@ export const gemfinderOfX9vw04 = puzzle({
   ],
   assets: assets({
     puzzle: "puzzle.jpg",
-    hints: ["shanks.jpg", "rainbow.mp4", "table.jpg"],
+    hints: ["shanks.jpg", "rainbow.mp4", "table.jpg", "bingo.mp4", "chains.jpg"],
     sourceUrl: PICTURE,
     digests: [
       digest("puzzle.jpg", "bbcc87598a9a01227b0168ff59ee78544b0481d96805c518c84cc04098adadb4", {
@@ -200,6 +236,14 @@ export const gemfinderOfX9vw04 = puzzle({
         bytes: 75172,
         url: TABLE,
       }),
+      digest("bingo.mp4", "389725f278c766b258f047e3ce32ce185b1ae2a5cdc3728963e4c4c08b3babca", {
+        bytes: 72377,
+        url: BINGO,
+      }),
+      digest("chains.jpg", "b22fdabd4f85470a29c4e727adb3c27aaecb1092b99fd48ddc166411f7f0d3a5", {
+        bytes: 28772,
+        url: CHAINS,
+      }),
     ],
   }),
 });
@@ -215,7 +259,7 @@ export class NineVw04Collection extends SingletonCollection {
     kind: PartyKind.Person,
     aliases: ["Gem Finder", "IrrationalLibs"],
     about:
-      "Published the 9vw04 Bitcoin puzzle on X in December 2024 and added hints through November 2026.",
+      "Published the 9vw04 Bitcoin puzzle on X in December 2024 and added hints through December 2026.",
     profiles: [profile("twitter", "https://x.com/GemfinderOfX")],
     facts: [
       fact(
