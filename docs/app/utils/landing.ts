@@ -1754,7 +1754,7 @@ export const LANDING_STATIC: readonly LandingSample[] = [
 
 /** `stats()` at the landing's data version: the hero figure and the walk. */
 export const STATS_STATIC = {
-  dataVersion: "9a2095d547cd",
+  dataVersion: "4303eabc82a0",
   total: 559,
   solved: 329,
   unsolved: 112,
