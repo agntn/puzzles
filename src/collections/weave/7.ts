@@ -1,12 +1,15 @@
 import { puzzle, Status } from "../../core/puzzle.ts";
-import { claim, funding, uncompressed } from "../../core/parts.ts";
+import { assets, claim, digest, funding, official, uncompressed } from "../../core/parts.ts";
+
+const PAGE = "https://arweave.net/I9b6im2OKIZh44eMEquRvsISkfl189esaoDSLOO0G9Y";
+const PUBLISHED = "2019-06-14 10:15:43";
 
 /** Puzzle `weave/7`. */
 export const weave7 = puzzle({
   id: "weave/7",
   chain: "ethereum",
   address: "0x13f968d3bb996f39838ade86109b8150ba890d7e",
-  sourceUrl: "https://arweave.net/I9b6im2OKIZh44eMEquRvsISkfl189esaoDSLOO0G9Y",
+  sourceUrl: PAGE,
   startedAt: "2019-06-10 16:40:22",
   status: Status.Claimed,
   pubkey: uncompressed(
@@ -37,4 +40,20 @@ export const weave7 = puzzle({
       2.994808896749136,
     ),
   ],
+  hints: [
+    official("The empty answer box reads ^[a-zA-Z0-9]{57}$", PAGE, { date: PUBLISHED }),
+    official("Hover over the tree: V*", PAGE, { date: PUBLISHED }),
+    official("Hover over the bottle: {9}", PAGE, { date: PUBLISHED }),
+    official("Hover over the two lines of blue text: {7}", PAGE, { date: PUBLISHED }),
+    official("Hover over the squirrel: {7}", PAGE, { date: PUBLISHED }),
+    official("Hover over the cat: {8}", PAGE, { date: PUBLISHED }),
+  ],
+  assets: assets({
+    puzzle: "7/puzzle.png",
+    digests: [
+      digest("7/puzzle.png", "0fc3f494cce71d6c1c5fe4a11125fb4b8a6d4d34b1eae7d202a8b8ad114dbb3f", {
+        bytes: 233576,
+      }),
+    ],
+  }),
 });
