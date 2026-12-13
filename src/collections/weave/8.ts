@@ -1,5 +1,12 @@
 import { puzzle, Status } from "../../core/puzzle.ts";
-import { claim, fact, funding, keyfile, party } from "../../core/parts.ts";
+import { answer, claim, fact, funding, keyfile, official, party } from "../../core/parts.ts";
+
+const PAGE =
+  "https://mwgauw2twixdxh3fm6mywx7tvuxo442xtckttdbhpbctxz3em5fq.arweave.net/ZYwKW1OyLjufZWeZi1_zrS7uc1eYlTmMJ3hFO-dkZ0s";
+const WRITEUP = "https://medium.com/@zorenskye/arweave-puzzle-series-puzzle-08-solved-34a2b32fb308";
+
+/** The page went up in block 359731, three hours after the funding. */
+const PUBLISHED = "2020-01-08 14:28:53";
 
 /** The prize wallet's keyfile, sealed in the page's `var msg`. */
 const KEYFILE =
@@ -13,8 +20,7 @@ export const weave8 = puzzle({
   id: "weave/8",
   chain: "arweave",
   address: "ayJQH1S6Fi52OEokLVi2tl5kr_y39LSfhJcNV0z9Ny4",
-  sourceUrl:
-    "https://mwgauw2twixdxh3fm6mywx7tvuxo442xtckttdbhpbctxz3em5fq.arweave.net/ZYwKW1OyLjufZWeZi1_zrS7uc1eYlTmMJ3hFO-dkZ0s",
+  sourceUrl: PAGE,
   startedAt: "2020-01-08 11:19:09",
   status: Status.Claimed,
   key: keyfile(KEYFILE, { passphrase: ANSWER }),
@@ -31,8 +37,24 @@ export const weave8 = puzzle({
     facts: [
       fact(
         "ZorenX's write-up of Puzzle 08 names lia as the solver of the three death riddles: Rasputin, Wilhelm, Alekhine.",
-        "https://medium.com/@zorenskye/arweave-puzzle-series-puzzle-08-solved-34a2b32fb308",
+        WRITEUP,
       ),
     ],
   }),
+  hints: [
+    official(
+      "They gave me drinks. I was not feeling well, but still I was strong. Then I felt some gun shots and later I was in the cold water and it finally ended.",
+      PAGE,
+      { date: PUBLISHED, answer: answer("Rasputin", WRITEUP) },
+    ),
+    official("I don't know AR but I know Winston. Before 83, my lungs collapsed.", PAGE, {
+      date: PUBLISHED,
+      answer: answer("Wilhelm", WRITEUP),
+    }),
+    official(
+      "It was March, I was in Portugal. I was not enjoying life anymore, except for the sounds of a violin. The end.",
+      PAGE,
+      { date: PUBLISHED, answer: answer("Alekhine", WRITEUP) },
+    ),
+  ],
 });
