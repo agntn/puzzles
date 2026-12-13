@@ -1,5 +1,8 @@
 import { puzzle, Status } from "../../core/puzzle.ts";
-import { claim, funding, keyfile } from "../../core/parts.ts";
+import { assets, claim, digest, funding, keyfile, official } from "../../core/parts.ts";
+
+const PAGE = "https://arweave.net/H3NuKVKHTAkb5MqTUbyY77UqiqgExrnTBgc2uKiXq00#instructions";
+const PUBLISHED = "2019-06-03 08:06:15";
 
 /** The prize wallet's keyfile, sealed in the page's `var msg`. */
 const KEYFILE =
@@ -10,7 +13,7 @@ export const weave5 = puzzle({
   id: "weave/5",
   chain: "arweave",
   address: "G2BaxD9phYHJ55VaEY-aX28FtQCKLORMMQSc74IaqYg",
-  sourceUrl: "https://arweave.net/H3NuKVKHTAkb5MqTUbyY77UqiqgExrnTBgc2uKiXq00#instructions",
+  sourceUrl: PAGE,
   startedAt: "2019-05-25 15:45:15",
   status: Status.Claimed,
   key: keyfile(KEYFILE),
@@ -22,4 +25,29 @@ export const weave5 = puzzle({
     funding("lRzGOduxfmyb7X1gz9Q_sMJpjy0LgM7vP2izY72TIN8", "2019-06-03 06:45:40", 250),
     claim("ymccg1q8qOyRlF-P9lASjgjl6_2FLiaTbdJ2Tn9HmZQ", "2023-09-03 16:38:10", 499.98423607),
   ],
+  hints: [
+    official(
+      "The first row has one box, the second has two, all the way up to seven. One character per box.",
+      PAGE,
+      {
+        date: PUBLISHED,
+      },
+    ),
+    official("Unlock joins the boxes row by row, without separators.", PAGE, { date: PUBLISHED }),
+    official(
+      "The solution is unique and you need to figure out everything perfectly, good luck!",
+      PAGE,
+      {
+        date: PUBLISHED,
+      },
+    ),
+  ],
+  assets: assets({
+    puzzle: "5/puzzle.png",
+    digests: [
+      digest("5/puzzle.png", "b03259c79bedb27637ae250300a76873764b80bc191d3d5870c9be60fdd392b4", {
+        bytes: 257657,
+      }),
+    ],
+  }),
 });
