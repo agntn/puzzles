@@ -757,6 +757,7 @@ describe("collection class data", () => {
       "weave/1",
       "weave/2",
       "weave/4",
+      "weave/5",
       "weave/8",
     ]);
   });
