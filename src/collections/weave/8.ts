@@ -22,7 +22,7 @@ export const weave8 = puzzle({
   address: "ayJQH1S6Fi52OEokLVi2tl5kr_y39LSfhJcNV0z9Ny4",
   sourceUrl: PAGE,
   startedAt: "2020-01-08 11:19:09",
-  status: Status.Claimed,
+  status: Status.Solved,
   key: keyfile(KEYFILE, { passphrase: ANSWER }),
   prize: 400,
   solvedAt: "2020-03-07 05:57:26",
