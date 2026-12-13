@@ -1,5 +1,25 @@
 import { puzzle, Status } from "../../core/puzzle.ts";
-import { claim, funding, keyfile } from "../../core/parts.ts";
+import {
+  answer,
+  assets,
+  claim,
+  community,
+  digest,
+  funding,
+  keyfile,
+  official,
+} from "../../core/parts.ts";
+
+const PAGE = "https://arweave.net/H3NuKVKHTAkb5MqTUbyY77UqiqgExrnTBgc2uKiXq00#instructions";
+const PUBLISHED = "2019-06-03 08:06:15";
+
+/** The filled form monas posted on Discord, 24 seconds after "puzzle #5 solved". */
+const FORM =
+  "https://discord.com/channels/423625956444340225/582723334438125608/1148144218590687282";
+const FORM_DATE = "2023-09-04 06:35:13";
+
+/** The seven rows of that form, joined the way Unlock joins them. */
+const ANSWER = "*48GCEErisUmberCastlePicasso";
 
 /** The prize wallet's keyfile, sealed in the page's `var msg`. */
 const KEYFILE =
@@ -10,10 +30,10 @@ export const weave5 = puzzle({
   id: "weave/5",
   chain: "arweave",
   address: "G2BaxD9phYHJ55VaEY-aX28FtQCKLORMMQSc74IaqYg",
-  sourceUrl: "https://arweave.net/H3NuKVKHTAkb5MqTUbyY77UqiqgExrnTBgc2uKiXq00#instructions",
+  sourceUrl: PAGE,
   startedAt: "2019-05-25 15:45:15",
   status: Status.Claimed,
-  key: keyfile(KEYFILE),
+  key: keyfile(KEYFILE, { passphrase: ANSWER }),
   prize: 500,
   solvedAt: "2023-09-03 16:38:10",
   solveTime: 134959975,
@@ -22,4 +42,33 @@ export const weave5 = puzzle({
     funding("lRzGOduxfmyb7X1gz9Q_sMJpjy0LgM7vP2izY72TIN8", "2019-06-03 06:45:40", 250),
     claim("ymccg1q8qOyRlF-P9lASjgjl6_2FLiaTbdJ2Tn9HmZQ", "2023-09-03 16:38:10", 499.98423607),
   ],
+  hints: [
+    official(
+      "The first row has one box, the second has two, all the way up to seven. One character per box.",
+      PAGE,
+      {
+        date: PUBLISHED,
+        answer: answer("* / 48 / GCE / Eris / Umber / Castle / Picasso", FORM, { date: FORM_DATE }),
+      },
+    ),
+    official("Unlock joins the boxes row by row, without separators.", PAGE, { date: PUBLISHED }),
+    official(
+      "The solution is unique and you need to figure out everything perfectly, good luck!",
+      PAGE,
+      {
+        date: PUBLISHED,
+      },
+    ),
+    community("The screenshot from monas shows one answer per row. All 28 boxes are full.", FORM, {
+      date: FORM_DATE,
+    }),
+  ],
+  assets: assets({
+    puzzle: "5/puzzle.png",
+    digests: [
+      digest("5/puzzle.png", "b03259c79bedb27637ae250300a76873764b80bc191d3d5870c9be60fdd392b4", {
+        bytes: 257657,
+      }),
+    ],
+  }),
 });
