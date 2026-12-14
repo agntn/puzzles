@@ -752,6 +752,9 @@ describe("collection class data", () => {
       (puzzle) => puzzle.keyData()?.keyfile?.passphrase !== undefined,
     );
     const results = await Promise.all(answered.map((puzzle) => verify(puzzle)));
+    for (const puzzle of answered) {
+      expect(puzzle.status(), puzzle.id()).toBe(Status.Solved);
+    }
     expect(results.filter((result) => !result.verified).map((result) => result.id)).toEqual([]);
     expect(results.map((result) => result.id)).toEqual([
       "weave/1",

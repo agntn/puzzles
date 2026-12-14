@@ -32,7 +32,7 @@ export const weave5 = puzzle({
   address: "G2BaxD9phYHJ55VaEY-aX28FtQCKLORMMQSc74IaqYg",
   sourceUrl: PAGE,
   startedAt: "2019-05-25 15:45:15",
-  status: Status.Claimed,
+  status: Status.Solved,
   key: keyfile(KEYFILE, { passphrase: ANSWER }),
   prize: 500,
   solvedAt: "2023-09-03 16:38:10",

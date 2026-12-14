@@ -61,7 +61,7 @@ export const weave1 = puzzle({
   address: "PbdTDYikdddWfNFlDt2aZokALXKe1mJVSC9TALUBNv8",
   sourceUrl: "https://arweave.net/byT7l6tkFq8mzqshwmju8fVi1rp8H9mYanlxzsJ7RjQ#instructions",
   startedAt: "2019-05-22 10:27:23",
-  status: Status.Claimed,
+  status: Status.Solved,
   key: keyfile(KEYFILE, { passphrase: ANSWER }),
   prize: 1000,
   solvedAt: "2019-05-23 19:53:50",
