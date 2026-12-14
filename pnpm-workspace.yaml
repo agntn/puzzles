@@ -45,7 +45,7 @@ catalog:
 catalogs:
   deps:
     "@agntn/archives": 0.7.4
-    "@agntn/chains": 0.6.0
+    "@agntn/chains": 0.6.1
     "@agntn/ciphers": 0.7.0
     "@agntn/explorers": 0.6.1
     "@agntn/hashes": 0.7.3
@@ -64,7 +64,7 @@ catalogs:
     ufo: 1.6.4
     zod: 4.6.7
   dev:
-    "@agntn/curves": 0.2.3
+    "@agntn/curves": 0.2.4
     "@agntn/ox": 0.2.0
     "@earendil-works/pi-coding-agent": 1.5.2
     "@iconify-json/lucide": 1.2.165
