@@ -235,7 +235,7 @@ const toolDefinitions: ModuleMatcher = (module) => module.url === `${packageRoot
 /* Dependencies resolve from the checkout's node_modules, outside the packed root. */
 const verificationCryptoUrl = /\/node_modules\/(?:@agntn\/keys|@noble\/curves)\//u;
 const verificationCrypto: ModuleMatcher = (module) => verificationCryptoUrl.test(module.url);
-/* Only an Arweave keyfile needs its recipe chunk and the CryptoJS cipher behind it. */
+/* Only a Puzzle Weave keyfile needs its recipe chunk and the CryptoJS cipher behind it. */
 const keyfileChunk: ModuleMatcher = (module) =>
   module.url === `${packageRootUrl}dist/_chunks/keyfile.mjs`;
 const keyfileCipher: ModuleMatcher = (module) =>

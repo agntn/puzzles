@@ -547,6 +547,34 @@ describe("Collection.verify", () => {
     });
   });
 
+  it("opens the keystore an Ethereum page seals and checks the hex key inside", async () => {
+    const result = await weave.verify(7);
+
+    expect(result).toMatchObject({ verified: true, error: null });
+    expect(result.privateKey).toMatch(/^[\da-f]{64}$/u);
+  });
+
+  it("fails an Ethereum keyfile whose recorded answer doesn't open it", async () => {
+    const sealed = weave.require(7).keyData()?.keyfile?.encrypted ?? "";
+    const result = await verify(
+      puzzle({
+        ...synthetic,
+        chain: "ethereum",
+        address: "0x13f968d3bb996f39838ade86109b8150ba890d7e",
+        key: keyfile(sealed, {
+          passphrase: "Vivaldi227PermanentArnheimBulgakov1157Ulysses143176176208",
+        }),
+      }),
+    );
+
+    expect(result).toMatchObject({
+      verified: false,
+      unavailable: false,
+      privateKey: null,
+      error: "The recorded passphrase doesn't open the keyfile",
+    });
+  });
+
   it("fails a keyfile that opens to another wallet", async () => {
     const sealed = weave.require(1).keyData()?.keyfile;
     const result = await verify(

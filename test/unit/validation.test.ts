@@ -93,13 +93,13 @@ function encryptedWifProblem(puzzle: Puzzle): string | undefined {
     : bip38KeyProblem(puzzle, wif.encrypted, wif.passphrase);
 }
 
-/* A Puzzle Weave keyfile is CryptoJS's Salted__ base64, and only Arweave has keyfiles to seal. */
+/* A Puzzle Weave keyfile is CryptoJS's Salted__ base64, sealed on an Arweave or Ethereum page. */
 function keyfileProblem(puzzle: Puzzle): string | undefined {
   const keyfile = puzzle.keyData()?.keyfile;
   if (keyfile === undefined) {
     return undefined;
   }
-  if (puzzle.chain() !== "arweave") {
+  if (puzzle.chain() !== "arweave" && puzzle.chain() !== "ethereum") {
     return `${puzzle.id()}: keyfile on a ${puzzle.chain()} record`;
   }
   return /^U2FsdGVkX1[\d+/A-Za-z]+={0,2}$/u.test(keyfile.encrypted)
@@ -761,6 +761,7 @@ describe("collection class data", () => {
       "weave/2",
       "weave/4",
       "weave/5",
+      "weave/7",
       "weave/8",
     ]);
   });

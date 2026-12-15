@@ -110,7 +110,7 @@ interface SeedJob {
 /** The keys wallets, loaded on the first check. */
 const loadWallets = once(() => import("./crypto.ts"));
 
-/** The keyfile recipe, which only Arweave records ever load. */
+/** The keyfile recipe, which only Puzzle Weave records ever load. */
 const loadKeyfiles = once(() => import("./keyfile.ts"));
 
 /** The registry, for the collection's technique tags. */
@@ -257,20 +257,28 @@ function hexFormat(resolution: Resolution, hex: string): PubkeyFormat {
 }
 
 /**
- * Opens a sealed Arweave keyfile with the answer the record holds, the way the puzzle page does.
+ * Opens a sealed keyfile with the answer the record holds, the way the puzzle page does. Arweave
+ * gets its JWK back. An Ethereum page seals a keystore, and the key inside it takes the usual
+ * derivation like any hex key.
  *
+ * @param {Resolution} resolution - The puzzle, the keys wallets and the key record.
  * @param {Extract<Secret, { kind: "keyfile" }>} secret - The keyfile the record exposes.
- * @returns {Promise<OpenedKeyfile | UnresolvedKey>} The opened keyfile, or why it stays shut.
+ * @returns {Promise<OpenedKeyfile | ResolvedKey | UnresolvedKey>} The opened key, or why it stays shut.
  */
 async function resolveKeyfile(
+  resolution: Resolution,
   secret: Extract<Secret, { kind: "keyfile" }>,
-): Promise<OpenedKeyfile | UnresolvedKey> {
+): Promise<OpenedKeyfile | ResolvedKey | UnresolvedKey> {
   if (secret.passphrase === undefined) {
     return unavailable("Keyfile passphrase is unknown");
   }
-  const { openKeyfile } = await loadKeyfiles();
+  const { openKeyfile, openKeystore } = await loadKeyfiles();
   try {
-    return openKeyfile(secret.encrypted, secret.passphrase);
+    if (resolution.puzzle.chain() !== "ethereum") {
+      return openKeyfile(secret.encrypted, secret.passphrase);
+    }
+    const hex = openKeystore(secret.encrypted, secret.passphrase);
+    return { hex, format: hexFormat(resolution, hex) };
   } catch {
     return failed("The recorded passphrase doesn't open the keyfile");
   }
@@ -343,7 +351,7 @@ async function resolveSecret(resolution: Resolution, secret: Secret): Promise<Re
     case "mini":
       return unavailable("Mini private keys are not verified");
     case "keyfile":
-      return resolveKeyfile(secret);
+      return resolveKeyfile(resolution, secret);
     case "cosigners":
       return resolveCosigners(resolution, secret.cosigners);
   }
