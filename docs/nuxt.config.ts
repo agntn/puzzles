@@ -77,6 +77,7 @@ const libraryEntries = [
   "@agntn/keys/blockchains/litecoin",
   "@agntn/keys/electrum",
   "@agntn/keys/script",
+  "@agntn/keys/store",
   "@agntn/keys/wif",
 ];
 

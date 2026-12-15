@@ -1754,11 +1754,11 @@ export const LANDING_STATIC: readonly LandingSample[] = [
 
 /** `stats()` at the landing's data version: the hero figure and the walk. */
 export const STATS_STATIC = {
-  dataVersion: "433e55a59ffa",
+  dataVersion: "d6d1ba457439",
   total: 559,
-  solved: 334,
+  solved: 335,
   unsolved: 112,
-  claimed: 13,
+  claimed: 12,
   swept: 96,
   expired: 4,
   withPubkey: 451,
@@ -2911,9 +2911,9 @@ export const FACTS_STATIC: readonly CollectionFactsData[] = [
     authorUrl: "https://chronobot.io/",
     total: 12,
     statuses: {
-      solved: 6,
+      solved: 7,
       unsolved: 3,
-      claimed: 3,
+      claimed: 2,
     },
     chains: ["arweave", "ethereum"],
     prize: {
@@ -2926,7 +2926,7 @@ export const FACTS_STATIC: readonly CollectionFactsData[] = [
       ETH: 1,
     },
     withPubkey: 3,
-    withKey: 6,
+    withKey: 7,
     firstStarted: "2019-05-22 10:27:23",
     lastStarted: "2020-05-18 23:53:09",
     hints: [],

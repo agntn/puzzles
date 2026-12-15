@@ -1104,9 +1104,9 @@ describe("lazy collection registry", () => {
     expect(await all()).toHaveLength(559);
     expect(await stats()).toEqual({
       total: 559,
-      claimed: 13,
+      claimed: 12,
       expired: 4,
-      solved: 334,
+      solved: 335,
       swept: 96,
       unsolved: 112,
       with_pubkey: 451,
@@ -1222,6 +1222,6 @@ describe("lazy collection registry", () => {
     expect(summaries.map((row) => row.total)).toEqual(
       concreteClasses.map((CollectionClass) => CollectionClass.puzzles.length),
     );
-    expect(records.filter((record) => record.status === Status.Solved)).toHaveLength(334);
+    expect(records.filter((record) => record.status === Status.Solved)).toHaveLength(335);
   });
 });

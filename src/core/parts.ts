@@ -237,7 +237,10 @@ export interface Wif {
   readonly salt?: string;
 }
 
-/** An Arweave keyfile sealed the Puzzle Weave way: CryptoJS AES under the answer. */
+/**
+ * A wallet file sealed the Puzzle Weave way: CryptoJS AES under the answer. An Arweave JWK on
+ * Arweave, a version 3 keystore under the same answer on Ethereum.
+ */
 export interface Keyfile {
   /** The page's `var msg`, base64 starting `U2FsdGVkX1`. */
   readonly encrypted: string;
@@ -785,7 +788,7 @@ export class Key {
   }
 
   /**
-   * Records a sealed Arweave keyfile and, once a source prints it, the answer that opens it.
+   * Records a sealed Puzzle Weave keyfile and, once a source prints it, the answer that opens it.
    *
    * @param {string} encrypted - The page's `var msg`, base64 starting `U2FsdGVkX1`.
    * @param {Readonly<{ passphrase?: string }>} [options] - The answer exactly as the page hashes it.
@@ -915,7 +918,7 @@ export function mini(value: string): Key {
 }
 
 /**
- * Starts key material from a sealed Arweave keyfile, the Puzzle Weave way.
+ * Starts key material from a keyfile sealed on a Puzzle Weave page, Arweave or Ethereum.
  *
  * @param {string} encrypted - The page's `var msg`, base64 starting `U2FsdGVkX1`.
  * @param {Readonly<{ passphrase?: string }>} [options] - The answer exactly as the page hashes it.
