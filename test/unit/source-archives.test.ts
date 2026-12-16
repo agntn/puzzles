@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { globSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { describe, expect, it } from "vite-plus/test";
+import { assert, describe, expect, it } from "vite-plus/test";
 import {
   archivedSourceCapture,
   citedArchivedSources,
@@ -125,6 +125,19 @@ describe("archived sources", () => {
     expect(method).toContain("loaded the Youtube video into Audacity");
     expect(method).toContain("loaded into Sonic Visualiser");
     expect(method).toContain("That string in Brainwallet.org was the private key.");
+  });
+
+  it("keeps both bounty addresses in the TORCHED H34R7S opening post", async () => {
+    const puzzle = await requirePuzzle("coin-artist/torched-h34r7s");
+    const collection = await requireCollection(puzzle.collection());
+    const post = citedArchivedSources(puzzle, collection).find(
+      ({ source }) => sourceUrl(source) === puzzle.sourceUrl(),
+    );
+    assert(post?.citedBy === "puzzle");
+    const copy = readFileSync(path.join(root, `${post.source.file}.md`), "utf8");
+    const transcript = copy.split("\n## Transcript\n")[1];
+    expect(transcript).toContain("1TLSNYAx5P6Yjie3cF97fZh9U4B5UZ7PF");
+    expect(transcript).toContain("1FLAMEN6rq2BqMnkUmsJBqCGWdwgVKcegd");
   });
 
   it("hands the Wickex thread archive to its puzzle without adding a private key", async () => {

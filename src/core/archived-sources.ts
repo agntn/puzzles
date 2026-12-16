@@ -2171,6 +2171,17 @@ export const archivedSources = [
     },
   },
   {
+    file: "coin-artist/ty13rderden-2014-09-02",
+    url: "https://bitcointalk.org/index.php?topic=766000.msg8633825#msg8633825",
+    author: "Ty13rDerden",
+    date: "2014-09-02",
+    archive: {
+      url: "https://web.archive.org/web/20250912192919/https://bitcointalk.org/index.php?topic=766000.msg8633825",
+      date: "2025-09-12T19:29:19Z",
+      content: "confirmed",
+    },
+  },
+  {
     file: "hash-collision/petertodd-2013-09-13",
     url: "https://bitcointalk.org/index.php?topic=293382.0",
     author: "Peter Todd",
