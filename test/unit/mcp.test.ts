@@ -1,7 +1,6 @@
 import { Client, InMemoryTransport } from "@modelcontextprotocol/client";
 import { existsSync, readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it, vi } from "vite-plus/test";
-import { gsmgPuzzle } from "../../src/collections/gsmg.ts";
 import { createMcpServer } from "../../src/mcp.ts";
 import { serverInfo } from "../../src/server-info.ts";
 import { facts } from "../../src/tool-operations.ts";
@@ -70,7 +69,7 @@ describe("puzzles MCP server", () => {
     });
     expect(firstText(result).split("\n")).toEqual([
       "1 matching puzzles:",
-      `gsmg\tunsolved\t${gsmgPuzzle.prize()} BTC\t1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe`,
+      "gsmg\tunsolved\t1.2565988 BTC\t1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe",
     ]);
 
     const outside = await client.callTool({

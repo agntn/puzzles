@@ -6,7 +6,6 @@ import { promisify } from "node:util";
 import { Client } from "@modelcontextprotocol/client";
 import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
 import { describe, expect, it } from "vite-plus/test";
-import { gsmgPuzzle } from "../../src/collections/gsmg.ts";
 import { cliCommands } from "../../src/commands/index.ts";
 import { collectionKeys } from "../../src/core/registry.ts";
 import { puzzlesTools } from "../../src/tools.ts";
@@ -627,7 +626,7 @@ describe.concurrent("puzzles CLI", () => {
 
   it("lists the puzzles built with one technique, from a stage or a collection too", async () => {
     await expect(puzzles("list", "--technique", "beaufort")).resolves.toBe(
-      `gsmg\tunsolved\t${gsmgPuzzle.prize()} BTC\t1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe`,
+      "gsmg\tunsolved\t1.2565988 BTC\t1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe",
     );
     const atbash = await puzzles("list", "quizchain2", "--technique", "atbash");
     expect(atbash.split("\n").map((line) => line.split("\t")[0])).toEqual([
