@@ -89,6 +89,19 @@ function countsIn(text: string, noun: string): string[] {
 
 type StatusPhrase = "paid out" | "open" | "unsolved" | "solved" | "claimed" | "expired" | "swept";
 
+const statusValues: Record<string, StatusPhrase> = {
+  "paid out": "paid out",
+  open: "open",
+  unsolved: "unsolved",
+  solved: "solved",
+  claimed: "claimed",
+  expired: "expired",
+  swept: "swept",
+  stand: "unsolved",
+  funded: "unsolved",
+  "waits on a passphrase": "unsolved",
+};
+
 function statusCountsIn(text: string): { count: number; status: StatusPhrase; still: boolean }[] {
   const pattern = new RegExp(
     String.raw`(?<!#)\b([A-Za-z]+(?:-[A-Za-z]+)?|\d{1,2}) ${STATIC_STATUS}`,
@@ -97,9 +110,11 @@ function statusCountsIn(text: string): { count: number; status: StatusPhrase; st
   const counts: { count: number; status: StatusPhrase; still: boolean }[] = [];
   for (const match of text.matchAll(pattern)) {
     const token = match[1]!;
-    const status = /\b(paid out|open|unsolved|solved|claimed|expired|swept)\b/i
-      .exec(match[0])?.[1]
-      ?.toLowerCase() as StatusPhrase | undefined;
+    const label =
+      /\b(paid out|waits on a passphrase|open|unsolved|solved|claimed|expired|swept|stand|funded)\b/i
+        .exec(match[0])?.[1]
+        ?.toLowerCase();
+    const status = label === undefined ? undefined : statusValues[label];
     const count = /^\d+$/.test(token) ? Number(token) : numberValues.get(token.toLowerCase());
     if (status !== undefined && count !== undefined) {
       counts.push({ count, status, still: /\bstill\b/i.test(match[0]) });
@@ -148,7 +163,14 @@ function markdownFiles(directory: string): string[] {
     .map((name) => path.join(directory, name));
 }
 
-async function assertCollectionDescriptionCounts(): Promise<void> {
+function statusSections(text: string): string[] {
+  return text
+    .split(/(?=^#{1,6} )/m)
+    .filter((section) => /^#{1,6} Status\s*$/im.test(section.split(/\r?\n/, 1)[0] ?? ""))
+    .map(outsideFences);
+}
+
+async function assertCollectionStatusCounts(): Promise<void> {
   const summaries = new Map((await collectionSummaries()).map((summary) => [summary.key, summary]));
   for (const file of markdownFiles("docs/content/2.collections")) {
     const text = readFileSync(path.join(root, file), "utf8");
@@ -158,8 +180,10 @@ async function assertCollectionDescriptionCounts(): Promise<void> {
       .replace(/^\d+\./, "")
       .replace(/\.md$/, "");
     const summary = summaries.get(key);
-    if (summary !== undefined) {
-      assertStatusCounts({ text: frontmatter, summaries: [summary], file, onlyStill: false });
+    if (summary === undefined) continue;
+    assertStatusCounts({ text: frontmatter, summaries: [summary], file, onlyStill: false });
+    for (const section of statusSections(text)) {
+      assertStatusCounts({ text: section, summaries: [summary], file, onlyStill: false });
     }
   }
 }
@@ -168,21 +192,26 @@ async function assertAuthorOpenCounts(): Promise<void> {
   const summaries = new Map((await collectionSummaries()).map((summary) => [summary.key, summary]));
   const authorEntries = new Map((await authors()).map((author) => [author.key, author]));
   for (const file of markdownFiles("docs/content/3.authors")) {
+    if (path.basename(file) === "00.index.md") continue;
     const text = outsideFences(readFileSync(path.join(root, file), "utf8"));
     const key = /::author-facts\{author="([^"]+)"\}/.exec(text)?.[1];
-    const author = authorEntries.get(key ?? "");
+    expect(key, `author facts directive in ${file}`).toBeDefined();
+    if (key === undefined) continue;
+    const author = authorEntries.get(key);
+    expect(author, `author record for ${key} in ${file}`).toBeDefined();
     if (author === undefined) continue;
     const relevant = author.collections.flatMap((collection) => {
       const summary = summaries.get(collection);
       return summary === undefined ? [] : [summary];
     });
+    // "Still" marks a current aggregate; plain counts can describe a historical subset.
     assertStatusCounts({ text, summaries: relevant, file, onlyStill: true });
   }
 }
 
 const STATUS_NOUN = String.raw`(?:puzzles?|bount(?:y|ies))`;
 /** A live status after a number, not phrases such as "three open source libraries". */
-const STATIC_STATUS = String.raw`(?:${STATUS_NOUN} )?(?:(?:are|were) )?(?:still )?(?:open|unsolved|solved|claimed|expired|swept|paid out)(?: ${STATUS_NOUN})?(?=$|[.,;:!?]| (?:and|or|with|including|today|by now|so far|remain(?:s|ed)?)\b)`;
+const STATIC_STATUS = String.raw`(?:${STATUS_NOUN} )?(?:(?:are|were) )?(?:(?:still )?(?:open|unsolved|solved|claimed|expired|swept|paid out)|still (?:stand|funded|waits on a passphrase))(?: ${STATUS_NOUN})?(?=$|[.,;:!?]| (?:and|or|with|including|today|by now|so far|remain(?:s|ed)?)\b)`;
 
 // Find live status counts in static collection card blurbs.
 function staticCardStatusCounts(): string[] {
@@ -363,6 +392,13 @@ describe("the prose counts what the registry ships", () => {
       "nine",
       "three",
     ]);
+    expect(
+      statusCountsIn("Four still stand. Two are still funded. One still waits on a passphrase."),
+    ).toEqual([
+      { count: 4, status: "unsolved", still: true },
+      { count: 2, status: "unsolved", still: true },
+      { count: 1, status: "unsolved", still: true },
+    ]);
     expect(statusCountsIn("Nine paid out. Three puzzles are still open.")).toEqual([
       { count: 9, status: "paid out", still: false },
       { count: 3, status: "open", still: true },
@@ -379,8 +415,8 @@ describe("the prose counts what the registry ships", () => {
     expect(staticCardStatusCounts()).toEqual([]);
   });
 
-  it("keeps collection descriptions and author open counts aligned with the registry", async () => {
-    await assertCollectionDescriptionCounts();
+  it("keeps collection status prose and author open counts aligned with the registry", async () => {
+    await assertCollectionStatusCounts();
     await assertAuthorOpenCounts();
   });
 
