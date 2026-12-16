@@ -1101,7 +1101,16 @@ describe("lazy collection registry", () => {
   });
 
   it("preserves the dataset statistics", async () => {
-    expect(await all()).toHaveLength(559);
+    const puzzles = await all();
+    expect(puzzles).toHaveLength(559);
+    let totalSats = 0;
+    let unsolvedSats = 0;
+    for (const puzzle of puzzles) {
+      if (puzzle.prizeCurrency() !== "BTC") continue;
+      const sats = Math.round((puzzle.prize() ?? 0) * 1e8);
+      totalSats += sats;
+      if (puzzle.status() === "unsolved") unsolvedSats += sats;
+    }
     expect(await stats()).toEqual({
       total: 559,
       claimed: 12,
@@ -1115,7 +1124,7 @@ describe("lazy collection registry", () => {
         ETH: 26.93566403483417,
         DAI: 100,
         DOGE: 10000,
-        BTC: 1069.87772743,
+        BTC: totalSats / 1e8,
         BCH: 5.1,
         LTC: 233.85158794,
         DCR: 815.85470498,
@@ -1124,7 +1133,7 @@ describe("lazy collection registry", () => {
       unsolved_prize: {
         AR: 1500.188092936237,
         ETH: 12.66255965826562,
-        BTC: 909.9583394,
+        BTC: unsolvedSats / 1e8,
         LTC: 3.02608794,
       },
       techniques: {

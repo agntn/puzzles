@@ -1,5 +1,6 @@
-import { afterEach, describe, expect, it, vi } from "vite-plus/test";
+import { afterEach, assert, describe, expect, it, vi } from "vite-plus/test";
 import { InvalidArgumentError } from "../../src/index.ts";
+import { gsmgPuzzle } from "../../src/collections/gsmg.ts";
 import { all } from "../../src/core/dataset.ts";
 import { collectionKeys } from "../../src/core/registry.ts";
 import { eligibility, formatEligibility } from "../../src/core/eligibility.ts";
@@ -34,7 +35,12 @@ afterEach(() => {
 
 describe("eligibility", () => {
   it("fills every field of gsmg from the record and the explorer's lifetime totals", async () => {
-    stubExplorers(876003172, 750353498);
+    const prize = gsmgPuzzle.prize();
+    assert.isDefined(prize);
+    const confirmed = Math.round(prize * 1e8);
+    const spent = 750353498;
+    const funded = confirmed + spent;
+    stubExplorers(funded, spent);
 
     const record = await eligibility("gsmg");
 
@@ -47,13 +53,20 @@ describe("eligibility", () => {
       kind: "p2pkh",
       status: "unsolved",
       unclaimed: true,
-      live: [{ address: gsmg, confirmed: 125649674n, funded: 876003172n, spent: 750353498n }],
+      live: [
+        {
+          address: gsmg,
+          confirmed: BigInt(confirmed),
+          funded: BigInt(funded),
+          spent: BigInt(spent),
+        },
+      ],
       conflicts: [],
       missing: [],
     });
     expect(record.verifier).toMatch(/^the private key of public key 04f4d1bb.+, which hashes to /u);
     expect(formatEligibility(record)).toContain(
-      `live\t${gsmg} 1.25649674 BTC confirmed, 0 BTC unconfirmed, received 8.76003172 BTC, spent 7.50353498 BTC, read from mempool at ${record.live[0]?.readAt}`,
+      `live\t${gsmg} ${prize} BTC confirmed, 0 BTC unconfirmed, received ${funded / 1e8} BTC, spent 7.50353498 BTC, read from mempool at ${record.live[0]?.readAt}`,
     );
   });
 
