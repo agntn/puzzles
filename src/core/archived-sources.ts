@@ -2252,17 +2252,13 @@ export function sourceCopy(url: string): ArchivedSource | undefined {
 }
 
 /**
- * A copy's first post: its `## Transcript` section, without the comments under it.
+ * The transcript and screenshot share a stem.
  *
- * @param {string} markdown - The copy's Markdown.
- * @returns {string | undefined} The quoted post, or nothing when the copy has no transcript.
+ * @param {ArchivedSource} source - The archived page.
+ * @returns {string} Its path without the extension.
  */
-export function transcriptOf(markdown: string): string | undefined {
-  const post = markdown
-    .split(/^## Transcript\n/mu)[1]
-    ?.split(/^## /mu)[0]
-    ?.trim();
-  return post === "" ? undefined : post;
+export function archivedSourceBase(source: ArchivedSource): string {
+  return `assets/sources/${source.file}`;
 }
 
 /**

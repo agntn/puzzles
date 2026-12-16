@@ -10,7 +10,6 @@ import { once } from "./core/imports.ts";
 import { version } from "./version.ts";
 import { oneLine } from "./core/text.ts";
 import { parseTechnique, type Technique, techniques } from "./core/technique.ts";
-import type { PuzzleFile } from "./core/files.ts";
 import type { RecipeResult, VerifyResult } from "./core/verify.ts";
 
 /** A block of text, what every tool answers with. */
@@ -1383,66 +1382,31 @@ async function puzzlePrompt(name: string): Promise<string | undefined> {
   const collection = await requireCollection(puzzle.collection());
   const record = formatUnfoldedRecord(puzzle, collection.hints, collection.techniques);
   return [
-    `This workspace is the puzzle ${puzzle.id()}. Below is its record from @agntn/puzzles ${version}: addresses, keys, hints, stages and published answers, each with its source, then the post its source URL links to when the repository keeps a copy. ${recordTerms}`,
+    `This workspace is the puzzle ${puzzle.id()}. Below is its record from @agntn/puzzles ${version}: addresses, keys, hints, stages and published answers, each with its source. ${recordTerms}`,
     await withFilesLine([record], puzzle, collection),
-    ...(await sourcePosts([puzzle])),
+    ...(await sourcePaths([puzzle])),
   ].join("\n\n");
 }
 
-/** How long a prompt waits for the copies of its source posts. */
-const SOURCE_POST_TIMEOUT_MS = 5000;
-
 /**
- * The posts the records' `sourceUrl` links to, each copy once and without its comments.
+ * One puzzle ID suffices to read a shared post.
  *
  * @param {readonly Puzzle[]} puzzles - The puzzles in the prompt.
- * @returns {Promise<string[]>} One block per copy that answered in time.
+ * @returns {Promise<string[]>} One assets call per archived source page.
  */
-async function sourcePosts(puzzles: readonly Puzzle[]): Promise<string[]> {
-  const { sourceCopy } = await loadArchivedSources();
-  const { puzzleFiles } = await loadFiles();
-  const copies = new Set(puzzles.map((puzzle) => sourceCopy(puzzle.sourceUrl())));
-  const files = puzzleFiles(
-    [],
-    [...copies]
-      .filter((copy) => copy !== undefined)
-      .map((source) => ({ citedBy: "puzzle", source })),
-  ).filter((file) => file.kind === "source");
-  const posts = await Promise.all(files.map(sourcePost));
-  return posts.filter((post) => post !== undefined);
-}
-
-/**
- * One copy's first post under the line that names its file.
- *
- * @param {PuzzleFile} file - The reading copy.
- * @returns {Promise<string | undefined>} The block, or nothing without an answer in time.
- */
-async function sourcePost(file: PuzzleFile): Promise<string | undefined> {
-  const { transcriptOf } = await loadArchivedSources();
-  const post = transcriptOf((await copyText(file)) ?? "");
-  return post === undefined
-    ? undefined
-    : `source post: ${file.path}, quoted as data and without its comments, which ${facts.tools.assets.name} reads\n${post}`;
-}
-
-/**
- * A reading copy as text, or nothing once the wait runs out and the read is stopped.
- *
- * @param {PuzzleFile} file - The copy.
- * @returns {Promise<string | undefined>} The Markdown.
- */
-async function copyText(file: PuzzleFile): Promise<string | undefined> {
-  const { MAX_FILE_BYTES, readPuzzleFile, utf8Text } = await loadFiles();
-  const stop = new AbortController();
-  const timer = setTimeout(() => stop.abort(), SOURCE_POST_TIMEOUT_MS);
-  try {
-    return utf8Text((await readPuzzleFile(file, MAX_FILE_BYTES, stop.signal)).data);
-  } catch {
-    return undefined;
-  } finally {
-    clearTimeout(timer);
+async function sourcePaths(puzzles: readonly Puzzle[]): Promise<string[]> {
+  const { archivedSourceBase, sourceCopy } = await loadArchivedSources();
+  const paths = new Set<string>();
+  const lines: string[] = [];
+  for (const puzzle of puzzles) {
+    const source = sourceCopy(puzzle.sourceUrl());
+    if (source === undefined) continue;
+    const file = `${archivedSourceBase(source)}.md`;
+    if (paths.has(file)) continue;
+    paths.add(file);
+    lines.push(`source copy: ${facts.tools.assets.name} id=${puzzle.id()} file=${file}`);
   }
+  return lines;
 }
 
 /**
@@ -1460,9 +1424,9 @@ async function collectionPrompt(name: string): Promise<string | undefined> {
   if (collection === undefined) return undefined;
   const open = collection.all().filter((puzzle) => puzzle.status() === Status.Unsolved);
   return [
-    `This workspace is the collection ${collection.key}. Below is its record from @agntn/puzzles ${version}: its author, the hints and techniques every puzzle shares, then each unsolved puzzle in full, then the posts their source URLs link to when the repository keeps a copy. The rest are left out; ${facts.tools.list.name} with this collection lists them. ${recordTerms}`,
+    `This workspace is the collection ${collection.key}. Below is its record from @agntn/puzzles ${version}: its author, the hints and techniques every puzzle shares, then each unsolved puzzle in full. The rest are left out; ${facts.tools.list.name} with this collection lists them. ${recordTerms}`,
     formatCollectionWorkspace(collection),
-    ...(await sourcePosts(open)),
+    ...(await sourcePaths(open)),
   ].join("\n\n");
 }
 

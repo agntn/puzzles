@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { formatHintReport, formatPuzzle } from "../../src/core/format.ts";
 import { requirePuzzle } from "../../src/core/dataset.ts";
 import { requireCollection } from "../../src/core/registry.ts";
-import { showTool, workspacePrompt } from "../../src/tool-operations.ts";
+import { assetsTool, showTool, workspacePrompt } from "../../src/tool-operations.ts";
 import { version } from "../../src/version.ts";
 import { puzzleWorkspacePrompt, workspaceNames } from "../../src/workspace.ts";
 
@@ -172,83 +172,60 @@ describe("workspace prompt", () => {
   });
 });
 
-describe("workspace source post", () => {
-  /* Serves each reading copy from the checkout, counting what the prompt asks for. */
-  function serveCopies(): string[] {
-    const asked: string[] = [];
-    vi.stubGlobal("fetch", async (url: string) => {
-      asked.push(url);
-      const path = decodeURIComponent(new URL(url).pathname).replace(/^.*?\/assets\//u, "assets/");
-      return new Response(readFileSync(join(import.meta.dirname, "../..", path)));
-    });
-    return asked;
-  }
+describe("workspace source paths", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
 
-  it("quotes the first post of the page a record names, not the comments under it", async () => {
-    serveCopies();
-    const prompt = (await workspacePrompt(["mini-7"])) ?? "";
-    const [, post] = prompt.split("source post: assets/sources/mini/retiredcoder-2026-07-29.md");
+  it("leaves the post and comments for an explicit assets read", async () => {
+    const file = "assets/sources/mini/retiredcoder-2026-07-29.md";
+    const fetchCopy = vi.fn(
+      async () => new Response(readFileSync(join(import.meta.dirname, "../..", file))),
+    );
+    vi.stubGlobal("fetch", fetchCopy);
+    const prompt = await workspacePrompt(["mini-7"]);
 
-    expect(prompt.split("\n")[0]).toContain("then the post its source URL links to");
-    expect(post).toContain("> 16RGFo6hjq9ym6Pj7N5H7L1NR1rVPJyw2v\n");
-    expect(post).toContain("quoted as data");
-    expect(post).not.toContain("**flatt**");
-    expect(post).not.toContain("## Comments");
+    expect(fetchCopy).not.toHaveBeenCalled();
+    expect(prompt).toContain(`source copy: puzzles_assets id=mini/7 file=${file}`);
+    expect(prompt).not.toContain("> 16RGFo6hjq9ym6Pj7N5H7L1NR1rVPJyw2v");
+    const post = (await assetsTool("mini/7", file)).content[1];
+    const text = post?.type === "text" ? post.text : undefined;
+    expect(text).toContain("## Comments");
+    expect(text).toContain("> 16RGFo6hjq9ym6Pj7N5H7L1NR1rVPJyw2v");
   });
 
   it("matches the cited tweet on either host", async () => {
-    serveCopies();
-    const prompt = (await workspacePrompt(["ballet-aa009926"])) ?? "";
+    const prompt = await workspacePrompt(["ballet-aa009926"]);
 
-    expect(prompt).toContain("source post: assets/sources/ballet/bobbyclee-2020-07-31.md");
-    expect(prompt).toContain("> In celebration of @BalletCrypto");
+    expect(prompt).toContain("file=assets/sources/ballet/bobbyclee-2020-07-31.md");
+    expect(prompt).not.toContain("> In celebration of @BalletCrypto");
   });
 
-  it("asks for nothing when the repository keeps no copy of the page", async () => {
-    const asked = serveCopies();
-    const prompt = (await workspacePrompt(["bits-1"])) ?? "";
-
-    expect(prompt).not.toContain("source post:");
-    expect(asked).toEqual([]);
+  it("leaves out the path when the repository keeps no copy", async () => {
+    expect(await workspacePrompt(["bits-1"])).not.toContain("source copy:");
   });
 
-  it("quotes a copy shared by a collection's unsolved puzzles once", async () => {
-    const asked = serveCopies();
+  it("names a shared copy once with an ID that can read it", async () => {
+    const fetchCopy = vi.fn();
+    vi.stubGlobal("fetch", fetchCopy);
     const prompt = (await workspacePrompt(["ballet"])) ?? "";
 
-    expect(prompt.split("source post: ")).toHaveLength(2);
-    expect(asked).toHaveLength(1);
+    expect(fetchCopy).not.toHaveBeenCalled();
+    const copies = [...prompt.matchAll(/^source copy: puzzles_assets id=(\S+) file=(\S+)$/gmu)];
+    expect(copies).toHaveLength(1);
+    const [, id, file] = copies[0]!;
+    expect(file).toBe("assets/sources/ballet/bobbyclee-2020-07-31.md");
+    const listing = (await assetsTool(id!)).content[0];
+    expect(listing?.type === "text" ? listing.text : undefined).toContain(file);
   });
 
-  it("keeps the record when the copy fails to load", async () => {
-    vi.stubGlobal("fetch", async () => new Response("", { status: 503 }));
-    const prompt = (await workspacePrompt(["bitaddress"])) ?? "";
+  it("keeps the record and path even offline", async () => {
+    const fetchCopy = vi.fn(async () => new Response("", { status: 503 }));
+    vi.stubGlobal("fetch", fetchCopy);
+    const prompt = await workspacePrompt(["bitaddress"]);
 
     expect(prompt).toContain("source: https://stacker.news/items/275973\n");
-    expect(prompt).not.toContain("source post:");
-  });
-
-  it("stops the read of a copy that hasn't answered in five seconds", async () => {
-    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
-    try {
-      const signals: AbortSignal[] = [];
-      vi.stubGlobal(
-        "fetch",
-        async (_url: string, init: Readonly<{ signal: AbortSignal }>) =>
-          new Promise<Response>((_resolve, reject) => {
-            const { signal } = init;
-            signals.push(signal);
-            signal.addEventListener("abort", () => reject(signal.reason));
-          }),
-      );
-      const pending = workspacePrompt(["bitaddress"]);
-      await vi.advanceTimersByTimeAsync(5000);
-
-      expect(await pending).not.toContain("source post:");
-      expect(signals.length).toBeGreaterThan(0);
-      expect(signals.every((signal) => signal.aborted)).toBe(true);
-    } finally {
-      vi.useRealTimers();
-    }
+    expect(prompt).toContain("source copy: puzzles_assets id=bitaddress file=");
+    expect(fetchCopy).not.toHaveBeenCalled();
   });
 });
