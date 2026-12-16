@@ -816,11 +816,11 @@ class SpecPuzzle extends Puzzle {
 }
 
 /**
- * Builds a puzzle from its data record, reading a string address on the record's chain.
+ * Builds a puzzle and reads the kind of each string address. Use `isValidAddress` to check the checksum.
  *
  * @param {PuzzleSpec} spec - The puzzle's data record.
  * @returns {Puzzle} The puzzle.
- * @throws {TypeError} When an address is not one the chain encodes.
+ * @throws {TypeError} When a string address has no supported kind on this chain.
  */
 export function puzzle(spec: PuzzleSpec): Puzzle {
   return new SpecPuzzle(spec);
