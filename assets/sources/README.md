@@ -2,13 +2,13 @@
 
 Reading copies of the pages the records cite and nobody else keeps. Tweets get deleted, Reddit posts get edited, a puzzle page loses half its description. The copy here stays put.
 
-As of December 10, 2026:
+As of December 16, 2026:
 
 | Where        | Copies                      |
 | ------------ | --------------------------- |
 | X            | 69 tweets                   |
 | Reddit       | 168 threads and one comment |
-| Bitcointalk  | 8 threads                   |
+| Bitcointalk  | 8 threads and one post      |
 | Farcaster    | 6 casts                     |
 | Stacker News | 1 thread                    |
 | GitHub       | 3 issues and one PR comment |
@@ -48,6 +48,7 @@ The one lone comment is the reply where AoiNakamoto names their Twitter feed. It
 
 - RetiredCoder's seven mini-puzzle threads on Bitcointalk
 - Peter Todd's 2013 hash collision bounty thread on Bitcointalk, all five pages
+- Ty13rDerden's opening post for TORCHED H34R7S, with both bounty addresses
 - LogicBeach's Powerful Moss page as it stood in March 2025, before most of its description was cut
 - the six Powerful Moss casts the record cites, each without the replies around it
 - q's BIP38 giveaway on Stacker News
@@ -324,6 +325,7 @@ Some of these threads matter for more than a clue. That's where the answer key l
 - [Mini-puzzle #6](mini/retiredcoder-2026-03-14.md)
 - [Mini-puzzle #7](mini/retiredcoder-2026-07-29.md)
 - [Hash collision bounties thread](hash-collision/petertodd-2013-09-13.md)
+- [TORCHED H34R7S opening post](coin-artist/ty13rderden-2014-09-02.md)
 - [Satoshi birthday 7 million quiz thread](satoshi-birthday-quiz/aoinakamoto-2019-04-05.md)
 - [AoiNakamoto's giveaway question on r/Bitcoin](satoshi-birthday-quiz/aoinakamoto-2019-04-05-b9l37o.md)
 - [AoiNakamoto's comment naming @NakamotoAoi](satoshi-birthday-quiz/aoinakamoto-2019-04-10-ekjcc1k.md)
@@ -370,7 +372,7 @@ Comment text, authors and scores come from Arctic Shift for Quizchain from block
 
 ### Bitcointalk and Stacker News captures
 
-The Bitcointalk entries are local headless Chromium renders of the live threads, every page stacked. Their transcripts come from the same HTML through a parser, matched post by post against the Wayback capture where one exists.
+The Bitcointalk screenshots come from the live threads in headless Chromium, with the pages stacked in order. TORCHED H34R7S gets just the opening post. The forum showed two placeholders, so both pictures came straight from Imgur. The transcripts come from the live HTML, matched post by post against Wayback where a capture exists.
 
 The Stacker News entry is a render of the live post. Its transcript comes from the site's GraphQL API, matched line by line against the Wayback capture's HTML.
 
