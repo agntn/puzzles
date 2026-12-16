@@ -214,6 +214,20 @@ describe("Collection.verify", () => {
     });
   });
 
+  it("derives Pepecoin addresses from the same WIFs as Dogecoin", async () => {
+    for (const [key, address] of [
+      [
+        "QNcdLVw8fHkixm6NNyN6nVwxKek4u7qrioRbQmjxac5TVoTtZuot",
+        "Pic3hEak8AopwazqbGmAysf3NMsNp76pUa",
+      ],
+      ["6J8csdv3eDrnJcpSEb4shfjMh2JTiG9MKzC1Yfge4Y4GyUsjdM6", "PmD9iB6C55yyie3ohYnxvFJ6xzxXmzx87f"],
+    ] as const) {
+      const record = puzzle({ ...synthetic, chain: "pepecoin", address, key: wif(key) });
+      expect(record.address().kind).toBe("p2pkh");
+      expect(await verify(record)).toMatchObject({ verified: true, derivedAddress: address });
+    }
+  });
+
   it("decodes a Dogecoin WIF against Dogecoin and keeps its compression", async () => {
     const one = "0000000000000000000000000000000000000000000000000000000000000001";
 

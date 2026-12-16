@@ -22,6 +22,7 @@ export {
   EthereumPuzzle,
   LitecoinPuzzle,
   MoneroPuzzle,
+  PepecoinPuzzle,
   Puzzle,
   puzzle,
   Status,

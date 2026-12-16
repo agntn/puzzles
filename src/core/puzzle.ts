@@ -429,8 +429,8 @@ export abstract class Puzzle {
    * prize waits in one: that sum is what the key would bring its finder.
    *
    * The `@agntn/explorers` provider for the chain loads on first use, so the
-   * package imports without any network code. Dogecoin and Monero have no
-   * provider and reject with `UnsupportedChainError`.
+   * package imports without any network code. Monero has no provider and
+   * rejects with `UnsupportedChainError`.
    *
    * @param {BalanceOptions} [options] - Lookup options.
    * @returns {Promise<Balance>} The current native token balance of the target address.
@@ -674,6 +674,13 @@ export abstract class MoneroPuzzle extends Puzzle {
   }
 }
 
+/** A puzzle on the Pepecoin network (PEP), not the ERC-20 token PEPE. */
+export abstract class PepecoinPuzzle extends Puzzle {
+  override chain(): Chain {
+    return Chain.Pepecoin;
+  }
+}
+
 /**
  * Static data record behind a puzzle a factory builds. An absent field means the puzzle doesn't have
  * it, like a missing override on a handwritten subclass. The factory freezes the record through, so
@@ -809,11 +816,11 @@ class SpecPuzzle extends Puzzle {
 }
 
 /**
- * Builds a puzzle from its data record, reading a string address on the record's chain.
+ * Builds a puzzle and reads the kind of each string address. Use `isValidAddress` to check the checksum.
  *
  * @param {PuzzleSpec} spec - The puzzle's data record.
  * @returns {Puzzle} The puzzle.
- * @throws {TypeError} When an address is not one the chain encodes.
+ * @throws {TypeError} When a string address has no supported kind on this chain.
  */
 export function puzzle(spec: PuzzleSpec): Puzzle {
   return new SpecPuzzle(spec);

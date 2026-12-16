@@ -76,6 +76,7 @@ const explorers: Readonly<Record<Chain, Explorer | undefined>> = {
   ethereum: ethereumExplorer,
   litecoin: (config) => new Mempool(keyless(config)),
   monero: undefined,
+  pepecoin: (config) => new Mempool(keyless(config)),
 };
 
 /**
