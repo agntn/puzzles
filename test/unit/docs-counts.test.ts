@@ -3,7 +3,16 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vite-plus/test";
 import { WALK } from "../../docs/app/utils/landing.ts";
-import { collectionKeys, collections, all, Status, type Puzzle } from "../../src/index.ts";
+import {
+  all,
+  authors,
+  collectionKeys,
+  collectionSummaries,
+  collections,
+  Status,
+  type CollectionSummary,
+  type Puzzle,
+} from "../../src/index.ts";
 import { facts } from "../../src/tool-operations.ts";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
@@ -51,7 +60,10 @@ function spellOut(count: number): string {
 /** The nouns a hint count stands in front of: hints, and the author's messages in OP_RETURN. */
 const HINTS = String.raw`(?:(?:official|community|public) )*hints?|(?:Bitcoin )?OP_RETURN (?:messages|replies)`;
 
-const numberWords = new Set(Array.from({ length: 100 }, (_, count) => spellOut(count)));
+const numberValues = new Map(
+  Array.from({ length: 100 }, (_, count) => [spellOut(count), count] as const),
+);
+const numberWords = new Set(numberValues.keys());
 
 /**
  * Every count in front of a noun, as a word or in digits: `twelve collections`, `7 tools`.
@@ -73,6 +85,99 @@ function countsIn(text: string, noun: string): string[] {
     if (numberWords.has(word)) counts.push(word);
   }
   return counts;
+}
+
+type StatusPhrase = "paid out" | "open" | "unsolved" | "solved" | "claimed" | "expired" | "swept";
+
+function statusCountsIn(text: string): { count: number; status: StatusPhrase; still: boolean }[] {
+  const pattern = new RegExp(
+    String.raw`(?<!#)\b([A-Za-z]+(?:-[A-Za-z]+)?|\d{1,2}) ${STATIC_STATUS}`,
+    "gi",
+  );
+  const counts: { count: number; status: StatusPhrase; still: boolean }[] = [];
+  for (const match of text.matchAll(pattern)) {
+    const token = match[1]!;
+    const status = /\b(paid out|open|unsolved|solved|claimed|expired|swept)\b/i
+      .exec(match[0])?.[1]
+      ?.toLowerCase() as StatusPhrase | undefined;
+    const count = /^\d+$/.test(token) ? Number(token) : numberValues.get(token.toLowerCase());
+    if (status !== undefined && count !== undefined) {
+      counts.push({ count, status, still: /\bstill\b/i.test(match[0]) });
+    }
+  }
+  return counts;
+}
+
+function statusTotal(summaries: readonly CollectionSummary[], status: StatusPhrase): number {
+  return summaries.reduce((total, summary) => {
+    switch (status) {
+      case "paid out":
+        return total + summary.solved + summary.claimed;
+      case "open":
+      case "unsolved":
+        return total + summary.unsolved;
+      case "solved":
+      case "claimed":
+      case "expired":
+      case "swept":
+        return total + summary[status];
+    }
+  }, 0);
+}
+
+function assertStatusCounts({
+  text,
+  summaries,
+  file,
+  onlyStill,
+}: Readonly<{
+  text: string;
+  summaries: readonly CollectionSummary[];
+  file: string;
+  onlyStill: boolean;
+}>): void {
+  for (const { count, status, still } of statusCountsIn(text)) {
+    if (onlyStill && !still) continue;
+    expect(count, `${status} count in ${file}`).toBe(statusTotal(summaries, status));
+  }
+}
+
+function markdownFiles(directory: string): string[] {
+  return readdirSync(path.join(root, directory), { recursive: true, encoding: "utf8" })
+    .filter((name) => name.endsWith(".md"))
+    .map((name) => path.join(directory, name));
+}
+
+async function assertCollectionDescriptionCounts(): Promise<void> {
+  const summaries = new Map((await collectionSummaries()).map((summary) => [summary.key, summary]));
+  for (const file of markdownFiles("docs/content/2.collections")) {
+    const text = readFileSync(path.join(root, file), "utf8");
+    const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text)?.[1] ?? "";
+    const key = path
+      .basename(file)
+      .replace(/^\d+\./, "")
+      .replace(/\.md$/, "");
+    const summary = summaries.get(key);
+    if (summary !== undefined) {
+      assertStatusCounts({ text: frontmatter, summaries: [summary], file, onlyStill: false });
+    }
+  }
+}
+
+async function assertAuthorOpenCounts(): Promise<void> {
+  const summaries = new Map((await collectionSummaries()).map((summary) => [summary.key, summary]));
+  const authorEntries = new Map((await authors()).map((author) => [author.key, author]));
+  for (const file of markdownFiles("docs/content/3.authors")) {
+    const text = outsideFences(readFileSync(path.join(root, file), "utf8"));
+    const key = /::author-facts\{author="([^"]+)"\}/.exec(text)?.[1];
+    const author = authorEntries.get(key ?? "");
+    if (author === undefined) continue;
+    const relevant = author.collections.flatMap((collection) => {
+      const summary = summaries.get(collection);
+      return summary === undefined ? [] : [summary];
+    });
+    assertStatusCounts({ text, summaries: relevant, file, onlyStill: true });
+  }
 }
 
 const STATUS_NOUN = String.raw`(?:puzzles?|bount(?:y|ies))`;
@@ -258,6 +363,10 @@ describe("the prose counts what the registry ships", () => {
       "nine",
       "three",
     ]);
+    expect(statusCountsIn("Nine paid out. Three puzzles are still open.")).toEqual([
+      { count: 9, status: "paid out", still: false },
+      { count: 3, status: "open", still: true },
+    ]);
     expect(
       countsIn("Four puzzles solved by now. Two expired bounties remain.", STATIC_STATUS),
     ).toEqual(["four", "two"]);
@@ -268,6 +377,11 @@ describe("the prose counts what the registry ships", () => {
       ),
     ).toEqual([]);
     expect(staticCardStatusCounts()).toEqual([]);
+  });
+
+  it("keeps collection descriptions and author open counts aligned with the registry", async () => {
+    await assertCollectionDescriptionCounts();
+    await assertAuthorOpenCounts();
   });
 
   it.each(files)("%s", (file) => {
