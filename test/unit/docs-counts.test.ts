@@ -210,8 +210,11 @@ async function assertAuthorOpenCounts(): Promise<void> {
 }
 
 const STATUS_NOUN = String.raw`(?:puzzles?|bount(?:y|ies))`;
+const STATUS_LABEL = String.raw`(?:open|unsolved|solved|claimed|expired|swept|paid out)`;
+const INLINE_STATUS_LABEL = String.raw`(?:${STATUS_LABEL}|\x60${STATUS_LABEL}\x60)`;
+const STATUS_ALIAS = String.raw`(?:stand|funded|waits on a passphrase)`;
 /** A live status after a number, not phrases such as "three open source libraries". */
-const STATIC_STATUS = String.raw`(?:${STATUS_NOUN} )?(?:(?:are|were) )?(?:(?:still )?(?:open|unsolved|solved|claimed|expired|swept|paid out)|still (?:stand|funded|waits on a passphrase))(?: ${STATUS_NOUN})?(?=$|[.,;:!?]| (?:and|or|with|including|today|by now|so far|remain(?:s|ed)?)\b)`;
+const STATIC_STATUS = String.raw`(?:${STATUS_NOUN} )?(?:(?:are|were) )?(?:(?:still )?${INLINE_STATUS_LABEL}|still ${STATUS_ALIAS})(?: ${STATUS_NOUN})?(?=$|[.,;:!?]| (?:and|or|with|including|today|by now|so far|remain(?:s|ed)?)\b)`;
 
 // Find live status counts in static collection card blurbs.
 function staticCardStatusCounts(): string[] {
@@ -397,6 +400,10 @@ describe("the prose counts what the registry ships", () => {
     ).toEqual([
       { count: 4, status: "unsolved", still: true },
       { count: 2, status: "unsolved", still: true },
+      { count: 1, status: "unsolved", still: true },
+    ]);
+    expect(statusCountsIn("Twenty-nine `solved` and one still `unsolved`.")).toEqual([
+      { count: 29, status: "solved", still: false },
       { count: 1, status: "unsolved", still: true },
     ]);
     expect(statusCountsIn("Nine paid out. Three puzzles are still open.")).toEqual([
