@@ -40,14 +40,17 @@ async function puzzles(list: string, ...args: readonly string[]): Promise<string
 }
 
 /* A run that must fail, with both streams and the exit code. */
-async function refusal(list: string): Promise<{ code: number; stderr: string; stdout: string }> {
+async function refusal(
+  list: string,
+  ...args: readonly string[]
+): Promise<{ code: number; stderr: string; stdout: string }> {
   try {
-    await puzzles(list, "stats");
+    await puzzles(list, ...args);
   } catch (error) {
     const { code, stderr, stdout } = error as { code: number; stderr: string; stdout: string };
     return { code, stderr, stdout };
   }
-  throw new Error(`PUZZLES_COLLECTIONS=${list} started`);
+  throw new Error(`Expected puzzles ${args.join(" ")} to fail with PUZZLES_COLLECTIONS=${list}`);
 }
 
 /* The registry and its loader from one fresh graph, since an extension can't be taken back. */
@@ -79,6 +82,29 @@ describe("PUZZLES_COLLECTIONS in the CLI", () => {
     expect(await puzzles(modules("collection"), "verify", "outside/first")).toMatch(
       /^OK\toutside\/first/u,
     );
+  });
+
+  it("prints the mismatch without the key and still exits 1", async () => {
+    const { code, stdout } = await refusal(
+      modules("mismatch"),
+      "verify",
+      "mismatch/first",
+      "--json",
+      "--verdicts",
+    );
+    const expectedAddress = "1BoatSLRHtKNngkdXEeobR76b53LETtpyT";
+    const derivedAddress = "1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH";
+    expect(code).toBe(1);
+    expect(JSON.parse(stdout)).toEqual([
+      {
+        id: "mismatch/first",
+        verified: false,
+        unavailable: false,
+        expectedAddress,
+        derivedAddress,
+        error: `Verification mismatch: expected ${expectedAddress}, got ${derivedAddress}`,
+      },
+    ]);
   });
 
   it("appends extension hints after the built-in ones and keeps every other field", async () => {
@@ -172,7 +198,10 @@ describe("PUZZLES_COLLECTIONS in the CLI", () => {
     ["invalid", "the default export is not a collection, a { key, load } entry or an extension"],
     ["absent", "Cannot find module"],
   ])("stops at the %s module and names its path", async (name, reason) => {
-    const { code, stderr, stdout } = await refusal(modules("collection", "serializer", name));
+    const { code, stderr, stdout } = await refusal(
+      modules("collection", "serializer", name),
+      "stats",
+    );
     expect(code).toBe(1);
     expect(stdout).toBe("");
     expect(stderr.split("\n")[0]).toContain(`PUZZLES_COLLECTIONS module ${fixture(name)}: `);

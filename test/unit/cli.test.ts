@@ -828,6 +828,31 @@ describe.concurrent("puzzles CLI", () => {
     expect(output).toContain("OK\tbits/1");
   });
 
+  it("keeps both verdicts but neither private key in the log", async () => {
+    const args = ["verify", "quizchain/74", "--json"];
+    const address = "1HbUcHKfpkUSssNtcfS3vKzdTMue3EByMQ";
+    const full = await json<unknown>(...args);
+    expect(full).toHaveProperty("0.privateKey", expect.any(String));
+    expect(full).toHaveProperty("0.recipe.privateKey", expect.any(String));
+    await expect(json(...args, "--verdicts")).resolves.toEqual([
+      {
+        id: "quizchain/74",
+        expectedAddress: address,
+        derivedAddress: address,
+        verified: true,
+        error: null,
+        recipe: {
+          recipe: "bip39-entropy",
+          path: "m/44'/0'/0'/0/0",
+          derivedAddress: address,
+          verified: true,
+          unavailable: false,
+          error: null,
+        },
+      },
+    ]);
+  });
+
   it("prints the recipe's verdict next to the key's", async () => {
     await expect(puzzles("verify", "quizchain/74")).resolves.toBe(
       "OK\tquizchain/74\trecipe bip39-entropy OK",
@@ -902,7 +927,7 @@ describe.concurrent("puzzles CLI", () => {
       code: 1,
       stdout: "",
       stderr:
-        'Invalid arguments: unknown option "--key"; takes --all, --collection, --address, --chain, --status, --technique, --with-pubkey, --quiet (-q), --json\n',
+        'Invalid arguments: unknown option "--key"; takes --all, --collection, --address, --chain, --status, --technique, --with-pubkey, --quiet (-q), --verdicts, --json\n',
     });
     await expect(failure("show", "bits/1", "--jsn")).resolves.toEqual({
       code: 1,
@@ -932,7 +957,7 @@ describe.concurrent("puzzles CLI", () => {
       [["show", "--allTransactions"], "--all-transactions, --json"],
       [
         ["verify", "--al"],
-        "--all, --collection, --address, --chain, --status, --technique, --with-pubkey, --quiet (-q), --json",
+        "--all, --collection, --address, --chain, --status, --technique, --with-pubkey, --quiet (-q), --verdicts, --json",
       ],
       [["author", "--foo"], "--json"],
       [["solver", "--foo"], "--json"],

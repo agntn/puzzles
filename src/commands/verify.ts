@@ -43,6 +43,14 @@ async function selected(args: VerifyArgs): Promise<readonly Puzzle[]> {
   );
 }
 
+function verdict({ privateKey: _key, recipe, ...result }: VerifyResult) {
+  if (recipe === undefined) {
+    return result;
+  }
+  const { privateKey: _recipeKey, ...outcome } = recipe;
+  return { ...result, recipe: outcome };
+}
+
 function labelOf(result: VerifyResult | RecipeResult): string {
   return result.verified ? "OK" : result.unavailable ? "SKIP" : "FAIL";
 }
@@ -81,6 +89,9 @@ export default defineTool({
     ...collectionArg,
     ...filterArgs,
     quiet: Type.Optional(Type.Boolean({ description: "Suppress per-puzzle output" })),
+    verdicts: Type.Optional(
+      Type.Boolean({ description: "Omit private keys from --json, including the recipe's" }),
+    ),
   }),
   cli: { command: "verify", positional: ["id"], plain: ["id"], short: { quiet: "q" } },
   async execute(args) {
@@ -94,6 +105,9 @@ export default defineTool({
     ) {
       process.exitCode = 1;
     }
-    return lines(args.quiet === true ? [] : results.map(formatResult), results);
+    return lines(
+      args.quiet === true ? [] : results.map(formatResult),
+      args.verdicts === true ? results.map(verdict) : results,
+    );
   },
 });
