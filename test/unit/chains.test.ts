@@ -28,6 +28,7 @@ describe("chain metadata", () => {
       ["ethereum", "ETH", "Ethereum", 18],
       ["litecoin", "LTC", "Litecoin", 8],
       ["monero", "XMR", "Monero", 12],
+      ["pepecoin", "PEP", "Pepecoin", 8],
     ]);
   });
 
@@ -37,6 +38,7 @@ describe("chain metadata", () => {
     expect(parseChain("Decred")).toBe(Chain.Decred);
     expect(parseChain("xmr")).toBe(Chain.Monero);
     expect(parseChain("doge")).toBe(Chain.Dogecoin);
+    expect(parseChain("PEP")).toBe(Chain.Pepecoin);
     expect(parseChain("mainnet")).toBe(Chain.Ethereum);
     /* Base pays in ETH too, and the symbol stays Ethereum's. */
     expect(parseChain("base")).toBe(Chain.Base);
@@ -88,6 +90,8 @@ describe("chain metadata", () => {
     /* Dogecoin writes base58 under its own version byte; Bitcoin's P2PKH of the same hash is not one. */
     expect(isValidAddress(Chain.Dogecoin, "DFpN6QqFfUm3gKNaxN6tNcab1FArL9cZLE")).toBe(true);
     expect(isValidAddress(Chain.Dogecoin, "1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH")).toBe(false);
+    expect(isValidAddress(Chain.Pepecoin, "Pic3hEak8AopwazqbGmAysf3NMsNp76pUa")).toBe(true);
+    expect(isValidAddress(Chain.Pepecoin, "DFpN6QqFfUm3gKNaxN6tNcab1FArL9cZLE")).toBe(false);
     expect(isValidAddress(Chain.Arweave, "not base64url!")).toBe(false);
   });
 

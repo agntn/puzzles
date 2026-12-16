@@ -453,6 +453,7 @@ const BASE58_KINDS: Readonly<Partial<Record<Chain, Readonly<Record<number, Addre
   dogecoin: { 0x1e: AddressKind.P2PKH, 0x16: AddressKind.P2SH },
   ecash: { 0x00: AddressKind.P2PKH, 0x05: AddressKind.P2SH },
   litecoin: { 0x30: AddressKind.P2PKH, 0x32: AddressKind.P2SH, 0x05: AddressKind.P2SH },
+  pepecoin: { 0x38: AddressKind.P2PKH, 0x16: AddressKind.P2SH },
 };
 
 /** Human-readable parts of the segwit addresses, per chain. */

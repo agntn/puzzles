@@ -16,6 +16,7 @@ import {
   Litecoin,
   metadata,
   Monero,
+  Pepecoin,
   UnknownChainError,
   UnsupportedChainError,
 } from "@agntn/chains";
@@ -33,6 +34,7 @@ export const Chain = {
   Ethereum: "ethereum",
   Litecoin: "litecoin",
   Monero: "monero",
+  Pepecoin: "pepecoin",
 } as const satisfies Record<string, ChainKey>;
 
 /** A blockchain supported by the puzzle data. */
@@ -56,6 +58,7 @@ function checker(chain: Chain): ChainClass {
     ethereum: new Ethereum(),
     litecoin: new Litecoin(),
     monero: new Monero(),
+    pepecoin: new Pepecoin(),
   });
   return checkers[chain];
 }

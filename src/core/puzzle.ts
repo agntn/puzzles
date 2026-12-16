@@ -429,8 +429,8 @@ export abstract class Puzzle {
    * prize waits in one: that sum is what the key would bring its finder.
    *
    * The `@agntn/explorers` provider for the chain loads on first use, so the
-   * package imports without any network code. Dogecoin and Monero have no
-   * provider and reject with `UnsupportedChainError`.
+   * package imports without any network code. Monero has no provider and
+   * rejects with `UnsupportedChainError`.
    *
    * @param {BalanceOptions} [options] - Lookup options.
    * @returns {Promise<Balance>} The current native token balance of the target address.
@@ -671,6 +671,13 @@ export abstract class ArweavePuzzle extends Puzzle {
 export abstract class MoneroPuzzle extends Puzzle {
   override chain(): Chain {
     return Chain.Monero;
+  }
+}
+
+/** A puzzle on the Pepecoin network (PEP), not the ERC-20 token PEPE. */
+export abstract class PepecoinPuzzle extends Puzzle {
+  override chain(): Chain {
+    return Chain.Pepecoin;
   }
 }
 

@@ -129,6 +129,26 @@ describe("Puzzle.balance", () => {
     expect(balance.decimals).toBe(2);
   });
 
+  it("reads a Pepecoin script address at peppool.space without a key", async () => {
+    const address = "9rSGfPZLcyCGzY4uYEL1fkzJr6fkicS2rs";
+    const record = puzzle({ ...bitcoinCash, chain: "pepecoin", address });
+    const urls = stubFetch(() =>
+      json({
+        chain_stats: { funded_txo_sum: 1500, spent_txo_sum: 400 },
+        mempool_stats: { funded_txo_sum: 25, spent_txo_sum: 5 },
+      }),
+    );
+
+    expect(record.address().kind).toBe("p2sh");
+    expect(await record.balance()).toMatchObject({
+      chain: "pepecoin",
+      confirmed: 1100n,
+      unconfirmed: 20n,
+      decimals: 8,
+    });
+    expect(urls).toEqual([`https://peppool.space/api/address/${address}`]);
+  });
+
   it("reads a Dogecoin balance through Blockchair", async () => {
     vi.stubEnv("BLOCKCHAIR_API_KEY", undefined);
     const address = "DRMqy4bGAnWpaShBFtTUoHEiBWj4HoiSfq";

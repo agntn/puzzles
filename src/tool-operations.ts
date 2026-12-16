@@ -373,6 +373,7 @@ export const facts = {
     "ethereum",
     "litecoin",
     "monero",
+    "pepecoin",
   ],
   statuses: Object.values(Status),
   techniques,

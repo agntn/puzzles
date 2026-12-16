@@ -15,6 +15,7 @@ import { Dogecoin } from "@agntn/keys/blockchains/dogecoin";
 import { ECash } from "@agntn/keys/blockchains/ecash";
 import { Ethereum } from "@agntn/keys/blockchains/ethereum";
 import { Litecoin } from "@agntn/keys/blockchains/litecoin";
+import { Pepecoin } from "@agntn/keys/blockchains/pepecoin";
 import { Chain } from "./chains.ts";
 import { AddressKind, PubkeyFormat } from "./parts.ts";
 
@@ -36,6 +37,7 @@ const wallets: Readonly<Record<Chain, AbstractBlockchain | undefined>> = {
   ethereum: new Ethereum(),
   litecoin: new Litecoin(),
   monero: undefined,
+  pepecoin: new Pepecoin(),
 };
 
 /**
@@ -53,6 +55,7 @@ const wifChains: Readonly<Record<Chain, WIFChain | undefined>> = {
   ethereum: undefined,
   litecoin: "litecoin",
   monero: undefined,
+  pepecoin: "pepecoin",
 };
 
 /** Address derivation needs information beyond the record's private key. */
@@ -112,7 +115,7 @@ function addressType(chain: Chain, kind: AddressKind): string | undefined {
  * Encodes a private key as the chain's mainnet WIF.
  *
  * @param {string} hexKey - Private key as 64 hex characters.
- * @param {Chain} chain - Chain the WIF belongs to; Bitcoin, Bitcoin Cash, eCash, Litecoin, Decred and Dogecoin have one.
+ * @param {Chain} chain - The chain, since a WIF alone can't tell Dogecoin from Pepecoin.
  * @param {boolean} compressed - Whether the public key is compressed.
  * @returns {string} The WIF string.
  */
@@ -124,7 +127,7 @@ export function privateKeyToWif(hexKey: string, chain: Chain, compressed: boolea
  * Decodes a mainnet WIF against the chain the record says it belongs to.
  *
  * @param {string} wif - Wallet Import Format key.
- * @param {Chain} chain - Chain the WIF belongs to; Bitcoin, Bitcoin Cash, eCash, Litecoin, Decred and Dogecoin have one.
+ * @param {Chain} chain - The chain, since a WIF alone can't tell Dogecoin from Pepecoin.
  * @returns {{ readonly compressed: boolean; readonly hex: string; }} The private key in hex and whether the WIF marks it compressed.
  */
 export function wifToPrivateKey(
