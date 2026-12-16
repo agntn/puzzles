@@ -127,6 +127,21 @@ describe("archived sources", () => {
     expect(method).toContain("That string in Brainwallet.org was the private key.");
   });
 
+  it("keeps both ends of the 80-bit range in the cited reply", async () => {
+    const puzzle = await requirePuzzle("80-bit");
+    const collection = await requireCollection(puzzle.collection());
+    const post = citedArchivedSources(puzzle, collection).find(
+      ({ source }) => sourceUrl(source) === puzzle.sourceUrl(),
+    );
+    assert(post?.citedBy === "puzzle");
+    const copy = readFileSync(path.join(root, `${post.source.file}.md`), "utf8");
+    const transcript = copy.split("\n## Transcript\n")[1];
+    expect(transcript).toContain("BTC Address(c): 1ECDLP8osCZHBB1LH5PVAUfFegeMgFb52q");
+    const range = puzzle.hints().find((hint) => hint.text.startsWith("minKey = "));
+    assert(range);
+    expect(transcript?.match(/(?:min|max)Key = 0x[\da-f]+/gu)?.join(" ")).toBe(range.text);
+  });
+
   it("keeps both bounty addresses in the TORCHED H34R7S opening post", async () => {
     const puzzle = await requirePuzzle("coin-artist/torched-h34r7s");
     const collection = await requireCollection(puzzle.collection());
