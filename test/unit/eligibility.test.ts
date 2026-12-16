@@ -34,7 +34,7 @@ afterEach(() => {
 
 describe("eligibility", () => {
   it("fills every field of gsmg from the record and the explorer's lifetime totals", async () => {
-    stubExplorers(876003172, 750353498);
+    stubExplorers(876013378, 750353498);
 
     const record = await eligibility("gsmg");
 
@@ -47,13 +47,13 @@ describe("eligibility", () => {
       kind: "p2pkh",
       status: "unsolved",
       unclaimed: true,
-      live: [{ address: gsmg, confirmed: 125649674n, funded: 876003172n, spent: 750353498n }],
+      live: [{ address: gsmg, confirmed: 125659880n, funded: 876013378n, spent: 750353498n }],
       conflicts: [],
       missing: [],
     });
     expect(record.verifier).toMatch(/^the private key of public key 04f4d1bb.+, which hashes to /u);
     expect(formatEligibility(record)).toContain(
-      `live\t${gsmg} 1.25649674 BTC confirmed, 0 BTC unconfirmed, received 8.76003172 BTC, spent 7.50353498 BTC, read from mempool at ${record.live[0]?.readAt}`,
+      `live\t${gsmg} 1.2565988 BTC confirmed, 0 BTC unconfirmed, received 8.76013378 BTC, spent 7.50353498 BTC, read from mempool at ${record.live[0]?.readAt}`,
     );
   });
 

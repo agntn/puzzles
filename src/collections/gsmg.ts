@@ -42,7 +42,7 @@ export const gsmgPuzzle = puzzle({
   pubkey: uncompressed(
     "04f4d1bbd91e65e2a019566a17574e97dae908b784b388891848007e4f55d5a4649c73d25fc5ed8fd7227cab0be4e576c0c6404db5aa546286563e4be12bf33559",
   ),
-  prize: 1.25649674,
+  prize: 1.2565988,
   transactions: [
     funding(
       "73e48ff571a7e9a4387574a50cf2fcb7b21b6ea5702c777a035664df57cbce02",
@@ -688,6 +688,56 @@ export const gsmgPuzzle = puzzle({
       "91b0f7e46c68a5f912eaf4e558f1e3fc1475a20a5c7c64918f30b8163636b5b9",
       "2026-10-13 22:38:17",
       0.0001137,
+    ),
+    increase(
+      "9175358b218a34c48f1f328b0e33403d7cbf4e176010d844bea873a327498e5b",
+      "2026-11-15 04:32:22",
+      0.00001337,
+    ),
+    increase(
+      "4e392ae663d1c995b224c63f07bfcce23e219ab06d5c30af8b084d3219a77241",
+      "2026-11-15 04:32:22",
+      0.00000546,
+    ),
+    increase(
+      "aebc91d2d56e56a88714840cee4b4d95ee19ab3f4c29bb921aa1ea616a4ad2d1",
+      "2026-11-19 09:57:32",
+      0.00001337,
+    ),
+    increase(
+      "f9ab6ca607a956ef1e2b27b7829caf52a8aa76d1ec35c4f0a81349635ce0e0be",
+      "2026-11-19 12:11:45",
+      0.00000546,
+    ),
+    increase(
+      "dcec8c94474bc401d43163e9e134eabd0021acc92fc078f8ff04072520befe09",
+      "2026-11-19 12:11:45",
+      0.00000546,
+    ),
+    increase(
+      "61c752a539fbf89568f4646bddd8eced5afe3183bc274cf0e33cf3e769b72f72",
+      "2026-11-19 12:12:21",
+      0.00000546,
+    ),
+    increase(
+      "da596a73342cbd31e676a3f0f5f6ee85a17c3820704bdaa463ed12de18c1a34d",
+      "2026-12-03 02:45:33",
+      0.00001337,
+    ),
+    increase(
+      "ce925f65b02f932334860ef7232ce8e6b8b01410951a7ee8f75a79d3c18bf1ec",
+      "2026-12-03 11:35:14",
+      0.00001337,
+    ),
+    increase(
+      "cce3c6992a2100820b58ee31babe1c3d0a86a16ceefa26a1a5a4f7f4ac6949ad",
+      "2026-12-03 11:51:06",
+      0.00001337,
+    ),
+    increase(
+      "8d7897fbb6a069df24dc365de72deb052a9fc9586abb17af572961f25d7204c5",
+      "2026-12-03 12:01:41",
+      0.00001337,
     ),
   ],
   assets: assets({

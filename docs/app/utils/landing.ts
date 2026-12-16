@@ -319,8 +319,8 @@ export const LANDING_STATIC: readonly LandingSample[] = [
     hash160: "a9553269572a317e39f0f518cb87c1a0ee1dbae4",
     redeemScript: undefined,
     witnessScript: undefined,
-    prize: "1.25649674 BTC",
-    prizeAmount: 1.25649674,
+    prize: "1.2565988 BTC",
+    prizeAmount: 1.2565988,
     currency: undefined,
     startedAt: "2019-04-13 16:32:40",
     solvedAt: undefined,
@@ -336,8 +336,8 @@ export const LANDING_STATIC: readonly LandingSample[] = [
     detail: "Puzzle has no private key",
     explorer: "https://blockstream.info/address/1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe",
     source: "https://gsmg.io/puzzle",
-    transactions: 129,
-    tool: "gsmg\tunsolved\t1.25649674 BTC\t1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe\nchain: bitcoin  address kind: p2pkh\nhash160: a9553269572a317e39f0f518cb87c1a0ee1dbae4\npublic key: 04f4d1bbd91e65e2a019566a17574e97dae908b784b388891848007e4f55d5a4649c73d25fc5ed8fd7227cab0be4e576c0c6404db5aa546286563e4be12bf33559 (uncompressed)\nprivate key: unknown\nstarted: 2019-04-13 16:32:40\ntransactions: 129, 122 small increases folded\n\tfunding\t2019-04-13 16:32:40\t5 BTC\t73e48ff571a7e9a4387574a50cf2fcb7b21b6ea5702c777a035664df57cbce02\n\tincrease\t2020-03-24 01:08:49\t0.00000666 BTC\ta2d2481d57e976dbaa84812a504097150ded09216957aeb7bf0177eaec6a7a8b\n\tincrease\t2020-05-11 20:02:50\t0.000007 BTC\ta798905f53fdcadcbd2e2a1e61d23ba69a07e26130a78c76da4bf4d7a170f383\n\tdecrease\t2020-05-11 20:02:50\t2.5 BTC\t2aa9a4a90be819d5122d70c993280785a0508f163521e7b38cebb4db0b071b13\n\tincrease\t2023-07-16 07:31:59\t0.00000666 BTC\tf28b0b68684b41c98c8c59f43558e2bfbe5aba30fef05fd7dc465dea62fbaed1\n\tincrease\t2023-09-25 07:00:59\t0.005355 BTC\t81d359291da8eeafea2fee9a1304497afeed289829495da19f1a5688573770fa\n\tdecrease\t2024-04-24 21:47:27\t1.25 BTC\t88cdb3cdca12b471551b1b26188508a14ca5fd8a415223ffb7c190381c9b9df3\n\t122 small increases\t2024-07-08 05:39:27 to 2026-10-13 22:38:17\t0.00325374 BTC\nasset: assets/gsmg/puzzle.png\nhint assets: assets/gsmg/follow-the-white-rabbit.png\nasset source: https://gsmg.io/puzzle\nstages: 7, folded, puzzles_stages lists them\nexplorer: https://blockstream.info/address/1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe\nsource: https://gsmg.io/puzzle\nfiles: 6 files, 0 archived sources; puzzles_assets lists them and reads one by its path",
+    transactions: 139,
+    tool: "gsmg\tunsolved\t1.2565988 BTC\t1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe\nchain: bitcoin  address kind: p2pkh\nhash160: a9553269572a317e39f0f518cb87c1a0ee1dbae4\npublic key: 04f4d1bbd91e65e2a019566a17574e97dae908b784b388891848007e4f55d5a4649c73d25fc5ed8fd7227cab0be4e576c0c6404db5aa546286563e4be12bf33559 (uncompressed)\nprivate key: unknown\nstarted: 2019-04-13 16:32:40\ntransactions: 139, 132 small increases folded\n\tfunding\t2019-04-13 16:32:40\t5 BTC\t73e48ff571a7e9a4387574a50cf2fcb7b21b6ea5702c777a035664df57cbce02\n\tincrease\t2020-03-24 01:08:49\t0.00000666 BTC\ta2d2481d57e976dbaa84812a504097150ded09216957aeb7bf0177eaec6a7a8b\n\tincrease\t2020-05-11 20:02:50\t0.000007 BTC\ta798905f53fdcadcbd2e2a1e61d23ba69a07e26130a78c76da4bf4d7a170f383\n\tdecrease\t2020-05-11 20:02:50\t2.5 BTC\t2aa9a4a90be819d5122d70c993280785a0508f163521e7b38cebb4db0b071b13\n\tincrease\t2023-07-16 07:31:59\t0.00000666 BTC\tf28b0b68684b41c98c8c59f43558e2bfbe5aba30fef05fd7dc465dea62fbaed1\n\tincrease\t2023-09-25 07:00:59\t0.005355 BTC\t81d359291da8eeafea2fee9a1304497afeed289829495da19f1a5688573770fa\n\tdecrease\t2024-04-24 21:47:27\t1.25 BTC\t88cdb3cdca12b471551b1b26188508a14ca5fd8a415223ffb7c190381c9b9df3\n\t132 small increases\t2024-07-08 05:39:27 to 2026-12-03 12:01:41\t0.0033558 BTC\nasset: assets/gsmg/puzzle.png\nhint assets: assets/gsmg/follow-the-white-rabbit.png\nasset source: https://gsmg.io/puzzle\nstages: 7, folded, puzzles_stages lists them\nexplorer: https://blockstream.info/address/1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe\nsource: https://gsmg.io/puzzle\nfiles: 6 files, 0 archived sources; puzzles_assets lists them and reads one by its path",
   },
   {
     id: "ledger-donjon/scissors-secret-sharing",
@@ -1754,7 +1754,7 @@ export const LANDING_STATIC: readonly LandingSample[] = [
 
 /** `stats()` at the landing's data version: the hero figure and the walk. */
 export const STATS_STATIC = {
-  dataVersion: "d6d1ba457439",
+  dataVersion: "9143acd23cd4",
   total: 559,
   solved: 335,
   unsolved: 112,
@@ -1763,13 +1763,13 @@ export const STATS_STATIC = {
   expired: 4,
   withPubkey: 451,
   unsolvedPrize: {
-    BTC: 909.9583394,
+    BTC: 909.95844146,
     ETH: 12.66255965826562,
     LTC: 3.02608794,
     AR: 1500.188092936237,
   },
   totalPrize: {
-    BTC: 1069.87772743,
+    BTC: 1069.87782949,
     ETH: 26.93566403483417,
     DOGE: 10000,
     BCH: 5.1,
@@ -2201,10 +2201,10 @@ export const FACTS_STATIC: readonly CollectionFactsData[] = [
     },
     chains: ["bitcoin"],
     prize: {
-      BTC: 1.25649674,
+      BTC: 1.2565988,
     },
     unsolvedPrize: {
-      BTC: 1.25649674,
+      BTC: 1.2565988,
     },
     withPubkey: 1,
     withKey: 0,
