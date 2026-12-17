@@ -20,6 +20,8 @@ import { resolveFileLinks } from "../../docs/app/utils/files.ts";
 import { toFileRows, toPuzzleView } from "../../docs/app/utils/puzzle-view.ts";
 import { citedArchivedSources } from "../../src/core/archived-sources.ts";
 import { puzzleFiles } from "../../src/core/files.ts";
+import { requirePuzzle } from "../../src/core/dataset.ts";
+import { requireCollection } from "../../src/core/registry.ts";
 import { keyLiteral, toSample } from "../../docs/app/utils/samples.ts";
 
 /*
@@ -120,6 +122,17 @@ describe("docs landing fixtures", () => {
       format: "markdown",
       date: "2026-08-22",
     });
+  });
+
+  it("opens the first Natasha page beside the transcript and the rest separately", async () => {
+    const puzzle = await requirePuzzle("natasha-otomoski");
+    const collection = await requireCollection(puzzle.collection());
+    const rows = toFileRows(puzzle, puzzleFiles([], citedArchivedSources(puzzle, collection)));
+    const base = "/assets/sources/natasha-otomoski/blockladder-2019-01-12";
+    expect(rows[0]).toMatchObject({ url: `${base}.md`, screenshot: `${base}.png` });
+    expect(rows.slice(1).map((row) => row.url)).toEqual(
+      Array.from({ length: 19 }, (_, index) => `${base}-${index + 2}.png`),
+    );
   });
 
   it("points a markdown file's relative links at the site or the repository", () => {

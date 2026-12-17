@@ -9,6 +9,7 @@ import {
   archivedSourceUrl as sourceUrl,
 } from "../../src/core/archived-sources.ts";
 import { all, datasetCollections, requirePuzzle } from "../../src/core/dataset.ts";
+import { puzzleFiles } from "../../src/core/files.ts";
 import { requireCollection } from "../../src/core/registry.ts";
 
 const root = path.resolve(import.meta.dirname, "../../assets/sources");
@@ -19,8 +20,6 @@ describe("archived sources", () => {
     "keeps provenance and the screenshot for %s",
     (file, source) => {
       const markdown = readFileSync(path.join(root, `${file}.md`), "utf8");
-      const screenshot = readFileSync(path.join(root, `${file}.png`));
-      const digest = createHash("sha256").update(screenshot).digest("hex");
       if ("tweet" in source) {
         /* A tweet dates itself: the ID carries the publication time. */
         const published = new Date(Number((BigInt(source.tweet) >> 22n) + 1288834974657n));
@@ -44,12 +43,22 @@ describe("archived sources", () => {
         expect(markdown).toContain(`archive_content: ${source.archive.content}\n`);
         expect(markdown).toContain(`](${capture})`);
       }
-      expect(markdown).toContain(`screenshot_sha256: ${digest}\n`);
-      expect(markdown).toContain(`](${path.basename(file)}.png)`);
       expect(markdown).toMatch(/## Transcript\n\n> /);
-      expect(screenshot.subarray(0, 8).toString("hex")).toBe("89504e470d0a1a0a");
-      expect(screenshot.readUInt32BE(16)).toBeGreaterThan(0);
-      expect(screenshot.readUInt32BE(20)).toBeGreaterThan(0);
+      const screenshots = puzzleFiles([], [{ source, citedBy: "puzzle" }]).filter(
+        (item) => item.kind === "screenshot",
+      );
+      expect(screenshots).toHaveLength("screenshotPages" in source ? source.screenshotPages : 1);
+      for (const [index, item] of screenshots.entries()) {
+        const screenshot = readFileSync(path.resolve(root, "../..", item.path));
+        const digest = createHash("sha256").update(screenshot).digest("hex");
+        const field = index === 0 ? "screenshot_sha256" : `screenshot_${index + 1}_sha256`;
+        expect(markdown).toContain(`${field}: ${digest}\n`);
+        expect(markdown).toContain(`](${path.basename(item.path)})`);
+        expect(screenshot.subarray(0, 8).toString("hex")).toBe("89504e470d0a1a0a");
+        expect(screenshot.readUInt32BE(16)).toBeGreaterThan(0);
+        expect(screenshot.readUInt32BE(20)).toBeGreaterThan(0);
+        expect(screenshot.length).toBeLessThanOrEqual(3_932_160);
+      }
     },
   );
 
@@ -125,6 +134,28 @@ describe("archived sources", () => {
     expect(method).toContain("loaded the Youtube video into Audacity");
     expect(method).toContain("loaded into Sonic Visualiser");
     expect(method).toContain("That string in Brainwallet.org was the private key.");
+  });
+
+  it("keeps the Natasha Otomoski question and akkort's answer in their own posts", async () => {
+    const puzzle = await requirePuzzle("natasha-otomoski");
+    const collection = await requireCollection(puzzle.collection());
+    const post = citedArchivedSources(puzzle, collection).find(
+      ({ source }) => sourceUrl(source) === puzzle.sourceUrl(),
+    );
+    assert(post?.citedBy === "puzzle");
+    const copy = readFileSync(path.join(root, `${post.source.file}.md`), "utf8");
+    const [opening, comments] = copy.split("\n## Comments\n");
+    expect(opening?.split("\n## Transcript\n")[1]).toContain(
+      "WhyTheCombOfNatashaOtomoskiHas21Teeth?.txt",
+    );
+    assert(comments);
+    const ids = [...comments.matchAll(/^\*\*.+, \[msg(\d+)\]\(/gm)].map((match) => match[1]);
+    expect(ids).toHaveLength(394);
+    expect(new Set(ids).size).toBe(394);
+    expect(comments.split("[msg52231664]")[1]?.split("\n**")[0]).toContain(
+      "SheHadTheIdeaWhileCombingHerHair",
+    );
+    expect(comments.split("[msg52236254]")[1]?.split("\n**")[0]).toContain("base58 decoded key is");
   });
 
   it("keeps both ends of the 80-bit range in the cited reply", async () => {

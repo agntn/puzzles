@@ -55,7 +55,7 @@ const IMAGE_SIGNATURES = [
 ] as const;
 
 /**
- * The record's files, then each cited page's reading copy with its screenshot.
+ * The record's files, then each reading copy with its screenshots in page order.
  *
  * @param {readonly AssetLink[]} links - The files the record ships.
  * @param {readonly CitedSource[]} sources - The copies the puzzle cites.
@@ -70,7 +70,7 @@ export function puzzleFiles(
     ...sources.flatMap(({ citedBy, source }) => {
       const base = archivedSourceBase(source);
       const capture = archivedSourceCapture(source);
-      return [
+      const files: PuzzleFile[] = [
         {
           kind: "source",
           path: `${base}.md`,
@@ -80,8 +80,13 @@ export function puzzleFiles(
           origin: archivedSourceUrl(source),
           ...(capture === undefined ? {} : { archive: capture }),
         },
-        { kind: "screenshot", path: `${base}.png`, url: assetUrlOf(`${base}.png`), citedBy },
-      ] as const;
+      ];
+      const pages = "screenshotPages" in source ? source.screenshotPages : 1;
+      for (let page = 1; page <= pages; page++) {
+        const path = page === 1 ? `${base}.png` : `${base}-${page}.png`;
+        files.push({ kind: "screenshot", path, url: assetUrlOf(path), citedBy });
+      }
+      return files;
     }),
   ];
 }
