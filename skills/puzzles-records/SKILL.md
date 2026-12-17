@@ -25,18 +25,20 @@ A field goes in only when a citable source states it. Do not run a solver, a dec
 
 ```ts
 import { puzzle } from "../../core/puzzle.ts";
-import { funding, official, puzzle } from "../../core/parts.ts";
+import { funding, official } from "../../core/parts.ts";
 
 export const exampleLevel1 = puzzle({
   id: "example/level-1",
   chain: "bitcoin",
-  address: "1…",
-  sourceUrl: "https://…",
+  address: "1BoatSLRHtKNngkdXEeobR76b53LETtpyT",
+  sourceUrl: "https://example.org/level-1",
   startedAt: "2026-01-01 00:00:00",
-  transactions: [funding("txid…", "2026-01-01 00:00:00", 0.5)],
-  hints: [official("The first clue, as written.", "https://…")],
+  transactions: [funding("0".repeat(64), "2026-01-01 00:00:00", 0.5)],
+  hints: [official("The first clue, as written.", "https://example.org/level-1")],
 });
 ```
+
+Does it run as written? Yes. Is there half a bitcoin up for grabs? No. The funding transaction is fictional.
 
 ## Fixing a record
 
