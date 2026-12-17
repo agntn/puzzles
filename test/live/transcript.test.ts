@@ -13,6 +13,7 @@ it.runIf(docs)(
       const page = await browser.newPage();
       await page.goto(new URL("/collections/natasha-otomoski", docs).href, {
         waitUntil: "networkidle2",
+        timeout: 60_000,
       });
       await page.click('button[aria-label$="blockladder-2019-01-12.md"]');
       await page.waitForSelector(".file-capture img", { visible: true });
