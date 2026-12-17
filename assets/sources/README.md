@@ -376,7 +376,7 @@ Comment text, authors and scores come from Arctic Shift for Quizchain from block
 
 ### Bitcointalk and Stacker News captures
 
-Headless Chromium captured the live Bitcointalk threads, one page at a time. The screenshots stack those pages in order. The transcripts come from the live HTML, matched post by post against Wayback where a capture exists.
+Headless Chromium captured the live Bitcointalk threads, one page at a time. Most screenshots stack the pages in order. Natasha Otomoski gets one PNG per page. A single image would be 141,869 pixels tall. The transcripts come from the live HTML, matched post by post against Wayback where a capture exists.
 
 Two posts stand alone: the 80-bit reply and the TORCHED H34R7S opening post. The forum showed placeholders for both TORCHED pictures, so they came straight from Imgur.
 
@@ -390,7 +390,9 @@ The local screenshots are captures made in 2026, not proof of how the page looke
 
 ## Adding a source
 
-1. Keep one `.md` and `.png` pair under the collection directory. Name it with the author handle and the UTC date. Add the tweet ID or the Reddit thread ID when the author posted more than once that day.
+For a long thread, keep the first screenshot at the usual path and add `-2.png`, `-3.png` and so on. Set `screenshotPages` to the total, link each page and record its digest as `screenshot_2_sha256`, `screenshot_3_sha256` and so on.
+
+1. Keep the `.md` and `.png` under the collection directory. Name them with the author handle and the UTC date. Add the tweet ID or the Reddit thread ID when that author posted more than once that day.
 2. Keep the URL in the puzzle record. The archive is supporting evidence, not another dataset or a replacement source URL.
 3. Copy the frontmatter fields from an existing entry and link its screenshot in the body.
 4. Look for an older capture. For a tweet, of both the `twitter.com` and `x.com` URL, under every handle the account has had. Wayback files a capture under the name the account had that day, so GemfinderOfX's January 2025 posts sit under IrrationalLibs. For anything else, of every URL the same page answers on. On Reddit that means the `www` and `old` hosts, and their captures differ wildly, because one of them renders as an empty app shell.

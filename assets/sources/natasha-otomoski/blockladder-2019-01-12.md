@@ -6,7 +6,26 @@ archived: "2026-12-17"
 archive_url: https://web.archive.org/web/20200619115716/https://bitcointalk.org/index.php?topic=5096267.0;all
 archive_date: "2020-06-19T11:57:16Z"
 archive_content: confirmed
-screenshot_sha256: 141065968ef6433c9aea3a47d3a97ddba6de14dd7479b9b2cd3c491506a65045
+screenshot_sha256: 143bf1bb55defa95ed5099b93aac5ffc479358ae2652d00873d4c063d8b4cf51
+screenshot_2_sha256: c3f1433013e824d8a62aead2ffa80a578dd0d65f9c01aaf5c3aa8fa08718c564
+screenshot_3_sha256: 1a7472943817019bd7a83724c385d478a2be306640a66fb313677d099f8938fc
+screenshot_4_sha256: 262c341d84a015fcc898adf922c3bedba3093522d81c99be230d7c8d52e1fd9f
+screenshot_5_sha256: 887768dbb447c5bad276cdaeb0c3dbad065fcac43c70c5dfae0887eaa21c0854
+screenshot_6_sha256: 16bb46e39708f1b9bb40cfe3a31d9277d582cfdced5dc462056e6654013efe5c
+screenshot_7_sha256: 696c1f77465406df20ffd7dd7bef16e5f70b527dc9d988f3f3ac522904b39011
+screenshot_8_sha256: ffe23fe1b9799070409aeac521c08f3813b12a9b8613ac2b10fd0629945673b7
+screenshot_9_sha256: 642af8d408a8d4493d54f5132f36838aaf75ac600ef7ead6660565b6626bc91c
+screenshot_10_sha256: eb34de3decd45b460e6612c88944931ee0945dface686c7830b0f8a232d22a8b
+screenshot_11_sha256: 3fd302cbe09ba279cc1aea03446184bca7b4a3471c144c3d033acf87fe11d9df
+screenshot_12_sha256: cc1bfb47bc09dbdd3de7f1bcee4a801a9ecd6c6fd00bff8d92bfc4812b47c972
+screenshot_13_sha256: fab3a06fb14d79498e426905139829f3ac514fbb381f7417bb6a9362dd805c05
+screenshot_14_sha256: 86f9ec2a01210b4e965a70c1b65191869c5981cb879cd68966cecb44258fa7a8
+screenshot_15_sha256: 78fce4857d0b82d364b47bdf87de3267d9d1836cd80e763498e040a6a622ef7d
+screenshot_16_sha256: 53d77466b366f4b6f9d6e67dcac9b7e21f0887845499c7dcecafc69cc7ea081b
+screenshot_17_sha256: e5180d9d8936536e47511f07defeff64f762a45f7fea9f162796796d0d5ee603
+screenshot_18_sha256: 0c01f6926a0d7e3aeaeee4be53a339fce05691863617f4a81b0a37c693d45b30
+screenshot_19_sha256: 4f898757e4d65022dd11382d0339b27d0b850d98c6d7efe005d0e04ad1815834
+screenshot_20_sha256: f5d08c4a1c96ec3e50578eadab0b87ed2a0acc58facf3804bb8fa76b14095369
 ---
 
 # Ok, here's a 1BTC puzzle
@@ -19,9 +38,13 @@ The reply worth keeping next to [akkort's eight words](https://bitcointalk.org/i
 
 The [Wayback capture of the whole thread](https://web.archive.org/web/20200619115716/https://bitcointalk.org/index.php?topic=5096267.0;all) dates to June 19, 2020 at 11:57:16 UTC. Its text matches 394 of the 395 posts below by message ID after whitespace normalization. The [last reply](https://bitcointalk.org/index.php?topic=5096267.msg58479725#msg58479725) came in November 2021. Posts that only survive in the capture stay there.
 
-The transcript follows the twenty live pages on December 17, 2026. Times are UTC. Quotes nest, smileys have names in brackets and signatures stay out. The screenshot stacks those same pages in order, rendered in headless Chromium with the forum's styles and images, including its placeholders for missing pictures.
+The transcript follows the twenty live pages on December 17, 2026. Times are UTC. Quotes nest, smileys have names in brackets and signatures stay out.
 
-![The twenty pages of the Natasha Otomoski thread](blockladder-2019-01-12.png)
+Headless Chromium rendered the pages with the forum’s styles and images, including its placeholders for missing pictures. Each PNG shows one page, scaled down if it ran over 8,000 pixels tall.
+
+![Page 1 of the Natasha Otomoski thread](blockladder-2019-01-12.png)
+
+Screenshots by page: [2](blockladder-2019-01-12-2.png), [3](blockladder-2019-01-12-3.png), [4](blockladder-2019-01-12-4.png), [5](blockladder-2019-01-12-5.png), [6](blockladder-2019-01-12-6.png), [7](blockladder-2019-01-12-7.png), [8](blockladder-2019-01-12-8.png), [9](blockladder-2019-01-12-9.png), [10](blockladder-2019-01-12-10.png), [11](blockladder-2019-01-12-11.png), [12](blockladder-2019-01-12-12.png), [13](blockladder-2019-01-12-13.png), [14](blockladder-2019-01-12-14.png), [15](blockladder-2019-01-12-15.png), [16](blockladder-2019-01-12-16.png), [17](blockladder-2019-01-12-17.png), [18](blockladder-2019-01-12-18.png), [19](blockladder-2019-01-12-19.png), [20](blockladder-2019-01-12-20.png).
 
 ## Transcript
 
@@ -109,7 +132,7 @@ The transcript follows the twenty live pages on December 17, 2026. Times are UTC
 >
 > > The solution is a 32 characters long plain-text (the private key).
 >
-> As far as I know, there is no 32 character private key. A mini private key would have 30 characters.
+> As far as I know, there is no 32 character private key. A [mini private key](https://en.bitcoin.it/wiki/Mini_private_key_format) would have 30 characters.
 
 **nutildah**, 2019-01-13 14:31:53 UTC, [msg49211558](https://bitcointalk.org/index.php?topic=5096267.msg49211558#msg49211558):
 
@@ -119,7 +142,7 @@ The transcript follows the twenty live pages on December 17, 2026. Times are UTC
 > >
 > > > The solution is a 32 characters long plain-text (the private key).
 > >
-> > As far as I know, there is no 32 character private key. A mini private key would have 30 characters.
+> > As far as I know, there is no 32 character private key. A [mini private key](https://en.bitcoin.it/wiki/Mini_private_key_format) would have 30 characters.
 >
 > I can only guess he means it is a brainwallet mnemonic. Don't mind giving additional hints, I've given up guessing... A couple parts that threw me was the anagram of Satoshi Nakamoto and the fact that it ends with ".txt"...
 > "WhyTheCombOfNatashaOtomoskiHas21" itself is 32 characters long and consists of 8 words... Hmm...
@@ -175,7 +198,7 @@ The transcript follows the twenty live pages on December 17, 2026. Times are UTC
 > >
 > > > The solution is a 32 characters long plain-text (the private key).
 > >
-> > As far as I know, there is no 32 character private key. A mini private key would have 30 characters.
+> > As far as I know, there is no 32 character private key. A [mini private key](https://en.bitcoin.it/wiki/Mini_private_key_format) would have 30 characters.
 >
 > usually every character is represented as 1 byte and considering a private key is 32 bytes you can simply convert a 32 char long string to a 32 byte long byte array and use it as a private key.
 > for instance this sentence ("Hi this is satoshi nakamoto comb") is 32 byte long and can be represented as "48692074686973206973207361746f736869206e616b616d6f746f20636f6d62" in base16 or "KyeU5gX2cQJvtJkSGLetfHPmZaBJpauf3D6yDuP6tDAdzjCrAHnL" in base58 WIF.
@@ -190,7 +213,7 @@ The transcript follows the twenty live pages on December 17, 2026. Times are UTC
 > > >
 > > > > The solution is a 32 characters long plain-text (the private key).
 > > >
-> > > As far as I know, there is no 32 character private key. A mini private key would have 30 characters.
+> > > As far as I know, there is no 32 character private key. A [mini private key](https://en.bitcoin.it/wiki/Mini_private_key_format) would have 30 characters.
 > >
 > > usually every character is represented as 1 byte and considering a private key is 32 bytes you can simply convert a 32 char long string to a 32 byte long byte array and use it as a private key.
 > > for instance this sentence ("Hi this is satoshi nakamoto comb") is 32 byte long and can be represented as "10f0c810a0c56a1282574ce4bf9d3e843afc5be688c277ab75e6da1e6f95d756" in base16 or "Kwne8vNfRRiq8d6CB6YpCtbK6EKCRyoCjPGomLshKgubBWwiDQWD" in base58 WIF.
@@ -239,7 +262,7 @@ The transcript follows the twenty live pages on December 17, 2026. Times are UTC
 > > > >
 > > > > > The solution is a 32 characters long plain-text (the private key).
 > > > >
-> > > > As far as I know, there is no 32 character private key. A mini private key would have 30 characters.
+> > > > As far as I know, there is no 32 character private key. A [mini private key](https://en.bitcoin.it/wiki/Mini_private_key_format) would have 30 characters.
 > > >
 > > > usually every character is represented as 1 byte and considering a private key is 32 bytes you can simply convert a 32 char long string to a 32 byte long byte array and use it as a private key.
 > > > for instance this sentence ("Hi this is satoshi nakamoto comb") is 32 byte long and can be represented as "10f0c810a0c56a1282574ce4bf9d3e843afc5be688c277ab75e6da1e6f95d756" in base16 or "Kwne8vNfRRiq8d6CB6YpCtbK6EKCRyoCjPGomLshKgubBWwiDQWD" in base58 WIF.
@@ -529,7 +552,7 @@ The transcript follows the twenty live pages on December 17, 2026. Times are UTC
 >
 > > G/cbms/K/DNzcRin5v2B03iXdbpdVoZbTebt7KG95j3FUqnJvcP9rDYcGpSV27RLspR7SlPjqma4h0tDAMwovIo=[/b]&#91;/color]
 >
-> This is part of the signed message, click to verify.
+> This is part of the signed message, [click to verify](http://brainwalletx.github.io/#verify?vrAddr=179sxfh6rw6bHSo5wVUhLP96k46QaEzVP&vrMsg=Ok%2C%20here's%20a%201BTC%20puzzle.%0A%0AThe%20question%20is%20the%20following%3A%0A%0AWhyTheCombOfNatashaOtomoskiHas21Teeth%3F.txt%0A%0AThe%20solution%20is%20a%2032%20characters%20long%20plain-text%20%28the%20private%20key%29.%0A%0AHint%3A%208%20camel%20case%20english%20words%2C%20no%20special%20symbols%0A%0AHappy%20puzzling!&vrSig=G%2Fcbms%2FK%2FDNzcRin5v2B03iXdbpdVoZbTebt7KG95j3FUqnJvcP9rDYcGpSV27RLspR7SlPjqma4h0tDAMwovIo%3D).
 
 **ryap12**, 2019-01-19 19:59:20 UTC, [msg49319062](https://bitcointalk.org/index.php?topic=5096267.msg49319062#msg49319062):
 
@@ -545,7 +568,7 @@ The transcript follows the twenty live pages on December 17, 2026. Times are UTC
 > >
 > > > G/cbms/K/DNzcRin5v2B03iXdbpdVoZbTebt7KG95j3FUqnJvcP9rDYcGpSV27RLspR7SlPjqma4h0tDAMwovIo=[/b]&#91;/color]
 > >
-> > This is part of the signed message, click to verify.
+> > This is part of the signed message, [click to verify](http://brainwalletx.github.io/#verify?vrAddr=179sxfh6rw6bHSo5wVUhLP96k46QaEzVP&vrMsg=Ok%2C%20here's%20a%201BTC%20puzzle.%0A%0AThe%20question%20is%20the%20following%3A%0A%0AWhyTheCombOfNatashaOtomoskiHas21Teeth%3F.txt%0A%0AThe%20solution%20is%20a%2032%20characters%20long%20plain-text%20%28the%20private%20key%29.%0A%0AHint%3A%208%20camel%20case%20english%20words%2C%20no%20special%20symbols%0A%0AHappy%20puzzling!&vrSig=G%2Fcbms%2FK%2FDNzcRin5v2B03iXdbpdVoZbTebt7KG95j3FUqnJvcP9rDYcGpSV27RLspR7SlPjqma4h0tDAMwovIo%3D).
 >
 > Thanks LoyceV. Now I can disregard "**G/cbms/K/DNzcRin5v2B03iXdbpdVoZbTebt7KG95j3FUqnJvcP9rDYcGpSV27RLspR7SlPjqma4h0tDAMwovIo**" and just focus on the rest.
 > What I know is that .txt is the file format for notepads. Could involve on creating a new file in notepad.
@@ -770,7 +793,7 @@ The transcript follows the twenty live pages on December 17, 2026. Times are UTC
 > > or doing all the steps: private key -> public key; public key -> address and see if match with the address above? [Huh]
 > > thank you
 >
-> go to this link and enter your 32 character answer into upper text area, it will show you 64 character hexadecimal equal to your text. copy the hexadecimal and go to this link , click on "wallet details" button and paste 64 character hexadecimal into the text area, and click on "View Details" button. it will shows you a public address. if your answer be correct then that public address should be equal to this puzzle public address.
+> [go to this link](https://www.online-toolz.com/tools/text-hex-convertor.php) and enter your 32 character answer into upper text area, it will show you 64 character hexadecimal equal to your text. copy the hexadecimal and [go to this link](https://www.bitaddress.org) , click on "wallet details" button and paste 64 character hexadecimal into the text area, and click on "View Details" button. it will shows you a public address. if your answer be correct then that public address should be equal to this puzzle public address.
 
 **LoyceV**, 2019-01-22 09:56:26 UTC, [msg49362710](https://bitcointalk.org/index.php?topic=5096267.msg49362710#msg49362710):
 
@@ -1942,7 +1965,7 @@ The transcript follows the twenty live pages on December 17, 2026. Times are UTC
 > > This is actually a pretty good explanation, i can see what you mean - and i think you are right, that being said, it's until now been pretty interesting and learning for me to dig into this puzzle.
 > > Is there a way to automate the process of testing larger "option 2" possibilities?
 >
-> to doing that I've written a python script for myself. you can download it from this link. for running it you need Python 3.6 or newer and "blocksmith" module for Python. after installing Python open Command Pormpt and write:
+> to doing that I've written a python script for myself. you can [download it from this link](https://anonfile.com/m2a1X8scb1/key-finder.py_zip). for running it you need Python 3.6 or newer and "blocksmith" module for Python. after installing Python open Command Pormpt and write:
 > **Code:**
 >
 > ```text
@@ -1967,7 +1990,7 @@ The transcript follows the twenty live pages on December 17, 2026. Times are UTC
 >
 > > **Quote from: BitThinker42 on February 06, 2019, 01:41:49 PM**
 > >
-> > > to doing that I've written a python script for myself. you can download it from this link. for running it you need Python 3.6 or newer and "blocksmith" module for Python. after installing Python open Command Pormpt and write:
+> > > to doing that I've written a python script for myself. you can [download it from this link](https://anonfile.com/m2a1X8scb1/key-finder.py_zip). for running it you need Python 3.6 or newer and "blocksmith" module for Python. after installing Python open Command Pormpt and write:
 > > > **Code:**
 > > >
 > > > ```text
@@ -2632,7 +2655,7 @@ The transcript follows the twenty live pages on December 17, 2026. Times are UTC
 > > My script has already processed 1/10 of the permutations based on BIP39 word list, nothing
 > > Another script has already processed 1/5 of the permutations based on the transcript of the <https://www.youtube.com/watch?v=AABkJ55Zz3A> page, nothing
 >
-> considering there are 2048^8 permutations of the bip39 list, i doubt that. The number of valid possibilities using that list is ~2000x smaller (161,735,049,399,563,309,103,078 - see this post for how it was derived). my program can check 100K phrases/s and it would take ~5B years to check 10% of those.
+> considering there are 2048^8 permutations of the bip39 list, i doubt that. The number of valid possibilities using that list is ~2000x smaller (161,735,049,399,563,309,103,078 - see [this post for how it was derived](https://bitcointalk.org/index.php?topic=5096267.msg49490070#msg49490070)). my program can check 100K phrases/s and it would take ~5B years to check 10% of those.
 
 **greg007r**, 2019-02-16 19:21:41 UTC, [msg49774786](https://bitcointalk.org/index.php?topic=5096267.msg49774786#msg49774786), edited 2019-02-16 20:00:23 UTC:
 
@@ -2643,7 +2666,7 @@ The transcript follows the twenty live pages on December 17, 2026. Times are UTC
 > > > My script has already processed 1/10 of the permutations based on BIP39 word list, nothing
 > > > Another script has already processed 1/5 of the permutations based on the transcript of the <https://www.youtube.com/watch?v=AABkJ55Zz3A> page, nothing
 > >
-> > considering there are 2048^8 permutations of the bip39 list, i doubt that. The number of valid possibilities using that list is ~2000x smaller (161,735,049,399,563,309,103,078 - see this post for how it was derived). my program can check 100K phrases/s and it would take ~5B years to check 10% of those.
+> > considering there are 2048^8 permutations of the bip39 list, i doubt that. The number of valid possibilities using that list is ~2000x smaller (161,735,049,399,563,309,103,078 - see [this post for how it was derived](https://bitcointalk.org/index.php?topic=5096267.msg49490070#msg49490070)). my program can check 100K phrases/s and it would take ~5B years to check 10% of those.
 >
 > Yes, you are right but you can downsize drastically the amount of possible permutations by :
 > \- Keeping 1/10 of the BIP39 list (from 2048 to 230), removing all not related words (eg: Drift,Fish and Fiscal) and keeping interrsting ones (eg : satoshi, million,coin,supply, tooth, one ...)
@@ -2704,7 +2727,7 @@ The transcript follows the twenty live pages on December 17, 2026. Times are UTC
 > > > > > My script has already processed 1/10 of the permutations based on BIP39 word list, nothing
 > > > > > Another script has already processed 1/5 of the permutations based on the transcript of the <https://www.youtube.com/watch?v=AABkJ55Zz3A> page, nothing
 > > > >
-> > > > considering there are 2048^8 permutations of the bip39 list, i doubt that. The number of valid possibilities using that list is ~2000x smaller (161,735,049,399,563,309,103,078 - see this post for how it was derived). my program can check 100K phrases/s and it would take ~5B years to check 10% of those.
+> > > > considering there are 2048^8 permutations of the bip39 list, i doubt that. The number of valid possibilities using that list is ~2000x smaller (161,735,049,399,563,309,103,078 - see [this post for how it was derived](https://bitcointalk.org/index.php?topic=5096267.msg49490070#msg49490070)). my program can check 100K phrases/s and it would take ~5B years to check 10% of those.
 > > >
 > > > Yes, you are right but you can downsize drastically the amount of possible permutations by :
 > > > \- Keeping 1/10 of the BIP39 list (from 2048 to 230), removing all not related words (eg: Drift,Fish and Fiscal) and keeping interrsting ones (eg : satoshi, million,coin,supply, tooth, one ...)
@@ -2789,7 +2812,7 @@ The transcript follows the twenty live pages on December 17, 2026. Times are UTC
 > > > > > > > My script has already processed 1/10 of the permutations based on BIP39 word list, nothing
 > > > > > > > Another script has already processed 1/5 of the permutations based on the transcript of the <https://www.youtube.com/watch?v=AABkJ55Zz3A> page, nothing
 > > > > > >
-> > > > > > considering there are 2048^8 permutations of the bip39 list, i doubt that. The number of valid possibilities using that list is ~2000x smaller (161,735,049,399,563,309,103,078 - see this post for how it was derived). my program can check 100K phrases/s and it would take ~5B years to check 10% of those.
+> > > > > > considering there are 2048^8 permutations of the bip39 list, i doubt that. The number of valid possibilities using that list is ~2000x smaller (161,735,049,399,563,309,103,078 - see [this post for how it was derived](https://bitcointalk.org/index.php?topic=5096267.msg49490070#msg49490070)). my program can check 100K phrases/s and it would take ~5B years to check 10% of those.
 > > > > >
 > > > > > Yes, you are right but you can downsize drastically the amount of possible permutations by :
 > > > > > \- Keeping 1/10 of the BIP39 list (from 2048 to 230), removing all not related words (eg: Drift,Fish and Fiscal) and keeping interrsting ones (eg : satoshi, million,coin,supply, tooth, one ...)
@@ -3620,7 +3643,7 @@ The transcript follows the twenty live pages on December 17, 2026. Times are UTC
 > > EDIT: fail. 20 teeth not 21 I'm tired
 > > EDIT2: fixed
 >
-> all of these clues are in Bitcoin Mailing List Archive. in this Link you can see a mail from Hal Finney to Satoshi that he mistakingly mentioned the total number of Bitcois 20 milion:
+> all of these clues are in Bitcoin Mailing List Archive. in this [Link you can see a mail from Hal Finney to Satoshi](https://sourceforge.net/p/bitcoin/mailman/bitcoin-list/?viewmonth=200901) that he mistakingly mentioned the total number of Bitcois 20 milion:
 > **Code:**
 >
 > ```text
@@ -3721,7 +3744,7 @@ The transcript follows the twenty live pages on December 17, 2026. Times are UTC
 > > > EDIT: fail. 20 teeth not 21 I'm tired
 > > > EDIT2: fixed
 > >
-> > all of these clues are in Bitcoin Mailing List Archive. in this Link you can see a mail from Hal Finney to Satoshi that he mistakingly mentioned the total number of Bitcois 20 milion:
+> > all of these clues are in Bitcoin Mailing List Archive. in this [Link you can see a mail from Hal Finney to Satoshi](https://sourceforge.net/p/bitcoin/mailman/bitcoin-list/?viewmonth=200901) that he mistakingly mentioned the total number of Bitcois 20 milion:
 > > **Code:**
 > >
 > > ```text
@@ -4006,7 +4029,7 @@ The transcript follows the twenty live pages on December 17, 2026. Times are UTC
 **runlola**, 2019-05-22 02:38:07 UTC, [msg51161602](https://bitcointalk.org/index.php?topic=5096267.msg51161602#msg51161602):
 
 > Assuming the answer is a grammatically correct sentence, you can greatly reduce the search space by only testing grammatically correct sentences:
-> Grab all unique eight word sentences from a large corpus (wikipedia, ebook collection, etc.)Perform part-of-speech tagging on each sentence and retain all unique tagsetsFor each tagset, iterate through all possible combinations of matching words for the parts of speech. Wordlists for parts of speech can be obtained from WordNet.
+> Grab all unique eight word sentences from a large corpus (wikipedia, ebook collection, etc.)Perform [part-of-speech tagging](https://en.wikipedia.org/wiki/Part-of-speech_tagging) on each sentence and retain all unique tagsetsFor each tagset, iterate through all possible combinations of matching words for the parts of speech. Wordlists for parts of speech can be obtained from [WordNet](https://en.wikipedia.org/wiki/WordNet).
 
 **jakelyson**, 2019-05-22 04:38:53 UTC, [msg51162480](https://bitcointalk.org/index.php?topic=5096267.msg51162480#msg51162480):
 
@@ -4673,7 +4696,7 @@ The transcript follows the twenty live pages on December 17, 2026. Times are UTC
 > > Exactly!...how the heck do we check?
 >
 > It's fairly simple.
-> You convert your 8 word/32 char, CamelCase English phrase with no special symbols into a private key/address (ie. brain wallet)... if you get the address: 179sxfh6rw6bHSo5wVUhLP96k46QaEzVP then you go it correct. If you don't get that address, then you're wrong.
+> You convert your 8 word/32 char, CamelCase English phrase with no special symbols into a private key/address (ie. brain wallet)... if you get the address: [179sxfh6rw6bHSo5wVUhLP96k46QaEzVP](https://www.blockchain.com/btc/address/179sxfh6rw6bHSo5wVUhLP96k46QaEzVP) then you go it correct. If you don't get that address, then you're wrong.
 
 **jajorda23**, 2019-06-30 22:14:02 UTC, [msg51664754](https://bitcointalk.org/index.php?topic=5096267.msg51664754#msg51664754):
 
@@ -5424,7 +5447,7 @@ The transcript follows the twenty live pages on December 17, 2026. Times are UTC
 
 **morvillz7z**, 2019-08-22 21:29:47 UTC, [msg52237774](https://bitcointalk.org/index.php?topic=5096267.msg52237774#msg52237774):
 
-> watashi-kokoto hinted that the puzzle might have a shit solution. Four of the three-letter words are suggested by him in this post. That picture on page 1 is basically the private key itself. [Grin] I knew watashi-kokoto was blockladder from the very start but I thought all his posts/clues are a way for him to divert us from the real solution...guess not.
+> watashi-kokoto hinted that the puzzle might have a [shit solution](https://bitcointalk.org/index.php?topic=5096267.msg49315645#msg49315645). Four of the three-letter words are suggested by him in this [post](https://bitcointalk.org/index.php?topic=5096267.msg49303997#msg49303997). That picture on page 1 is basically the private key itself. [Grin] I knew watashi-kokoto was blockladder from the very start but I thought all his posts/clues are a way for him to divert us from the real solution...guess not.
 
 **Wendigo**, 2019-08-23 04:42:46 UTC, [msg52239621](https://bitcointalk.org/index.php?topic=5096267.msg52239621#msg52239621):
 
@@ -5580,7 +5603,7 @@ The transcript follows the twenty live pages on December 17, 2026. Times are UTC
 > > I think the best hint for this puzzle was this photo, but we can't see it
 > > <https://bitcointalk.org/index.php?topic=5096267.msg49216504#msg49216504>
 >
-> [Image: <https://i.ibb.co/h98nRmP/natasha.jpg>]
+> [[Image](https://ibb.co/Syv1X3h): <https://i.ibb.co/h98nRmP/natasha.jpg>]
 
 **TalesfRthCrypt**, 2019-08-28 00:08:10 UTC, [msg52287082](https://bitcointalk.org/index.php?topic=5096267.msg52287082#msg52287082):
 

@@ -2205,6 +2205,7 @@ export const archivedSources = [
   },
   {
     file: "natasha-otomoski/blockladder-2019-01-12",
+    screenshotPages: 20,
     url: "https://bitcointalk.org/index.php?topic=5096267.0",
     author: "blockladder",
     date: "2019-01-12",
