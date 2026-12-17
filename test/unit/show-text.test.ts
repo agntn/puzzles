@@ -237,6 +237,9 @@ describe("puzzles_show text", () => {
     expect(block.find((line) => line.startsWith("\t\tanswer: causality"))).toMatch(
       /\tanswer source: https:\/\/github\.com\/puzzlehunt\/.+\tanswer date: 2020-04-26$/u,
     );
+    expect(block.find((line) => line.includes("IN CASE YOU MANAGE TO CRACK THIS"))).toContain(
+      "c4b6a20e8bff6ae1df1e8b1819b6fd1d27d361df/README.md#L264-L274\tanswer date: 2020-04-26",
+    );
   });
 
   it("folds more than three stages into a pointer at what lists them all", async () => {

@@ -17,7 +17,7 @@ import {
 } from "../core/parts.ts";
 import { puzzle } from "../core/puzzle.ts";
 
-/** The community writeup of every published step, pinned to the commit the answers cite. */
+/** The community writeup after the keyed alphabet replaced the substitution solver. */
 const WRITEUP =
   "https://github.com/puzzlehunt/gsmgio-5btc-puzzle/blob/fb92dd15487c6e2d275adb8c923698b7166c328e/README.md";
 
@@ -840,8 +840,8 @@ export const gsmgPuzzle = puzzle({
       {
         artifacts: [artifact("ciphertext", CHOICE, "phase3.txt")],
         solution: answer(
-          "A VIC straddling checkerboard with 1 and 4 as the blank digits, then a substitution solver over its letters, turns the number into IN CASE YOU MANAGE TO CRACK THIS THE PRIVATE KEYS BELONG TO HALF AND BETTER HALF AND THEY ALSO NEED FUNDS TO LIVE.",
-          PHASE_3,
+          "The April 2020 writeup used a plain alphabet on a VIC straddling checkerboard with 1 and 4 blank. A substitution solver turned the result into IN CASE YOU MANAGE TO CRACK THIS THE PRIVATE KEYS BELONG TO HALF AND BETTER HALF AND THEY ALSO NEED FUNDS TO LIVE.",
+          "https://github.com/puzzlehunt/gsmgio-5btc-puzzle/blob/c4b6a20e8bff6ae1df1e8b1819b6fd1d27d361df/README.md#L264-L274",
           { date: "2020-04-26" },
         ),
         used: [technique("straddling-checkerboard", PHASE_3)],
@@ -849,7 +849,7 @@ export const gsmgPuzzle = puzzle({
     ),
     stage(
       "SalPhaseIon",
-      "A back door in the first image. The page path is the SHA-256 of the text printed under the grid, and behind it sits one long line of mostly the letters a to i, with a few words mixed in and a base64 blob split into single characters. The blob opens with Salted__, which says OpenSSL made it, not which cipher or key derivation. Parts of the letters decode. The writeup has no password for the blob.",
+      "A back door in the first image. The page path is the SHA-256 of the text printed under the grid. Drop the spaces in the long line of letters. Take 64 characters starting at U2FsdGVk, skip the 40 letters that spell enter in binary, then take the next 64. Together the two halves decode from base64 to a blob starting with Salted__. That header doesn't tell us the cipher or key derivation. The writeup has no password for the blob.",
       { artifacts: [artifact("letters and blob", SALPHASEION, "salphaseion.txt")] },
     ),
     stage(
