@@ -552,7 +552,7 @@ Screenshots by page: [2](blockladder-2019-01-12-2.png), [3](blockladder-2019-01-
 >
 > > G/cbms/K/DNzcRin5v2B03iXdbpdVoZbTebt7KG95j3FUqnJvcP9rDYcGpSV27RLspR7SlPjqma4h0tDAMwovIo=[/b]&#91;/color]
 >
-> This is part of the signed message, [click to verify](http://brainwalletx.github.io/#verify?vrAddr=179sxfh6rw6bHSo5wVUhLP96k46QaEzVP&vrMsg=Ok%2C%20here's%20a%201BTC%20puzzle.%0A%0AThe%20question%20is%20the%20following%3A%0A%0AWhyTheCombOfNatashaOtomoskiHas21Teeth%3F.txt%0A%0AThe%20solution%20is%20a%2032%20characters%20long%20plain-text%20%28the%20private%20key%29.%0A%0AHint%3A%208%20camel%20case%20english%20words%2C%20no%20special%20symbols%0A%0AHappy%20puzzling!&vrSig=G%2Fcbms%2FK%2FDNzcRin5v2B03iXdbpdVoZbTebt7KG95j3FUqnJvcP9rDYcGpSV27RLspR7SlPjqma4h0tDAMwovIo%3D).
+> This is part of the signed message, [click to verify](https://brainwalletx.github.io/#verify?vrAddr=179sxfh6rw6bHSo5wVUhLP96k46QaEzVP&vrMsg=Ok%2C%20here's%20a%201BTC%20puzzle.%0A%0AThe%20question%20is%20the%20following%3A%0A%0AWhyTheCombOfNatashaOtomoskiHas21Teeth%3F.txt%0A%0AThe%20solution%20is%20a%2032%20characters%20long%20plain-text%20%28the%20private%20key%29.%0A%0AHint%3A%208%20camel%20case%20english%20words%2C%20no%20special%20symbols%0A%0AHappy%20puzzling!&vrSig=G%2Fcbms%2FK%2FDNzcRin5v2B03iXdbpdVoZbTebt7KG95j3FUqnJvcP9rDYcGpSV27RLspR7SlPjqma4h0tDAMwovIo%3D).
 
 **ryap12**, 2019-01-19 19:59:20 UTC, [msg49319062](https://bitcointalk.org/index.php?topic=5096267.msg49319062#msg49319062):
 
@@ -568,7 +568,7 @@ Screenshots by page: [2](blockladder-2019-01-12-2.png), [3](blockladder-2019-01-
 > >
 > > > G/cbms/K/DNzcRin5v2B03iXdbpdVoZbTebt7KG95j3FUqnJvcP9rDYcGpSV27RLspR7SlPjqma4h0tDAMwovIo=[/b]&#91;/color]
 > >
-> > This is part of the signed message, [click to verify](http://brainwalletx.github.io/#verify?vrAddr=179sxfh6rw6bHSo5wVUhLP96k46QaEzVP&vrMsg=Ok%2C%20here's%20a%201BTC%20puzzle.%0A%0AThe%20question%20is%20the%20following%3A%0A%0AWhyTheCombOfNatashaOtomoskiHas21Teeth%3F.txt%0A%0AThe%20solution%20is%20a%2032%20characters%20long%20plain-text%20%28the%20private%20key%29.%0A%0AHint%3A%208%20camel%20case%20english%20words%2C%20no%20special%20symbols%0A%0AHappy%20puzzling!&vrSig=G%2Fcbms%2FK%2FDNzcRin5v2B03iXdbpdVoZbTebt7KG95j3FUqnJvcP9rDYcGpSV27RLspR7SlPjqma4h0tDAMwovIo%3D).
+> > This is part of the signed message, [click to verify](https://brainwalletx.github.io/#verify?vrAddr=179sxfh6rw6bHSo5wVUhLP96k46QaEzVP&vrMsg=Ok%2C%20here's%20a%201BTC%20puzzle.%0A%0AThe%20question%20is%20the%20following%3A%0A%0AWhyTheCombOfNatashaOtomoskiHas21Teeth%3F.txt%0A%0AThe%20solution%20is%20a%2032%20characters%20long%20plain-text%20%28the%20private%20key%29.%0A%0AHint%3A%208%20camel%20case%20english%20words%2C%20no%20special%20symbols%0A%0AHappy%20puzzling!&vrSig=G%2Fcbms%2FK%2FDNzcRin5v2B03iXdbpdVoZbTebt7KG95j3FUqnJvcP9rDYcGpSV27RLspR7SlPjqma4h0tDAMwovIo%3D).
 >
 > Thanks LoyceV. Now I can disregard "**G/cbms/K/DNzcRin5v2B03iXdbpdVoZbTebt7KG95j3FUqnJvcP9rDYcGpSV27RLspR7SlPjqma4h0tDAMwovIo**" and just focus on the rest.
 > What I know is that .txt is the file format for notepads. Could involve on creating a new file in notepad.

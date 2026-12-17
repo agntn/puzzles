@@ -376,7 +376,7 @@ Comment text, authors and scores come from Arctic Shift for Quizchain from block
 
 ### Bitcointalk and Stacker News captures
 
-Headless Chromium captured the live Bitcointalk threads, one page at a time. Most screenshots stack the pages in order. Natasha Otomoski gets one PNG per page. A single image would be 141,869 pixels tall. The transcripts come from the live HTML, matched post by post against Wayback where a capture exists.
+Headless Chromium captured the live Bitcointalk threads, one page at a time. Most screenshots stack the pages in order. Natasha Otomoski gets one PNG per page. Before resizing, the stack stood 141,869 pixels tall. The transcripts come from the live HTML, matched post by post against Wayback where a capture exists.
 
 Two posts stand alone: the 80-bit reply and the TORCHED H34R7S opening post. The forum showed placeholders for both TORCHED pictures, so they came straight from Imgur.
 
