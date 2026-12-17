@@ -30,7 +30,7 @@ import { funding, official } from "../../core/parts.ts";
 export const exampleLevel1 = puzzle({
   id: "example/level-1",
   chain: "bitcoin",
-  address: "1BoatSLRHtKNngkdXEeobR76b53LETtpyT",
+  address: "1111111111111111111114oLvT2",
   sourceUrl: "https://example.org/level-1",
   startedAt: "2026-01-01 00:00:00",
   transactions: [funding("0".repeat(64), "2026-01-01 00:00:00", 0.5)],

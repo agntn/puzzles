@@ -11,7 +11,7 @@ it("builds a funded puzzle with an official hint from the records skill", () => 
     input: `${example}\nconsole.log(JSON.stringify(exampleLevel1));`,
   });
   expect(JSON.parse(output)).toMatchObject({
-    address: { kind: "p2pkh" },
+    address: { kind: "p2pkh", hash160: "0".repeat(40) },
     transactions: [{ tx_type: "funding", amount: 0.5 }],
     hints: [{ kind: "official" }],
   });
