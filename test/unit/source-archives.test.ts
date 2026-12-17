@@ -127,6 +127,28 @@ describe("archived sources", () => {
     expect(method).toContain("That string in Brainwallet.org was the private key.");
   });
 
+  it("keeps the Natasha Otomoski question and akkort's answer in their own posts", async () => {
+    const puzzle = await requirePuzzle("natasha-otomoski");
+    const collection = await requireCollection(puzzle.collection());
+    const post = citedArchivedSources(puzzle, collection).find(
+      ({ source }) => sourceUrl(source) === puzzle.sourceUrl(),
+    );
+    assert(post?.citedBy === "puzzle");
+    const copy = readFileSync(path.join(root, `${post.source.file}.md`), "utf8");
+    const [opening, comments] = copy.split("\n## Comments\n");
+    expect(opening?.split("\n## Transcript\n")[1]).toContain(
+      "WhyTheCombOfNatashaOtomoskiHas21Teeth?.txt",
+    );
+    assert(comments);
+    const ids = [...comments.matchAll(/^\*\*.+, \[msg(\d+)\]\(/gm)].map((match) => match[1]);
+    expect(ids).toHaveLength(394);
+    expect(new Set(ids).size).toBe(394);
+    expect(comments.split("[msg52231664]")[1]?.split("\n**")[0]).toContain(
+      "SheHadTheIdeaWhileCombingHerHair",
+    );
+    expect(comments.split("[msg52236254]")[1]?.split("\n**")[0]).toContain("base58 decoded key is");
+  });
+
   it("keeps both ends of the 80-bit range in the cited reply", async () => {
     const puzzle = await requirePuzzle("80-bit");
     const collection = await requireCollection(puzzle.collection());

@@ -2204,6 +2204,17 @@ export const archivedSources = [
     },
   },
   {
+    file: "natasha-otomoski/blockladder-2019-01-12",
+    url: "https://bitcointalk.org/index.php?topic=5096267.0",
+    author: "blockladder",
+    date: "2019-01-12",
+    archive: {
+      url: "https://web.archive.org/web/20200619115716/https://bitcointalk.org/index.php?topic=5096267.0;all",
+      date: "2020-06-19T11:57:16Z",
+      content: "confirmed",
+    },
+  },
+  {
     file: "smith-lyle-moore/26-9-15-20-2021-08-18",
     url: "https://www.reddit.com/r/smithlylemoore/comments/p6wzkk/bitcoin_treasure_hunt_solutionwriteup/",
     author: "u/26-9-15-20",

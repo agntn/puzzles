@@ -2,13 +2,13 @@
 
 Reading copies of the pages the records cite and nobody else keeps. Tweets get deleted, Reddit posts get edited, a puzzle page loses half its description. The copy here stays put.
 
-As of December 16, 2026:
+As of December 17, 2026:
 
 | Where        | Copies                      |
 | ------------ | --------------------------- |
 | X            | 69 tweets                   |
 | Reddit       | 168 threads and one comment |
-| Bitcointalk  | 8 threads and two posts     |
+| Bitcointalk  | 9 threads and two posts     |
 | Farcaster    | 6 casts                     |
 | Stacker News | 1 thread                    |
 | GitHub       | 3 issues and one PR comment |
@@ -48,6 +48,7 @@ The one lone comment is the reply where AoiNakamoto names their Twitter feed. It
 
 - RetiredCoder's seven mini-puzzle threads on Bitcointalk
 - Peter Todd's 2013 hash collision bounty thread on Bitcointalk, all five pages
+- blockladder's Natasha Otomoski puzzle, all twenty pages for a comb with twenty-one teeth
 - Ty13rDerden's opening post for TORCHED H34R7S, with both bounty addresses
 - kTimesG's reply with the address and range for the 80-bit puzzle
 - LogicBeach's Powerful Moss page as it stood in March 2025, before most of its description was cut
@@ -326,6 +327,7 @@ Some of these threads matter for more than a clue. That's where the answer key l
 - [Mini-puzzle #6](mini/retiredcoder-2026-03-14.md)
 - [Mini-puzzle #7](mini/retiredcoder-2026-07-29.md)
 - [Hash collision bounties thread](hash-collision/petertodd-2013-09-13.md)
+- [The Natasha Otomoski thread](natasha-otomoski/blockladder-2019-01-12.md)
 - [TORCHED H34R7S opening post](coin-artist/ty13rderden-2014-09-02.md)
 - [80-bit range](80-bit/ktimesg-2024-11-01.md)
 - [Satoshi birthday 7 million quiz thread](satoshi-birthday-quiz/aoinakamoto-2019-04-05.md)
