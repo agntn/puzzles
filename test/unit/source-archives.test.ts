@@ -79,6 +79,14 @@ describe("archived sources", () => {
     }
   });
 
+  it("links every reading copy from the archive index", () => {
+    const readme = readFileSync(path.join(root, "README.md"), "utf8");
+    const index = readme.split("## Every copy")[1]?.split("\n## ")[0] ?? "";
+    const links = Array.from(index.matchAll(/\]\(([^)]+\.md)\)/g), (match) => match[1]);
+    expect(links).toHaveLength(sources.length);
+    expect(new Set(links)).toEqual(new Set(sources.map(({ file }) => `${file}.md`)));
+  });
+
   it("hands every copy to a puzzle that cites its page", async () => {
     const reached = new Set<string>();
     for (const puzzle of await all()) {
@@ -89,6 +97,20 @@ describe("archived sources", () => {
     }
 
     expect(sources.map((source) => source.file).filter((file) => !reached.has(file))).toEqual([]);
+  });
+
+  it("finds RetiredCoder's announcement through the solver facts on bits/135 alone", async () => {
+    const collection = await requireCollection("bits");
+    const file = "bits/retiredcoder-2026-07-28";
+    const solved = await requirePuzzle("bits/135");
+    const neighbor = await requirePuzzle("bits/134");
+    const announcement = citedArchivedSources(solved, collection).find(
+      ({ source }) => source.file === file,
+    );
+    expect(announcement?.citedBy).toBe("puzzle");
+    expect(
+      citedArchivedSources(neighbor, collection).map(({ source }) => source.file),
+    ).not.toContain(file);
   });
 
   it("keeps the GIF thread's 63 distinct comments and expanded method spoiler", () => {
