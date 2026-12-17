@@ -96,6 +96,7 @@
     "ai": "catalog:dev",
     "jiti": "catalog:dev",
     "obuild": "catalog:dev",
+    "puppeteer-core": "catalog:dev",
     "typescript": "catalog:dev",
     "vite": "catalog:",
     "vite-plus": "catalog:"
