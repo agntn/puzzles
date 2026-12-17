@@ -79,6 +79,14 @@ describe("archived sources", () => {
     }
   });
 
+  it("links every reading copy from the archive index", () => {
+    const readme = readFileSync(path.join(root, "README.md"), "utf8");
+    const index = readme.split("## Every copy")[1]?.split("\n## ")[0] ?? "";
+    const links = Array.from(index.matchAll(/\]\(([^)]+\.md)\)/g), (match) => match[1]);
+    expect(links).toHaveLength(sources.length);
+    expect(new Set(links)).toEqual(new Set(sources.map(({ file }) => `${file}.md`)));
+  });
+
   it("hands every copy to a puzzle that cites its page", async () => {
     const reached = new Set<string>();
     for (const puzzle of await all()) {

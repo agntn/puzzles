@@ -331,6 +331,7 @@ Some of these threads matter for more than a clue. That's where the answer key l
 - [The Natasha Otomoski thread](natasha-otomoski/blockladder-2019-01-12.md)
 - [TORCHED H34R7S opening post](coin-artist/ty13rderden-2014-09-02.md)
 - [80-bit range](80-bit/ktimesg-2024-11-01.md)
+- [RetiredCoder solves bits/135 and retires](bits/retiredcoder-2026-07-28.md)
 - [Satoshi birthday 7 million quiz thread](satoshi-birthday-quiz/aoinakamoto-2019-04-05.md)
 - [AoiNakamoto's giveaway question on r/Bitcoin](satoshi-birthday-quiz/aoinakamoto-2019-04-05-b9l37o.md)
 - [AoiNakamoto's comment naming @NakamotoAoi](satoshi-birthday-quiz/aoinakamoto-2019-04-10-ekjcc1k.md)
