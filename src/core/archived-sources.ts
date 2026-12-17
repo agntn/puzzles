@@ -2182,6 +2182,17 @@ export const archivedSources = [
     },
   },
   {
+    file: "bits/retiredcoder-2026-07-28",
+    url: "https://bitcointalk.org/index.php?topic=5517607.msg66986617#msg66986617",
+    author: "RetiredCoder",
+    date: "2026-07-28",
+    archive: {
+      url: "https://web.archive.org/web/20260730133210/https://bitcointalk.org/index.php?topic=5517607.msg66986617",
+      date: "2026-07-30T13:32:10Z",
+      content: "confirmed",
+    },
+  },
+  {
     file: "coin-artist/ty13rderden-2014-09-02",
     url: "https://bitcointalk.org/index.php?topic=766000.msg8633825#msg8633825",
     author: "Ty13rDerden",

@@ -8,7 +8,7 @@ As of December 17, 2026:
 | ------------ | --------------------------- |
 | X            | 69 tweets                   |
 | Reddit       | 168 threads and one comment |
-| Bitcointalk  | 9 threads and two posts     |
+| Bitcointalk  | 9 threads and three posts   |
 | Farcaster    | 6 casts                     |
 | Stacker News | 1 thread                    |
 | GitHub       | 3 issues and one PR comment |
@@ -51,6 +51,7 @@ The one lone comment is the reply where AoiNakamoto names their Twitter feed. It
 - blockladder's Natasha Otomoski puzzle, all twenty pages for a comb with twenty-one teeth
 - Ty13rDerden's opening post for TORCHED H34R7S, with both bounty addresses
 - kTimesG's reply with the address and range for the 80-bit puzzle
+- RetiredCoder's announcement of the bits/135 solve and his retirement, both in the same breath
 - LogicBeach's Powerful Moss page as it stood in March 2025, before most of its description was cut
 - the six Powerful Moss casts the record cites, each without the replies around it
 - q's BIP38 giveaway on Stacker News
@@ -378,7 +379,7 @@ Comment text, authors and scores come from Arctic Shift for Quizchain from block
 
 Headless Chromium captured the live Bitcointalk threads, one page at a time. Most screenshots stack the pages in order. Natasha Otomoski gets one PNG per page. Before resizing, the stack stood 141,869 pixels tall. The transcripts come from the live HTML, matched post by post against Wayback where a capture exists.
 
-Two posts stand alone: the 80-bit reply and the TORCHED H34R7S opening post. The forum showed placeholders for both TORCHED pictures, so they came straight from Imgur.
+Three posts stand alone: the 80-bit reply, the bits/135 announcement and the TORCHED H34R7S opening post. The forum showed placeholders for both TORCHED pictures, so they came straight from Imgur.
 
 The Stacker News entry is a render of the live post. Its transcript comes from the site's GraphQL API, matched line by line against the Wayback capture's HTML.
 
