@@ -80,6 +80,7 @@ catalogs:
     jiti: 2.7.0
     nuxt-og-image: 7.3.1
     obuild: 0.4.45
+    puppeteer-core: 25.3.0
     shiki: 4.6.1
     typescript: 7.0.2
     vue: 3.5.47

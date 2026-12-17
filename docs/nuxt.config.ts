@@ -159,7 +159,11 @@ export default defineNuxtConfig({
       dedupe: libraryDependencies,
     },
     optimizeDeps: {
-      include: libraryEntries,
+      include: [
+        ...libraryEntries,
+        "@nuxt/content > unified",
+        "@nuxt/content > @nuxtjs/mdc > debug",
+      ],
     },
   },
   runtimeConfig: {

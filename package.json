@@ -96,6 +96,7 @@
     "ai": "catalog:dev",
     "jiti": "catalog:dev",
     "obuild": "catalog:dev",
+    "puppeteer-core": "catalog:dev",
     "typescript": "catalog:dev",
     "vite": "catalog:",
     "vite-plus": "catalog:"
@@ -119,7 +120,7 @@
   "engines": {
     "node": ">=26"
   },
-  "packageManager": "pnpm@12.25.1",
+  "packageManager": "pnpm@12.29.0",
   "omp": {
     "extensions": [
       "./extensions/omp/puzzles.ts"
