@@ -1,7 +1,7 @@
 {
   "name": "@agntn/puzzles",
   "version": "0.32.0",
-  "description": "Crypto bounties, puzzles and challenges as class-owned data for agents",
+  "description": "Crypto puzzles, bounties and challenges for humans and agents, with a CLI and typed records",
   "keywords": [
     "bitcoin",
     "bounty",
