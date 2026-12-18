@@ -28,7 +28,7 @@ const PHASE_3 = `${WRITEUP}#3-httpsgsmgiochoiceisanillusioncreatedbetweenthosewi
 const CHOICE =
   "https://gsmg.io/choiceisanillusioncreatedbetweenthosewithpowerandthosewithoutaveryspecialdessertiwroteitmyself";
 
-/** The SHA-256 of the text on the first image, the page with SalPhaseIon and Cosmic Duality. */
+/** SalPhaseIon and Cosmic Duality share a page. */
 const SALPHASEION =
   "https://gsmg.io/89727c598b9cd1cf8873f27cb7057f050645ddb6a7a157a110239ac0152f6a32";
 
@@ -849,7 +849,7 @@ export const gsmgPuzzle = puzzle({
     ),
     stage(
       "SalPhaseIon",
-      "A back door in the first image. The page path is the SHA-256 of the text printed under the grid. Drop the spaces in the long line of letters. Take 64 characters starting at U2FsdGVk, skip the 40 letters that spell enter in binary, then take the next 64. Together the two halves decode from base64 to a blob starting with Salted__. That header doesn't tell us the cipher or key derivation. The writeup has no password for the blob.",
+      "A back door in the first image. Join the banner and the prize address without spaces. The dot in GSMG.IO stays behind too. Hash GSMGIO5BTCPUZZLECHALLENGE1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe with SHA-256 and the lowercase hex gives you the page path. On that page, drop the spaces in the long line of letters. Take 64 characters starting at U2FsdGVk, skip the 40 letters that spell enter in binary, then take the next 64. Together the two halves decode from base64 to a blob starting with Salted__. That header doesn't tell us the cipher or key derivation. The writeup has no password for the blob.",
       { artifacts: [artifact("letters and blob", SALPHASEION, "salphaseion.txt")] },
     ),
     stage(
