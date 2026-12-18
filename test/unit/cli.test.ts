@@ -199,7 +199,7 @@ describe.concurrent("puzzles CLI", () => {
         ?.assetLinks()
         .map((link) => ({ ...link, url: link.url.replace(ASSETS, CHECKOUT_ASSETS) })),
     );
-    expect(await puzzles("assets", "bits/71")).toBe("bits/71: no files and no archived sources");
+    expect(await puzzles("assets", "bitaps")).toBe("bitaps: no files and no archived sources");
   });
 
   it("lists the archived copies of the pages a puzzle cites, its own before its author's", async () => {
