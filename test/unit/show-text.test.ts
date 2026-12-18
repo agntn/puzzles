@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { describe, expect, it, vi } from "vite-plus/test";
 import {
   answer,
@@ -232,6 +233,12 @@ describe("puzzles_show text", () => {
     expect(block).toContain(`\t\tpuzzle image\thttps://gsmg.io/puzzle\t${copy}/puzzle.png`);
     expect(block).toContain("\t\tthe seed is planted\thttps://gsmg.io/theseedisplanted");
     expect(block).toContain(`\t\tciphertext\t${choice}\t${copy}/phase3.txt`);
+    const clue = block.find((line) => line.startsWith("\tSalPhaseIon\t"));
+    const input = clue?.match(/\bGSMGIO\S+/u)?.[0] ?? "";
+    const path = createHash("sha256").update(input).digest("hex");
+    expect(block).toContain(
+      `\t\tletters and blob\thttps://gsmg.io/${path}\t${copy}/salphaseion.txt`,
+    );
     expect(block).toContain(`\t\tciphertext\t${salphaseion}\t${copy}/cosmic-duality.txt`);
     expect(block.filter((line) => line.startsWith("\t\tanswer: "))).toHaveLength(5);
     expect(block.find((line) => line.startsWith("\t\tanswer: causality"))).toMatch(
