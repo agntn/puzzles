@@ -225,6 +225,21 @@ describe("archived sources", () => {
     expect(transcript?.match(/(?:min|max)Key = 0x[\da-f]+/gu)?.join(" ")).toBe(range.text);
   });
 
+  it("keeps the 80-bit answer through the last line of the forum's code box", async () => {
+    const puzzle = await requirePuzzle("80-bit");
+    const collection = await requireCollection(puzzle.collection());
+    const answer = puzzle.hints().find((hint) => hint.text.startsWith("minKey = "))?.answer;
+    assert(answer);
+    const post = citedArchivedSources(puzzle, collection).find(
+      ({ source }) => sourceUrl(source) === answer.source,
+    );
+    assert(post?.citedBy === "puzzle");
+    const copy = readFileSync(path.join(root, `${post.source.file}.md`), "utf8");
+    const code = copy.split("```text\n")[1]?.split("\n> ```")[0];
+    expect(code).toContain("assert shift == 361");
+    expect(code?.split("\n").at(-1)).toBe(`> ${answer.text.split("; ").at(-1)}`);
+  });
+
   it("keeps both bounty addresses in the TORCHED H34R7S opening post", async () => {
     const puzzle = await requirePuzzle("coin-artist/torched-h34r7s");
     const collection = await requireCollection(puzzle.collection());

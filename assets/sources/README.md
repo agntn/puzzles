@@ -8,7 +8,7 @@ As of December 18, 2026:
 | ------------ | --------------------------- |
 | X            | 69 tweets                   |
 | Reddit       | 168 threads and one comment |
-| Bitcointalk  | 9 threads and five posts    |
+| Bitcointalk  | 9 threads and six posts     |
 | Farcaster    | 6 casts                     |
 | Stacker News | 1 thread                    |
 | GitHub       | 3 issues and one PR comment |
@@ -50,7 +50,7 @@ The one lone comment is the reply where AoiNakamoto names their Twitter feed. It
 - Peter Todd's 2013 hash collision bounty thread on Bitcointalk, all five pages
 - blockladder's Natasha Otomoski puzzle, all twenty pages for a comb with twenty-one teeth
 - Ty13rDerden's opening post for TORCHED H34R7S, with both bounty addresses
-- kTimesG's two ranges for the 80-bit puzzle. Only the November one came with bitcoin.
+- kTimesG's two ranges for the 80-bit puzzle and the solution. Only the November range came with bitcoin.
 - the one reply where saatoshi_rising explained how the bits puzzles got their difficulty
 - RetiredCoder's announcement of the bits/135 solve and his retirement, both in the same breath
 - LogicBeach's Powerful Moss page as it stood in March 2025, before most of its description was cut
@@ -333,6 +333,7 @@ Some of these threads matter for more than a clue. That's where the answer key l
 - [TORCHED H34R7S opening post](coin-artist/ty13rderden-2014-09-02.md)
 - [80-bit rules and example range](80-bit/ktimesg-2024-10-16.md)
 - [80-bit address and actual range](80-bit/ktimesg-2024-11-01.md)
+- [80-bit solution](80-bit/ktimesg-2024-11-02.md)
 - [The bits creator answers a request for a hint](bits/saatoshi_rising-2017-04-27.md)
 - [RetiredCoder solves bits/135 and retires](bits/retiredcoder-2026-07-28.md)
 - [Satoshi birthday 7 million quiz thread](satoshi-birthday-quiz/aoinakamoto-2019-04-05.md)
@@ -383,7 +384,7 @@ Comment text, authors and scores come from Arctic Shift for Quizchain from block
 
 Headless Chromium captured the live Bitcointalk threads, one page at a time. Most screenshots stack the pages in order. Natasha Otomoski gets one PNG per page. Before resizing, the stack stood 141,869 pixels tall. The transcripts come from the live HTML, matched post by post against Wayback where a capture exists.
 
-Five posts stand alone: both 80-bit replies, the bits creator's hint, the bits/135 announcement and the TORCHED H34R7S opening post.
+Six posts stand alone: three 80-bit replies, the bits creator's hint, the bits/135 announcement and the TORCHED H34R7S opening post.
 
 The forum showed placeholders for both TORCHED pictures, so they came straight from Imgur.
 
@@ -391,9 +392,11 @@ The Stacker News entry is a render of the live post. Its transcript comes from t
 
 ### Older captures and limits
 
-When an older web archive capture exists, `archive_url` links to that exact capture and `archive_date` records its timestamp. `archive_content: confirmed` means its body was read and the wording matched the transcript. `unverified` means only the archive index was confirmed, not the body. A login screen or an empty page does not confirm a tweet. The individual entries state what was checked, including any limits on attachment evidence.
+For an older capture, `archive_url` links to it and `archive_date` gives its timestamp. `archive_content: confirmed` means the wording matched the transcript. `unverified` means only the index was checked. A login screen or an empty page doesn't confirm a tweet. Each entry says what was checked, including any limits on attachments.
 
-The local screenshots are captures made in 2026, not proof of how the page looked on its publication date. Display names, avatars, counts, and the page layout can change. A screenshot hash detects file changes, not authorship or the truth of a hint. Quoted text and images remain attributed to their authors and are not relicensed by the package's MIT license.
+The screenshots show the pages in 2026. Display names, avatars, counts and layouts may have changed since publication. A screenshot hash detects file changes, not authorship or the truth of a hint.
+
+Quoted text and images remain attributed to their authors and are not relicensed by the package's MIT license.
 
 ## Adding a source
 
@@ -402,7 +405,7 @@ For a long thread, keep the first screenshot at the usual path and add `-2.png`,
 1. Keep the `.md` and `.png` under the collection directory. Name them with the author handle and the UTC date. Add the tweet ID or the Reddit thread ID when that author posted more than once that day.
 2. Keep the URL in the puzzle record. The archive is supporting evidence, not another dataset or a replacement source URL.
 3. Copy the frontmatter fields from an existing entry and link its screenshot in the body.
-4. Look for an older capture. For a tweet, of both the `twitter.com` and `x.com` URL, under every handle the account has had. Wayback files a capture under the name the account had that day, so GemfinderOfX's January 2025 posts sit under IrrationalLibs. For anything else, of every URL the same page answers on. On Reddit that means the `www` and `old` hosts, and their captures differ wildly, because one of them renders as an empty app shell.
+4. Check every URL for older captures. For tweets, try `twitter.com` and `x.com` under every past and present handle. Wayback uses the name from that day, so GemfinderOfX's January 2025 posts sit under IrrationalLibs. For Reddit, try both `www` and `old`. One may show an empty app shell.
 5. Record the capture's exact URL, date and content check when you find one. If there's none, leave out the three `archive_` fields and name the searched archive and the check date in the entry. Don't invent a snapshot URL.
 6. Add the entry to `archivedSources` in `src/core/archived-sources.ts`. The test checks it and `puzzles_assets` reads it. A tweet entry gives its ID and handle, and the test derives the rest. A capture taken under an older handle names it in `archive.handle`. Anything else carries its own URL and capture URL, because no other page's archive address is derivable.
 7. Compare the transcript with the image by eye. A login page, a truncated post or an unloaded attachment isn't a capture.
