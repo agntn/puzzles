@@ -66,7 +66,7 @@ catalogs:
   dev:
     "@agntn/curves": 0.2.4
     "@agntn/ox": 0.2.0
-    "@earendil-works/pi-coding-agent": 1.5.2
+    "@earendil-works/pi-coding-agent": 1.10.0
     "@iconify-json/lucide": 1.2.165
     "@iconify-json/simple-icons": 1.2.106
     "@iconify-json/token": 1.2.45
