@@ -195,6 +195,21 @@ describe("archived sources", () => {
     expect(comments.split("[msg52236254]")[1]?.split("\n**")[0]).toContain("base58 decoded key is");
   });
 
+  it("keeps the 80-bit hint with the example range, before the address went public", async () => {
+    const puzzle = await requirePuzzle("80-bit");
+    const collection = await requireCollection(puzzle.collection());
+    const hint = puzzle.hints().find(({ text }) => text.includes("80 contiguous bits"));
+    assert(hint);
+    const post = citedArchivedSources(puzzle, collection).find(
+      ({ source }) => sourceUrl(source) === hint.source,
+    );
+    assert(post?.citedBy === "puzzle");
+    const copy = readFileSync(path.join(root, `${post.source.file}.md`), "utf8");
+    const transcript = copy.split("\n## Transcript\n")[1];
+    expect(transcript).toContain("This will be in the form (just an example):");
+    expect(transcript).toContain(hint.text);
+  });
+
   it("keeps both ends of the 80-bit range in the cited reply", async () => {
     const puzzle = await requirePuzzle("80-bit");
     const collection = await requireCollection(puzzle.collection());
