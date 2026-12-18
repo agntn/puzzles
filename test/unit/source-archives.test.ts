@@ -99,6 +99,21 @@ describe("archived sources", () => {
     expect(sources.map((source) => source.file).filter((file) => !reached.has(file))).toEqual([]);
   });
 
+  it("keeps the shared bits hint in the creator's reply, after the quoted question", async () => {
+    const collection = await requireCollection("bits");
+    const puzzle = await requirePuzzle("bits/134");
+    const [hint] = collection.hintsById(puzzle.id());
+    assert(hint);
+    const post = citedArchivedSources(puzzle, collection).find(
+      ({ source }) => sourceUrl(source) === hint.source,
+    );
+    assert(post?.citedBy === "puzzle");
+    const copy = readFileSync(path.join(root, `${post.source.file}.md`), "utf8");
+    const [question, reply] = (copy.split("\n## Transcript\n")[1] ?? "").split("I am the creator.");
+    expect(question).toContain("can we have a hint or two?");
+    expect(reply).toContain(hint.text);
+  });
+
   it("finds RetiredCoder's announcement through the solver facts on bits/135 alone", async () => {
     const collection = await requireCollection("bits");
     const file = "bits/retiredcoder-2026-07-28";

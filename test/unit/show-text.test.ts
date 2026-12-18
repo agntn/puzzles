@@ -444,8 +444,8 @@ describe("puzzles_show text", () => {
         `files: 1 file, 1 archived source; ${ASSETS_TOOL} lists them and reads one by its path`,
       );
     }
-    expect((await lines("bits/71")).some((line) => line.startsWith("files:"))).toBe(false);
-    expect((await stagesTool("bits/71")).content[0]?.text).toBe("bits/71: no stages recorded");
+    expect((await lines("bitaps")).some((line) => line.startsWith("files:"))).toBe(false);
+    expect((await stagesTool("bitaps")).content[0]?.text).toBe("bitaps: no stages recorded");
     expect(facts.tools.show.promptSnippet).toContain(ASSETS_TOOL);
   });
 

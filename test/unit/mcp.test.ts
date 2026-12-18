@@ -212,12 +212,12 @@ describe("puzzles MCP server", () => {
     const staged = firstText(
       await client.callTool({ name: "puzzles_stages", arguments: { id: "gsmg" } }),
     ).split("\n");
-    const bare = await client.callTool({ name: "puzzles_stages", arguments: { id: "bits/71" } });
+    const bare = await client.callTool({ name: "puzzles_stages", arguments: { id: "bitaps" } });
 
     expect(staged.slice(0, 2)).toEqual(["gsmg: 7 stages", "stages: 7"]);
     expect(staged.filter((line) => line.startsWith("\t\tanswer: "))).toHaveLength(5);
     expect(staged).toContain("\t\tthe seed is planted\thttps://gsmg.io/theseedisplanted");
-    expect(firstText(bare)).toBe("bits/71: no stages recorded");
+    expect(firstText(bare)).toBe("bitaps: no stages recorded");
   });
 
   it("lists a puzzle's files and the archived copies of the pages it cites", async () => {
@@ -227,7 +227,7 @@ describe("puzzles MCP server", () => {
     const sources = firstText(
       await client.callTool({ name: "puzzles_assets", arguments: { id: "quizchain2/34" } }),
     ).split("\n");
-    const bare = await client.callTool({ name: "puzzles_assets", arguments: { id: "bits/71" } });
+    const bare = await client.callTool({ name: "puzzles_assets", arguments: { id: "bitaps" } });
 
     expect(files[0]).toBe("gsmg: 6 files, 0 archived sources");
     expect(files.map((line) => line.split("\t").slice(0, 2).join(" "))).toContain(
@@ -239,7 +239,7 @@ describe("puzzles MCP server", () => {
     ]);
     expect(sources).toHaveLength(4);
     expect(sources[2]).toMatch(/^source \(author\)\tassets\/sources\/satoshi-birthday-quiz\//);
-    expect(firstText(bare)).toBe("bits/71: no files and no archived sources");
+    expect(firstText(bare)).toBe("bitaps: no files and no archived sources");
   });
 
   it("reads a file as text or as an image, only with the bytes the record pins", async () => {
