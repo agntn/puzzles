@@ -83,9 +83,9 @@ jobs:
         with:
           persist-credentials: false
       # One install covers docs/ too, and its postinstall writes the tsconfig the landing test reads.
-      - uses: voidzero-dev/setup-vp@68f39c78aaf39be468cabd2afb09c162574c84af # v1.21.2
+      - uses: voidzero-dev/setup-vp@18364cd6654b7cbd8e66ce9e864c858e19681f28 # v1.23.1
         with:
-          node-version: v26.10.0
+          node-version: 26.15.0
           run-install: |
             - cwd: .
               args: ['--frozen-lockfile']
@@ -109,9 +109,9 @@ jobs:
         with:
           persist-credentials: false
       # uppt installs through corepack, which Node 26 no longer ships, and the package needs Node 26.
-      - uses: voidzero-dev/setup-vp@68f39c78aaf39be468cabd2afb09c162574c84af # v1.21.2
+      - uses: voidzero-dev/setup-vp@18364cd6654b7cbd8e66ce9e864c858e19681f28 # v1.23.1
         with:
-          node-version: v26.10.0
+          node-version: 26.15.0
           run-install: |
             - cwd: .
               args: ['--frozen-lockfile', '--ignore-scripts', '--filter', '@agntn/puzzles']
