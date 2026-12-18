@@ -8,7 +8,7 @@ As of December 18, 2026:
 | ------------ | --------------------------- |
 | X            | 69 tweets                   |
 | Reddit       | 168 threads and one comment |
-| Bitcointalk  | 9 threads and four posts    |
+| Bitcointalk  | 9 threads and five posts    |
 | Farcaster    | 6 casts                     |
 | Stacker News | 1 thread                    |
 | GitHub       | 3 issues and one PR comment |
@@ -50,7 +50,7 @@ The one lone comment is the reply where AoiNakamoto names their Twitter feed. It
 - Peter Todd's 2013 hash collision bounty thread on Bitcointalk, all five pages
 - blockladder's Natasha Otomoski puzzle, all twenty pages for a comb with twenty-one teeth
 - Ty13rDerden's opening post for TORCHED H34R7S, with both bounty addresses
-- kTimesG's reply with the address and range for the 80-bit puzzle
+- kTimesG's two ranges for the 80-bit puzzle. Only the November one came with bitcoin.
 - the one reply where saatoshi_rising explained how the bits puzzles got their difficulty
 - RetiredCoder's announcement of the bits/135 solve and his retirement, both in the same breath
 - LogicBeach's Powerful Moss page as it stood in March 2025, before most of its description was cut
@@ -331,7 +331,8 @@ Some of these threads matter for more than a clue. That's where the answer key l
 - [Hash collision bounties thread](hash-collision/petertodd-2013-09-13.md)
 - [The Natasha Otomoski thread](natasha-otomoski/blockladder-2019-01-12.md)
 - [TORCHED H34R7S opening post](coin-artist/ty13rderden-2014-09-02.md)
-- [80-bit range](80-bit/ktimesg-2024-11-01.md)
+- [80-bit rules and example range](80-bit/ktimesg-2024-10-16.md)
+- [80-bit address and actual range](80-bit/ktimesg-2024-11-01.md)
 - [The bits creator answers a request for a hint](bits/saatoshi_rising-2017-04-27.md)
 - [RetiredCoder solves bits/135 and retires](bits/retiredcoder-2026-07-28.md)
 - [Satoshi birthday 7 million quiz thread](satoshi-birthday-quiz/aoinakamoto-2019-04-05.md)
@@ -382,7 +383,9 @@ Comment text, authors and scores come from Arctic Shift for Quizchain from block
 
 Headless Chromium captured the live Bitcointalk threads, one page at a time. Most screenshots stack the pages in order. Natasha Otomoski gets one PNG per page. Before resizing, the stack stood 141,869 pixels tall. The transcripts come from the live HTML, matched post by post against Wayback where a capture exists.
 
-Four posts stand alone: the 80-bit reply, the bits creator's hint, the bits/135 announcement and the TORCHED H34R7S opening post. The forum showed placeholders for both TORCHED pictures, so they came straight from Imgur.
+Five posts stand alone: both 80-bit replies, the bits creator's hint, the bits/135 announcement and the TORCHED H34R7S opening post.
+
+The forum showed placeholders for both TORCHED pictures, so they came straight from Imgur.
 
 The Stacker News entry is a render of the live post. Its transcript comes from the site's GraphQL API, matched line by line against the Wayback capture's HTML.
 

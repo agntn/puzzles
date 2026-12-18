@@ -2171,6 +2171,17 @@ export const archivedSources = [
     },
   },
   {
+    file: "80-bit/ktimesg-2024-10-16",
+    url: "https://bitcointalk.org/index.php?topic=1306983.msg64639847#msg64639847",
+    author: "kTimesG",
+    date: "2024-10-16",
+    archive: {
+      url: "https://web.archive.org/web/20251005163934/https://bitcointalk.org/index.php?topic=1306983.msg64639847",
+      date: "2025-10-05T16:39:34Z",
+      content: "confirmed",
+    },
+  },
+  {
     file: "80-bit/ktimesg-2024-11-01",
     url: "https://bitcointalk.org/index.php?topic=1306983.msg64691846#msg64691846",
     author: "kTimesG",
