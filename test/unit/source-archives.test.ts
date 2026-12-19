@@ -240,6 +240,27 @@ describe("archived sources", () => {
     expect(code?.split("\n").at(-1)).toBe(`> ${answer.text.split("; ").at(-1)}`);
   });
 
+  it("shares the Phy correction with the 80-bit author profile", async () => {
+    const phy = await requirePuzzle("phy");
+    const hint = phy.hints().find(({ source }) => source.endsWith("#msg66991304"));
+    assert(hint);
+    const posts = citedArchivedSources(phy, await requireCollection(phy.collection()));
+    const reply = posts.find(({ source }) => sourceUrl(source) === hint.source);
+    assert(reply?.citedBy === "puzzle");
+    const copy = readFileSync(path.join(root, `${reply.source.file}.md`), "utf8");
+    const transcript = copy.split("\n## Transcript\n")[1];
+    expect(transcript).toContain("My cat is not part of this puzzle");
+    expect(transcript).toContain(`Fixed first post. ${hint.text}`);
+
+    const other = await requirePuzzle("80-bit");
+    expect(citedArchivedSources(other, await requireCollection(other.collection()))).toContainEqual(
+      {
+        citedBy: "author",
+        source: reply.source,
+      },
+    );
+  });
+
   it("keeps both bounty addresses in the TORCHED H34R7S opening post", async () => {
     const puzzle = await requirePuzzle("coin-artist/torched-h34r7s");
     const collection = await requireCollection(puzzle.collection());
