@@ -240,6 +240,17 @@ describe("archived sources", () => {
     expect(code?.split("\n").at(-1)).toBe(`> ${answer.text.split("; ").at(-1)}`);
   });
 
+  it("keeps the forum signature out of the four-word Phy hint", async () => {
+    const phy = await requirePuzzle("phy");
+    const hint = phy.hints().find(({ source }) => source.endsWith("#msg67170689"));
+    assert(hint);
+    const posts = citedArchivedSources(phy, await requireCollection(phy.collection()));
+    const reply = posts.find(({ source }) => sourceUrl(source) === hint.source);
+    assert(reply?.citedBy === "puzzle");
+    const copy = readFileSync(path.join(root, `${reply.source.file}.md`), "utf8");
+    expect(copy.split("\n## Transcript\n")[1]?.trim()).toBe(`> ${hint.text}`);
+  });
+
   it("shares the Phy correction with the 80-bit author profile", async () => {
     const phy = await requirePuzzle("phy");
     const hint = phy.hints().find(({ source }) => source.endsWith("#msg66991304"));
