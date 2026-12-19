@@ -671,8 +671,8 @@ describe("lazy collection registry", () => {
       "Puzzle not found: 1. Did you mean bits/1, coin-games/1, crypto-puzzles/1, grycoin/1, mini/1, quizchain/1, quizchain2/1, rushwallet/1, teikhos/1, walking-banks/1 or weave/1?",
     );
 
-    /* A number one digit off is another puzzle, and an unknown collection holds no name. */
-    for (const id of ["bits/999", "bits/071", "nope/1"]) {
+    /* A typo in the number could point at a different puzzle. */
+    for (const id of ["bits/999", "bits/071", "bits/271", "nope/1"]) {
       await expect(miss(requirePuzzle(id))).resolves.toBe(`Puzzle not found: ${id}.`);
     }
     await expect(miss(requireCollection("bitcoin"))).resolves.toBe("Unknown collection: bitcoin.");
@@ -683,6 +683,13 @@ describe("lazy collection registry", () => {
     await expect(miss(requireAuthor("peter-todd "))).resolves.toBe(
       'Unknown author: "peter-todd ". Did you mean peter-todd?',
     );
+  });
+
+  it("suggests keys with one pair of swapped neighbors", async () => {
+    await expect(requirePuzzle("bist/71")).rejects.toThrow("Did you mean bits/71?");
+    await expect(requireAuthor("petre-todd")).rejects.toThrow("Did you mean peter-todd?");
+    await expect(requireSolver("retierd-coder")).rejects.toThrow("Did you mean retired-coder?");
+    await expect(requirePuzzle("bistx/71")).rejects.toThrow("Known collections:");
   });
 
   it("drops the roster once it can name the fix, and keeps it when it can't", async () => {
