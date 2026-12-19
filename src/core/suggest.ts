@@ -11,7 +11,7 @@ function fold(text: string): string {
 }
 
 /**
- * Whether two strings differ by at most one insertion, deletion or substitution.
+ * Swapping neighbors counts as one typo, not two.
  *
  * @param {string} a - One spelling.
  * @param {string} b - The other.
@@ -25,10 +25,12 @@ function oneEditApart(a: string, b: string): boolean {
   while (i < a.length && a[i] === b[i]) {
     i += 1;
   }
+  if (a.length !== b.length) {
+    return a.length > b.length ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
+  }
   return (
     a.slice(i + 1) === b.slice(i + 1) ||
-    a.slice(i) === b.slice(i + 1) ||
-    a.slice(i + 1) === b.slice(i)
+    (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2))
   );
 }
 
