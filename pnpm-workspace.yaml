@@ -51,9 +51,9 @@ catalogs:
     "@agntn/hashes": 0.7.3
     "@agntn/keys": 0.9.3
     "@agntn/tools": 0.4.2
-    "@modelcontextprotocol/sdk": 1.32.2
+    "@modelcontextprotocol/sdk": 1.32.3
     "@modelcontextprotocol/server": 2.4.0
-    "@nuxtjs/mcp-toolkit": 0.24.5
+    "@nuxtjs/mcp-toolkit": 0.24.6
     "@scure/base": 2.4.0
     "@vueuse/core": 15.0.0
     agents: 0.33.0
@@ -73,9 +73,9 @@ catalogs:
     "@iconify-json/vscode-icons": 1.2.105
     "@modelcontextprotocol/client": 2.4.0
     "@nuxt/content": 3.17.0
-    "@nuxt/ui": 4.13.1
+    "@nuxt/ui": 4.13.3
     "@oh-my-pi/pi-coding-agent": 18.8.9
-    "@types/node": 26.6.11
+    "@types/node": 26.6.12
     ai: 7.0.189
     jiti: 2.7.0
     nuxt-og-image: 7.3.1
