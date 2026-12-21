@@ -2,11 +2,11 @@
 
 Reading copies of the pages the records cite and nobody else keeps. Tweets get deleted, Reddit posts get edited, a puzzle page loses half its description. The copy here stays put.
 
-As of December 19, 2026:
+As of December 21, 2026:
 
 | Where        | Copies                      |
 | ------------ | --------------------------- |
-| X            | 69 tweets                   |
+| X            | 110 tweets                  |
 | Reddit       | 168 threads and one comment |
 | Bitcointalk  | 9 threads and eight posts   |
 | Farcaster    | 6 casts                     |
@@ -23,7 +23,7 @@ One post per file. No replies, no quote tweets, no other posts about the same pu
 - three announcements and six later posts that the author records cite
 - School of Bitcoin's pinned business card post and its March 2025 repost
 - seventeen VeteranHODL posts behind Hunting Time, from the teaser and the announcement through all twelve clue photos to the claim and the full solution
-- twenty-six GemfinderOfX posts behind 9vw04, from the puzzle itself to the rainbow table diagram of December 2026
+- sixty-three GemfinderOfX posts behind 9vw04, from the puzzle itself to the map of December 2026, and four player questions the author answered in a word or two
 - seven posts that the solver records cite
 
 ## Reddit
@@ -145,6 +145,47 @@ Some of these threads matter for more than a clue. That's where the answer key l
 - [A rainbow table diagram](9vw04/gemfinderofx-2026-12-08-2130433759522791891.md)
 - [Wouldn't be much of a puzzle](9vw04/gemfinderofx-2026-12-09-2130463673206616566.md)
 - [A good starting place](9vw04/gemfinderofx-2026-12-09-2130716105316642937.md)
+- [No mistakes in the grid](9vw04/gemfinderofx-2026-12-11-2131391353125028187.md)
+- [The grid in the mirror](9vw04/gemfinderofx-2026-12-11-2131392651085906022.md)
+- [Key is in WIF format](9vw04/gemfinderofx-2026-12-11-2131496096644104326.md)
+- [Sent like that for a reason](9vw04/gemfinderofx-2026-12-12-2131559163004350926.md)
+- [Iron sharpens iron](9vw04/gemfinderofx-2026-12-12-2131625975339438263.md)
+- [9vw04, fifty-five times](9vw04/gemfinderofx-2026-12-12-2131878249080951135.md)
+- [Indicium](9vw04/gemfinderofx-2026-12-14.md)
+- [Chaos and patterns](9vw04/gemfinderofx-2026-12-15.md)
+- [A map in 48 hours](9vw04/gemfinderofx-2026-12-17-2133434747569504307.md)
+- [The drive-thru order](9vw04/gemfinderofx-2026-12-17-2133435811232448699.md)
+- [Two fives in brackets](9vw04/gemfinderofx-2026-12-17-2133451812653183155.md)
+- [Does colour matter](9vw04/kashifl03677670-2026-12-17.md)
+- [Colour matters](9vw04/gemfinderofx-2026-12-17-2133648275425370377.md)
+- [How many words](9vw04/gemfinderofx-2026-12-18-2133769936602534093.md)
+- [Claude is better than Grok](9vw04/gemfinderofx-2026-12-18-2133771161414848744.md)
+- [A top contender](9vw04/gemfinderofx-2026-12-18-2133783117966286992.md)
+- [A pretty important number](9vw04/gemfinderofx-2026-12-19-2134152339368157472.md)
+- [Typed up as an example](9vw04/gemfinderofx-2026-12-19-2134161834106310905.md)
+- [Seed phrases](9vw04/gemfinderofx-2026-12-19-2134199363799068845.md)
+- [Is this the map?](9vw04/solver1998-2026-12-19.md)
+- [It's a map?](9vw04/kashifl03677670-2026-12-19.md)
+- [Not the map](9vw04/gemfinderofx-2026-12-19-2134312692450205998.md)
+- [Not yet](9vw04/gemfinderofx-2026-12-19-2134312717796397404.md)
+- [Three months by hand](9vw04/gemfinderofx-2026-12-19-2134378289288593558.md)
+- [Map is getting closer](9vw04/gemfinderofx-2026-12-19-2134396455779766739.md)
+- [Aall roads lead to 9vw04](9vw04/gemfinderofx-2026-12-19-2134400436551762381.md)
+- [Explore it very very thoroughly](9vw04/gemfinderofx-2026-12-19-2134415444220223695.md)
+- [Map, 4:55:55](9vw04/gemfinderofx-2026-12-19-2134431419707650310.md)
+- [23:55:55 UTC](9vw04/gemfinderofx-2026-12-19-2134432043266363788.md)
+- [The map](9vw04/gemfinderofx-2026-12-19-2134437605089644598.md)
+- [Parts 1, 2, 4 and 5](9vw04/gemfinderofx-2026-12-20-2134446406723318184.md)
+- [A hint inside the pages](9vw04/gemfinderofx-2026-12-20-2134463332396699992.md)
+- [A simple table?](9vw04/coolguy67cl-2026-12-20.md)
+- [A simple table](9vw04/gemfinderofx-2026-12-20-2134475389154324487.md)
+- [Page 4 talks about it](9vw04/gemfinderofx-2026-12-20-2134516649151836363.md)
+- [Layout and permutations](9vw04/gemfinderofx-2026-12-20-2134519763112177901.md)
+- [Someone said it in this post](9vw04/gemfinderofx-2026-12-20-2134718027451236387.md)
+- [The newspaper](9vw04/gemfinderofx-2026-12-20-2134724561489084845.md)
+- [One last hint](9vw04/gemfinderofx-2026-12-20-2134761429404356674.md)
+- [In the original post since day one](9vw04/gemfinderofx-2026-12-21-2134845980608733481.md)
+- [Solvable, not easy](9vw04/gemfinderofx-2026-12-21-2134858841213014394.md)
 - [Brute force and the coins are yours](bitaddress/q-2023-10-06.md)
 - [Doge's Gambit launch post](doges-gambit/cryptopuzzlers-2020-12-11.md)
 - [La Liberté guidant le peuple 2019 on r/Bitcoin](liberte-guidant-le-peuple/pascalboyart-2019-01-07.md)
@@ -363,7 +404,7 @@ Some tweets were rendered from X's public embed in a local headless Chromium. Th
 - the School of Bitcoin repost
 - the two 2026-10-16 Weave 4 hints
 - the three 2026-12-07 Weave 13 entries
-- the thirteen short Hunting Time posts and twenty-four of the 9vw04 posts
+- the thirteen short Hunting Time posts and sixty-two of the 9vw04 posts
 
 Each tweet PNG is a crop of the displayed post: author, text, attached image when present, timestamp and engagement row. Navigation and other posts are cut out. Cropping and PNG conversion don't restore the original attachment bytes, so use the puzzle's own files for image analysis, not these screenshots.
 
