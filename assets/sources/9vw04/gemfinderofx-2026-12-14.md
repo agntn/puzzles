@@ -15,7 +15,7 @@ screenshot_sha256: 89dc9472ac4760123f5555073a5dff8c4a36ebc43f101158bfa0de302d88a
 
 ## Historical provenance
 
-[Wayback capture from December 14, 2026, 06:23:11 UTC](https://web.archive.org/web/20261214062311/https://twitter.com/GemfinderOfX/status/2132360735246409792) is X's JSON payload for the post, taken the second it went up. Its `text` matches the transcript below and its `includes.media` lists the same picture.
+[Wayback capture from December 14, 2026, 06:23:11 UTC](https://web.archive.org/web/20261214062311/https://twitter.com/GemfinderOfX/status/2132360735246409792) is X's JSON payload for the post, taken the second it went up. Its `text` matches the transcript below, once the `t.co` link is left out, and its `includes.media` lists the same picture.
 
 ## Transcript
 
