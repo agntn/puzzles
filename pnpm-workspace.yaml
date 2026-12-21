@@ -44,11 +44,11 @@ catalog:
 # One version per name for the library and docs/, which bundles the library from ../src.
 catalogs:
   deps:
-    "@agntn/archives": 0.7.4
+    "@agntn/archives": 0.8.1
     "@agntn/chains": 0.6.1
-    "@agntn/ciphers": 0.7.0
-    "@agntn/explorers": 0.6.1
-    "@agntn/hashes": 0.7.3
+    "@agntn/ciphers": 0.9.0
+    "@agntn/explorers": 0.7.1
+    "@agntn/hashes": 0.8.0
     "@agntn/keys": 0.9.3
     "@agntn/tools": 0.4.2
     "@modelcontextprotocol/sdk": 1.32.2
