@@ -297,7 +297,8 @@ export const facts = {
     },
     chain: { description: "Only puzzles on one blockchain" },
     addressChain: {
-      description: "Chain of an address whose format fits more than one, for example base",
+      description:
+        "Chain of an address whose format fits more than one. Every EVM chain shares the Ethereum format, so pass base or ethereum only when the address is on it: a wrong guess still returns a balance",
     },
     query: {
       minLength: 1,
