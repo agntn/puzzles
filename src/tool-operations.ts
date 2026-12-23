@@ -271,7 +271,7 @@ export const facts = {
         "This call reaches a block explorer.",
         "A missing row is a field neither the record nor the explorer fills. It's never guessed, so treat it as unknown.",
         "A conflict row means the record and the chain disagree, such as a prize the addresses no longer hold. puzzles_watch lists the transactions behind it.",
-        "An address that fits more than one chain, such as an Ethereum one that also reads on Base, needs chain. Every EVM chain shares that format, so don't guess: on the wrong chain the call still returns a balance.",
+        "An address that fits more than one chain, such as an Ethereum one that also reads on Base, needs chain.",
       ],
       openWorld: true,
     },
@@ -297,7 +297,8 @@ export const facts = {
     },
     chain: { description: "Only puzzles on one blockchain" },
     addressChain: {
-      description: "Chain of an address whose format fits more than one, for example base",
+      description:
+        "Chain of an address whose format fits more than one. Every EVM chain shares the Ethereum format, so pass base or ethereum only when the address is on it: a wrong guess still returns a balance",
     },
     query: {
       minLength: 1,
