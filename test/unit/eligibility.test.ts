@@ -106,7 +106,10 @@ describe("eligibility", () => {
     const address = "0x000000000000000000000000000000000000dEaD";
 
     await expect(eligibility(address)).rejects.toThrow(
-      new InvalidArgumentError("chain", `${address} fits base, ethereum. Pass one of them`),
+      new InvalidArgumentError(
+        "chain",
+        `${address} fits every EVM chain, but the dataset reads only base, ethereum. Pass chain only when the address is on one of them`,
+      ),
     );
     const record = await eligibility(address, { chain: "base" });
 
@@ -116,6 +119,14 @@ describe("eligibility", () => {
       `spent: blockscout doesn't count the ETH ${address} ever spent`,
       `verifier: the record doesn't say whether ${address} is a contract or a key on base`,
     ]);
+  });
+
+  it("offers both chains of a script address Dogecoin and Pepecoin share", async () => {
+    const address = "9s5Rp1SXzoFHhsQgwUBu8EUwov6jGmfHUA";
+
+    await expect(eligibility(address)).rejects.toThrow(
+      new InvalidArgumentError("chain", `${address} fits dogecoin, pepecoin. Pass one of them`),
+    );
   });
 
   it("keeps the escrow read when the target's lookup fails", async () => {

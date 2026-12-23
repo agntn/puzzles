@@ -1,12 +1,5 @@
 import { BalanceError, type BalanceOptions } from "./balance.ts";
-import {
-  type Chain,
-  chains,
-  chainSymbol,
-  isValidAddress,
-  requireChain,
-  sameAddress,
-} from "./chains.ts";
+import { Chain, chains, chainSymbol, isValidAddress, requireChain, sameAddress } from "./chains.ts";
 import { get, requirePuzzle, selectPuzzles } from "./dataset.ts";
 import { InvalidArgumentError } from "./errors.ts";
 import { once } from "./imports.ts";
@@ -117,6 +110,20 @@ async function puzzleAt(address: string, chain: Chain | undefined): Promise<Puzz
 }
 
 /**
+ * Asks for the chain. Every EVM chain takes the same address, so the ones that fit may all be wrong.
+ *
+ * @param {string} address - The address.
+ * @param {readonly Chain[]} fits - The supported chains whose format accepts it.
+ * @returns {string} The reason, for the error.
+ */
+function askForChain(address: string, fits: readonly Chain[]): string {
+  const names = fits.join(", ");
+  return fits.includes(Chain.Ethereum)
+    ? `${address} fits every EVM chain, but the dataset reads only ${names}. Pass chain only when the address is on one of them`
+    : `${address} fits ${names}. Pass one of them`;
+}
+
+/**
  * The chain of a bare address, or the identifier miss with its suggestions when it's no address.
  *
  * @param {string} address - The address.
@@ -133,7 +140,7 @@ async function bareChain(address: string, chain: Chain | undefined): Promise<Cha
     return only;
   }
   if (fits.length > 1) {
-    throw new InvalidArgumentError("chain", `${address} fits ${fits.join(", ")}. Pass one of them`);
+    throw new InvalidArgumentError("chain", askForChain(address, fits));
   }
   if (chain !== undefined) {
     throw new InvalidArgumentError("query", `${JSON.stringify(address)} is not a ${chain} address`);
