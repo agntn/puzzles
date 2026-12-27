@@ -731,6 +731,10 @@ describe("lazy collection registry", () => {
     await expect(message(requirePuzzle("quizchain"))).resolves.toBe(
       "Puzzle not found: quizchain. quizchain is a collection of 77 puzzles, so ask for one of them, quizchain/1 to quizchain/77",
     );
+    await expect(message(requirePuzzle("QUIZCHAIN"))).resolves.toBe(
+      "Puzzle not found: QUIZCHAIN. quizchain is a collection of 77 puzzles, so ask for one of them, quizchain/1 to quizchain/77",
+    );
+    await expect(message(requirePuzzle("bist"))).resolves.toContain("bits/1 to bits/256");
     await expect(message(requirePuzzle("walking-banks"))).resolves.toBe(
       "Puzzle not found: walking-banks. walking-banks is a collection of 2 puzzles, so ask for one of them, walking-banks/1 or walking-banks/2",
     );
