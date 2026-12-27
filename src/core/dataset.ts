@@ -13,6 +13,7 @@ import {
 } from "./puzzle.ts";
 import {
   type AnyCollection,
+  closestCollectionKey,
   collectionKeys,
   collections,
   getCollection,
@@ -505,7 +506,7 @@ export async function requirePuzzle(id: string): Promise<Puzzle> {
  */
 async function unknownCollectionDetail(prefix: string, name: string): Promise<string> {
   const keys = collectionKeys();
-  const key = closestKey(prefix, keys);
+  const key = closestCollectionKey(prefix, keys);
   const collection = key === undefined ? undefined : await getCollection(key);
   if (collection === undefined) {
     const guess = name === "" ? closestPuzzle(prefix, await all()) : undefined;

@@ -685,6 +685,15 @@ describe("lazy collection registry", () => {
     );
   });
 
+  it("suggests current keys for old names without accepting a new spelling", async () => {
+    await expect(requireCollection("WARPWALLET")).rejects.toThrow("Did you mean warp?");
+    await expect(requirePuzzle("B1000/71")).rejects.toThrow("Did you mean bits/71?");
+    await expect(requirePuzzle("peter-todd/sha1")).rejects.toThrow(
+      "Did you mean hash-collision/sha1?",
+    );
+    await expect(requirePuzzle("b1001/71")).rejects.toThrow("Known collections:");
+  });
+
   it("suggests keys with one pair of swapped neighbors", async () => {
     await expect(requirePuzzle("bist/71")).rejects.toThrow("Did you mean bits/71?");
     await expect(requireAuthor("petre-todd")).rejects.toThrow("Did you mean peter-todd?");
