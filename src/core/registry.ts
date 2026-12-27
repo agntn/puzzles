@@ -17,9 +17,8 @@ export interface CollectionEntry {
   readonly load: () => Promise<AnyCollection>;
 }
 
-interface TableEntry extends CollectionEntry {
-  /** Present when the entry was registered with an instance, so registering it again is a no-op. */
-  readonly instance?: AnyCollection;
+interface TableEntry {
+  readonly source: AnyCollection | CollectionEntry;
 }
 
 const aliasPairs = [
@@ -62,7 +61,7 @@ export type BuiltinKey = keyof BuiltinCollections;
 
 let entries: Map<string, TableEntry> | undefined;
 let snapshot: Promise<readonly AnyCollection[]> | undefined;
-const pending = new Map<string, Promise<AnyCollection>>();
+const pending = new WeakMap<TableEntry, Promise<AnyCollection>>();
 
 /**
  * The registry table, seeded from the built-in manifest on first use rather than at module scope,
@@ -72,7 +71,7 @@ const pending = new Map<string, Promise<AnyCollection>>();
  */
 function table(): Map<string, TableEntry> {
   const manifest: readonly CollectionEntry[] = builtins;
-  entries ??= new Map(manifest.map((entry): [string, TableEntry] => [entry.key, entry]));
+  entries ??= new Map(manifest.map((source) => [source.key, { source }]));
   return entries;
 }
 
@@ -85,9 +84,8 @@ function isEntry(value: AnyCollection | CollectionEntry): value is CollectionEnt
 }
 
 /**
- * The one load of an entry, shared by every caller until the key is registered again. A custom
- * loader that builds an instance runs once, a rejected load is forgotten so the next call retries,
- * and a loader that replaces its own key while running leaves nothing cached for the old entry.
+ * A queued snapshot keeps its entry even if the key changes hands. Callers sharing that entry
+ * share one load. A rejected load leaves the next caller free to retry.
  *
  * Built-ins wait their turn in the import queue of `./imports.ts`; a custom loader starts at once.
  *
@@ -95,24 +93,22 @@ function isEntry(value: AnyCollection | CollectionEntry): value is CollectionEnt
  * @returns {Promise<AnyCollection>} The collection instance.
  */
 function load(entry: TableEntry): Promise<AnyCollection> {
-  if (entry.instance !== undefined) {
-    return Promise.resolve(entry.instance);
-  }
-  const cached = pending.get(entry.key);
+  const cached = pending.get(entry);
   if (cached !== undefined) {
     return cached;
   }
-  const manifest: readonly CollectionEntry[] = builtins;
-  const builtin = manifest.includes(entry);
-  const promise = builtin ? inLine(() => entry.load()) : Promise.resolve().then(() => entry.load());
-  if (table().get(entry.key) === entry) {
-    pending.set(entry.key, promise);
-    promise.catch(() => {
-      if (pending.get(entry.key) === promise) {
-        pending.delete(entry.key);
-      }
-    });
+  const { source } = entry;
+  if (!isEntry(source)) {
+    return Promise.resolve(source);
   }
+  const manifest: readonly CollectionEntry[] = builtins;
+  const promise = manifest.includes(source)
+    ? inLine(() => source.load())
+    : Promise.resolve().then(() => source.load());
+  pending.set(entry, promise);
+  promise.catch(() => {
+    pending.delete(entry);
+  });
   return promise;
 }
 
@@ -123,14 +119,11 @@ function load(entry: TableEntry): Promise<AnyCollection> {
  * @param {AnyCollection | CollectionEntry} collection - Collection instance or lazy entry.
  */
 export function registerCollection(collection: AnyCollection | CollectionEntry): void {
-  const entry: TableEntry = isEntry(collection)
-    ? collection
-    : { key: collection.key, instance: collection, load: () => Promise.resolve(collection) };
-  if (entry.instance !== undefined && table().get(entry.key)?.instance === entry.instance) {
+  const registry = table();
+  if (!isEntry(collection) && registry.get(collection.key)?.source === collection) {
     return;
   }
-  table().set(entry.key, entry);
-  pending.delete(entry.key);
+  registry.set(collection.key, { source: collection });
   snapshot = undefined;
 }
 
