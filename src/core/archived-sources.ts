@@ -2623,6 +2623,18 @@ function citationKey(url: string): string {
   return id === undefined ? url : `tweet:${id}`;
 }
 
+let copiesByKey: Map<string, ArchivedSource> | undefined;
+
+function sourceIndex(): ReadonlyMap<string, ArchivedSource> {
+  if (!copiesByKey) {
+    copiesByKey = new Map();
+    for (const source of archivedSources) {
+      copiesByKey.set(citationKey(archivedSourceUrl(source)), source);
+    }
+  }
+  return copiesByKey;
+}
+
 /**
  * The copy of the page a record names as its own source.
  *
@@ -2630,8 +2642,7 @@ function citationKey(url: string): string {
  * @returns {ArchivedSource | undefined} The copy, or nothing when the page has none.
  */
 export function sourceCopy(url: string): ArchivedSource | undefined {
-  const key = citationKey(url);
-  return archivedSources.find((source) => citationKey(archivedSourceUrl(source)) === key);
+  return sourceIndex().get(citationKey(url));
 }
 
 /**
@@ -2678,16 +2689,15 @@ export function citedArchivedSources(puzzle: Puzzle, collection: AnyCollection):
     citationsIn([puzzle.toJSON(), collection.hintsById(id), collection.techniquesById(id)]),
   );
   const author = new Set(citationsIn(collection.author));
-  const keyed = archivedSources.map((source) => ({
-    source,
-    key: citationKey(archivedSourceUrl(source)),
-  }));
-  return [
-    ...keyed
-      .filter(({ key }) => own.has(key))
-      .map(({ source }) => ({ citedBy: "puzzle", source }) as const),
-    ...keyed
-      .filter(({ key }) => !own.has(key) && author.has(key))
-      .map(({ source }) => ({ citedBy: "author", source }) as const),
-  ];
+  const copies: CitedSource[] = [];
+  const byAuthor: CitedSource[] = [];
+  for (const [key, source] of sourceIndex()) {
+    if (own.has(key)) {
+      copies.push({ citedBy: "puzzle", source });
+    } else if (author.has(key)) {
+      byAuthor.push({ citedBy: "author", source });
+    }
+  }
+  copies.push(...byAuthor);
+  return copies;
 }
