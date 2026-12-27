@@ -451,6 +451,26 @@ describe("loadOutsideCollections", () => {
     expect(await lib.requireCollection("bits")).toBe(original);
   });
 
+  it("keeps local ties in order without scanning the whole batch for each published row", async () => {
+    const { lib, loadOutsideCollections } = await freshGraph();
+    const published = (await lib.requirePuzzle("gsmg")).transactions();
+    let reads = 0;
+    const local = Array.from({ length: 64 }, (_, index) => ({
+      ...lib.increase(index.toString(16).padStart(64, "0"), "2099-01-01 00:00:00", 1),
+      get date() {
+        reads += 1;
+        return "2099-01-01 00:00:00";
+      },
+    }));
+    await loadOutsideCollections("/batch.ts", () =>
+      Promise.resolve({ default: { extends: "gsmg", records: { gsmg: { transactions: local } } } }),
+    );
+
+    const rows = (await lib.requirePuzzle("gsmg")).transactions();
+    expect(reads).toBeLessThan(published.length * local.length);
+    expect(rows.map((row) => row.txid)).toEqual([...published, ...local].map((row) => row.txid));
+  });
+
   it("extends once however many times a host starts", async () => {
     const { lib, loadOutsideCollections } = await freshGraph();
     const before = (await lib.requireCollection("bits")).hintsById("bits/1").length;
