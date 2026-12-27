@@ -2666,19 +2666,23 @@ export function archivedSourceBase(source: ArchivedSource): string {
   return `assets/sources/${source.file}`;
 }
 
-/**
- * Every URL anywhere in a serialized record, as citation keys.
- *
- * @param {unknown} value - The record, or a part of it.
- * @returns {string[]} The keys, repeats included.
- */
-function citationsIn(value: unknown): string[] {
-  if (typeof value === "string") {
-    return /^https?:\/\//.test(value) ? [citationKey(value)] : [];
+function citationsIn(record: unknown): Set<string> {
+  const keys = new Set<string>();
+
+  function visit(value: unknown): void {
+    if (typeof value === "string") {
+      if (/^https?:\/\//.test(value)) {
+        keys.add(citationKey(value));
+      }
+    } else if (typeof value === "object" && value !== null) {
+      for (const child of Object.values(value)) {
+        visit(child);
+      }
+    }
   }
-  return typeof value === "object" && value !== null
-    ? Object.values(value).flatMap(citationsIn)
-    : [];
+
+  visit(record);
+  return keys;
 }
 
 /** A reading copy with what cites the page: the puzzle's own record or its collection's author. */
@@ -2696,10 +2700,12 @@ export interface CitedSource {
  */
 export function citedArchivedSources(puzzle: Puzzle, collection: AnyCollection): CitedSource[] {
   const id = puzzle.id();
-  const own = new Set(
-    citationsIn([puzzle.toJSON(), collection.hintsById(id), collection.techniquesById(id)]),
-  );
-  const author = new Set(citationsIn(collection.author));
+  const own = citationsIn([
+    puzzle.toJSON(),
+    collection.hintsById(id),
+    collection.techniquesById(id),
+  ]);
+  const author = citationsIn(collection.author);
   const copies: CitedSource[] = [];
   const byAuthor: CitedSource[] = [];
   for (const [key, source] of sourceIndex()) {
