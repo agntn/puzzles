@@ -230,9 +230,30 @@ function caseFolds(chain: Chain, address: string): boolean {
 }
 
 /**
+ * A wallet can drop the prefix, not the checksum. Compare the whole payload against the record.
+ *
+ * @param {Chain} chain - Bitcoin Cash or eCash.
+ * @param {string} full - The longer address.
+ * @param {string} bare - The shorter address.
+ * @returns {boolean} Whether the prefix and letter case are the only differences.
+ */
+function matchesCashAddr(chain: Chain, full: string, bare: string): boolean {
+  if (bare.length === 0 || full.length !== chain.length + 1 + bare.length) {
+    return false;
+  }
+  const payload = bare.toLowerCase();
+  const address = `${chain}:${payload}`;
+  return (
+    (bare === payload || bare === bare.toUpperCase()) &&
+    (full === address || full === address.toUpperCase())
+  );
+}
+
+/**
  * Whether two strings name the same address on one chain. Use it instead of `===` whenever one
  * side came from a person or a model: an Ethereum address pasted from a block explorer carries an
  * EIP-55 checksum the records do not, and a bech32 address is just as valid shouted in capitals.
+ * Bitcoin Cash and eCash wallets sometimes omit the CashAddr prefix.
  *
  * @param {Chain} chain - Chain both addresses live on.
  * @param {string} left - One address.
@@ -240,6 +261,11 @@ function caseFolds(chain: Chain, address: string): boolean {
  * @returns {boolean} `true` when both name the same address.
  */
 export function sameAddress(chain: Chain, left: string, right: string): boolean {
+  if (left.length !== right.length && (chain === Chain.BitcoinCash || chain === Chain.ECash)) {
+    return left.length > right.length
+      ? matchesCashAddr(chain, left, right)
+      : matchesCashAddr(chain, right, left);
+  }
   return (
     left === right ||
     (caseFolds(chain, left) &&

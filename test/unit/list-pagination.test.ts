@@ -118,6 +118,14 @@ describe("puzzle list pagination", () => {
     expect(base58.content[0]?.text).toContain("1 matching puzzles");
   });
 
+  it("finds Bitcoin Cash and eCash puzzles by the address without its prefix", async () => {
+    const bch = await listTool({ address: "qp95dcg22sdwa34787k8p8p9d7ma56fs3c39x022wu" });
+    const xec = await listTool({ address: "qq5r308v2mkh6x5mkqpr6wytszz6f9r7qcnfttev0z" });
+
+    expect(bch.details["ids"]).toEqual(["mini/1"]);
+    expect(xec.details["ids"]).toEqual(["proof-of-writing"]);
+  });
+
   it("answers an address no puzzle pays to with an empty page, not an error", async () => {
     const stranger = await listTool({
       address: "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
