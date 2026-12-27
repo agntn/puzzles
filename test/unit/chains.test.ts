@@ -152,6 +152,21 @@ describe("chain metadata", () => {
     expect(sameAddress(Chain.Bitcoin, "1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH", "")).toBe(false);
   });
 
+  it.each([
+    [Chain.BitcoinCash, "qz3yjg59ypg6jqpwhaxgvjj44jm4hdx0w5wsxw2qez", Chain.ECash],
+    [Chain.ECash, "qq5r308v2mkh6x5mkqpr6wytszz6f9r7qcnfttev0z", Chain.BitcoinCash],
+  ] as const)("matches a CashAddr without its %s prefix", (chain, bare, other) => {
+    const full = `${chain}:${bare}`;
+    expect(sameAddress(chain, full, bare.toUpperCase())).toBe(true);
+    expect(sameAddress(chain, bare, full.toUpperCase())).toBe(true);
+    expect(sameAddress(chain, `${other}:${bare}`, bare)).toBe(false);
+    expect(sameAddress(other, full, bare)).toBe(false);
+    expect(sameAddress(chain, full, `${bare.slice(0, -1)}q`)).toBe(false);
+    expect(sameAddress(chain, `${chain}:`, "")).toBe(false);
+    expect(sameAddress(chain, full, `Q${bare.slice(1)}`)).toBe(false);
+    expect(sameAddress(chain, `${chain}:${bare.toUpperCase()}`, bare)).toBe(false);
+  });
+
   it("checks transaction identifiers through @agntn/chains", () => {
     const hex64 = "a".repeat(64);
     expect(isValidTransactionId(Chain.Bitcoin, hex64)).toBe(true);
