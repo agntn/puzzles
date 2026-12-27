@@ -6,9 +6,6 @@ import { lines, oneLine, printError, streams } from "./output.ts";
 import { InvalidArgumentError } from "../core/errors.ts";
 import type { AssetLink, Puzzle } from "../core/puzzle.ts";
 
-/** How long `--live` waits for one author URL. */
-const LIVE_TIMEOUT_MS = 30_000;
-
 /** How a copy, local or at the author's URL, compares with the bytes the record pins. */
 type CheckStatus = "MATCH" | "MISMATCH" | "MISSING" | "NO_ORIGIN" | "UNPINNED" | "UNREACHABLE";
 
@@ -69,14 +66,11 @@ async function checkLive(link: AssetLink): Promise<CheckedAsset> {
   if (link.origin === undefined) {
     return { ...link, status: "NO_ORIGIN" };
   }
+  const { fetchAsset, fetchFailure } = await import("../core/files.ts");
   try {
-    const response = await fetch(link.origin, { signal: AbortSignal.timeout(LIVE_TIMEOUT_MS) });
-    if (!response.ok) {
-      return { ...link, status: "UNREACHABLE", error: `HTTP ${response.status}` };
-    }
+    const response = await fetchAsset(link.origin);
     return await compare(link, new Uint8Array(await response.arrayBuffer()));
   } catch (error) {
-    const { fetchFailure } = await import("../core/files.ts");
     return { ...link, status: "UNREACHABLE", error: oneLine(fetchFailure(error)) };
   }
 }

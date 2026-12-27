@@ -63,6 +63,34 @@ describe("puzzle files", () => {
     expect(mostPulls).toBeLessThan(10);
   });
 
+  it("refuses a slice of an unpinned transcript and stops the stream", async () => {
+    const cancel = vi.fn();
+    const body = new ReadableStream({
+      start(controller) {
+        controller.enqueue(ascii("abc"));
+        controller.close();
+      },
+      cancel,
+    });
+    const fetchSlice = vi.fn(
+      async () => new Response(body, { status: 206, headers: { "Content-Range": "bytes 0-2/30" } }),
+    );
+    vi.stubGlobal("fetch", fetchSlice);
+
+    const path = "assets/sources/mini/retiredcoder-2026-07-29.md";
+    await expect(assetsTool("mini/7", path)).rejects.toThrow("answered HTTP 206");
+    expect(cancel).toHaveBeenCalledOnce();
+    expect(fetchSlice).toHaveBeenCalledOnce();
+  });
+
+  it.each([204, 205])("distinguishes HTTP %i from a zero-byte file", async (status) => {
+    vi.stubGlobal("fetch", async () => new Response(null, { status }));
+    await expect(readPuzzleFile(file)).rejects.toThrow(`answered HTTP ${status}`);
+
+    vi.stubGlobal("fetch", async () => new Response(""));
+    expect((await readPuzzleFile(file)).data).toEqual(bytes());
+  });
+
   it("reads a file merged after the release from main once the tag answers 404", async () => {
     const data = new TextEncoder().encode("merged after v1");
     const sha256 = hex.encode(new Uint8Array(await crypto.subtle.digest("SHA-256", data)));
@@ -81,6 +109,21 @@ describe("puzzle files", () => {
       expect(content.servedBy).toBe(`${MAIN}/${path}`);
       expect(asked).toEqual([`${ASSETS}/${path}`, `${MAIN}/${path}`]);
     }
+  });
+
+  it("keeps the 404 fallback even when the error stream fails to close", async () => {
+    const broken = new ReadableStream({
+      cancel() {
+        throw new Error("connection lost");
+      },
+    });
+    vi.stubGlobal("fetch", async (url: string) =>
+      url.includes("/main/") ? new Response("complete") : new Response(broken, { status: 404 }),
+    );
+
+    const copy = await readPuzzleFile(file);
+    expect(copy.servedBy).toBe(`${MAIN}/${file.path}`);
+    expect(copy.data).toEqual(ascii("complete"));
   });
 
   it("never asks main when the release tag holds the file", async () => {
