@@ -1052,6 +1052,7 @@ describe("lazy collection registry", () => {
   it("joins a puzzle's techniques from its collection, its record and its stages", async () => {
     const bits = await requireCollection("bits");
     expect(bits.techniquesFor(71).map((tag) => tag.name)).toEqual(["masked-key-range"]);
+    expect(bits.techniquesFor(71)).toBe(bits.techniques);
     expect((await requirePuzzle("bits/71")).techniques()).toEqual([]);
 
     const gsmg = await requireCollection("gsmg");
