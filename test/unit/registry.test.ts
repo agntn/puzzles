@@ -76,6 +76,37 @@ describe("registry consistency", () => {
     expect((await lib.getCollection("selffixture"))?.author.name).toBe("second");
   });
 
+  it("keeps a queued collection separate from a replacement loaded first", async () => {
+    const lib = await freshLibrary();
+    const key = "queued";
+    const first = new lib.NamedCollection(key, lib.party("First"), { puzzles: [] });
+    const second = new lib.NamedCollection(key, lib.party("Second"), { puzzles: [] });
+    lib.registerCollection({ key, load: () => Promise.resolve(first) });
+    const queued = lib.collections();
+
+    lib.registerCollection({ key, load: () => Promise.resolve(second) });
+    expect(await lib.requireCollection(key)).toBe(second);
+    expect((await queued).at(-1)).toBe(first);
+    expect((await lib.collections()).at(-1)).toBe(second);
+  });
+
+  it("keeps a load already shared with a queued snapshot when the key is replaced", async () => {
+    const lib = await freshLibrary();
+    const key = "shared";
+    lib.registerCollection({
+      key,
+      load: () =>
+        Promise.resolve(new lib.NamedCollection(key, lib.party("First"), { puzzles: [] })),
+    });
+    const first = await lib.requireCollection(key);
+    const queued = lib.collections();
+    const second = new lib.NamedCollection(key, lib.party("Second"), { puzzles: [] });
+    lib.registerCollection(second);
+
+    expect((await queued).at(-1)).toBe(first);
+    expect(await lib.requireCollection(key)).toBe(second);
+  });
+
   it("invalidates the aggregate when a loader registers another collection", async () => {
     const lib = await freshLibrary();
     const added = new lib.NamedCollection("addedfixture", lib.party("Added"), { puzzles: [] });
