@@ -429,6 +429,28 @@ describe("loadOutsideCollections", () => {
     vi.resetModules();
   });
 
+  const sparse: unknown[] = [];
+  sparse.length = 1;
+  it.each([
+    ["hints", { hints: sparse }],
+    ["puzzles", { puzzles: sparse }],
+    ["records.bits/1.hints", { records: { "bits/1": { hints: sparse } } }],
+    ["records.bits/1.transactions", { records: { "bits/1": { transactions: sparse } } }],
+  ] as const)("rejects a hole in %s before registration", async (field, patch) => {
+    const { lib } = await freshGraph();
+    /** Import the validator from the same fresh registry as the collection. */
+    const { addOutsideCollections } = await import("../../src/core/extension.ts");
+    const original = await lib.requireCollection("bits");
+    const load = addOutsideCollections(["/fixture.ts"], () =>
+      Promise.resolve({ default: { extends: "bits", ...patch } }),
+    );
+
+    await expect(load).rejects.toThrow(
+      `PUZZLES_COLLECTIONS module /fixture.ts: ${field} must be a list`,
+    );
+    expect(await lib.requireCollection("bits")).toBe(original);
+  });
+
   it("extends once however many times a host starts", async () => {
     const { lib, loadOutsideCollections } = await freshGraph();
     const before = (await lib.requireCollection("bits")).hintsById("bits/1").length;
