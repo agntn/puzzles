@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import type { ExtensionAPI } from "@oh-my-pi/pi-coding-agent";
-import { registerOmpTools, type OmpRenderers } from "@agntn/tools/omp";
+import { registerOmpPromptSection, registerOmpTools, type OmpRenderers } from "@agntn/tools/omp";
 
 import type * as PuzzlesOutside from "../../src/outside.ts";
 import type * as PuzzlesTools from "../../src/tools.ts";
@@ -144,10 +144,5 @@ export default async function puzzlesExtension(pi: ExtensionAPI): Promise<void> 
   );
   registerOmpTools(pi, puzzlesTools, { renderers });
   const { puzzleWorkspacePrompt } = await loadWorkspace();
-  pi.on("before_agent_start", async (event, ctx) => {
-    const prompt = await puzzleWorkspacePrompt(ctx.cwd);
-    return prompt === undefined
-      ? undefined
-      : { systemPrompt: [...event.systemPrompt, `<${section}>\n${prompt}\n</${section}>`] };
-  });
+  registerOmpPromptSection(pi, section, (ctx) => puzzleWorkspacePrompt(ctx.cwd));
 }

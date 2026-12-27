@@ -22,7 +22,7 @@ export async function callTool(
   name: string,
   args: Readonly<Record<string, unknown>>,
 ): Promise<CallToolResult> {
-  return await callListedTool(serverInfo, publicPuzzlesTools, name, args);
+  return await callListedTool({ info: serverInfo, tools: publicPuzzlesTools, name, args });
 }
 
 /**
