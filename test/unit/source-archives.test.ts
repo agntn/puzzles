@@ -7,6 +7,7 @@ import {
   citedArchivedSources,
   archivedSources as sources,
   archivedSourceUrl as sourceUrl,
+  sourceCopy,
 } from "../../src/core/archived-sources.ts";
 import { all, datasetCollections, requirePuzzle } from "../../src/core/dataset.ts";
 import { puzzleFiles } from "../../src/core/files.ts";
@@ -76,6 +77,15 @@ describe("archived sources", () => {
     const tweets = archived.map((url) => url?.match(/^https:\/\/x\.com\/\w+\/status\/(\d+)$/)?.[1]);
     for (const id of referenced) {
       expect(tweets).toContain(id);
+    }
+  });
+
+  it("finds each copy by URL and follows tweets across handles and hosts", () => {
+    for (const source of sources) {
+      expect(sourceCopy(sourceUrl(source))).toBe(source);
+      if ("tweet" in source) {
+        expect(sourceCopy(`https://twitter.com/old_handle/status/${source.tweet}`)).toBe(source);
+      }
     }
   });
 
