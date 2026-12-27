@@ -562,9 +562,18 @@ async function assertPackedWorkspacePrompt(): Promise<void> {
     | undefined;
   const record = sections["puzzle_workspace"] ?? "";
   assert.match(record, /^This workspace is the puzzle bits\/1\./u, "Pi prompt");
+  const tagged = `<puzzle_workspace>\n${record}\n</puzzle_workspace>`;
+  assert.deepEqual(
+    await pi?.(
+      { systemPrompt: "base", systemPromptOptions: { sections: {}, forceSystemPrompt: "base" } },
+      { cwd },
+    ),
+    { systemPrompt: `base\n\n${tagged}` },
+    "Pi keeps the puzzle when another extension replaces the prompt",
+  );
   assert.equal(
     omp?.systemPrompt?.[1],
-    `<puzzle_workspace>\n${record}\n</puzzle_workspace>`,
+    tagged,
     "OMP fences the record in the tag Pi gives its section",
   );
   assertLoaded(
