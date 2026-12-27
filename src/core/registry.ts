@@ -2,7 +2,7 @@ import { builtins } from "../collections/index.ts";
 import { type Collection } from "./collection.ts";
 import { UnknownCollectionError } from "./errors.ts";
 import { inLine } from "./imports.ts";
-import { closestKey, missDetail } from "./suggest.ts";
+import { closestKey, fold, missDetail } from "./suggest.ts";
 
 /** Any concrete collection, regardless of its query type. */
 export type AnyCollection =
@@ -186,6 +186,22 @@ export async function requireCollection(name: string): Promise<AnyCollection> {
 }
 
 /**
+ * An old spelling can point to a key, but it doesn't get a vote on typos.
+ *
+ * @param {string} miss - The collection name that missed.
+ * @param {readonly string[]} keys - Registered keys, including custom collections.
+ * @returns {string | undefined} The current key to suggest, if any.
+ */
+export function closestCollectionKey(miss: string, keys: readonly string[]): string | undefined {
+  const wanted = fold(miss);
+  const alias = aliasPairs.find(([name]) => fold(name) === wanted);
+  if (alias !== undefined && !keys.some((key) => fold(key) === wanted)) {
+    return alias[1];
+  }
+  return closestKey(miss, keys);
+}
+
+/**
  * The tail of a collection miss, read off the manifest so nothing loads. The root entry doesn't
  * re-export it.
  *
@@ -195,7 +211,7 @@ export async function requireCollection(name: string): Promise<AnyCollection> {
 export function knownCollections(miss?: string): string {
   const keys = collectionKeys();
   return missDetail(
-    typeof miss === "string" ? closestKey(miss, keys) : undefined,
+    typeof miss === "string" ? closestCollectionKey(miss, keys) : undefined,
     "collections",
     keys,
   );

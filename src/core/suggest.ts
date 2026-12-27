@@ -6,7 +6,7 @@ import type { Puzzle } from "./puzzle.ts";
  * @param {string} text - A key or puzzle name as a caller typed it.
  * @returns {string} The folded spelling.
  */
-function fold(text: string): string {
+export function fold(text: string): string {
   return text.toLowerCase().replaceAll(/[\s_-]+/gu, "");
 }
 
