@@ -288,7 +288,7 @@ function transactionList(puzzle: Puzzle, value: unknown): readonly Transaction[]
 }
 
 /**
- * Local rows slotted between the published ones by date, published first on a tie.
+ * Walk both histories once after sorting the local rows. The published row wins a tie.
  *
  * @param {readonly Transaction[]} own - The record's transactions, in its order.
  * @param {readonly Transaction[]} local - The extension's transactions.
@@ -302,12 +302,23 @@ function mergeTransactions(
     return own;
   }
   const pending = local.toSorted((left, right) => left.date.localeCompare(right.date));
-  const merged = own.flatMap((row) => {
-    const before = pending.filter((item) => item.date < row.date);
-    pending.splice(0, before.length);
-    return [...before, row];
-  });
-  return frozen([...merged, ...pending]);
+  const merged: Transaction[] = [];
+  let index = 0;
+  let row = own[index];
+  for (const item of pending) {
+    while (row !== undefined && row.date <= item.date) {
+      merged.push(row);
+      index += 1;
+      row = own[index];
+    }
+    merged.push(item);
+  }
+  while (row !== undefined) {
+    merged.push(row);
+    index += 1;
+    row = own[index];
+  }
+  return frozen(merged);
 }
 
 /**
