@@ -135,6 +135,23 @@ async function readCapped(
 }
 
 /**
+ * Fetch calls a 206 OK. A slice can't stand in for the whole file.
+ * Don't wait on a shared stream to close before a 404 can send the reader to main.
+ *
+ * @param {string} url - Where the copy lives.
+ * @returns {Promise<Response>} The response, with its body still unread.
+ * @throws {Error} When the server doesn't answer 200.
+ */
+export async function fetchAsset(url: string): Promise<Response> {
+  const response = await fetch(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+  if (response.status !== 200) {
+    void response.body?.cancel().catch(() => undefined);
+    throw new Error(`HTTP ${response.status}`);
+  }
+  return response;
+}
+
+/**
  * Fetches one copy of at most `cap` bytes.
  *
  * @param {string} url - Where the copy lives.
@@ -143,10 +160,7 @@ async function readCapped(
  */
 async function fetchCopy(url: string, cap: number): Promise<Uint8Array<ArrayBuffer> | string> {
   try {
-    const response = await fetch(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
-    if (!response.ok) {
-      return `HTTP ${response.status}`;
-    }
+    const response = await fetchAsset(url);
     const data = response.body === null ? new Uint8Array(0) : await readCapped(response.body, cap);
     return data ?? `more than ${cap} bytes`;
   } catch (error) {

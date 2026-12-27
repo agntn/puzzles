@@ -335,6 +335,7 @@ describe.concurrent("puzzles CLI", () => {
 
     const same = await live("file:assets/zden/level-4/puzzle.png");
     const changed = await live("file:assets/zden/level-4/solution.md", "--json");
+    const partial = await live("status:206");
     const gone = await live("status:404");
     const down = await live("error");
 
@@ -348,6 +349,12 @@ describe.concurrent("puzzles CLI", () => {
       sha256: "5cdb68b30249f057ecc71a4858200a6f15580846407daa6422b089cd9676c447",
       bytes: 916,
     });
+    expect([partial.code, ...statuses(partial)]).toEqual([
+      0,
+      "UNREACHABLE puzzle",
+      "NO_ORIGIN solution",
+    ]);
+    expect(partial.stdout).toContain("HTTP 206");
     expect([gone.code, ...statuses(gone)]).toEqual([0, "UNREACHABLE puzzle", "NO_ORIGIN solution"]);
     expect(gone.stdout).toContain("HTTP 404");
     expect(down.stdout).toContain("fetch failed");
