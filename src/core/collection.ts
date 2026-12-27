@@ -207,10 +207,15 @@ export abstract class Collection<Query> {
    */
   techniquesById(id: string): readonly TechniqueTag[] {
     const puzzle = this.requireId(id);
+    const own = puzzle.techniques();
+    const stages = puzzle.stages();
+    if (own.length === 0 && !stages.some((stage) => stage.techniques?.length)) {
+      return this.techniques;
+    }
     return frozen([
       ...this.techniques,
-      ...puzzle.techniques(),
-      ...puzzle.stages().flatMap((item) => item.techniques ?? []),
+      ...own,
+      ...stages.flatMap((stage) => stage.techniques ?? []),
     ]);
   }
 
