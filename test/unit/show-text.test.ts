@@ -159,6 +159,8 @@ describe("puzzles_show text", () => {
     expect(text).toContain("\tincrease\t2025-05-19 18:56:09\t0.00000001 BTC\t076d820e");
     expect(text).not.toMatch(/\de-\d/u);
     expect(formatPrize(2e-7, "BTC")).toBe("0.0000002 BTC");
+    expect(formatPrize(1e-21, "TOKEN")).toBe("0.000000000000000000001 TOKEN");
+    expect(formatPrize(1.2345678901234567e-8, "TOKEN")).toBe("0.000000012345678901234567 TOKEN");
     expect(formatPrizeTotals({ ETH: 1.5e-18, BTC: 1064.08158961 })).toBe(
       "0.0000000000000000015 ETH, 1064.08158961 BTC",
     );

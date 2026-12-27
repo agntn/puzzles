@@ -1179,7 +1179,7 @@ describe("lazy collection registry", () => {
   });
 
   it("sums prizes to every place they were recorded with", async () => {
-    const prized = (id: string, prize: number) =>
+    const prized = (id: string, prize: number, currency?: string) =>
       puzzle({
         chain: "bitcoin",
         id,
@@ -1187,8 +1187,11 @@ describe("lazy collection registry", () => {
         sourceUrl: "https://example.com/puzzle",
         startedAt: "2026-01-01",
         prize,
+        ...(currency === undefined ? {} : { currency }),
       });
 
+    const tiny = [prized("sum/1", 1e-21, "TOKEN"), prized("sum/2", 2e-21, "TOKEN")];
+    expect(prizeTotals(tiny)).toEqual({ TOKEN: 3e-21 });
     expect(prizeTotals([await requirePuzzle("mineshop")])).toEqual({ ETH: 8.61254155426562 });
     expect(prizeTotals([prized("sum/1", 0.1), prized("sum/2", 0.2)])).toEqual({ BTC: 0.3 });
     expect(prizeTotals([prized("sum/1", 1e-8), prized("sum/2", 1057.06884912)])).toEqual({

@@ -11,7 +11,7 @@ let amounts: Intl.NumberFormat | undefined;
  * @returns {string} Every digit of the amount, without an exponent or grouping.
  */
 export function decimal(amount: number): string {
-  amounts ??= new Intl.NumberFormat("en-US", { maximumFractionDigits: 20, useGrouping: false });
+  amounts ??= new Intl.NumberFormat("en-US", { maximumSignificantDigits: 17, useGrouping: false });
   return amounts.format(amount);
 }
 
