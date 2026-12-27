@@ -191,12 +191,6 @@ function transactionProblems(puzzle: Puzzle): string[] {
     );
 }
 
-/* An amount in the base units of a chain with this many decimal places. */
-function baseUnits(amount: number, places: number): bigint {
-  const [whole = "0", fraction = ""] = decimal(amount).split(".");
-  return BigInt(whole + fraction.padEnd(places, "0"));
-}
-
 /* An open prize is its deposits summed; a record with a payout is skipped, since a payout leaves the fee out. */
 function prizeProblem(puzzle: Puzzle): string | undefined {
   const prize = expectedPrize(puzzle);
@@ -211,13 +205,20 @@ function prizeProblem(puzzle: Puzzle): string | undefined {
     return undefined;
   }
   const places = chainDecimals(puzzle.chain());
-  const units = transactions.reduce(
-    (sum, transaction) => sum + baseUnits(transaction.amount, places),
-    0n,
-  );
-  return units === baseUnits(prize, places)
+  let units = 0n;
+  for (const transaction of transactions) {
+    const amount = decimal(transaction.amount);
+    const [whole = "0", fraction = ""] = amount.split(".");
+    if (fraction.length > places) {
+      return `${puzzle.id()}: transaction ${amount} exceeds ${places} decimal places`;
+    }
+    units += BigInt(whole + fraction.padEnd(places, "0"));
+  }
+  const total = formatUnits(units, places);
+  const recorded = decimal(prize);
+  return total === recorded
     ? undefined
-    : `${puzzle.id()}: prize ${decimal(prize)} is not the ${formatUnits(units, places)} its transactions bring in`;
+    : `${puzzle.id()}: prize ${recorded} is not the ${total} its transactions bring in`;
 }
 
 function assetProblems(puzzle: Puzzle): string[] {
@@ -717,6 +718,27 @@ describe("collection class data", () => {
 
   it("keeps every open prize equal to what its transactions bring in", () => {
     expect(collect(prizeProblem)).toEqual([]);
+  });
+
+  it("distinguishes a satoshi from a fraction of one on either side of the comparison", () => {
+    const record = (prize: number, deposit: number) =>
+      puzzle({
+        id: "fixture/dust",
+        chain: "bitcoin",
+        address: "1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH",
+        sourceUrl: "https://example.com/puzzle",
+        startedAt: "2026-01-01",
+        prize,
+        transactions: [funding("a".repeat(64), "2026-01-01 00:00:00", deposit)],
+      });
+
+    expect(prizeProblem(record(1e-21, 1e-8))).toBe(
+      "fixture/dust: prize 0.000000000000000000001 is not the 0.00000001 its transactions bring in",
+    );
+    expect(prizeProblem(record(1e-8, 1e-21))).toBe(
+      "fixture/dust: transaction 0.000000000000000000001 exceeds 8 decimal places",
+    );
+    expect(prizeProblem(record(1e-8, 1e-8))).toBeUndefined();
   });
 
   it("names a prize rounded away from its transactions", () => {
