@@ -758,6 +758,17 @@ describe("lazy collection registry", () => {
     expect((await requirePuzzle("gsmg")).id()).toBe("gsmg");
   });
 
+  it("records the RushWallet 30 claim without counting the miner fee as a payout", () => {
+    const wallet = rushwallet.require("30").toJSON();
+    expect(wallet.status).toBe(Status.Claimed);
+    expect(wallet.transactions?.at(-1)).toEqual({
+      tx_type: "claim",
+      txid: "92665557257d33e58439daa0cf41f685463449381de8d1f46eef2ac66af4038b",
+      date: "2026-12-21 04:27:15",
+      amount: (1_000_000 - 221) / 100_000_000,
+    });
+  });
+
   it("shares the archived RushWallet video clue with all 30 wallets", () => {
     const hints = [
       {
@@ -1127,11 +1138,11 @@ describe("lazy collection registry", () => {
     expect(await all()).toHaveLength(560);
     expect(await stats()).toEqual({
       total: 560,
-      claimed: 12,
+      claimed: 13,
       expired: 4,
       solved: 335,
       swept: 96,
-      unsolved: 113,
+      unsolved: 112,
       with_pubkey: 451,
       total_prize: {
         AR: 5550.190574146237,
