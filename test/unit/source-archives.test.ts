@@ -250,6 +250,19 @@ describe("archived sources", () => {
     expect(code?.split("\n").at(-1)).toBe(`> ${answer.text.split("; ").at(-1)}`);
   });
 
+  it("keeps the Phy opening post with its picture and the J restored", async () => {
+    const phy = await requirePuzzle("phy");
+    const posts = citedArchivedSources(phy, await requireCollection(phy.collection()));
+    const opening = posts.find(({ source }) => sourceUrl(source) === phy.sourceUrl());
+    assert(opening?.citedBy === "puzzle");
+    const copy = readFileSync(path.join(root, `${opening.source.file}.md`), "utf8");
+    const transcript = copy.split("\n## Transcript\n")[1];
+    expect(transcript).toContain("no loose ends, no hashing.\n> ```");
+    expect(transcript).toContain("```text\n> J0d1vHyL");
+    expect(transcript).toContain("../../phy/puzzle.png");
+    expect(transcript).toContain('missing "J" character');
+  });
+
   it.each(["67170689", "67218400"])("keeps just the Phy hint from msg%s", async (id) => {
     const phy = await requirePuzzle("phy");
     const hint = phy.hints().find(({ source }) => source.endsWith(`#msg${id}`));

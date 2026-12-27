@@ -8,7 +8,7 @@ As of December 27, 2026:
 | ------------ | --------------------------- |
 | X            | 110 tweets                  |
 | Reddit       | 168 threads and one comment |
-| Bitcointalk  | 9 threads and nine posts    |
+| Bitcointalk  | 9 threads and ten posts     |
 | Farcaster    | 6 casts                     |
 | Stacker News | 1 thread                    |
 | GitHub       | 3 issues and one PR comment |
@@ -51,7 +51,7 @@ The one lone comment is the reply where AoiNakamoto names their Twitter feed. It
 - blockladder's Natasha Otomoski puzzle, all twenty pages for a comb with twenty-one teeth
 - Ty13rDerden's opening post for TORCHED H34R7S, with both bounty addresses
 - kTimesG's two ranges for the 80-bit puzzle and the solution. Only the November range came with bitcoin.
-- three Phy replies from kTimesG: the missing J blamed on the cat, a four-word hint and a question about an emoji
+- the Phy opening post and three replies from kTimesG: the missing J blamed on the cat, a four-word hint and a question about an emoji
 - the one reply where saatoshi_rising explained how the bits puzzles got their difficulty
 - RetiredCoder's announcement of the bits/135 solve and his retirement, both in the same breath
 - LogicBeach's Powerful Moss page as it stood in March 2025, before most of its description was cut
@@ -376,6 +376,7 @@ Some of these threads matter for more than a clue. That's where the answer key l
 - [80-bit rules and example range](80-bit/ktimesg-2024-10-16.md)
 - [80-bit address and actual range](80-bit/ktimesg-2024-11-01.md)
 - [80-bit solution](80-bit/ktimesg-2024-11-02.md)
+- [Phy Challenge](phy/ktimesg-2026-06-05.md)
 - [Phy and the missing J](phy/ktimesg-2026-07-29.md)
 - [Phy in four words](phy/ktimesg-2026-09-23.md)
 - [Phy's cracking face emoji](phy/ktimesg-2026-10-07.md)
@@ -429,7 +430,7 @@ Comment text, authors and scores come from Arctic Shift for Quizchain from block
 
 Headless Chromium captured the live Bitcointalk threads, one page at a time. Most screenshots stack the pages in order. Natasha Otomoski gets one PNG per page. Before resizing, the stack stood 141,869 pixels tall. The transcripts come from the live HTML, matched post by post against Wayback where a capture exists.
 
-Nine posts stand alone: three 80-bit replies, three Phy replies, the bits creator's hint, the bits/135 announcement and the TORCHED H34R7S opening post.
+Ten posts stand alone: three 80-bit replies, four Phy posts, the bits creator's hint, the bits/135 announcement and the TORCHED H34R7S opening post.
 
 The forum showed placeholders for both TORCHED pictures, so they came straight from Imgur.
 
