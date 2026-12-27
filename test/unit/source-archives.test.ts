@@ -240,9 +240,9 @@ describe("archived sources", () => {
     expect(code?.split("\n").at(-1)).toBe(`> ${answer.text.split("; ").at(-1)}`);
   });
 
-  it("keeps the forum signature out of the four-word Phy hint", async () => {
+  it.each(["67170689", "67218400"])("keeps just the Phy hint from msg%s", async (id) => {
     const phy = await requirePuzzle("phy");
-    const hint = phy.hints().find(({ source }) => source.endsWith("#msg67170689"));
+    const hint = phy.hints().find(({ source }) => source.endsWith(`#msg${id}`));
     assert(hint);
     const posts = citedArchivedSources(phy, await requireCollection(phy.collection()));
     const reply = posts.find(({ source }) => sourceUrl(source) === hint.source);

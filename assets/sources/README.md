@@ -2,13 +2,13 @@
 
 Reading copies of the pages the records cite and nobody else keeps. Tweets get deleted, Reddit posts get edited, a puzzle page loses half its description. The copy here stays put.
 
-As of December 21, 2026:
+As of December 27, 2026:
 
 | Where        | Copies                      |
 | ------------ | --------------------------- |
 | X            | 110 tweets                  |
 | Reddit       | 168 threads and one comment |
-| Bitcointalk  | 9 threads and eight posts   |
+| Bitcointalk  | 9 threads and nine posts    |
 | Farcaster    | 6 casts                     |
 | Stacker News | 1 thread                    |
 | GitHub       | 3 issues and one PR comment |
@@ -23,7 +23,7 @@ One post per file. No replies, no quote tweets, no other posts about the same pu
 - three announcements and six later posts that the author records cite
 - School of Bitcoin's pinned business card post and its March 2025 repost
 - seventeen VeteranHODL posts behind Hunting Time, from the teaser and the announcement through all twelve clue photos to the claim and the full solution
-- sixty-three GemfinderOfX posts behind 9vw04, from the puzzle itself to the map of December 2026, and four player questions the author answered in a word or two
+- sixty-three GemfinderOfX posts from 9vw04 to the December 2026 map, plus four player questions with one- or two-word answers from the author
 - seven posts that the solver records cite
 
 ## Reddit
@@ -51,7 +51,7 @@ The one lone comment is the reply where AoiNakamoto names their Twitter feed. It
 - blockladder's Natasha Otomoski puzzle, all twenty pages for a comb with twenty-one teeth
 - Ty13rDerden's opening post for TORCHED H34R7S, with both bounty addresses
 - kTimesG's two ranges for the 80-bit puzzle and the solution. Only the November range came with bitcoin.
-- the Phy correction where kTimesG blamed the cat for a missing J, and a hint in four words
+- three Phy replies from kTimesG: the missing J blamed on the cat, a four-word hint and a question about an emoji
 - the one reply where saatoshi_rising explained how the bits puzzles got their difficulty
 - RetiredCoder's announcement of the bits/135 solve and his retirement, both in the same breath
 - LogicBeach's Powerful Moss page as it stood in March 2025, before most of its description was cut
@@ -378,6 +378,7 @@ Some of these threads matter for more than a clue. That's where the answer key l
 - [80-bit solution](80-bit/ktimesg-2024-11-02.md)
 - [Phy and the missing J](phy/ktimesg-2026-07-29.md)
 - [Phy in four words](phy/ktimesg-2026-09-23.md)
+- [Phy's cracking face emoji](phy/ktimesg-2026-10-07.md)
 - [The bits creator answers a request for a hint](bits/saatoshi_rising-2017-04-27.md)
 - [RetiredCoder solves bits/135 and retires](bits/retiredcoder-2026-07-28.md)
 - [Satoshi birthday 7 million quiz thread](satoshi-birthday-quiz/aoinakamoto-2019-04-05.md)
@@ -428,7 +429,7 @@ Comment text, authors and scores come from Arctic Shift for Quizchain from block
 
 Headless Chromium captured the live Bitcointalk threads, one page at a time. Most screenshots stack the pages in order. Natasha Otomoski gets one PNG per page. Before resizing, the stack stood 141,869 pixels tall. The transcripts come from the live HTML, matched post by post against Wayback where a capture exists.
 
-Eight posts stand alone: three 80-bit replies, two Phy replies, the bits creator's hint, the bits/135 announcement and the TORCHED H34R7S opening post.
+Nine posts stand alone: three 80-bit replies, three Phy replies, the bits creator's hint, the bits/135 announcement and the TORCHED H34R7S opening post.
 
 The forum showed placeholders for both TORCHED pictures, so they came straight from Imgur.
 
