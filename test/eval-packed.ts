@@ -121,6 +121,7 @@ const expectedCollections = [
   "move-over-brokers",
   "movie-enigma",
   "natasha-otomoski",
+  "oobit",
   "path-to-greatness",
   "phy",
   "picture-puzzle",

@@ -239,6 +239,13 @@ const PRESENTATION: Readonly<
     blurb:
       "One question, 32 characters of plain text as the private key. Someone typed the right eight words seven months later and never said how.",
   },
+  oobit: {
+    icon: "i-lucide-image",
+    title: "Oobit Challenge",
+    sample: "oobit",
+    chains: ["bitcoin"],
+    blurb: "Mestre Caçatal gives away the wallet path. The twelve words are another matter.",
+  },
   rushwallet: {
     icon: "i-lucide-brain",
     title: "RushWallet contest",

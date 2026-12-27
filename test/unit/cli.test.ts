@@ -129,8 +129,8 @@ describe.concurrent("puzzles CLI", () => {
       "--json",
     );
 
-    expect(result.total).toBe(559);
-    expect(result.unsolved).toBe(112);
+    expect(result.total).toBe(560);
+    expect(result.unsolved).toBe(113);
   });
 
   it("shows a puzzle by universal identifier", async () => {
@@ -584,6 +584,14 @@ describe.concurrent("puzzles CLI", () => {
     expect(result.every((puzzle) => puzzle.id.startsWith("zden/"))).toBe(true);
   });
 
+  it("finds Oobit by its Bitcoin address and keeps the site's points out of the prize", async () => {
+    const rows = await json("list", "--address", "1KKtnqLdK17ndRRwF8zaKZH6FSkSmTN6fk", "--json");
+
+    expect(rows).toEqual([
+      expect.objectContaining({ id: "oobit", chain: "bitcoin", prize: 0.01545 }),
+    ]);
+  });
+
   it("lists the puzzles of one chain, wherever their collection puts them", async () => {
     const result = await json<readonly { readonly id: string; readonly chain: string }[]>(
       "list",
@@ -734,13 +742,13 @@ describe.concurrent("puzzles CLI", () => {
       readonly collections: readonly { readonly key: string; readonly total: number }[];
     }>("collections", "--json");
 
-    expect(collections).toHaveLength(52);
+    expect(collections).toHaveLength(53);
     expect(collections.map((entry) => entry.key)).toContain("hash-collision");
   });
 
   it("lists authors and shows one, by author key or collection key", async () => {
     const rows = (await puzzles("authors")).split("\n");
-    expect(rows).toHaveLength(45);
+    expect(rows).toHaveLength(46);
     expect(rows).toContain("zden: Zden (person), 1 collection: zden, 16 puzzles");
 
     const record = (await puzzles("authors", "warp")).split("\n");
@@ -825,7 +833,7 @@ describe.concurrent("puzzles CLI", () => {
       readonly data_version: string;
     }>("export", "--compact");
 
-    expect(result.collections).toHaveLength(52);
+    expect(result.collections).toHaveLength(53);
     expect(result.data_version).toMatch(/^[a-f0-9]{12}$/);
   });
 

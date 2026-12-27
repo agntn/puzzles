@@ -51,7 +51,7 @@ puzzles show hash-collision/sha256
 ```
 
 ```text
-hash-collision/sha256	unsolved	0.27734251 BTC	35Snmmy3uhaer2gTboc81ayCip4m9DT4ko
+hash-collision/sha256  unsolved  0.27734251 BTC  35Snmmy3uhaer2gTboc81ayCip4m9DT4ko
 chain: bitcoin  address kind: p2sh
 hash160: 292fb39df7cd619a396069383928e6bfb74ebec5
 redeem script: 6e879169a87ca887 (hash 292fb39df7cd619a396069383928e6bfb74ebec5)
@@ -59,7 +59,7 @@ public key: unknown
 private key: unknown
 started: 2013-09-13 05:59:09
 transactions: 1
-	funding	2013-09-13 05:59:09	0.1 BTC	397f12ee15f8a3d2ab25c0f6bb7d3c64d2038ca056af10dd8251b98ae0f076b0
+  funding  2013-09-13 05:59:09  0.1 BTC  397f12ee15f8a3d2ab25c0f6bb7d3c64d2038ca056af10dd8251b98ae0f076b0
 explorer: https://blockstream.info/address/35Snmmy3uhaer2gTboc81ayCip4m9DT4ko
 source: https://bitcointalk.org/index.php?topic=293382.0
 ```
@@ -157,6 +157,7 @@ That's most of it, really. A collection is its own entry and everything on it is
 | `great-riddle`              | bitcoin                             | Seed words hidden in ballpoint pen drawings   |
 | `satoshi-maze`              | bitcoin                             | A prime from e times two Base58 words         |
 | `natasha-otomoski`          | bitcoin                             | Eight camel case words as raw key bytes       |
+| `oobit`                     | bitcoin                             | Twelve words and a picture by Mestre Caçatal  |
 | `phy`                       | bitcoin                             | A signed post and a spiral of grey emojis     |
 | `seed-phrase`               | bitcoin                             | Dated clues, then two years of silence        |
 | `9vw04`                     | bitcoin                             | A WIF in one tweet, rainbows not included     |
