@@ -57,6 +57,7 @@ export const builtins = [
     key: "natasha-otomoski",
     load: () => import("./natasha-otomoski.ts").then((m) => m.natashaOtomoski),
   },
+  { key: "oobit", load: () => import("./oobit.ts").then((m) => m.oobit) },
   {
     key: "path-to-greatness",
     load: () => import("./path-to-greatness.ts").then((m) => m.pathToGreatness),

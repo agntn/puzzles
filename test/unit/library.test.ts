@@ -31,6 +31,7 @@ import { mini, MiniCollection } from "../../src/collections/mini.ts";
 import { MoveOverBrokersCollection } from "../../src/collections/move-over-brokers.ts";
 import { MovieEnigmaCollection } from "../../src/collections/movie-enigma.ts";
 import { NatashaOtomoskiCollection } from "../../src/collections/natasha-otomoski.ts";
+import { OobitCollection } from "../../src/collections/oobit.ts";
 import { PathToGreatnessCollection } from "../../src/collections/path-to-greatness.ts";
 import { PhyCollection } from "../../src/collections/phy.ts";
 import { PicturePuzzleCollection } from "../../src/collections/picture-puzzle.ts";
@@ -123,6 +124,7 @@ const concreteClasses = [
   MoveOverBrokersCollection,
   MovieEnigmaCollection,
   NatashaOtomoskiCollection,
+  OobitCollection,
   PathToGreatnessCollection,
   PhyCollection,
   PicturePuzzleCollection,
@@ -1122,21 +1124,21 @@ describe("lazy collection registry", () => {
   });
 
   it("preserves the dataset statistics", async () => {
-    expect(await all()).toHaveLength(559);
+    expect(await all()).toHaveLength(560);
     expect(await stats()).toEqual({
-      total: 559,
+      total: 560,
       claimed: 12,
       expired: 4,
       solved: 335,
       swept: 96,
-      unsolved: 112,
+      unsolved: 113,
       with_pubkey: 451,
       total_prize: {
         AR: 5550.190574146237,
         ETH: 26.93566403483417,
         DAI: 100,
         DOGE: 10000,
-        BTC: 1069.87782949,
+        BTC: 1069.89327949,
         BCH: 5.1,
         LTC: 233.85158794,
         DCR: 815.85470498,
@@ -1145,7 +1147,7 @@ describe("lazy collection registry", () => {
       unsolved_prize: {
         AR: 1500.188092936237,
         ETH: 12.66255965826562,
-        BTC: 909.95844146,
+        BTC: 909.97389146,
         LTC: 3.02608794,
       },
       techniques: {
@@ -1219,7 +1221,7 @@ describe("lazy collection registry", () => {
     expect(envelope.collections.map((collection) => collection.name)).toEqual(collectionKeys());
     expect(
       envelope.collections.reduce((total, collection) => total + collection.puzzles.length, 0),
-    ).toBe(559);
+    ).toBe(560);
   });
 
   it("hands back the memoized views frozen through", async () => {

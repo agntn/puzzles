@@ -60,6 +60,7 @@ export const WALK: readonly string[] = [
   "9vw04",
   "crypto-puzzles/1",
   "cipher-in-circles",
+  "oobit",
 ];
 
 /* generated:landing-fixtures:start */
@@ -1750,26 +1751,55 @@ export const LANDING_STATIC: readonly LandingSample[] = [
     transactions: 2,
     tool: "cipher-in-circles\tsolved\t0.02 ETH\t0x98EaBa52eF74a9c52CC2B34cD96d7FA19537eC6E\nchain: ethereum  address kind: standard\npublic key: 04282735776a99c1120d27b78cfc3e0df128c400442be19bbf247e93582424c4afef4f4f36f6d0b52c986c0e5e9f1f1d512594c341864c8dec0b875cc74faecbb1 (uncompressed)\nprivate key: sponsor subject step review kind team ugly master viable observe parade disagree (seed phrase)\nderivation path: m/44'/60'/0'/0/0\nstarted: 2021-09-25 14:58:42\nsolved: 2026-09-13 04:51:23 (4y 11mo 23d 13h 52m)\nsolver: echo.ls (echo-ls), website https://echo.ls/\npre-genesis: yes\ntransactions: 2\n\tfunding\t2021-09-25 14:37:12\t0.02 ETH\t0xe5a180447acfda5dbcc212fc37b062382d2d63dc8d17445b463f6633b23e2efe\n\tclaim\t2026-09-13 04:51:23\t0.019999009579528507 ETH\t0xe5a42b439b382429b225b67d64304248188f8ece2fbeb70699f8bb807d09cd5d\nclaim: https://etherscan.io/tx/0xe5a42b439b382429b225b67d64304248188f8ece2fbeb70699f8bb807d09cd5d\ntechniques: 1\n\thidden-seed-words\tsource: https://echo.ls/cipher-in-circles/\nhints: 1\n\tofficial\t2021-09-25\tA cipher is involved in the solution\tsource: https://www.youtube.com/watch?v=ippogRwOL58\tanswer: The middle ring picks the raised dot colour in each state. Read the six surrounding circles as Braille, then cycle through the letter strips in outer, middle, inner, middle order to get twelve BIP39 words.\tanswer source: https://echo.ls/cipher-in-circles/\nexplorer: https://etherscan.io/address/0x98EaBa52eF74a9c52CC2B34cD96d7FA19537eC6E\nsource: https://www.youtube.com/watch?v=ippogRwOL58\nfiles: 0 files, 2 archived sources; puzzles_assets lists them and reads one by its path",
   },
+  {
+    id: "oobit",
+    collection: "oobit",
+    chain: "bitcoin",
+    status: "unsolved",
+    address: "1KKtnqLdK17ndRRwF8zaKZH6FSkSmTN6fk",
+    kind: "p2pkh",
+    hash160: "c904fbd59c81ee6d21ac7e63f3a0959667fd29f1",
+    redeemScript: undefined,
+    witnessScript: undefined,
+    prize: "0.01545 BTC",
+    prizeAmount: 0.01545,
+    currency: undefined,
+    startedAt: "2026-06-02 09:56:55",
+    solvedAt: undefined,
+    solveTime: undefined,
+    bits: undefined,
+    range: undefined,
+    pubkey: undefined,
+    pubkeyFormat: undefined,
+    secret: "none",
+    keyLiteral: "derivation(\"m/44'/0'/0'/0/0\")",
+    verdict: "unavailable",
+    detail: "Puzzle has no private key",
+    explorer: "https://blockstream.info/address/1KKtnqLdK17ndRRwF8zaKZH6FSkSmTN6fk",
+    source: "https://bitcoinpuzzles.io/pt/puzzles/139",
+    transactions: 2,
+    tool: "oobit\tunsolved\t0.01545 BTC\t1KKtnqLdK17ndRRwF8zaKZH6FSkSmTN6fk\nchain: bitcoin  address kind: p2pkh\nhash160: c904fbd59c81ee6d21ac7e63f3a0959667fd29f1\npublic key: unknown\nprivate key: unknown\nderivation path: m/44'/0'/0'/0/0\nstarted: 2026-06-02 09:56:55\ntransactions: 2\n\tfunding\t2026-07-12 08:26:51\t0.0003 BTC\t708dfe4c0f90acd7c39228d69b9c80439db0761f93c91f8df47deb6f82a4f585\n\tincrease\t2026-07-13 07:53:33\t0.01515 BTC\tc373be90773b3c4272d9ff0f244e4970f1e8f4b2d5168633b9837e1cc32aae29\nasset: assets/oobit/puzzle.png\nasset source: https://falling-dream-4791.fly.storage.tigris.dev/puzzles/ca168e8f-9153-4ed6-8f0a-8291dcfbc44d.png\nhints: 1\n\tofficial\t-\tDesafio Oobit [1]+3\tsource: https://bitcoinpuzzles.io/pt/puzzles/139/tab/detalhes\tconfirmation: https://web.archive.org/web/20260811080029/https://bitcoinpuzzles.io/pt/puzzles/139 (The August capture preserves the same opening line in the page description.)\nexplorer: https://blockstream.info/address/1KKtnqLdK17ndRRwF8zaKZH6FSkSmTN6fk\nsource: https://bitcoinpuzzles.io/pt/puzzles/139\nfiles: 1 file, 0 archived sources; puzzles_assets lists them and reads one by its path",
+  },
 ];
 
 /** `stats()` at the landing's data version: the hero figure and the walk. */
 export const STATS_STATIC = {
-  dataVersion: "90da94641816",
-  total: 559,
+  dataVersion: "247aaae290e6",
+  total: 560,
   solved: 335,
-  unsolved: 112,
+  unsolved: 113,
   claimed: 12,
   swept: 96,
   expired: 4,
   withPubkey: 451,
   unsolvedPrize: {
-    BTC: 909.95844146,
+    BTC: 909.97389146,
     ETH: 12.66255965826562,
     LTC: 3.02608794,
     AR: 1500.188092936237,
   },
   totalPrize: {
-    BTC: 1069.87782949,
+    BTC: 1069.89327949,
     ETH: 26.93566403483417,
     DOGE: 10000,
     BCH: 5.1,
@@ -2441,6 +2471,28 @@ export const FACTS_STATIC: readonly CollectionFactsData[] = [
     withKey: 1,
     firstStarted: "2019-01-12 10:33:13",
     lastStarted: "2019-01-12 10:33:13",
+    hints: [],
+  },
+  {
+    key: "oobit",
+    author: "Mestre Caçatal",
+    authorKey: "mestre-cacatal",
+    authorUrl: "https://bitcoinpuzzles.io/pt/users/mestre-cacatal",
+    total: 1,
+    statuses: {
+      unsolved: 1,
+    },
+    chains: ["bitcoin"],
+    prize: {
+      BTC: 0.01545,
+    },
+    unsolvedPrize: {
+      BTC: 0.01545,
+    },
+    withPubkey: 0,
+    withKey: 0,
+    firstStarted: "2026-06-02 09:56:55",
+    lastStarted: "2026-06-02 09:56:55",
     hints: [],
   },
   {
@@ -3262,6 +3314,15 @@ export const AUTHORS_STATIC: readonly AuthorRow[] = [
     about:
       "BitcoinTalk account that put 1 BTC behind one question in 2019, signed it with the prize address and never posted again.",
     collections: ["natasha-otomoski"],
+    puzzles: 1,
+  },
+  {
+    key: "mestre-cacatal",
+    to: "/authors/mestre-cacatal",
+    name: "Mestre Caçatal",
+    kind: undefined,
+    about: "The BitcoinPuzzles.io account behind the Oobit Challenge.",
+    collections: ["oobit"],
     puzzles: 1,
   },
   {
