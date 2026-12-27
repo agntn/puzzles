@@ -178,6 +178,25 @@ function isHint(value: unknown): value is Hint {
 }
 
 /**
+ * `every()` skips holes. The spread that appends a list to a record doesn't.
+ *
+ * @param {unknown} value - The extension field.
+ * @param {(item: unknown) => item is T} accepts - The check for one item.
+ * @returns {boolean} Whether every slot holds a valid item.
+ */
+function isList<T>(value: unknown, accepts: (item: unknown) => item is T): value is readonly T[] {
+  if (!Array.isArray(value)) {
+    return false;
+  }
+  for (const item of value) {
+    if (!accepts(item)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+/**
  * Reads an optional hint list off an extension.
  *
  * @param {unknown} value - The field.
@@ -188,7 +207,7 @@ function hintList(value: unknown, field: string): readonly Hint[] {
   if (value === undefined) {
     return [];
   }
-  if (!Array.isArray(value) || !value.every(isHint)) {
+  if (!isList(value, isHint)) {
     throw new TypeError(`${field} must be a list of hints built with official() or community()`);
   }
   return value;
@@ -249,7 +268,7 @@ function transactionList(puzzle: Puzzle, value: unknown): readonly Transaction[]
   if (value === undefined) {
     return [];
   }
-  if (!Array.isArray(value) || !value.every(isTransaction)) {
+  if (!isList(value, isTransaction)) {
     throw new TypeError(
       `${field} must be a list of transactions built with funding(), claim() and the like`,
     );
@@ -499,7 +518,7 @@ function addedPuzzles(base: AnyCollection, puzzles: unknown): readonly Puzzle[] 
   if (puzzles === undefined) {
     return [];
   }
-  if (!Array.isArray(puzzles) || !puzzles.every(isPuzzle)) {
+  if (!isList(puzzles, isPuzzle)) {
     throw new TypeError("puzzles must be a list of records built with puzzle()");
   }
   const taken = new Set(base.all().map((puzzle) => puzzle.id()));
