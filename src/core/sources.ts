@@ -67,6 +67,7 @@ async function capture(
  * Compares the newest Wayback capture of a source page with the last one at or before `since`.
  * A page with no capture after `since`, or none before it, has nothing to compare, even when
  * Wayback hands over a later capture in place of the missing one.
+ * Matching fragments can't vouch for the rest of the page, so a cut-off match fails the check.
  *
  * @param {string} url - The source page.
  * @param {Readonly<Date>} since - The cutoff.
@@ -97,6 +98,11 @@ export async function sourceChange(
     );
   }
   if (diff.identical) {
+    if (diff.partial) {
+      throw new SourceLookupError(
+        "Source comparison incomplete: the text matches, but at least one capture was cut off",
+      );
+    }
     return undefined;
   }
   return {

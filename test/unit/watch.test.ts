@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
+import { diffArchivedContent } from "@agntn/archives";
 import { bits } from "../../src/collections/bits.ts";
 import { teikhos } from "../../src/collections/teikhos.ts";
 import { InvalidArgumentError } from "../../src/index.ts";
@@ -407,14 +408,20 @@ describe("sourceChange", () => {
   const since = new Date("2026-09-23T00:00:00Z");
 
   /* Wayback answers a timestamp with the nearest capture, even one taken after it. */
-  async function withCaptures(newest: string, nearest: string): Promise<typeof Sources> {
+  async function withCaptures(
+    newest: string,
+    nearest: string,
+    options: Readonly<{ same?: boolean; truncated?: string }> = {},
+  ): Promise<typeof Sources> {
     const capture = (timestamp: string) => ({
       url: page,
       timestamp,
       snapshot: `https://web.archive.org/web/${timestamp}/${page}`,
-      content: timestamp,
+      content: options.same ? newest : timestamp,
       bytes: timestamp.length,
-      truncated: false,
+      truncated: timestamp === options.truncated,
+      mime: "text/plain",
+      _meta: { provider: "wayback" },
     });
     class WaybackProvider {
       content(_url: string, options: Readonly<{ timestamp?: string }>) {
@@ -423,10 +430,7 @@ describe("sourceChange", () => {
       }
     }
     vi.resetModules();
-    vi.doMock("@agntn/archives", () => ({
-      WaybackProvider,
-      diffArchivedContent: () => ({ identical: false, additions: 2, deletions: 2, partial: false }),
-    }));
+    vi.doMock("@agntn/archives", () => ({ WaybackProvider, diffArchivedContent }));
     return import("../../src/core/sources.ts");
   }
 
@@ -447,8 +451,40 @@ describe("sourceChange", () => {
     await expect(sourceChange(page, since)).resolves.toMatchObject({
       before: { timestamp: "2026-09-20T08:00:00Z" },
       after: { timestamp: "2026-10-04T22:11:14Z" },
-      additions: 2,
-      deletions: 2,
+      additions: 1,
+      deletions: 1,
+      partial: false,
+    });
+  });
+
+  const newest = "2026-10-04T22:11:14Z";
+  const nearest = "2026-09-20T08:00:00Z";
+
+  it("stays quiet when both complete captures match", async () => {
+    const { sourceChange } = await withCaptures(newest, nearest, { same: true });
+    await expect(sourceChange(page, since)).resolves.toBeUndefined();
+  });
+
+  it.each([nearest, newest])("fails on matching text cut off at %s", async (truncated) => {
+    stubBitcoin([recorded], 710196696);
+    await withCaptures(newest, nearest, { same: true, truncated });
+    /* Load the watcher after the archive stub so its lazy import sees the same captures. */
+    const { watcher: fresh } = await import("../../src/core/watch.ts");
+    const { bits: collection } = await import("../../src/collections/bits.ts");
+    const report = await fresh({ since: since.toISOString() })(collection.require(71));
+
+    expect(report.findings).toEqual([]);
+    expect(formatWatchReport(report)).toEqual([
+      "FAIL\tbits/71\tSource comparison incomplete: the text matches, but at least one capture was cut off",
+    ]);
+  });
+
+  it("keeps a visible change even when a capture was cut off", async () => {
+    const { sourceChange } = await withCaptures(newest, nearest, { truncated: newest });
+    await expect(sourceChange(page, since)).resolves.toMatchObject({
+      additions: 1,
+      deletions: 1,
+      partial: true,
     });
   });
 });
