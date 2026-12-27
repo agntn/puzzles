@@ -493,34 +493,29 @@ export async function requirePuzzle(id: string): Promise<Puzzle> {
     /* The collection exists and the identifier is not one of its own, so this throws its shape. */
     return collection.requireId(id);
   }
-  const key = closestKey(prefix, collectionKeys());
-  const guess =
-    (await guessPuzzle(key, prefix, rest.join("/"))) ??
-    (key === undefined ? undefined : `collection ${key}`);
-  throw new PuzzleNotFoundError(id, missDetail(guess, "collections", collectionKeys()));
+  throw new PuzzleNotFoundError(id, await unknownCollectionDetail(prefix, rest.join("/")));
 }
 
 /**
- * The puzzle an identifier whose collection segment missed most likely meant. A segment one typo
- * or a case away from a collection key reads as that key, with the name matched inside it; a
- * segment with no name behind it may instead be a puzzle name, and every collection holding it
- * is named.
+ * Correcting `BITS` to `bits` still leaves the caller one puzzle short.
  *
- * @param {string | undefined} key - The collection key the segment most likely meant.
- * @param {string} prefix - The collection segment that missed.
- * @param {string} name - The rest of the identifier, empty when it had no slash.
- * @returns {Promise<string | undefined>} The identifier to suggest.
+ * @param {string} prefix - The collection key that missed.
+ * @param {string} name - The puzzle name, empty for a bare key.
+ * @returns {Promise<string>} A puzzle, a collection range or the list of known keys.
  */
-async function guessPuzzle(
-  key: string | undefined,
-  prefix: string,
-  name: string,
-): Promise<string | undefined> {
+async function unknownCollectionDetail(prefix: string, name: string): Promise<string> {
+  const keys = collectionKeys();
+  const key = closestKey(prefix, keys);
   const collection = key === undefined ? undefined : await getCollection(key);
   if (collection === undefined) {
-    return name === "" ? closestPuzzle(prefix, await all()) : undefined;
+    const guess = name === "" ? closestPuzzle(prefix, await all()) : undefined;
+    return missDetail(guess, "collections", keys);
   }
-  return guessInCollection(collection, name);
+  if (name === "" && collection.all().length > 1) {
+    return wholeCollection(collection.key, collection.all());
+  }
+  const guess = guessInCollection(collection, name) ?? `collection ${collection.key}`;
+  return missDetail(guess, "collections", keys);
 }
 
 /**
