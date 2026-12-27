@@ -377,6 +377,10 @@ export const gemfinderOfX9vw04 = puzzle({
     official("All hints from original post remain correct.", MAP, { date: "2026-12-19" }),
     official("Aall roads lead to 9vw04", MAP, { date: "2026-12-19" }),
     official("https://9vw04.9vw04.workers.dev", MAP, { date: "2026-12-19" }),
+    official(
+      "There are 5 passwords to access different pages each giving a different portion of the path.",
+      "https://9vw04.9vw04.workers.dev/",
+    ),
     official("Looks like 1/2/4/5 have been figured out!", PARTS, { date: "2026-12-20" }),
     official(
       "Each part also has an additional clue within it! If you can find one of them I’d be interested to hear about it.",
