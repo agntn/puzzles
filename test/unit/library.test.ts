@@ -469,6 +469,21 @@ describe("lazy collection registry", () => {
     expect(puzzle.status()).toBe(Status.Solved);
     expect(puzzle.prize()).toBe(0.0008);
     expect((await getCollection("luckylurker"))?.author.name).toBe("Paul Jones");
+    expect(puzzle.preGenesis()).toBe(true);
+    expect(puzzle.transactions().slice(0, 2)).toEqual([
+      {
+        tx_type: "funding",
+        txid: "d61231f8ccef99c5dfd9cff91d3a534115379d0bcec8e9d69ca2c4068a1378d1",
+        date: "2026-03-11 18:07:39",
+        amount: 0.0004,
+      },
+      {
+        tx_type: "increase",
+        txid: "cdc6557b5eaedbd5dfefc2a843b91ef88ef40eff15f36dbaec31cb157ae8d6cc",
+        date: "2026-05-12 14:55:09",
+        amount: 0.0004,
+      },
+    ]);
     expect(puzzle.claimTransaction()).toEqual({
       txid: "75e570a5ea243c492e2804916482f046b2392b463c51be15624e6e25a84119f7",
       date: "2026-08-17 18:08:09",
