@@ -3,6 +3,8 @@ import {
   claim,
   compressed,
   confirmation,
+  funding,
+  increase,
   official,
   seed,
   technique,
@@ -16,6 +18,7 @@ export const luckyLurkerVault1 = puzzle({
   address: "bc1q32e3dxcd0n2tlzdmchraf2057d0ax4xdwrk3jq",
   sourceUrl: "https://luckylurker.com/bitcoin-vault/",
   startedAt: "2026-03-16 17:54:03",
+  preGenesis: true,
   status: Status.Solved,
   solvedAt: "2026-08-17 18:08:09",
   key: seed(
@@ -156,6 +159,16 @@ export const luckyLurkerVault1 = puzzle({
     ),
   ],
   transactions: [
+    funding(
+      "d61231f8ccef99c5dfd9cff91d3a534115379d0bcec8e9d69ca2c4068a1378d1",
+      "2026-03-11 18:07:39",
+      0.0004,
+    ),
+    increase(
+      "cdc6557b5eaedbd5dfefc2a843b91ef88ef40eff15f36dbaec31cb157ae8d6cc",
+      "2026-05-12 14:55:09",
+      0.0004,
+    ),
     claim(
       "75e570a5ea243c492e2804916482f046b2392b463c51be15624e6e25a84119f7",
       "2026-08-17 18:08:09",

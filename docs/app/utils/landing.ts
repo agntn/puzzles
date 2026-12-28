@@ -398,8 +398,8 @@ export const LANDING_STATIC: readonly LandingSample[] = [
     detail: "bc1q32e3dxcd0n2tlzdmchraf2057d0ax4xdwrk3jq",
     explorer: "https://blockstream.info/address/bc1q32e3dxcd0n2tlzdmchraf2057d0ax4xdwrk3jq",
     source: "https://luckylurker.com/bitcoin-vault/",
-    transactions: 1,
-    tool: "luckylurker/vault-1\tsolved\t0.0008 BTC\tbc1q32e3dxcd0n2tlzdmchraf2057d0ax4xdwrk3jq\nchain: bitcoin  address kind: p2wpkh\nhash160: 8ab3169b0d7cd4bf89bbc5c7d4a9f4f35fd354cd\npublic key: 024ad3b398bc9a95b4b8d44310e15a5355402dba3c784e60bf3b14821ca1622adb (compressed)\nprivate key: visit kingdom unveil kangaroo deposit found great grid remind science umbrella spot (seed phrase)\nseed scheme: electrum\nderivation path: m/0'/0/1\nstarted: 2026-03-16 17:54:03\nsolved: 2026-08-17 18:08:09\ntransactions: 1\n\tclaim\t2026-08-17 18:08:09\t0.00079638 BTC\t75e570a5ea243c492e2804916482f046b2392b463c51be15624e6e25a84119f7\nclaim: https://blockstream.info/tx/75e570a5ea243c492e2804916482f046b2392b463c51be15624e6e25a84119f7\ntechniques: 1\n\thidden-seed-words\tsource: https://luckylurker.com/bitcoin-vault/\nhints: 12, folded, puzzles_hints lists them\nexplorer: https://blockstream.info/address/bc1q32e3dxcd0n2tlzdmchraf2057d0ax4xdwrk3jq\nsource: https://luckylurker.com/bitcoin-vault/",
+    transactions: 3,
+    tool: "luckylurker/vault-1\tsolved\t0.0008 BTC\tbc1q32e3dxcd0n2tlzdmchraf2057d0ax4xdwrk3jq\nchain: bitcoin  address kind: p2wpkh\nhash160: 8ab3169b0d7cd4bf89bbc5c7d4a9f4f35fd354cd\npublic key: 024ad3b398bc9a95b4b8d44310e15a5355402dba3c784e60bf3b14821ca1622adb (compressed)\nprivate key: visit kingdom unveil kangaroo deposit found great grid remind science umbrella spot (seed phrase)\nseed scheme: electrum\nderivation path: m/0'/0/1\nstarted: 2026-03-16 17:54:03\nsolved: 2026-08-17 18:08:09\npre-genesis: yes\ntransactions: 3\n\tfunding\t2026-03-11 18:07:39\t0.0004 BTC\td61231f8ccef99c5dfd9cff91d3a534115379d0bcec8e9d69ca2c4068a1378d1\n\tincrease\t2026-05-12 14:55:09\t0.0004 BTC\tcdc6557b5eaedbd5dfefc2a843b91ef88ef40eff15f36dbaec31cb157ae8d6cc\n\tclaim\t2026-08-17 18:08:09\t0.00079638 BTC\t75e570a5ea243c492e2804916482f046b2392b463c51be15624e6e25a84119f7\nclaim: https://blockstream.info/tx/75e570a5ea243c492e2804916482f046b2392b463c51be15624e6e25a84119f7\ntechniques: 1\n\thidden-seed-words\tsource: https://luckylurker.com/bitcoin-vault/\nhints: 12, folded, puzzles_hints lists them\nexplorer: https://blockstream.info/address/bc1q32e3dxcd0n2tlzdmchraf2057d0ax4xdwrk3jq\nsource: https://luckylurker.com/bitcoin-vault/",
   },
   {
     id: "movie-enigma",
@@ -1815,7 +1815,7 @@ export const LANDING_STATIC: readonly LandingSample[] = [
 
 /** `stats()` at the landing's data version: the hero figure and the walk. */
 export const STATS_STATIC = {
-  dataVersion: "653c9307d481",
+  dataVersion: "3c78e24f732b",
   total: 584,
   solved: 359,
   unsolved: 110,
