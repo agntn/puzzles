@@ -996,6 +996,15 @@ button:not(:disabled),
 .hero-page.puzzles-hero::before {
   background: radial-gradient(ellipse 42% 32% at 50% 20%, var(--puzzles-glow), transparent 75%);
 }
+.hero-page.landing-hero::before {
+  background: radial-gradient(
+    ellipse 52% 29% at 50% 17%,
+    color-mix(in srgb, var(--puzzles-glow) 78%, transparent),
+    color-mix(in srgb, var(--puzzles-glow) 52%, transparent) 32%,
+    color-mix(in srgb, var(--puzzles-glow) 17%, transparent) 66%,
+    transparent
+  );
+}
 .hero-zone > :not(.hero-bracket, .hero-cross) {
   position: relative;
 }
@@ -1050,6 +1059,53 @@ button:not(:disabled),
 }
 .hero-cross-tr {
   right: -7px;
+}
+.landing-hero :is(.hero-cross, .console-cross) {
+  width: 11px;
+  height: 11px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat,
+    linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+}
+.landing-hero :is(.hero-cross-tl, .console-cross-tl) {
+  top: -5px;
+  left: -5px;
+}
+.landing-hero .hero-cross-tr {
+  top: -5px;
+  right: -5px;
+}
+.landing-hero .console-cross-br {
+  right: -5px;
+  bottom: -5px;
+}
+.landing-hero .hero-bracket {
+  width: 16px;
+}
+.landing-hero .hero-bracket::after {
+  top: 8px;
+  width: 2px;
+  height: 16px;
+}
+@media (width >= 640px) {
+  .landing-hero .hero-bracket {
+    top: 8px;
+    border-top: 0;
+  }
+  .landing-hero .hero-bracket::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    width: 9px;
+    height: 1px;
+    background: var(--console-corner);
+  }
+  .landing-hero .hero-bracket-l::before {
+    left: 7px;
+  }
+  .landing-hero .hero-bracket-r::before {
+    right: 7px;
+  }
 }
 .hero-title {
   margin: 28px auto 0;
