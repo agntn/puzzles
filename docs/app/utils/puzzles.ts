@@ -283,7 +283,7 @@ const PRESENTATION: Readonly<
     sample: "path-to-greatness",
     chains: ["litecoin"],
     blurb:
-      "Clues hidden in a parkour game demo lead to a Litecoin key. Donations go straight into the prize, and nobody has taken it.",
+      "A parkour game demo hid a Litecoin treasure hunt. Eight deposits went in. One transaction took the lot.",
   },
   phy: {
     icon: "i-lucide-flower",

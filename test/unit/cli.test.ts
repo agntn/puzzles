@@ -130,7 +130,7 @@ describe.concurrent("puzzles CLI", () => {
     );
 
     expect(result.total).toBe(560);
-    expect(result.unsolved).toBe(111);
+    expect(result.unsolved).toBe(110);
   });
 
   it("shows a puzzle by universal identifier", async () => {
