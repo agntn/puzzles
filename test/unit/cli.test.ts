@@ -731,6 +731,28 @@ describe.concurrent("puzzles CLI", () => {
     });
   });
 
+  it.each([
+    [["--chain", "ethereum"], "No puzzles match these filters.\n", ""],
+    [
+      ["--offset", "256"],
+      "--offset 256 skipped every match. Try --offset 255 for the last one.\n",
+      "",
+    ],
+    [["--offset", "256", "--json"], "", "[]\n"],
+  ] as const)("explains an empty list in the terminal for %j", async (args, stderr, stdout) => {
+    const terminal = "data:text/javascript,process.stdout.isTTY=process.stderr.isTTY=true";
+    const result = await execute(process.execPath, [
+      "--import",
+      terminal,
+      "src/cli.ts",
+      "list",
+      "bits",
+      ...args,
+    ]);
+
+    expect(result).toEqual({ stderr, stdout });
+  });
+
   it("prints nothing for an address outside the dataset", async () => {
     const result = await puzzles("list", "--address", "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045");
 
