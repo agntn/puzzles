@@ -61,6 +61,7 @@ export const WALK: readonly string[] = [
   "crypto-puzzles/1",
   "cipher-in-circles",
   "oobit",
+  "pep-puzzles/6-2",
 ];
 
 /* generated:landing-fixtures:start */
@@ -1781,18 +1782,47 @@ export const LANDING_STATIC: readonly LandingSample[] = [
     transactions: 2,
     tool: "oobit\tunsolved\t0.01545 BTC\t1KKtnqLdK17ndRRwF8zaKZH6FSkSmTN6fk\nchain: bitcoin  address kind: p2pkh\nhash160: c904fbd59c81ee6d21ac7e63f3a0959667fd29f1\npublic key: unknown\nprivate key: unknown\nderivation path: m/44'/0'/0'/0/0\nstarted: 2026-06-02 09:56:55\ntransactions: 2\n\tfunding\t2026-07-12 08:26:51\t0.0003 BTC\t708dfe4c0f90acd7c39228d69b9c80439db0761f93c91f8df47deb6f82a4f585\n\tincrease\t2026-07-13 07:53:33\t0.01515 BTC\tc373be90773b3c4272d9ff0f244e4970f1e8f4b2d5168633b9837e1cc32aae29\nasset: assets/oobit/puzzle.png\nasset source: https://falling-dream-4791.fly.storage.tigris.dev/puzzles/ca168e8f-9153-4ed6-8f0a-8291dcfbc44d.png\nhints: 1\n\tofficial\t-\tDesafio Oobit [1]+3\tsource: https://bitcoinpuzzles.io/pt/puzzles/139/tab/detalhes\tconfirmation: https://web.archive.org/web/20260811080029/https://bitcoinpuzzles.io/pt/puzzles/139 (The August capture preserves the same opening line in the page description.)\nexplorer: https://blockstream.info/address/1KKtnqLdK17ndRRwF8zaKZH6FSkSmTN6fk\nsource: https://bitcoinpuzzles.io/pt/puzzles/139\nfiles: 1 file, 0 archived sources; puzzles_assets lists them and reads one by its path",
   },
+  {
+    id: "pep-puzzles/6-2",
+    collection: "pep-puzzles",
+    chain: "pepecoin",
+    status: "solved",
+    address: "Pkg69ijTk3RMB1LgC1XmHaFaNAbsgYc3Ut",
+    kind: "p2pkh",
+    hash160: "8bd26e3b98f64c64635e5bbd342cd714d70cf38e",
+    redeemScript: undefined,
+    witnessScript: undefined,
+    prize: "25000 PEP",
+    prizeAmount: 25000,
+    currency: undefined,
+    startedAt: "2025-03-01 23:26:33",
+    solvedAt: "2026-11-30 21:32:26",
+    solveTime: "1y 9mo 3d 22h 5m",
+    bits: undefined,
+    range: undefined,
+    pubkey: "0383378af882bf2318ea79820e1fc854a66076670a54dbe4130e10f190589f06c5",
+    pubkeyFormat: "compressed",
+    secret: "hex",
+    keyLiteral: 'hex("5de994a0c322629c136947d306a9329936123fc7993ddf4ae1642983e7a00ca4").derived()',
+    verdict: "verified",
+    detail: "Pkg69ijTk3RMB1LgC1XmHaFaNAbsgYc3Ut",
+    explorer: "https://peppool.space/address/Pkg69ijTk3RMB1LgC1XmHaFaNAbsgYc3Ut",
+    source: "https://peppuzzles.com/2025/03/01/pep-puzzle-6/",
+    transactions: 2,
+    tool: "pep-puzzles/6-2\tsolved\t25000 PEP\tPkg69ijTk3RMB1LgC1XmHaFaNAbsgYc3Ut\nchain: pepecoin  address kind: p2pkh\nhash160: 8bd26e3b98f64c64635e5bbd342cd714d70cf38e\npublic key: 0383378af882bf2318ea79820e1fc854a66076670a54dbe4130e10f190589f06c5 (compressed)\nprivate key: 5de994a0c322629c136947d306a9329936123fc7993ddf4ae1642983e7a00ca4 (hex, derived from the published recipe)\nstarted: 2025-03-01 23:26:33\nsolved: 2026-11-30 21:32:26 (1y 9mo 3d 22h 5m)\nsolver: echo.ls (echo-ls), website https://echo.ls/\npre-genesis: yes\ntransactions: 2\n\tfunding\t2025-03-01 23:21:55\t25000 PEP\te40c11d0c1356143ba6ac4ecf10d88d8e4b4e0bebde199ef8dabb12d6d392e81\n\tclaim\t2026-11-30 21:32:26\t25000 PEP\t5e9b12f04e10dea4d4cf778b586daecde532e6432bd2645d13adfd808ce71658\nclaim: https://peppool.space/tx/5e9b12f04e10dea4d4cf778b586daecde532e6432bd2645d13adfd808ce71658\nasset: assets/pep-puzzles/puzzle6-final.png\nasset source: https://peppuzzles.com/wp-content/uploads/2025/03/puzzle6-final.png\ncollection hints: 4, folded, puzzles_hints lists them\nhints: 1\n\tofficial\t-\tThe image below is a puzzle with four different solutions.\tsource: https://peppuzzles.com/2025/03/01/pep-puzzle-6/\tanswer: take the first digit of π, then multiply it by the next 77 digits of π, and convert that integer into a hexadecimal value.\tanswer source: https://echo.ls/pep-puzzle-6/\tanswer date: 2026-11-30\nexplorer: https://peppool.space/address/Pkg69ijTk3RMB1LgC1XmHaFaNAbsgYc3Ut\nsource: https://peppuzzles.com/2025/03/01/pep-puzzle-6/\nfiles: 1 file, 0 archived sources; puzzles_assets lists them and reads one by its path",
+  },
 ];
 
 /** `stats()` at the landing's data version: the hero figure and the walk. */
 export const STATS_STATIC = {
-  dataVersion: "8068b6367e7f",
-  total: 560,
-  solved: 335,
+  dataVersion: "653c9307d481",
+  total: 584,
+  solved: 359,
   unsolved: 110,
   claimed: 15,
   swept: 96,
   expired: 4,
-  withPubkey: 452,
+  withPubkey: 476,
   unsolvedPrize: {
     BTC: 909.97389146,
     ETH: 4.050018104,
@@ -1804,6 +1834,7 @@ export const STATS_STATIC = {
     DOGE: 10000,
     BCH: 5.1,
     LTC: 233.85158794,
+    PEP: 3298000,
     XEC: 30068000.94,
     AR: 5550.190574146237,
     DAI: 100,
@@ -2512,6 +2543,47 @@ export const FACTS_STATIC: readonly CollectionFactsData[] = [
     firstStarted: "2021-02-05 19:02:37",
     lastStarted: "2021-02-05 19:02:37",
     hints: [],
+  },
+  {
+    key: "pep-puzzles",
+    author: "deminimis0",
+    authorKey: "deminimis0",
+    authorUrl: "https://peppuzzles.com/",
+    total: 24,
+    statuses: {
+      solved: 24,
+    },
+    chains: ["pepecoin"],
+    prize: {
+      PEP: 3298000,
+    },
+    unsolvedPrize: {},
+    withPubkey: 24,
+    withKey: 7,
+    firstStarted: "2025-02-23 00:01:00",
+    lastStarted: "2025-03-23 23:02:23",
+    hints: [
+      {
+        kind: "official",
+        text: "Where the answer is a 52-character WIF private key, prizes can be claimed using Pepecoin Core‘s “Import Private Key” function.",
+        source: "https://peppuzzles.com/about/",
+      },
+      {
+        kind: "official",
+        text: "Where the answer is a 64-character hex private key, it can be converted to a WIF private key.",
+        source: "https://peppuzzles.com/about/",
+      },
+      {
+        kind: "official",
+        text: "Where the answer is a seed phrase, prizes can be claimed using mobile versions of Coinomi wallet, which (unlike Komodo Wallet) correctly uses Pepecoin’s derivation path.",
+        source: "https://peppuzzles.com/about/",
+      },
+      {
+        kind: "official",
+        text: "Using “m/44’/3434’/0’/0/0” as the derivation path will generate a hex private key from a seed phrase.",
+        source: "https://peppuzzles.com/about/",
+      },
+    ],
   },
   {
     key: "phy",
@@ -3330,6 +3402,16 @@ export const AUTHORS_STATIC: readonly AuthorRow[] = [
       "Game developer who hid a Litecoin treasure hunt in the gameplay demo of Path to Greatness, the 3D platformer he builds on his own, and signs the hunt's page as jpatt94.",
     collections: ["path-to-greatness"],
     puzzles: 1,
+  },
+  {
+    key: "deminimis0",
+    to: "/authors/deminimis0",
+    name: "deminimis0",
+    kind: "person",
+    about:
+      "Made PEP Puzzles for the Pepecoin community. One picture paid out four separate prizes.",
+    collections: ["pep-puzzles"],
+    puzzles: 24,
   },
   {
     key: "givesadvice4bitcoin",

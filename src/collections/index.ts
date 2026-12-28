@@ -62,6 +62,7 @@ export const builtins = [
     key: "path-to-greatness",
     load: () => import("./path-to-greatness.ts").then((m) => m.pathToGreatness),
   },
+  { key: "pep-puzzles", load: () => import("./pep-puzzles.ts").then((m) => m.pepPuzzles) },
   { key: "phy", load: () => import("./phy.ts").then((m) => m.phy) },
   {
     key: "picture-puzzle",

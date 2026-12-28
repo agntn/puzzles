@@ -129,7 +129,7 @@ describe.concurrent("puzzles CLI", () => {
       "--json",
     );
 
-    expect(result.total).toBe(560);
+    expect(result.total).toBe(584);
     expect(result.unsolved).toBe(110);
   });
 
@@ -764,13 +764,13 @@ describe.concurrent("puzzles CLI", () => {
       readonly collections: readonly { readonly key: string; readonly total: number }[];
     }>("collections", "--json");
 
-    expect(collections).toHaveLength(53);
+    expect(collections).toHaveLength(54);
     expect(collections.map((entry) => entry.key)).toContain("hash-collision");
   });
 
   it("lists authors and shows one, by author key or collection key", async () => {
     const rows = (await puzzles("authors")).split("\n");
-    expect(rows).toHaveLength(46);
+    expect(rows).toHaveLength(47);
     expect(rows).toContain("zden: Zden (person), 1 collection: zden, 16 puzzles");
 
     const record = (await puzzles("authors", "warp")).split("\n");
@@ -855,7 +855,7 @@ describe.concurrent("puzzles CLI", () => {
       readonly data_version: string;
     }>("export", "--compact");
 
-    expect(result.collections).toHaveLength(53);
+    expect(result.collections).toHaveLength(54);
     expect(result.data_version).toMatch(/^[a-f0-9]{12}$/);
   });
 

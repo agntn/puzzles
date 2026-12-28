@@ -33,6 +33,7 @@ import { MovieEnigmaCollection } from "../../src/collections/movie-enigma.ts";
 import { NatashaOtomoskiCollection } from "../../src/collections/natasha-otomoski.ts";
 import { OobitCollection } from "../../src/collections/oobit.ts";
 import { PathToGreatnessCollection } from "../../src/collections/path-to-greatness.ts";
+import { PepPuzzlesCollection } from "../../src/collections/pep-puzzles.ts";
 import { PhyCollection } from "../../src/collections/phy.ts";
 import { PicturePuzzleCollection } from "../../src/collections/picture-puzzle.ts";
 import { PowerfulMossCollection } from "../../src/collections/powerful-moss.ts";
@@ -126,6 +127,7 @@ const concreteClasses = [
   NatashaOtomoskiCollection,
   OobitCollection,
   PathToGreatnessCollection,
+  PepPuzzlesCollection,
   PhyCollection,
   PicturePuzzleCollection,
   PowerfulMossCollection,
@@ -703,7 +705,7 @@ describe("lazy collection registry", () => {
       "Puzzle not found: 71. Did you mean bits/71, quizchain/71 or quizchain2/71?",
     );
     await expect(miss(requirePuzzle("1"))).resolves.toBe(
-      "Puzzle not found: 1. Did you mean bits/1, coin-games/1, crypto-puzzles/1, grycoin/1, mini/1, quizchain/1, quizchain2/1, rushwallet/1, teikhos/1, walking-banks/1 or weave/1?",
+      "Puzzle not found: 1. Did you mean bits/1, coin-games/1, crypto-puzzles/1, grycoin/1, mini/1, pep-puzzles/1, quizchain/1, quizchain2/1, rushwallet/1, teikhos/1, walking-banks/1 or weave/1?",
     );
 
     /* A typo in the number could point at a different puzzle. */
@@ -1167,16 +1169,30 @@ describe("lazy collection registry", () => {
     });
   });
 
+  it("keeps all four PEP prizes under puzzle 6 without renumbering puzzle 7", async () => {
+    const records = await selectPuzzles({ chain: "pepecoin", collection: "pep-puzzles" });
+    expect(records).toHaveLength(24);
+    expect(records.every((record) => record.status() === Status.Solved)).toBe(true);
+    expect(records.slice(5, 9).map((record) => [record.id(), record.address().value])).toEqual([
+      ["pep-puzzles/6-1", "Pe8JEmZCSSM3tNd4KNTMFWbFqj7dqMwy9x"],
+      ["pep-puzzles/6-2", "Pkg69ijTk3RMB1LgC1XmHaFaNAbsgYc3Ut"],
+      ["pep-puzzles/6-3", "Pm9VuXrDf5Unhe6fPaf2ZTP9vdi9Qoumbr"],
+      ["pep-puzzles/6-4", "PmAq1kU3FXDNxyRSgUabtTiZJP5TuycxU6"],
+    ]);
+    expect(records[9]?.id()).toBe("pep-puzzles/7");
+    expect(await get("pep-puzzles/6")).toBeUndefined();
+  });
+
   it("preserves the dataset statistics", async () => {
-    expect(await all()).toHaveLength(560);
+    expect(await all()).toHaveLength(584);
     expect(await stats()).toEqual({
-      total: 560,
+      total: 584,
       claimed: 15,
       expired: 4,
-      solved: 335,
+      solved: 359,
       swept: 96,
       unsolved: 110,
-      with_pubkey: 452,
+      with_pubkey: 476,
       total_prize: {
         AR: 5550.190574146237,
         ETH: 26.93566403483417,
@@ -1187,6 +1203,7 @@ describe("lazy collection registry", () => {
         LTC: 233.85158794,
         DCR: 815.85470498,
         XEC: 30068000.94,
+        PEP: 3298000,
       },
       unsolved_prize: {
         AR: 1500.188092936237,
@@ -1199,14 +1216,14 @@ describe("lazy collection registry", () => {
         atbash: 14,
         base64: 2,
         beaufort: 1,
-        binary: 6,
+        binary: 7,
         bip38: 4,
-        caesar: 2,
+        caesar: 3,
         "hash-collision": 5,
-        "hidden-seed-words": 21,
+        "hidden-seed-words": 25,
         "masked-key-range": 256,
         "md5-to-bip39-entropy": 141,
-        morse: 3,
+        morse: 4,
         "openssl-salted-sha256": 1,
         "partial-key": 6,
         qr: 1,
@@ -1214,7 +1231,7 @@ describe("lazy collection registry", () => {
         "sha256-brainwallet": 31,
         "sha256-to-bip39-entropy": 19,
         "shamir-shares": 1,
-        steganography: 22,
+        steganography: 23,
         "straddling-checkerboard": 1,
         "triple-sha256-brainwallet": 3,
         warpwallet: 6,
@@ -1264,7 +1281,7 @@ describe("lazy collection registry", () => {
     expect(envelope.collections.map((collection) => collection.name)).toEqual(collectionKeys());
     expect(
       envelope.collections.reduce((total, collection) => total + collection.puzzles.length, 0),
-    ).toBe(560);
+    ).toBe(584);
   });
 
   it("hands back the memoized views frozen through", async () => {
@@ -1291,6 +1308,6 @@ describe("lazy collection registry", () => {
     expect(summaries.map((row) => row.total)).toEqual(
       concreteClasses.map((CollectionClass) => CollectionClass.puzzles.length),
     );
-    expect(records.filter((record) => record.status === Status.Solved)).toHaveLength(335);
+    expect(records.filter((record) => record.status === Status.Solved)).toHaveLength(359);
   });
 });

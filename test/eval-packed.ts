@@ -123,6 +123,7 @@ const expectedCollections = [
   "natasha-otomoski",
   "oobit",
   "path-to-greatness",
+  "pep-puzzles",
   "phy",
   "picture-puzzle",
   "powerful-moss",

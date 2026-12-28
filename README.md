@@ -113,6 +113,7 @@ That's most of it, really. A collection is its own entry and everything on it is
 | `quizchain`                 | bitcoin                             | Quiz blocks chained by their keys             |
 | `quizchain2`                | bitcoin                             | Quizchain's second run, from May 2019         |
 | `rushwallet`                | bitcoin                             | Brainwallets from a 2014 contest              |
+| `pep-puzzles`               | pepecoin                            | Four wallets behind one picture of π          |
 | `zden`                      | bitcoin, ethereum, litecoin, decred | Zden's visual puzzles                         |
 | `weave`                     | arweave, ethereum                   | Tiamat's Puzzle Weave series                  |
 | `move-over-brokers`         | bitcoin                             | Twelve keys hidden in a blockchain book       |
