@@ -2,12 +2,12 @@
 
 Reading copies of the pages the records cite and nobody else keeps. Tweets get deleted, Reddit posts get edited, a puzzle page loses half its description. The copy here stays put.
 
-As of December 27, 2026:
+As of December 28, 2026:
 
 | Where        | Copies                      |
 | ------------ | --------------------------- |
 | X            | 110 tweets                  |
-| Reddit       | 168 threads and one comment |
+| Reddit       | 171 threads and 2 comments  |
 | Bitcointalk  | 9 threads and ten posts     |
 | Farcaster    | 6 casts                     |
 | Stacker News | 1 thread                    |
@@ -41,8 +41,9 @@ Every thread comes with every comment that survived.
 - Zden's Demobit repost, where a player counted 51 characters and Zden pointed at the website under the image
 - the two r/dogecoin posts of Crypto Puzzlers' Doge's Gambit
 - Pascal Boyart's r/Bitcoin post of La Liberté guidant le peuple 2019
+- the PEP Puzzles write-ups for #2, #3, #9 and #11 on r/pepecoin
 
-The one lone comment is the reply where AoiNakamoto names their Twitter feed. It's kept with the comment it answers.
+Two comments have their own copies. AoiNakamoto names their Twitter feed in one, kept with the question it answers. In the other, Due_Bug2274 explains PEP Puzzle #1.
 
 ## Everything else
 
@@ -70,6 +71,7 @@ Some of these threads matter for more than a clue. That's where the answer key l
 - Quizchain and Quizchain2: most answers and many of the keys
 - Grycoin chain: the one answer anybody ever published
 - Born to Be Wild: every page password, the twelve words and the wallet password
+- PEP Puzzles: the WIFs for #2 and #3
 - Glimmer: the twelve words, passphrase and later WIF
 - IAMABananaAMAA's riddle: the key itself
 - RetiredCoder's mini-puzzles: every hint and the key, and for #3, #4, #5 and #7 the author's own explanation
@@ -189,6 +191,10 @@ Some of these threads matter for more than a clue. That's where the answer key l
 - [Brute force and the coins are yours](bitaddress/q-2023-10-06.md)
 - [Doge's Gambit launch post](doges-gambit/cryptopuzzlers-2020-12-11.md)
 - [La Liberté guidant le peuple 2019 on r/Bitcoin](liberte-guidant-le-peuple/pascalboyart-2019-01-07.md)
+- [PEP Puzzle 1: Due_Bug2274's comment](pep-puzzles/due-bug2274-2025-03-08.md)
+- [PEP Puzzle 2: AggressiveRip2915's write-up](pep-puzzles/aggressiverip2915-2025-02-24.md)
+- [PEP Puzzle 3: ensinus's write-up](pep-puzzles/ensinus-2025-02-28.md)
+- [PEP Puzzles 9 and 11: kevler0x's write-up](pep-puzzles/kevler0x-2026-08-21.md)
 - [Doge's Gambit repost with the Dogecoin address](doges-gambit/cryptopuzzlers-2021-01-29.md)
 - [The Powerful Moss puzzle page](powerful-moss/logicbeach-2025-01-17-page.md)
 - [Powerful Moss announced](powerful-moss/logicbeach-2024-03-26.md)
@@ -412,7 +418,7 @@ Each tweet PNG is a crop of the displayed post: author, text, attached image whe
 
 ### Reddit captures
 
-The Reddit entries are local headless Chromium renders of the Wayback captures, not of the live threads. So they carry the archive banner and Reddit's 2023 chrome.
+Most Reddit entries are local headless Chromium renders of the Wayback captures, not of the live threads. So they carry the archive banner and Reddit's 2023 chrome.
 
 The Doge's Gambit repost breaks the year. Its only capture of the edited post is from 2026, so it shows today's Reddit. Three comments it no longer renders come from Arctic Shift.
 
@@ -425,6 +431,8 @@ Some threads have no readable capture of the whole thread. Their transcripts com
 - the Born to Be Wild write-up, whose captures came before its first comment
 
 Comment text, authors and scores come from Arctic Shift for Quizchain from block 11 on, and for every Quizchain2, Grycoin chain and Real Big Block thread. Each comment was matched against the capture's HTML.
+
+For PEP Puzzles, Chromium rendered the saved Arctic Shift records as plain text. The three threads also include the replies from PullPush, grouped by parent. The screenshots keep Reddit's spoiler tags. The transcripts show the text inside them.
 
 ### Bitcointalk and Stacker News captures
 

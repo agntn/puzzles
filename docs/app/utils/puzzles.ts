@@ -246,6 +246,13 @@ const PRESENTATION: Readonly<
     chains: ["bitcoin"],
     blurb: "Mestre Caçatal gives away the wallet path. The twelve words are another matter.",
   },
+  "pep-puzzles": {
+    icon: "i-lucide-pi",
+    title: "PEP Puzzles",
+    sample: "pep-puzzles/6-2",
+    chains: ["pepecoin"],
+    blurb: "One picture in puzzle 6 pays four times. Each wallet takes a different answer.",
+  },
   rushwallet: {
     icon: "i-lucide-brain",
     title: "RushWallet contest",

@@ -203,9 +203,9 @@ describe("registry consistency", () => {
     expect(await lib.datasetCollections()).toHaveLength(originalData.length + 1);
     expect(await lib.dataVersion()).not.toBe(originalVersion);
     /* Snapshots handed out earlier stay intact. */
-    expect(originalPuzzles).toHaveLength(560);
-    expect(originalCollections).toHaveLength(53);
-    expect(originalData).toHaveLength(53);
+    expect(originalPuzzles).toHaveLength(584);
+    expect(originalCollections).toHaveLength(54);
+    expect(originalData).toHaveLength(54);
 
     const snapshot = await lib.dataset();
     expect(snapshot.data_version).toBe(
@@ -229,7 +229,7 @@ describe("registry consistency", () => {
     expect(await lib.all()).toHaveLength(originalPuzzles.length + 1);
     expect(await lib.stats()).not.toBe(addedStats);
     expect(await lib.stats()).toEqual(addedStats);
-    expect(originalStats.total).toBe(560);
+    expect(originalStats.total).toBe(584);
     expect(await lib.dataVersion()).not.toBe(snapshot.data_version);
     expect((await lib.dataset()).collections.at(-1)?.puzzles[0]?.id).toBe("fixture/second");
 
@@ -345,6 +345,7 @@ describe("registry consistency", () => {
     expect(serialized.filter((row) => "hints" in row).map((row) => row.name)).toEqual([
       "bits",
       "dug",
+      "pep-puzzles",
       "rushwallet",
       "walking-banks",
       "hinted",

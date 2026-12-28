@@ -138,6 +138,19 @@ describe("archived sources", () => {
     ).not.toContain(file);
   });
 
+  it.each([9, 11])("links PEP Puzzle %i to kevler0x's shared write-up", async (number) => {
+    const collection = await requireCollection("pep-puzzles");
+    const puzzle = await requirePuzzle(`pep-puzzles/${number}`);
+    const file = "pep-puzzles/kevler0x-2026-08-21";
+    const post = citedArchivedSources(puzzle, collection).find(
+      ({ source }) => source.file === file,
+    );
+    expect(post?.citedBy).toBe("puzzle");
+    const copy = readFileSync(path.join(root, `${file}.md`), "utf8");
+    const transcript = copy.split("\n## Transcript\n")[1]?.split("\n## Comments\n")[0];
+    expect(transcript).toContain(`**Puzzle ${number}:**`);
+  });
+
   it("keeps the GIF thread's 63 distinct comments and expanded method spoiler", () => {
     const markdown = readFileSync(
       path.join(root, "iamabananaamaa/iamabananaamaa-2013-12-22.md"),

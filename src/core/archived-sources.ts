@@ -766,6 +766,35 @@ export const archivedSources = [
     },
   },
   {
+    file: "pep-puzzles/due-bug2274-2025-03-08",
+    url: "https://www.reddit.com/r/pepecoin/comments/1iw94ma/pepecoin_puzzle_solve_it_to_unlock_%E1%B5%BD1000000/mgqejaz/",
+    author: "u/Due_Bug2274",
+    date: "2025-03-08",
+  },
+  {
+    file: "pep-puzzles/aggressiverip2915-2025-02-24",
+    url: "https://www.reddit.com/r/pepecoin/comments/1ix62uk/writeup_%E1%B5%BDep_puzzle_2_by_deminimis0_spoilers/",
+    author: "u/AggressiveRip2915",
+    date: "2025-02-24",
+    archive: {
+      url: "https://web.archive.org/web/20250301122211/https://www.reddit.com/r/pepecoin/comments/1ix62uk/writeup_%E1%B5%BDep_puzzle_2_by_deminimis0_spoilers/",
+      date: "2025-03-01T12:22:11Z",
+      content: "unverified",
+    },
+  },
+  {
+    file: "pep-puzzles/ensinus-2025-02-28",
+    url: "https://www.reddit.com/r/pepecoin/comments/1j0kq8t/writeup_%E1%B5%BDep_puzzle_3_by_deminimis0_spoilers/",
+    author: "u/ensinus",
+    date: "2025-02-28",
+  },
+  {
+    file: "pep-puzzles/kevler0x-2026-08-21",
+    url: "https://www.reddit.com/r/pepecoin/comments/1vuinfp/%E1%B5%BDep_puzzles_9_and_11_by_deminimis0_solved/",
+    author: "u/kevler0x",
+    date: "2026-08-21",
+  },
+  {
     file: "doges-gambit/cryptopuzzlers-2020-12-11",
     url: "https://www.reddit.com/r/dogecoin/comments/kbcptp/10000_doge_reward_new_cryptocurrency_video_puzzle/",
     author: "u/CryptoPuzzlers",
