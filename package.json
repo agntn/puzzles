@@ -82,6 +82,7 @@
     "@agntn/hashes": "catalog:deps",
     "@agntn/keys": "catalog:deps",
     "@agntn/tools": "catalog:deps",
+    "@agntn/transactions": "catalog:deps",
     "@modelcontextprotocol/server": "catalog:deps",
     "@scure/base": "catalog:deps"
   },

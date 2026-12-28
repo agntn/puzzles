@@ -33,11 +33,7 @@ function importsDigest(template: string): string {
   return digest.digest("hex").slice(0, 12);
 }
 
-/**
- * What src/index.ts and src/tools.ts import at runtime, pinned to the site's own copy. Each one is
- * also a `catalog:deps` dependency of docs/package.json, so a new bare import in src/ needs that
- * line, one here and one in `libraryEntries`.
- */
+/** New runtime imports in src/ also need a docs dependency and a path in `libraryEntries`. */
 const libraryDependencies = [
   "@agntn/archives",
   "@agntn/chains",
@@ -46,6 +42,7 @@ const libraryDependencies = [
   "@agntn/hashes",
   "@agntn/keys",
   "@agntn/tools",
+  "@agntn/transactions",
 ];
 
 /** Every subpath src/ imports, dynamic ones too, so dev bundles them up front, not on demand. */
@@ -77,9 +74,9 @@ const libraryEntries = [
   "@agntn/keys/blockchains/litecoin",
   "@agntn/keys/blockchains/pepecoin",
   "@agntn/keys/electrum",
-  "@agntn/keys/script",
   "@agntn/keys/store",
   "@agntn/keys/wif",
+  "@agntn/transactions/bitcoin/script",
 ];
 
 /** Where the site lives: site.url, llms.txt and the feed's links all start here. */
@@ -155,8 +152,8 @@ export default defineNuxtConfig({
     /** The library writes key ranges as bigint literals, which have no es2019 form. */
     build: { target: "es2022" },
     resolve: {
-      /** Bare imports in ../src resolve upwards from the importer and skip docs/node_modules. */
-      dedupe: libraryDependencies,
+      /** Pin imports to the site except for `chains`: `transactions` needs a newer `encodeAddress` export. */
+      dedupe: libraryDependencies.filter((name) => name !== "@agntn/chains"),
     },
     optimizeDeps: {
       include: [
