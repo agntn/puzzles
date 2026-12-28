@@ -23,10 +23,10 @@ const data = stats.dataVersion.match(/.{4}/g)?.join(" ") ?? stats.dataVersion;
 </script>
 
 <template>
-  <header class="puzzles-hero hero-page">
+  <header class="puzzles-hero hero-page landing-hero">
     <div class="hero-zone">
-      <span class="hero-cross hero-cross-tl" aria-hidden="true">+</span>
-      <span class="hero-cross hero-cross-tr" aria-hidden="true">+</span>
+      <span class="hero-cross hero-cross-tl" aria-hidden="true" />
+      <span class="hero-cross hero-cross-tr" aria-hidden="true" />
       <span class="hero-bracket hero-bracket-l" aria-hidden="true" />
       <span class="hero-bracket hero-bracket-r" aria-hidden="true" />
 

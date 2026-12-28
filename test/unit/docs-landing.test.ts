@@ -16,6 +16,7 @@ import {
   STATS_STATIC,
   WALK,
 } from "../../docs/app/utils/landing.ts";
+import { dialTurn } from "../../docs/app/utils/dial.ts";
 import { resolveFileLinks } from "../../docs/app/utils/files.ts";
 import { toFileRows, toPuzzleView } from "../../docs/app/utils/puzzle-view.ts";
 import { citedArchivedSources } from "../../src/core/archived-sources.ts";
@@ -23,6 +24,25 @@ import { puzzleFiles } from "../../src/core/files.ts";
 import { requirePuzzle } from "../../src/core/dataset.ts";
 import { requireCollection } from "../../src/core/registry.ts";
 import { keyLiteral, toSample } from "../../docs/app/utils/samples.ts";
+
+describe("landing lock", () => {
+  it("crosses twelve in one step in either direction, even after a full lap", () => {
+    const next = dialTurn(52, 0, 53);
+    expect(next.index).toBe(53);
+    expect(dialTurn(next.index, 52, 53).index).toBe(52);
+    expect(dialTurn(-53, 52, 53).index).toBe(-54);
+    expect(dialTurn(next.index, 0, 53).duration).toBe(0);
+  });
+
+  it("settles on the last notch without stretching a long turn past a second", () => {
+    const turn = dialTurn(0, 26, 53);
+    expect(turn.duration).toBeLessThan(1000);
+    expect(turn.duration).toBeGreaterThan(dialTurn(0, 2, 53).duration);
+    const stops = turn.easing.slice(7, -1).split(", ").map(parseFloat);
+    expect(stops.at(-2)).toBeGreaterThan(1);
+    expect(stops.at(-1)).toBe(1);
+  });
+});
 
 /*
  * The docs helpers take the library as an argument, so the test hands them `src/` and the

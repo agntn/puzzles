@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { dialTurn } from "../../utils/dial";
 import { COLLECTIONS } from "../../utils/puzzles";
 import { clip, shorten, verdictLabel } from "../../utils/format";
 import { FACTS_STATIC, WALK } from "../../utils/landing";
@@ -57,12 +58,13 @@ const WEDGE = sector(96, RING - 10, STEP);
 const BEZEL = arc(RING + 14, 0, STEP);
 
 /** A notch per position inside the ring and a longer one every six, like the graduation of a safe dial. */
-const NOTCHES = COLLECTIONS.map((_, index) => {
+const notches = { major: "", minor: "" };
+for (let index = 0; index < COLLECTIONS.length; index++) {
   const long = index % 6 === 0;
   const [x1, y1] = polar(RING - 14, index * STEP);
   const [x2, y2] = polar(RING - (long ? 26 : 19), index * STEP);
-  return `M ${x1} ${y1} L ${x2} ${y2}`;
-}).join(" ");
+  notches[long ? "major" : "minor"] += `M ${x1} ${y1} L ${x2} ${y2} `;
+}
 
 /**
  * One position on the ring: the collection's closed share hatched, the share still open as an accent
@@ -87,12 +89,9 @@ const activeIndex = computed(() =>
   ),
 );
 
-/** The wedge turns the short way round, so the step from the last position to the first is one, not a lap. */
-const angle = ref(activeIndex.value * STEP);
+const turn = shallowRef(dialTurn(activeIndex.value, activeIndex.value, COLLECTIONS.length));
 watch(activeIndex, (index) => {
-  const target = index * STEP;
-  const delta = ((((target - angle.value) % 360) + 540) % 360) - 180;
-  angle.value += delta;
+  turn.value = dialTurn(turn.value.index, index, COLLECTIONS.length);
 });
 
 /**
@@ -204,8 +203,8 @@ const dialLabel = computed(
 
 <template>
   <div class="tool-console console-wide landing-lock">
-    <span class="console-cross console-cross-tl" aria-hidden="true">+</span>
-    <span class="console-cross console-cross-br" aria-hidden="true">+</span>
+    <span class="console-cross console-cross-tl" aria-hidden="true" />
+    <span class="console-cross console-cross-br" aria-hidden="true" />
     <header class="console-bar">
       <span class="console-title lock-call"
         ><span class="console-tag">Call</span>await get("{{ sample.id }}")<span class="console-file"
@@ -229,8 +228,16 @@ const dialLabel = computed(
       <div class="lock-face">
         <svg viewBox="0 0 400 400" role="img" :aria-label="dialLabel">
           <path class="dial-frame" d="M36 4H4V36M364 4H396V36M396 364V396H364M36 396H4V364" />
-          <path class="dial-notches" :d="NOTCHES" />
-          <g class="dial-sweep" :style="{ transform: `rotate(${angle}deg)` }">
+          <path class="dial-notches" :d="notches.minor" />
+          <path class="dial-major" :d="notches.major" />
+          <g
+            class="dial-sweep"
+            :style="{
+              transform: `rotate(${turn.index * STEP}deg)`,
+              '--turn-duration': `${turn.duration}ms`,
+              '--turn-easing': turn.easing,
+            }"
+          >
             <path class="dial-wedge" :d="WEDGE" />
             <path class="dial-bezel" :d="BEZEL" />
             <path class="dial-pointer" d="M194 8L206 8L200 16Z" />
@@ -371,23 +378,29 @@ const dialLabel = computed(
 .dial-frame {
   fill: none;
   stroke: var(--console-corner);
-  opacity: 0.5;
+  stroke-width: 1.45;
+  opacity: 0.73;
 }
 .dial-notches {
   stroke: var(--console-corner);
-  opacity: 0.55;
+  stroke-width: 1.35;
+  opacity: 0.92;
+}
+.dial-major {
+  stroke: var(--ui-text-muted);
+  stroke-width: 1.8;
 }
 .dial-sweep {
   transform-origin: 200px 200px;
-  transition: transform 700ms cubic-bezier(0.34, 1.35, 0.5, 1);
+  transition: transform var(--turn-duration) var(--turn-easing);
 }
 .dial-wedge {
-  fill: color-mix(in srgb, var(--ui-primary) 9%, transparent);
+  fill: color-mix(in srgb, var(--console-accent) 15%, transparent);
 }
 .dial-bezel {
   fill: none;
   stroke: var(--console-accent);
-  stroke-width: 2.5;
+  stroke-width: 3;
 }
 .dial-pointer {
   fill: var(--console-accent);
@@ -398,13 +411,13 @@ const dialLabel = computed(
   stroke: var(--console-corner);
   stroke-width: 9;
   stroke-dasharray: 1 2.5;
-  opacity: 0.6;
+  opacity: 0.85;
 }
 .dial-open {
   fill: none;
   stroke: var(--console-accent);
   stroke-width: 9;
-  opacity: 0.4;
+  opacity: 0.54;
   transition: opacity 0.4s ease;
 }
 .dial-position[data-active="true"] .dial-open {
@@ -412,7 +425,8 @@ const dialLabel = computed(
 }
 .dial-hub-ring {
   fill: none;
-  stroke: var(--console-line);
+  stroke: var(--console-corner);
+  opacity: 0.72;
 }
 .dial-lock {
   fill: none;
