@@ -427,6 +427,25 @@ describe("lazy collection registry", () => {
     );
   });
 
+  it("keeps the Mineshop claim separate from the one gwei that arrived later", async () => {
+    const puzzle = await requirePuzzle("mineshop");
+
+    expect(puzzle.status()).toBe(Status.Claimed);
+    expect(puzzle.key()).toBeUndefined();
+    expect(puzzle.claimTransaction()).toEqual({
+      txid: "0x21a6f1e8fc6a25c76563e91d96ea1c0acd7223a1a43a2007ec9008f41fa90316",
+      date: "2026-12-23 20:58:35",
+      amount: 8.612434162705975,
+      tx_type: "claim",
+    });
+    expect(puzzle.transactions().at(-1)).toEqual({
+      txid: "0x73809673967c73c32aeeaa39318a5c12b8fa6d5cfea6197ad13c3b7130eb31d4",
+      date: "2026-12-23 21:03:47",
+      amount: 1e-9,
+      tx_type: "increase",
+    });
+  });
+
   it("records the solved LuckyLurker Vault with its Electrum seed and published answers", async () => {
     const puzzle = await requirePuzzle("luckylurker/vault-1");
 
@@ -1138,11 +1157,11 @@ describe("lazy collection registry", () => {
     expect(await all()).toHaveLength(560);
     expect(await stats()).toEqual({
       total: 560,
-      claimed: 13,
+      claimed: 14,
       expired: 4,
       solved: 335,
       swept: 96,
-      unsolved: 112,
+      unsolved: 111,
       with_pubkey: 451,
       total_prize: {
         AR: 5550.190574146237,
@@ -1157,7 +1176,7 @@ describe("lazy collection registry", () => {
       },
       unsolved_prize: {
         AR: 1500.188092936237,
-        ETH: 12.66255965826562,
+        ETH: 4.050018104,
         BTC: 909.97389146,
         LTC: 3.02608794,
       },

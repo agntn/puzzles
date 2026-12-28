@@ -1,5 +1,6 @@
 import { SingletonCollection } from "../core/collection.ts";
 import {
+  claim,
   confirmation,
   decrease,
   fact,
@@ -12,7 +13,7 @@ import {
   technique,
   uncompressed,
 } from "../core/parts.ts";
-import { puzzle } from "../core/puzzle.ts";
+import { puzzle, Status } from "../core/puzzle.ts";
 
 /**
  * The 10 ETH challenge: a twelve-word seed phrase split in half between a YouTube video and the
@@ -24,6 +25,9 @@ export const mineshopPuzzle = puzzle({
   address: "0x9C2F44EFAd0c1E852a09dF9939e6DaF061140CaF",
   sourceUrl: "https://www.youtube.com/watch?v=w4mpiuBP_aY",
   startedAt: "2020-02-12 13:17:25",
+  status: Status.Claimed,
+  solvedAt: "2026-12-23 20:58:35",
+  solveTime: 216_546_070,
   pubkey: uncompressed(
     "04e1a30fe567710a3592a56eb479d251fe7456e1f0791c39bf54691a50edab08b44904515ff30c07f354815bb2a45d83576ee8e320ab52058b35e715611fbc4f9d",
   ),
@@ -107,6 +111,16 @@ export const mineshopPuzzle = puzzle({
       "0xfe3d0b81a5c8b62138a825cd90906fc2d3fa205a1abe4c2d4fe1e74df032b491",
       "2026-10-15 22:58:59",
       0.000000000008675309,
+    ),
+    claim(
+      "0x21a6f1e8fc6a25c76563e91d96ea1c0acd7223a1a43a2007ec9008f41fa90316",
+      "2026-12-23 20:58:35",
+      8.612434162705975,
+    ),
+    increase(
+      "0x73809673967c73c32aeeaa39318a5c12b8fa6d5cfea6197ad13c3b7130eb31d4",
+      "2026-12-23 21:03:47",
+      0.000000001,
     ),
   ],
 });

@@ -678,7 +678,7 @@ export const LANDING_STATIC: readonly LandingSample[] = [
     id: "mineshop",
     collection: "mineshop",
     chain: "ethereum",
-    status: "unsolved",
+    status: "claimed",
     address: "0x9C2F44EFAd0c1E852a09dF9939e6DaF061140CaF",
     kind: "standard",
     hash160: undefined,
@@ -688,8 +688,8 @@ export const LANDING_STATIC: readonly LandingSample[] = [
     prizeAmount: 8.61254155426562,
     currency: undefined,
     startedAt: "2020-02-12 13:17:25",
-    solvedAt: undefined,
-    solveTime: undefined,
+    solvedAt: "2026-12-23 20:58:35",
+    solveTime: "6y 10mo 16d 7h 41m",
     bits: undefined,
     range: undefined,
     pubkey:
@@ -701,8 +701,8 @@ export const LANDING_STATIC: readonly LandingSample[] = [
     detail: "Puzzle has no private key",
     explorer: "https://etherscan.io/address/0x9C2F44EFAd0c1E852a09dF9939e6DaF061140CaF",
     source: "https://www.youtube.com/watch?v=w4mpiuBP_aY",
-    transactions: 13,
-    tool: "mineshop\tunsolved\t8.61254155426562 ETH\t0x9C2F44EFAd0c1E852a09dF9939e6DaF061140CaF\nchain: ethereum  address kind: standard\npublic key: 04e1a30fe567710a3592a56eb479d251fe7456e1f0791c39bf54691a50edab08b44904515ff30c07f354815bb2a45d83576ee8e320ab52058b35e715611fbc4f9d (uncompressed)\nprivate key: unknown\nstarted: 2020-02-12 13:17:25\ntransactions: 13\n\tfunding\t2020-02-12 13:17:25\t10 ETH\t0xa0c970e0eacc199d3d8a617af84182861b886958fd4416399e9a7191f9dcfb70\n\tdecrease\t2021-05-05 10:10:38\t0.1 ETH\t0xcf21ccdc94b490435909056531d165ad26eb78b8a2c7ad585376cc5febca0d1a\n\tdecrease\t2021-05-10 11:14:31\t0.1 ETH\t0xd5fa39886433eed6bb2d18f3670ef881a9c7437768070ec3fc1749e5e89f8d7d\n\tdecrease\t2021-05-30 08:24:54\t0.066 ETH\t0x751a87f5a2434a8a359e806fa446cf9873956a73e8c13e2de947fe0cd586c368\n\tincrease\t2021-12-10 10:04:34\t0.00005 ETH\t0x16e05bf1d527b82e1a08b100c7255d9512ac2f989a05a6aec43112fb3bb34adb\n\tdecrease\t2024-01-08 12:38:59\t0.2218436091293082 ETH\t0x459acd3020f1b6ba8b3123a44aa62df802c31641ad5424ecb3a34b2db0482c2b\n\tdecrease\t2024-01-08 12:39:23\t0.22170392770678327 ETH\t0xd53379648d1eadcd779d4546dd877bce6c0ce976777ebe6feaa372df3b9d841e\n\tdecrease\t2024-02-09 15:57:23\t0.4006859743881525 ETH\t0x5ecca9595fa278b7cc348ceecd6bd784be3c13540ece7be9bde4cd611cd243de\n\tincrease\t2024-02-16 13:51:59\t0.000505 ETH\t0xe5e71ab1a3c08c3936926c8b64bff40d4c5db41f228057a1dabab56eb258553c\n\tdecrease\t2024-06-04 09:53:47\t0.2669856254939234 ETH\t0x3131dd70cd075e62d2d790e920f2049b7bb25d2640c8ecf534257aed01aa3134\n\tincrease\t2024-06-04 09:58:11\t0.000026698 ETH\t0xf2debb3bcfd55e1af49593c5ee2e4e88c9f9f48ea6176618361d98b0a6617a7e\n\tincrease\t2026-07-30 09:09:47\t0.000011 ETH\t0xe84fa359e4a901ed3555faf749c27710101ab124bc4395cbbeffe077d953f816\n\tincrease\t2026-10-15 22:58:59\t0.000000000008675309 ETH\t0xfe3d0b81a5c8b62138a825cd90906fc2d3fa205a1abe4c2d4fe1e74df032b491\ntechniques: 1\n\thidden-seed-words\tsource: https://www.youtube.com/watch?v=w4mpiuBP_aY\nhints: 1\n\tofficial\t2020-02-12\t12 wallet seed words- 6 are hidden in this video (description, tags, title,video basically could be anywhere in this video) 6.words are hidden in original post. This task will unlock wallet to claim 10 eth.\tsource: https://www.youtube.com/watch?v=w4mpiuBP_aY\tconfirmation: https://mineshop.eu/blog/mineshop-blog-tutorials/crypto-pumping-hardcore-research-portfolio-update-how-are-we-doing (The companion post states the same split: six words in the video, six in the post.)\nexplorer: https://etherscan.io/address/0x9C2F44EFAd0c1E852a09dF9939e6DaF061140CaF\nsource: https://www.youtube.com/watch?v=w4mpiuBP_aY",
+    transactions: 15,
+    tool: "mineshop\tclaimed\t8.61254155426562 ETH\t0x9C2F44EFAd0c1E852a09dF9939e6DaF061140CaF\nchain: ethereum  address kind: standard\npublic key: 04e1a30fe567710a3592a56eb479d251fe7456e1f0791c39bf54691a50edab08b44904515ff30c07f354815bb2a45d83576ee8e320ab52058b35e715611fbc4f9d (uncompressed)\nprivate key: unknown\nstarted: 2020-02-12 13:17:25\nclaimed: 2026-12-23 20:58:35 (6y 10mo 16d 7h 41m)\ntransactions: 15\n\tfunding\t2020-02-12 13:17:25\t10 ETH\t0xa0c970e0eacc199d3d8a617af84182861b886958fd4416399e9a7191f9dcfb70\n\tdecrease\t2021-05-05 10:10:38\t0.1 ETH\t0xcf21ccdc94b490435909056531d165ad26eb78b8a2c7ad585376cc5febca0d1a\n\tdecrease\t2021-05-10 11:14:31\t0.1 ETH\t0xd5fa39886433eed6bb2d18f3670ef881a9c7437768070ec3fc1749e5e89f8d7d\n\tdecrease\t2021-05-30 08:24:54\t0.066 ETH\t0x751a87f5a2434a8a359e806fa446cf9873956a73e8c13e2de947fe0cd586c368\n\tincrease\t2021-12-10 10:04:34\t0.00005 ETH\t0x16e05bf1d527b82e1a08b100c7255d9512ac2f989a05a6aec43112fb3bb34adb\n\tdecrease\t2024-01-08 12:38:59\t0.2218436091293082 ETH\t0x459acd3020f1b6ba8b3123a44aa62df802c31641ad5424ecb3a34b2db0482c2b\n\tdecrease\t2024-01-08 12:39:23\t0.22170392770678327 ETH\t0xd53379648d1eadcd779d4546dd877bce6c0ce976777ebe6feaa372df3b9d841e\n\tdecrease\t2024-02-09 15:57:23\t0.4006859743881525 ETH\t0x5ecca9595fa278b7cc348ceecd6bd784be3c13540ece7be9bde4cd611cd243de\n\tincrease\t2024-02-16 13:51:59\t0.000505 ETH\t0xe5e71ab1a3c08c3936926c8b64bff40d4c5db41f228057a1dabab56eb258553c\n\tdecrease\t2024-06-04 09:53:47\t0.2669856254939234 ETH\t0x3131dd70cd075e62d2d790e920f2049b7bb25d2640c8ecf534257aed01aa3134\n\tincrease\t2024-06-04 09:58:11\t0.000026698 ETH\t0xf2debb3bcfd55e1af49593c5ee2e4e88c9f9f48ea6176618361d98b0a6617a7e\n\tincrease\t2026-07-30 09:09:47\t0.000011 ETH\t0xe84fa359e4a901ed3555faf749c27710101ab124bc4395cbbeffe077d953f816\n\tincrease\t2026-10-15 22:58:59\t0.000000000008675309 ETH\t0xfe3d0b81a5c8b62138a825cd90906fc2d3fa205a1abe4c2d4fe1e74df032b491\n\tclaim\t2026-12-23 20:58:35\t8.612434162705975 ETH\t0x21a6f1e8fc6a25c76563e91d96ea1c0acd7223a1a43a2007ec9008f41fa90316\n\tincrease\t2026-12-23 21:03:47\t0.000000001 ETH\t0x73809673967c73c32aeeaa39318a5c12b8fa6d5cfea6197ad13c3b7130eb31d4\nclaim: https://etherscan.io/tx/0x21a6f1e8fc6a25c76563e91d96ea1c0acd7223a1a43a2007ec9008f41fa90316\ntechniques: 1\n\thidden-seed-words\tsource: https://www.youtube.com/watch?v=w4mpiuBP_aY\nhints: 1\n\tofficial\t2020-02-12\t12 wallet seed words- 6 are hidden in this video (description, tags, title,video basically could be anywhere in this video) 6.words are hidden in original post. This task will unlock wallet to claim 10 eth.\tsource: https://www.youtube.com/watch?v=w4mpiuBP_aY\tconfirmation: https://mineshop.eu/blog/mineshop-blog-tutorials/crypto-pumping-hardcore-research-portfolio-update-how-are-we-doing (The companion post states the same split: six words in the video, six in the post.)\nexplorer: https://etherscan.io/address/0x9C2F44EFAd0c1E852a09dF9939e6DaF061140CaF\nsource: https://www.youtube.com/watch?v=w4mpiuBP_aY",
   },
   {
     id: "satoshi-birthday-quiz",
@@ -1784,17 +1784,17 @@ export const LANDING_STATIC: readonly LandingSample[] = [
 
 /** `stats()` at the landing's data version: the hero figure and the walk. */
 export const STATS_STATIC = {
-  dataVersion: "015a4408caa2",
+  dataVersion: "8fa74507670d",
   total: 560,
   solved: 335,
-  unsolved: 112,
-  claimed: 13,
+  unsolved: 111,
+  claimed: 14,
   swept: 96,
   expired: 4,
   withPubkey: 451,
   unsolvedPrize: {
     BTC: 909.97389146,
-    ETH: 12.66255965826562,
+    ETH: 4.050018104,
     LTC: 3.02608794,
     AR: 1500.188092936237,
   },
@@ -2373,15 +2373,13 @@ export const FACTS_STATIC: readonly CollectionFactsData[] = [
     authorUrl: "https://mineshop.eu",
     total: 1,
     statuses: {
-      unsolved: 1,
+      claimed: 1,
     },
     chains: ["ethereum"],
     prize: {
       ETH: 8.61254155426562,
     },
-    unsolvedPrize: {
-      ETH: 8.61254155426562,
-    },
+    unsolvedPrize: {},
     withPubkey: 1,
     withKey: 0,
     firstStarted: "2020-02-12 13:17:25",
