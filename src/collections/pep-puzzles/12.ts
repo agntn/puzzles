@@ -66,7 +66,7 @@ export const pepPuzzles12 = puzzle({
       POST,
       {
         answer: answer(
-          "The extra letters run from A to X. The misprints spell out an instruction in clue order.",
+          "Once all of the clues that generate an extra letter are solved, the solver will notice that the extra letters are all the letters in the alphabet from A to X.",
           SOLUTION,
           { date: "2025-03-13" },
         ),
@@ -78,27 +78,41 @@ export const pepPuzzles12 = puzzle({
     ),
     /* Across */
     official("1  Cryptic PEP datum not quite correct (6)", POST, {
-      answer: answer("UPDATE, with an extra P.", SOLUTION, { date: "2025-03-13" }),
+      answer: answer("an anagram of PEPDATU is UPDATE, with an extra ‘P’.", SOLUTION, {
+        date: "2025-03-13",
+      }),
     }),
     official("5  Chapter encompasses the French male’s charm (6)", POST),
     official("10  Freak’s mother cycling back (7)", POST),
     official("11  Mares add 95 to Big Bird’s head (7)", POST, {
-      answer: answer("CULTURE. Mares should read Mores. The misprint is A.", SOLUTION, {
-        date: "2025-03-13",
-      }),
+      answer: answer(
+        "This gives us CULTURE, which isn’t defined by the word ‘Mares’ but would be defined by the word ‘Mores’, so the misprinted letter is ‘A’.",
+        SOLUTION,
+        {
+          date: "2025-03-13",
+        },
+      ),
     }),
     official("12  Learn about chemistry project (6)", POST),
     official("15  Lenses snapped in half after a view (2)", POST, {
-      answer: answer("ASPECT. The misprint is the 2 in the letter count.", SOLUTION, {
-        date: "2025-03-13",
-      }),
+      answer: answer(
+        "It is an entirely normal clue (SPECTacles after A to give ASPECT) with the misprint being the ‘2’ in the clue’s letter count",
+        SOLUTION,
+        {
+          date: "2025-03-13",
+        },
+      ),
     }),
     official("16  Relative wrote about $100 Colorado tax at a bar? (7)", POST),
     official("17  Soul gossip (4)", POST),
     official("18  Busk regularly in idle year (4)", POST, {
-      answer: answer("DEER. Busk should read Buck. The misprint is S.", SOLUTION, {
-        date: "2025-03-13",
-      }),
+      answer: answer(
+        "‘regularly in’ indicates to the solver that they must take letters that appear at regular intervals in ‘iDlE yEaR’, which gives DEER.",
+        SOLUTION,
+        {
+          date: "2025-03-13",
+        },
+      ),
     }),
     official("19  Unease from embargo against Chinese leader and Latin axis (7)", POST),
     official("20  Sod is careless and wanton on vacation (4)", POST),
@@ -120,17 +134,21 @@ export const pepPuzzles12 = puzzle({
     official("8  After playing (with curious rear) masquerader may be this (6)", POST),
     official("9  Look around Turkey with time for a  …? (6)", POST),
     official("13  Coy gnome rebuilt financial organisation (7)", POST, {
-      answer: answer("ECONOMY, with an extra G.", SOLUTION, { date: "2025-03-13" }),
+      answer: answer("An anagram of COYGNOME is ECONOMY with an extra ‘G’.", SOLUTION, {
+        date: "2025-03-13",
+      }),
     }),
     official("14  Keep track of what patriot in Oman’s smuggling northwards (7)", POST, {
-      answer: answer("MONITOR, with an extra I.", SOLUTION, { date: "2025-03-13" }),
+      answer: answer("It’s a ‘namO ni toirtap’, or a MONITOR with an extra ‘I’.", SOLUTION, {
+        date: "2025-03-13",
+      }),
     }),
     official("15  Wore weave on earth (7)", POST),
     official("20  Small PC letters on bottom of page 1, perhaps written in fold (6)", POST, {
-      answer: answer("LAPTOP, with an extra F.", SOLUTION, { date: "2025-03-13" }),
+      answer: answer("A LAPTOP is a small PC.", SOLUTION, { date: "2025-03-13" }),
     }),
     official("21  Swelter, going berserk for bottle in the ring (7)", POST, {
-      answer: answer("WRESTLE. Bottle should read battle. The misprint is O.", SOLUTION, {
+      answer: answer("An anagram of SWELTER is WRESTLE.", SOLUTION, {
         date: "2025-03-13",
       }),
     }),

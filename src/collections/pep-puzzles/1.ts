@@ -5,6 +5,7 @@ import {
   compressed,
   fact,
   funding,
+  hex,
   increase,
   official,
   party,
@@ -56,6 +57,7 @@ export const pepPuzzles1 = puzzle({
     ),
   ],
   status: Status.Solved,
+  key: hex("085aed5a365a0808ff0cf7007d0036ffa2ff360c0c0036afa208a236a27d000c").derived(),
   solver: party("Due_Bug2274", {
     key: "due-bug2274",
     about:
@@ -76,7 +78,7 @@ export const pepPuzzles1 = puzzle({
       POST,
       {
         answer: answer(
-          "Read the green components of the HTML colors in animal name order, join the two strings and reverse the result.",
+          "So taking the green values of the hex colours for the joined animals (GREENbacks), and reversing that string (greenBACKs) ….",
           SOLUTIONS,
         ),
       },

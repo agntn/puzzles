@@ -34,7 +34,7 @@ export const pepPuzzles14 = puzzle({
       POST,
       {
         answer: answer(
-          "The blue is Deep Blue. The key uses destination squares from Garry Kasparov’s final game against Deep Blue on 11 May 1997, keeping only those in the hexadecimal range.",
+          "The shade of the blue is Deep Blue. The hex private key is derived from the squares landed on in Kasparov’s final game against Deep Blue on 11 May 1997, but only those that are within hex range (0 to F).",
           SOLUTION,
         ),
       },

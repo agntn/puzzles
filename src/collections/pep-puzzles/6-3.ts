@@ -1,4 +1,4 @@
-import { answer, claim, compressed, funding, official, technique } from "../../core/parts.ts";
+import { answer, claim, compressed, funding, hex, official, technique } from "../../core/parts.ts";
 import { puzzle, Status } from "../../core/puzzle.ts";
 import { sixImage } from "./six-image.ts";
 
@@ -29,6 +29,7 @@ export const pepPuzzles6Wallet3 = puzzle({
     ),
   ],
   status: Status.Solved,
+  key: hex("dcef40d707bfd1a6a8018233990710b07477887a12eb78136b02e788c396b368").derived(),
   techniques: [technique("binary", SOLUTION)],
   assets: sixImage,
   hints: [

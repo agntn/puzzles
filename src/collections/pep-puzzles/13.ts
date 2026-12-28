@@ -48,7 +48,10 @@ export const pepPuzzles13 = puzzle({
       "All my words have something in common, yet none of them overlap. Each is only used once, but some appear more than that!",
       POST,
       {
-        answer: answer("Every seed word has three letters.", SOLUTION),
+        answer: answer(
+          "The commonality between all the words in my seed phrase is that they are only three letters long.",
+          SOLUTION,
+        ),
       },
     ),
     official("business – industry – office – service – network – company (take 6 of 8)", POST),

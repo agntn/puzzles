@@ -1802,20 +1802,20 @@ export const LANDING_STATIC: readonly LandingSample[] = [
     range: undefined,
     pubkey: "0383378af882bf2318ea79820e1fc854a66076670a54dbe4130e10f190589f06c5",
     pubkeyFormat: "compressed",
-    secret: "none",
-    keyLiteral: undefined,
-    verdict: "unavailable",
-    detail: "Puzzle has no private key",
+    secret: "hex",
+    keyLiteral: 'hex("5de994a0c322629c136947d306a9329936123fc7993ddf4ae1642983e7a00ca4").derived()',
+    verdict: "verified",
+    detail: "Pkg69ijTk3RMB1LgC1XmHaFaNAbsgYc3Ut",
     explorer: "https://peppool.space/address/Pkg69ijTk3RMB1LgC1XmHaFaNAbsgYc3Ut",
     source: "https://peppuzzles.com/2025/03/01/pep-puzzle-6/",
     transactions: 2,
-    tool: "pep-puzzles/6-2\tsolved\t25000 PEP\tPkg69ijTk3RMB1LgC1XmHaFaNAbsgYc3Ut\nchain: pepecoin  address kind: p2pkh\nhash160: 8bd26e3b98f64c64635e5bbd342cd714d70cf38e\npublic key: 0383378af882bf2318ea79820e1fc854a66076670a54dbe4130e10f190589f06c5 (compressed)\nprivate key: unknown\nstarted: 2025-03-01 23:26:33\nsolved: 2026-11-30 21:32:26 (1y 9mo 3d 22h 5m)\nsolver: echo.ls (echo-ls), website https://echo.ls/\npre-genesis: yes\ntransactions: 2\n\tfunding\t2025-03-01 23:21:55\t25000 PEP\te40c11d0c1356143ba6ac4ecf10d88d8e4b4e0bebde199ef8dabb12d6d392e81\n\tclaim\t2026-11-30 21:32:26\t25000 PEP\t5e9b12f04e10dea4d4cf778b586daecde532e6432bd2645d13adfd808ce71658\nclaim: https://peppool.space/tx/5e9b12f04e10dea4d4cf778b586daecde532e6432bd2645d13adfd808ce71658\nasset: assets/pep-puzzles/puzzle6-final.png\nasset source: https://peppuzzles.com/wp-content/uploads/2025/03/puzzle6-final.png\ncollection hints: 4, folded, puzzles_hints lists them\nhints: 1\n\tofficial\t-\tThe image below is a puzzle with four different solutions.\tsource: https://peppuzzles.com/2025/03/01/pep-puzzle-6/\tanswer: Multiply the first digit of π by the integer formed by the next 77 digits and express the product in hexadecimal.\tanswer source: https://echo.ls/pep-puzzle-6/\tanswer date: 2026-11-30\nexplorer: https://peppool.space/address/Pkg69ijTk3RMB1LgC1XmHaFaNAbsgYc3Ut\nsource: https://peppuzzles.com/2025/03/01/pep-puzzle-6/\nfiles: 1 file, 0 archived sources; puzzles_assets lists them and reads one by its path",
+    tool: "pep-puzzles/6-2\tsolved\t25000 PEP\tPkg69ijTk3RMB1LgC1XmHaFaNAbsgYc3Ut\nchain: pepecoin  address kind: p2pkh\nhash160: 8bd26e3b98f64c64635e5bbd342cd714d70cf38e\npublic key: 0383378af882bf2318ea79820e1fc854a66076670a54dbe4130e10f190589f06c5 (compressed)\nprivate key: 5de994a0c322629c136947d306a9329936123fc7993ddf4ae1642983e7a00ca4 (hex, derived from the published recipe)\nstarted: 2025-03-01 23:26:33\nsolved: 2026-11-30 21:32:26 (1y 9mo 3d 22h 5m)\nsolver: echo.ls (echo-ls), website https://echo.ls/\npre-genesis: yes\ntransactions: 2\n\tfunding\t2025-03-01 23:21:55\t25000 PEP\te40c11d0c1356143ba6ac4ecf10d88d8e4b4e0bebde199ef8dabb12d6d392e81\n\tclaim\t2026-11-30 21:32:26\t25000 PEP\t5e9b12f04e10dea4d4cf778b586daecde532e6432bd2645d13adfd808ce71658\nclaim: https://peppool.space/tx/5e9b12f04e10dea4d4cf778b586daecde532e6432bd2645d13adfd808ce71658\nasset: assets/pep-puzzles/puzzle6-final.png\nasset source: https://peppuzzles.com/wp-content/uploads/2025/03/puzzle6-final.png\ncollection hints: 4, folded, puzzles_hints lists them\nhints: 1\n\tofficial\t-\tThe image below is a puzzle with four different solutions.\tsource: https://peppuzzles.com/2025/03/01/pep-puzzle-6/\tanswer: take the first digit of π, then multiply it by the next 77 digits of π, and convert that integer into a hexadecimal value.\tanswer source: https://echo.ls/pep-puzzle-6/\tanswer date: 2026-11-30\nexplorer: https://peppool.space/address/Pkg69ijTk3RMB1LgC1XmHaFaNAbsgYc3Ut\nsource: https://peppuzzles.com/2025/03/01/pep-puzzle-6/\nfiles: 1 file, 0 archived sources; puzzles_assets lists them and reads one by its path",
   },
 ];
 
 /** `stats()` at the landing's data version: the hero figure and the walk. */
 export const STATS_STATIC = {
-  dataVersion: "cbd3d627c0f8",
+  dataVersion: "653c9307d481",
   total: 584,
   solved: 359,
   unsolved: 110,
@@ -2559,7 +2559,7 @@ export const FACTS_STATIC: readonly CollectionFactsData[] = [
     },
     unsolvedPrize: {},
     withPubkey: 24,
-    withKey: 2,
+    withKey: 7,
     firstStarted: "2025-02-23 00:01:00",
     lastStarted: "2025-03-23 23:02:23",
     hints: [

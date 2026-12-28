@@ -48,7 +48,7 @@ export const pepPuzzles16 = puzzle({
       POST,
       {
         answer: answer(
-          "The bold letters in “My Favourite Webcomics” carry the same hint in Bacon’s cipher as the sentence initials. The xkcd comic numbers matter.",
+          "Solvers would have noticed the xkcd hints. The number for each comic is relevant. Solvers may have also noticed that Francis B., a con‘s cipher can be applied to the lettering “My Favourite Webcomics” to derive a hint also given by the first letters of each sentence of the text.",
           SOLUTION,
         ),
       },

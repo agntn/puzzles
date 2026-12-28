@@ -5,6 +5,7 @@ import {
   compressed,
   fact,
   funding,
+  hex,
   official,
   party,
   profile,
@@ -39,6 +40,7 @@ export const pepPuzzles6Wallet2 = puzzle({
     ),
   ],
   status: Status.Solved,
+  key: hex("5de994a0c322629c136947d306a9329936123fc7993ddf4ae1642983e7a00ca4").derived(),
   solver: party("echo.ls", {
     key: "echo-ls",
     kind: PartyKind.Person,
@@ -55,7 +57,7 @@ export const pepPuzzles6Wallet2 = puzzle({
   hints: [
     official("The image below is a puzzle with four different solutions.", POST, {
       answer: answer(
-        "Multiply the first digit of π by the integer formed by the next 77 digits and express the product in hexadecimal.",
+        "take the first digit of π, then multiply it by the next 77 digits of π, and convert that integer into a hexadecimal value.",
         SOLUTION,
         { date: "2026-11-30" },
       ),

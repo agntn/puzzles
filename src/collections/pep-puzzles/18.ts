@@ -34,7 +34,7 @@ export const pepPuzzles18 = puzzle({
       POST,
       {
         answer: answer(
-          "Remove an anagram of TIME from each entry and add another word given by the puzzle.",
+          "Each of the words or phrases listed must have an anagram of TIME deleted from it, and another word (given by the puzzle) added to it …",
           SOLUTION,
         ),
       },

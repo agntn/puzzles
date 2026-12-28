@@ -30,7 +30,10 @@ export const pepPuzzles15 = puzzle({
   status: Status.Solved,
   hints: [
     official("I found a Kcymaerxthaere plaque with a message addressed to me:", POST, {
-      answer: answer("The first layer uses the base 29 system of Kcymaerxthaere.", SOLUTION),
+      answer: answer(
+        "The first layer of obscurity is done away with when the solver delves into the world of Kcymaerxthaere",
+        SOLUTION,
+      ),
     }),
     official(
       "👋 195987036606320, Could you 527982308 499985 my 440097428275 WIF private key 691751? It starts with “781”. I’ve 8808366981 the rest 545 10 399286 that translates to your 277515 318 “356339805”. 8LK-FKSQE-25QLKFE-6BGSCQ-6C29HP-1H0AR-15JC170-46-HBP4P-110R2Q-Q9I6-3424F-2SILB-FM6B3-16EHIO-A8N0FL-1L4F-196A-FKSNB-12GI1A-1P530H4-EFC-15JCD3I-4HCK-6BFAD4-6BF1FF-6BK9QO-DAB-106S2/2RQS-FON7E-25QPNCM-25QL8IJ-6BJ22F-FP2GP-15JC170-199-128448-KAPQN-1OM38-J0DB615-13JK08-4BGFH-6AG6-CLR4-25QLC8Q-1I636-24AJS9-A8EBNE-33KF8-2SG7I-A1GMI-1GHHI-IGQ0D-IFJ88-1OM6J-1GHB1-1086S",

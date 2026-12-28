@@ -141,10 +141,7 @@ export const pepPuzzles17 = puzzle({
       "Solve to harvest entire Pepe coin crypto balance with deminimis0’s helpful clues.",
       POST,
       {
-        answer: answer(
-          "The opening letters give S, T, H, E, P, CO, CR, B, W, D, H, CL. The author suggests sword, toddler, coffee and cross for positions 1, 2, 6 and 7.",
-          SOLUTION,
-        ),
+        answer: answer("That could give: sword toddler ? ? ? coffee cross ? ? ? ? ?", SOLUTION),
       },
     ),
     official(

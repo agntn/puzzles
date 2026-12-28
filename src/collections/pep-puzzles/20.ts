@@ -67,7 +67,7 @@ export const pepPuzzles20 = puzzle({
       POST,
       {
         answer: answer(
-          "The game is Scopa. Felicia’s name in English gives two seed words connected to a card the author played.",
+          "If Felicia’s name was translated into English, it provides two seed words related to a card I played during this game of Scopa …",
           SOLUTION,
         ),
       },

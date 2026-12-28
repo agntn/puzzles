@@ -120,10 +120,15 @@ export const pepPuzzles8 = puzzle({
     official("Hide columns J onwards and rows 10 onwards.", POST),
     official("Select D:F and apply outside borders.", POST),
     official("Select 4:6 and apply outside borders.", POST),
-    official("Using the table below, place X in Y.", POST),
+    official("Using the table below, place X in Y.", POST, {
+      answer: answer(
+        "The emojis are standard emojis, except something about each is different.",
+        SOLUTION,
+      ),
+    }),
     official("The emojis must remain single.", POST, {
       answer: answer(
-        "The emojis are standard emojis, except something about each is different. ‘The [numbers>emojis] must remain single‘ should be enough of a hint for what must be done once the solver constructs the puzzle.",
+        "‘The [numbers>emojis] must remain single‘ should be enough of a hint for what must be done once the solver constructs the puzzle.",
         SOLUTION,
       ),
     }),
