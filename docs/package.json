@@ -18,6 +18,7 @@
     "@agntn/hashes": "catalog:deps",
     "@agntn/keys": "catalog:deps",
     "@agntn/tools": "catalog:deps",
+    "@agntn/transactions": "catalog:deps",
     "@modelcontextprotocol/sdk": "catalog:deps",
     "@nuxtjs/mcp-toolkit": "catalog:deps",
     "@scure/base": "catalog:deps",

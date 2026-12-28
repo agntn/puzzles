@@ -2,7 +2,7 @@ import { type AbstractBlockchain, getBlockchainPath } from "@agntn/keys";
 import { bip39, entropyToMnemonic, mnemonicToSeed } from "@agntn/keys/bip39";
 import { deriveHDKey, getMasterKeyFromSeed } from "@agntn/keys/bip32";
 import { deriveSeed } from "@agntn/keys/electrum";
-import { address as scriptAddress, multisig } from "@agntn/keys/script";
+import { address as scriptAddress, multisig } from "@agntn/transactions/bitcoin/script";
 
 export { loadWordlist } from "@agntn/keys/bip39";
 import { type BrainwalletRecipe, derive } from "@agntn/keys/brainwallet";
