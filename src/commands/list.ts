@@ -1,6 +1,6 @@
 import { defineTool, Type } from "@agntn/tools";
 import { closed, filterArgs, filterQuery } from "./filters.ts";
-import { lines } from "./output.ts";
+import { lines, printError, streams } from "./output.ts";
 
 export default defineTool({
   name: "puzzles_list",
@@ -22,7 +22,7 @@ export default defineTool({
     ),
   }),
   cli: { command: "list", positional: ["collection"], plain: ["collection"] },
-  async execute(args) {
+  async execute(args, { host }) {
     const { selectPuzzles } = await import("../core/dataset.ts");
     const { formatPuzzle } = await import("../core/format.ts");
     const offset = args.offset ?? 0;
@@ -31,6 +31,13 @@ export default defineTool({
       offset,
       args.limit === undefined ? undefined : offset + args.limit,
     );
+    if (puzzles.length === 0 && process.stdout.isTTY && process.stderr.isTTY && streams(host)) {
+      printError(
+        matched.length === 0
+          ? "No puzzles match these filters."
+          : `--offset ${offset} skipped every match. Try --offset ${matched.length - 1} for the last one.`,
+      );
+    }
     return lines(puzzles.map(formatPuzzle), puzzles);
   },
 });
