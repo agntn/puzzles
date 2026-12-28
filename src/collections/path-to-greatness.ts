@@ -1,6 +1,7 @@
 import { SingletonCollection } from "../core/collection.ts";
 import {
   assets,
+  claim,
   confirmation,
   digest,
   fact,
@@ -11,8 +12,9 @@ import {
   PartyKind,
   profile,
   technique,
+  uncompressed,
 } from "../core/parts.ts";
-import { puzzle } from "../core/puzzle.ts";
+import { puzzle, Status } from "../core/puzzle.ts";
 
 /** The hunt's page today: the clue images, the rules and the prize address. */
 const SITE = "https://p2gtreasure.com/";
@@ -59,6 +61,12 @@ export const treasureHunt = puzzle({
   address: "LUtL7qnm3gzxKjHcfVLSjydqhhinTVmTmS",
   sourceUrl: SITE,
   startedAt: "2021-02-05 19:02:37",
+  status: Status.Claimed,
+  solvedAt: "2026-12-28 06:32:44",
+  solveTime: 185_887_807,
+  pubkey: uncompressed(
+    "04372d0c1b4e613f5c820dd27cf33087fe0c6840b3aa5d510aac0bea99983463787ec609c56cd9dfb67571f4dc7357a9007535e597373a80b345bc92ca45bcea53",
+  ),
   techniques: [technique("aes", "https://p2gtreasure.com/Clues/computer_screen.jpg")],
   prize: 3.02608794,
   hints: [
@@ -115,6 +123,11 @@ export const treasureHunt = puzzle({
       "b83f8e1037bd07d8e82b1c4c35a3727b2919e709eecd570f83ecb743c8fa2711",
       "2021-07-22 18:02:39",
       1.8999958,
+    ),
+    claim(
+      "5cd40c1cd776ab84aadd922d5339c73a22af7efd649c7174824f0d838e48297a",
+      "2026-12-28 06:32:44",
+      3.02459893,
     ),
   ],
   assets: assets({
