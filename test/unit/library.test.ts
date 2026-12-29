@@ -1044,6 +1044,9 @@ describe("lazy collection registry", () => {
     await expect(miss(requireSolver("retiredcoder"))).resolves.toBe(
       "UnknownSolverError: Unknown solver: retiredcoder. Did you mean retired-coder?",
     );
+    await expect(miss(requireSolver("bits/120"))).resolves.toBe(
+      "UnknownSolverError: Unknown solver: bits/120. Try the solver key retired-coder.",
+    );
     await expect(miss(requireSolver("bits/66"))).resolves.toBe(
       "UnknownSolverError: Unknown solver: bits/66. bits/66 knows its solver by address only.",
     );
