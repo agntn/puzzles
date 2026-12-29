@@ -2,7 +2,7 @@ import type { BalanceOptions } from "./balance.ts";
 import { PuzzleNotFoundError } from "./errors.ts";
 import { countOf } from "./format.ts";
 import { frozen, type Hint, type Party, type TechniqueTag } from "./parts.ts";
-import { filterPuzzles, Puzzle, Status } from "./puzzle.ts";
+import { filterPuzzles, inherit, Puzzle, Status } from "./puzzle.ts";
 import { closestPuzzle } from "./suggest.ts";
 import { type Balance } from "./types.ts";
 import { verify, type VerifyResult } from "./verify.ts";
@@ -186,7 +186,8 @@ export abstract class Collection<Query> {
    * @returns {readonly Hint[]} The collection's hints, then the puzzle's own.
    */
   hintsById(id: string): readonly Hint[] {
-    return frozen([...this.hints, ...this.requireId(id).hints()]);
+    const puzzle = this.requireId(id);
+    return inherit(puzzle, this.hints, puzzle.hints());
   }
 
   /**
@@ -209,8 +210,8 @@ export abstract class Collection<Query> {
     const puzzle = this.requireId(id);
     const own = puzzle.techniques();
     const stages = puzzle.stages();
-    if (own.length === 0 && !stages.some((stage) => stage.techniques?.length)) {
-      return this.techniques;
+    if (!stages.some((stage) => stage.techniques?.length)) {
+      return inherit(puzzle, this.techniques, own);
     }
     return frozen([
       ...this.techniques,

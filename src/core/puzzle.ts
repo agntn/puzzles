@@ -827,6 +827,22 @@ export function puzzle(spec: PuzzleSpec): Puzzle {
 }
 
 /**
+ * Only the factory freezes the whole record. A subclass can hand back a mutable list.
+ *
+ * @param {Puzzle} puzzle - The record supplying the local entries.
+ * @param {readonly T[]} shared - Frozen entries from the collection.
+ * @param {readonly T[]} own - Hints or techniques from the record.
+ * @returns {readonly T[]} Collection entries first, without copying a lone frozen list.
+ */
+export function inherit<T>(puzzle: Puzzle, shared: readonly T[], own: readonly T[]): readonly T[] {
+  if (own.length === 0) return shared;
+  if (puzzle instanceof SpecPuzzle) {
+    return shared.length === 0 ? own : Object.freeze([...shared, ...own]);
+  }
+  return frozen([...shared, ...own]);
+}
+
+/**
  * Whether a puzzle's target address is the one a caller asked about. Each record is compared on
  * its own chain's terms, so a checksummed Ethereum address and an uppercased bech32 one both find
  * their puzzle. Anything that is not a string matches nothing, because a host may hand the

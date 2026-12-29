@@ -356,7 +356,7 @@ describe("lazy collection registry", () => {
     expect(puzzle.hints()).toEqual(hints);
     expect(puzzle.toJSON().hints).toEqual(hints);
     const collection = await requireCollection("movie-enigma");
-    expect(collection.hintsById("movie-enigma")).toEqual(hints);
+    expect(collection.hintsById("movie-enigma")).toBe(puzzle.hints());
     expect(puzzle.status()).toBe(Status.Solved);
   });
 
@@ -890,7 +890,7 @@ describe("lazy collection registry", () => {
 
     expect(collection.hints).toEqual([shared]);
     expect(Object.isFrozen(collection.hints)).toBe(true);
-    expect(collection.hintsFor("1")).toEqual([shared]);
+    expect(collection.hintsFor("1")).toBe(collection.hints);
     expect(collection.hintsFor("2")).toEqual([shared, own]);
     expect(Object.isFrozen(collection.hintsFor("2"))).toBe(true);
     expect(collection.hintsById("fixture/2")).toEqual([shared, own]);
@@ -1138,6 +1138,9 @@ describe("lazy collection registry", () => {
     expect(Object.isFrozen(gsmg.techniquesById("gsmg"))).toBe(true);
 
     const block = await requirePuzzle("quizchain/58");
+    expect((await requireCollection("quizchain")).techniquesById(block.id())).toBe(
+      block.techniques(),
+    );
     expect(block.toJSON().techniques?.map((tag) => tag.name)).toEqual([
       "md5-to-bip39-entropy",
       "atbash",
