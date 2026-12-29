@@ -391,11 +391,14 @@ export async function requireSolver(key: string): Promise<SolverEntry> {
   if (entry !== undefined) {
     return entry;
   }
-  const keys = (await solvers()).map((row) => row.key);
   const puzzle = await get(key);
+  const solver = puzzle?.solver();
+  if (solver?.key !== undefined) {
+    throw new UnknownSolverError(key, `Try the solver key ${solver.key}.`);
+  }
+  const keys = (await solvers()).map((row) => row.key);
   if (puzzle !== undefined) {
-    const what =
-      puzzle.solver() === undefined ? "records no solver" : "knows its solver by address only";
+    const what = solver === undefined ? "records no solver" : "knows its solver by address only";
     throw new UnknownSolverError(
       key,
       `${puzzle.id()} ${what}. ${missDetail(undefined, "solvers", keys)}`,
