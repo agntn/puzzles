@@ -2,6 +2,7 @@ import { builtins } from "../collections/index.ts";
 import { type Collection } from "./collection.ts";
 import { UnknownCollectionError } from "./errors.ts";
 import { inLine } from "./imports.ts";
+import { isCollection } from "./shape.ts";
 import { closestKey, fold, missDetail } from "./suggest.ts";
 
 /** Any concrete collection, regardless of its query type. */
@@ -80,7 +81,8 @@ function canonical(name: string): string {
 }
 
 function isEntry(value: AnyCollection | CollectionEntry): value is CollectionEntry {
-  return "load" in value && typeof value.load === "function";
+  // A collection can have a load() of its own.
+  return "load" in value && !isCollection(value) && typeof value.load === "function";
 }
 
 /**
