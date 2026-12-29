@@ -25,15 +25,18 @@ describe("registry consistency", () => {
       startedAt: "2026-01-01",
     });
     let loads = 0;
-    lib.registerCollection({
+    const entry = {
       key: "lazyfixture",
+      all: () => [puzzle],
+      requireId: () => puzzle,
       load: () => {
         loads += 1;
         return Promise.resolve(
           new lib.NamedCollection("lazyfixture", lib.party("fixture"), { puzzles: [puzzle] }),
         );
       },
-    });
+    };
+    lib.registerCollection(entry);
 
     const [first, second] = await Promise.all([
       lib.getCollection("lazyfixture"),
@@ -45,6 +48,24 @@ describe("registry consistency", () => {
     expect(second).toBe(first);
     expect(third).toBe(first);
     expect((await lib.get("lazyfixture/one"))?.id()).toBe("lazyfixture/one");
+  });
+
+  it("keeps an outside collection with its own load method registered as an instance", async () => {
+    const outside = await freshLibrary();
+    class Shelf extends outside.NamedCollection {
+      load(): number {
+        return this.count();
+      }
+    }
+    const shelf = new Shelf("shelf", outside.party("Shelf"), { puzzles: [] });
+    const lib = await freshLibrary();
+    lib.registerCollection(shelf);
+
+    expect(await lib.getCollection("shelf")).toBe(shelf);
+    const snapshot = await lib.collections();
+    expect(snapshot.at(-1)).toBe(shelf);
+    lib.registerCollection(shelf);
+    expect(await lib.collections()).toBe(snapshot);
   });
 
   it("caches nothing for a loader that replaces its own key while running", async () => {

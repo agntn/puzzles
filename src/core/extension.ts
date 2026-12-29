@@ -1,5 +1,6 @@
 import { OutsideCollectionError } from "./errors.ts";
 import { Collection } from "./collection.ts";
+import { hasMethods, isCollection, isObject, methodsOf } from "./shape.ts";
 import {
   frozen,
   HintKind,
@@ -90,54 +91,6 @@ const COLLECTION_METHODS = new Set(["constructor", "idFor"]);
 
 /** One load per module list, so a second host start can't extend twice. */
 const loads = new Map<string, Promise<void>>();
-
-/**
- * Whether a value is a non-null, non-array object.
- *
- * @param {unknown} value - The value to check.
- * @returns {boolean} `true` for a non-null, non-array object.
- */
-function isObject(value: unknown): value is Readonly<Record<string, unknown>> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-/**
- * Every method a base class declares, which a lookalike from another package copy must also have.
- *
- * @param {object} prototype - The base's prototype.
- * @returns {string[]} The method names.
- */
-function methodsOf(prototype: object): string[] {
-  return Object.getOwnPropertyNames(prototype).filter((name) => name !== "constructor");
-}
-
-/**
- * Whether a value has every method in `methods`.
- *
- * @param {Readonly<Record<string, unknown>>} value - The candidate.
- * @param {readonly string[]} methods - The required method names.
- * @returns {boolean} `true` when none is missing.
- */
-function hasMethods(value: Readonly<Record<string, unknown>>, methods: readonly string[]): boolean {
-  return methods.every((name) => typeof value[name] === "function");
-}
-
-/**
- * Whether a value looks like a collection. Shape, not class: the module may import another copy.
- *
- * @param {unknown} value - The default export.
- * @returns {boolean} `true` for the full `Collection` shape.
- */
-function isCollection(value: unknown): value is AnyCollection {
-  return (
-    isObject(value) &&
-    typeof value["key"] === "string" &&
-    isObject(value["author"]) &&
-    Array.isArray(value["hints"]) &&
-    Array.isArray(value["techniques"]) &&
-    hasMethods(value, methodsOf(Collection.prototype))
-  );
-}
 
 /**
  * Whether a value is a lazy `{ key, load }` entry.
