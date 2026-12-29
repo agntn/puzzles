@@ -7,12 +7,23 @@ import { InvalidArgumentError } from "../core/errors.ts";
 import type { AssetLink, Puzzle } from "../core/puzzle.ts";
 
 /** How a copy, local or at the author's URL, compares with the bytes the record pins. */
-type CheckStatus = "MATCH" | "MISMATCH" | "MISSING" | "NO_ORIGIN" | "UNPINNED" | "UNREACHABLE";
+type CheckStatus =
+  | "MATCH"
+  | "MISMATCH"
+  | "MISSING"
+  | "NO_ORIGIN"
+  | "UNPINNED"
+  | "UNREACHABLE"
+  | "UNREADABLE";
 
-/** The statuses that fail the command: a copy is missing or holds other bytes. */
-const FAILED: ReadonlySet<CheckStatus> = new Set(["MISMATCH", "MISSING"]);
+/** An unreadable local copy fails the check. An unreachable author URL doesn't. */
+const FAILED: Readonly<Partial<Record<CheckStatus, true>>> = {
+  MISMATCH: true,
+  MISSING: true,
+  UNREADABLE: true,
+};
 
-/** One file with the result of a check, the copy's digest when it differs, and why a fetch failed. */
+/** One file with its verdict, the digest when it differs, and any read or fetch error. */
 interface CheckedAsset extends AssetLink {
   readonly actual?: { readonly bytes: number; readonly sha256: string };
   readonly error?: string;
@@ -45,15 +56,19 @@ async function compare(link: AssetLink, data: Uint8Array): Promise<CheckedAsset>
  * @returns {Promise<CheckedAsset>} The file with its status.
  */
 async function checkLocal(link: AssetLink, directory: string): Promise<CheckedAsset> {
+  const path = join(directory, link.file);
+  let data: Uint8Array;
   try {
-    return await compare(link, new Uint8Array(await readFile(join(directory, link.file))));
+    data = await readFile(path);
   } catch (error) {
     const code = (error as NodeJS.ErrnoException).code;
+    if (code === undefined) throw error;
     if (code === "ENOENT" || code === "ENOTDIR") {
       return { ...link, status: "MISSING" };
     }
-    throw error;
+    return { ...link, status: "UNREADABLE", error: code };
   }
+  return compare(link, data);
 }
 
 /**
@@ -165,7 +180,7 @@ async function list(puzzle: Puzzle): Promise<ToolResult> {
 }
 
 /**
- * Checks every file against local copies or author URLs; exit 1 on a missing or changed copy.
+ * Checks every file, even when one local copy can't be read.
  *
  * @param {Puzzle} puzzle - The puzzle.
  * @param {string | undefined} directory - The directory of `--check`, if given.
@@ -178,7 +193,7 @@ async function check(
   live: boolean,
 ): Promise<ToolResult> {
   const files = await checkAll(puzzle.assetLinks(), directory, live);
-  if (files.some((file) => "status" in file && FAILED.has(file.status))) {
+  if (files.some((file) => "status" in file && FAILED[file.status])) {
     process.exitCode = 1;
   }
   const rows =
