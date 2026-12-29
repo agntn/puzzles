@@ -1,5 +1,5 @@
 import { execFile, spawn } from "node:child_process";
-import { copyFileSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
@@ -267,6 +267,31 @@ describe.concurrent("puzzles CLI", () => {
     const output = await puzzles("assets", "zden/level-1", "--check", "assets/zden");
 
     expect(output.split("\n").map((line) => line.split("\t")[0])).toEqual(["MATCH", "MATCH"]);
+  });
+
+  it("reports an unreadable copy without dropping the next file", async () => {
+    const directory = mkdtempSync(join(tmpdir(), "puzzles-assets-"));
+    try {
+      mkdirSync(join(directory, "level-1/puzzle.png"), { recursive: true });
+      copyFileSync("assets/zden/level-1/solver.png", join(directory, "level-1/solver.png"));
+      const args = ["assets", "zden/level-1", "--check", directory];
+      const result = await failure(...args, "--json");
+      expect(result.code).toBe(1);
+      expect(JSON.parse(result.stdout)).toMatchObject({
+        assets: [
+          { file: "level-1/puzzle.png", status: "UNREADABLE", error: "EISDIR" },
+          { file: "level-1/solver.png", status: "MATCH" },
+        ],
+      });
+      const text = await failure(...args);
+      expect(text.code).toBe(1);
+      expect(text.stdout.trim().split("\n")).toEqual([
+        expect.stringMatching(/^UNREADABLE\tpuzzle\tlevel-1\/puzzle\.png\t.*\tEISDIR$/u),
+        expect.stringMatching(/^MATCH\tsolution\tlevel-1\/solver\.png\t/u),
+      ]);
+    } finally {
+      rmSync(directory, { recursive: true });
+    }
   });
 
   it("reports a changed or missing local copy and exits 1", async () => {
