@@ -206,6 +206,20 @@ describe("docs MCP tools", () => {
     );
   });
 
+  it("links old collection names to current puzzle pages as the query grows", async () => {
+    const client = await docsClient();
+    for (const [query, current] of [
+      ["b100", "bits"],
+      [" B1000/7 ", "bits/7"],
+      ["peter_todd/sha1", "hash-collision/sha1"],
+      ["hash_collision/sha", "hash-collision/sha"],
+      ["movie_enigma", "movie-enigma"],
+    ] as const) {
+      const result = await client.callTool({ name: "puzzles_mentions", arguments: { query } });
+      expect(result).toEqual(await callTool("puzzles_mentions", { query: current }));
+    }
+  });
+
   it("answers an empty query with open puzzles and a miss with no picks, never an error", async () => {
     const empty = await callTool("puzzles_mentions", { query: "" });
     const { items } = empty.structuredContent as { items: { description: string }[] };
