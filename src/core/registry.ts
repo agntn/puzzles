@@ -22,7 +22,7 @@ interface TableEntry {
   readonly source: AnyCollection | CollectionEntry;
 }
 
-const aliasPairs = [
+export const aliasPairs = [
   ["peter_todd", "hash-collision"],
   ["warpwallet", "warp"],
   ["b1000", "bits"],
@@ -42,7 +42,7 @@ type QueryOf<C> = C extends Collection<infer Query> ? Query : never;
 
 type Builtin = (typeof builtins)[number];
 
-type Alias = (typeof aliasPairs)[number];
+export type Alias = (typeof aliasPairs)[number];
 
 /**
  * The collection type behind every built-in key and historical alias, by the query it takes: `bits`

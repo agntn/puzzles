@@ -5,7 +5,7 @@ import type { Eligibility } from "./core/eligibility.ts";
 import { InvalidArgumentError } from "./core/errors.ts";
 import { parseStatus, Status } from "./core/status.ts";
 import type { Puzzle } from "./core/puzzle.ts";
-import type { AnyCollection } from "./core/registry.ts";
+import type { Alias, AnyCollection } from "./core/registry.ts";
 import { once } from "./core/imports.ts";
 import { version } from "./version.ts";
 import { oneLine } from "./core/text.ts";
@@ -72,7 +72,7 @@ const verifyById = {
 const mentions = {
   name: "puzzles_mentions",
   title: "Mention a Puzzle",
-  description: `Fills ChatGPT's @ picker as the user types, nothing more. Returns up to ${MENTION_LIMIT} puzzles whose id holds the query, each a link to its page on puzzles.agntn.dev. To read a record, call puzzles_show.`,
+  description: `Fills ChatGPT's @ picker with up to ${MENTION_LIMIT} links to puzzles.agntn.dev. Current ids come first, then matches under old collection names. To read a record, call puzzles_show.`,
   promptSnippet: "puzzles_mentions only feeds ChatGPT's @ picker; read a record with puzzles_show.",
   promptGuidelines: [],
   openWorld: false,
@@ -1445,18 +1445,26 @@ export interface MentionItem {
 }
 
 /**
- * Lower is better: the whole id, the name, a prefix of either, then any substring.
+ * Lower is better: the whole id, the name, a prefix of either, then any substring. Old names come last.
  *
  * @param {string} id - The puzzle id, lowercased.
  * @param {string} query - The typed text, lowercased and trimmed.
+ * @param {readonly Alias[]} aliases - Old and current keys matching the query.
  * @returns {number | undefined} The rank, or nothing for no match.
  */
-function mentionRank(id: string, query: string): number | undefined {
+function mentionRank(id: string, query: string, aliases: readonly Alias[]): number | undefined {
   const name = id.slice(id.indexOf("/") + 1);
   const ranks = [id === query, name === query, id.startsWith(query), name.startsWith(query)];
   const rank = ranks.indexOf(true);
   if (rank !== -1) return rank;
-  return id.includes(query) ? ranks.length : undefined;
+  if (id.includes(query)) return ranks.length;
+  for (const [alias, key] of aliases) {
+    if (id !== key && !id.startsWith(`${key}/`)) continue;
+    const old = alias + id.slice(key.length);
+    if (old === query) return ranks.length + 1;
+    if (old.startsWith(query)) return ranks.length + 2;
+  }
+  return undefined;
 }
 
 /**
@@ -1469,10 +1477,14 @@ export async function mentionsTool(query: string): Promise<ToolResult> {
   const {
     dataset: { all },
     format: { formatPrize },
+    registry: { aliasPairs },
   } = await loadCore();
   const typed = assertLength("query", query, facts.parameters.mention).trim().toLowerCase();
+  const aliases = typed
+    ? aliasPairs.filter(([alias]) => alias.startsWith(typed) || typed.startsWith(`${alias}/`))
+    : [];
   const picks = (await all())
-    .map((puzzle) => ({ puzzle, rank: mentionRank(puzzle.id().toLowerCase(), typed) }))
+    .map((puzzle) => ({ puzzle, rank: mentionRank(puzzle.id().toLowerCase(), typed, aliases) }))
     .filter((pick): pick is { puzzle: Puzzle; rank: number } => pick.rank !== undefined)
     .toSorted(
       (a, b) =>
