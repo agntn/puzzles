@@ -1170,6 +1170,42 @@ describe("lazy collection registry", () => {
     expect(await ids({ technique: "xor", collection: "bits" })).toEqual([]);
   });
 
+  it("stops reading technique names at the first match, but can still find a later tag", async () => {
+    /* A static import would register this collection for the rest of the suite. */
+    vi.resetModules();
+    const lib = await import("../../src/index.ts");
+    const source = "https://example.com/puzzle";
+    const record = lib.puzzle({
+      id: "tagged/one",
+      chain: "bitcoin",
+      address: lib.p2pkh("1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH"),
+      sourceUrl: source,
+      startedAt: "2026-01-01",
+    });
+    let reads = 0;
+    const collection = new lib.NamedCollection("tagged", lib.party("Fixture"), {
+      puzzles: [record],
+      techniques: [
+        lib.technique("xor", source),
+        {
+          get name() {
+            reads += 1;
+            return "beaufort" as const;
+          },
+          source,
+        },
+      ],
+    });
+    lib.registerCollection(collection);
+    reads = 0;
+    expect(await lib.selectPuzzles({ collection: "tagged", technique: "xor" })).toEqual([record]);
+    expect(reads).toBe(0);
+    expect(await lib.selectPuzzles({ collection: "tagged", technique: "beaufort" })).toEqual([
+      record,
+    ]);
+    vi.resetModules();
+  });
+
   it("splits a collection by whether its public keys are known", async () => {
     const ids = async (query: PuzzleQuery) =>
       (await selectPuzzles(query)).map((puzzle) => puzzle.id());
