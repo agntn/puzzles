@@ -259,8 +259,12 @@ export async function requireAuthor(key: string): Promise<AuthorEntry> {
   if (entry !== undefined) {
     return entry;
   }
+  const collection = await getCollection(key);
   const keys = (await authors()).map((row) => row.key);
-  const guess = typeof key === "string" ? closestKey(key, keys) : undefined;
+  const guess =
+    collection?.author.key ??
+    collection?.key ??
+    (typeof key === "string" ? closestKey(key, keys) : undefined);
   throw new UnknownAuthorError(String(key), missDetail(guess, "authors", keys));
 }
 
