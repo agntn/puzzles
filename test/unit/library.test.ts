@@ -769,6 +769,12 @@ describe("lazy collection registry", () => {
     await expect(message(requireAuthor("peter_todd"))).resolves.toBe(
       "Unknown author: peter_todd. Did you mean peter-todd?",
     );
+    await expect(message(requireAuthor("quizchain2"))).resolves.toBe(
+      "Unknown author: quizchain2. Did you mean aoi-nakamoto?",
+    );
+    await expect(message(requireAuthor("warpwallet"))).resolves.toBe(
+      "Unknown author: warpwallet. Did you mean keybase?",
+    );
     await expect(message(requireSolver("retiredcoder"))).resolves.toBe(
       "Unknown solver: retiredcoder. Did you mean retired-coder?",
     );
