@@ -426,8 +426,9 @@ export async function selectPuzzles(query: PuzzleQuery = {}): Promise<readonly P
       query.collection === undefined
         ? await collections()
         : [await requireCollection(query.collection)];
+    const matches = (tag: TechniqueTag) => tag.name === technique;
     const source = scope.flatMap((collection) =>
-      collection.all().filter((puzzle) => techniqueNames(collection, puzzle).has(technique)),
+      collection.all().filter((puzzle) => collection.techniquesById(puzzle.id()).some(matches)),
     );
     return filterPuzzles(source, query);
   }
