@@ -40,6 +40,9 @@ const NOTATETHER = post("66990855");
 /** Where the picture was posted. The file under `assets/` is what this URL still serves. */
 const PICTURE = "https://www.talkimg.com/images/2026/06/05/UrS0Mq.png";
 
+/** The December 20 GIF, a post with nothing else in it but ⁉️. */
+const GLOBE = "https://talkimg.com/images/2026/12/20/awC5jm.gif";
+
 /**
  * A signed post, its signature one character short and a spiral of grey emojis. The signature
  * gives up the address and its public key. The key behind them is the puzzle.
@@ -141,6 +144,29 @@ export const phyChallenge = puzzle({
       post("67359054"),
       { date: "2026-11-18" },
     ),
+    official(
+      "Pretty close until the LLM seems to have chewed some magic mushrooms. I guess this is what frontier models end up doing when running out of options.",
+      post("67448309"),
+      { date: "2026-12-15" },
+    ),
+    official(
+      "Emojis with blue faces on a spinning globe of coloured tiles, posted with ⁉️ (GIF)",
+      post("67463460"),
+      { date: "2026-12-20" },
+    ),
+    official(
+      "Everything required to solve the puzzle and move the funds is in the first post. Hints are optional, not recovery steps. I think you guys are at around 70%. I'm still amazed on how no one noticed the obvious weird thing in the picture.",
+      post("67464058"),
+      { date: "2026-12-20" },
+    ),
+    official(
+      "the puzzle is solvable, the key can be found in less than 5 milliseconds, and everything is in the first post. No secret tweaks, it's not my problem you're not getting down to the basics and are stuck at the surface, or that you still actually think any sort of LLM can help.",
+      post("67487389"),
+      { date: "2026-12-28" },
+    ),
+    official("Modular arithmetic, Bitcoin's curve, and basic computer science.", post("67489365"), {
+      date: "2026-12-29",
+    }),
     community("Phyllotaxis ?", post("66855641"), { date: "2026-06-20" }),
     community(
       "The signature signs the complete OP text with no trailing newline. It recovers the funded SegWit address bc1qrpn28qa82uyjg37dvsz3w7wpm3kpdea957nm9p, currently holding 800,000 sats.",
@@ -157,6 +183,7 @@ export const phyChallenge = puzzle({
   ],
   assets: assets({
     puzzle: "puzzle.png",
+    hints: ["globe.gif"],
     sourceUrl: PICTURE,
     digests: [
       digest("puzzle.png", "baf3ed80ffd8d2a1c17cdc8e212910abffdda4ede0b5900d542f587ef346cdc9", {
@@ -164,6 +191,10 @@ export const phyChallenge = puzzle({
         url: PICTURE,
         archive:
           "https://web.archive.org/web/20260925213920id_/https://www.talkimg.com/images/2026/06/05/UrS0Mq.png",
+      }),
+      digest("globe.gif", "fa535fdf097ef75106ce09ebda044c9efe5ef1a3aa30ce3f31b77b1dca73653a", {
+        bytes: 2495396,
+        url: GLOBE,
       }),
     ],
   }),
