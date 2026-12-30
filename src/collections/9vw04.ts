@@ -1,5 +1,7 @@
 import { SingletonCollection } from "../core/collection.ts";
 import {
+  answer,
+  artifact,
   assets,
   community,
   compressed,
@@ -13,6 +15,8 @@ import {
   party,
   PartyKind,
   profile,
+  stage,
+  technique,
 } from "../core/parts.ts";
 import { puzzle } from "../core/puzzle.ts";
 
@@ -116,6 +120,9 @@ const COUNTDOWN = post("2134431419707650310");
 /** The map itself, opened on December 19, 2026 at 23:55:55 UTC. */
 const MAP = post("2134437605089644598");
 
+/** The page the map opens on. The file under `assets/` is these bytes. */
+const MAP_PAGE = "https://9vw04.9vw04.workers.dev/";
+
 /** The December 20, 2026 tally of solved map parts. */
 const PARTS = post("2134446406723318184");
 
@@ -133,6 +140,35 @@ export const gemfinderOfX9vw04 = puzzle({
   preGenesis: true,
   pubkey: compressed("039d7ce87733444acfde33960964344d8201d2d92ccdad0f5045e40fdcf963475b"),
   prize: 0.0202076,
+  stages: [
+    stage("Part 1", "Steps 1 and 2 of the path, spelled out in ones and zeros.", {
+      artifacts: [artifact("map", MAP_PAGE, "map.html")],
+      solution: answer("Password: 55", MAP_PAGE),
+      used: [technique("binary", MAP_PAGE)],
+    }),
+    stage("Part 2", "Steps 3 and 4 in hex, under a heading worth clicking.", {
+      artifacts: [artifact("map", MAP_PAGE, "map.html")],
+      solution: answer("Password: i dont like rainbows", MAP_PAGE),
+    }),
+    stage(
+      "Part 3",
+      "A field of fives, where each rainbow 5 you catch gives up the next word of steps 5 and 6.",
+      {
+        artifacts: [artifact("map", MAP_PAGE, "map.html")],
+        solution: answer("Password: i love bitcoin", player("Archeremon", "2134448733026738593"), {
+          date: "2026-12-20",
+        }),
+      },
+    ),
+    stage("Part 4", "A mock block explorer with two messages in hex behind OP_RETURN.", {
+      artifacts: [artifact("map", MAP_PAGE, "map.html")],
+      solution: answer("Password: bc1qr5mssp6snmduqp9enx4dzmcxvk7qw83lceyy2v", MAP_PAGE),
+    }),
+    stage("Part 5", "A padlock in ASCII, step 8 and the public key to run it against.", {
+      artifacts: [artifact("map", MAP_PAGE, "map.html")],
+      solution: answer("Password: mirror", MAP_PAGE),
+    }),
+  ],
   hints: [
     official(
       "Today I wanted to do something special. I’ve been in Bitcoin for many years now. And I’ve loved it. I want to have you all the chance to win 0.02 bitcoin ≈ $2,000.00 best of luck to you all. Everything for the private key can be found within this message.",
@@ -379,8 +415,45 @@ export const gemfinderOfX9vw04 = puzzle({
     official("https://9vw04.9vw04.workers.dev", MAP, { date: "2026-12-19" }),
     official(
       "There are 5 passwords to access different pages each giving a different portion of the path.",
-      "https://9vw04.9vw04.workers.dev/",
+      MAP_PAGE,
     ),
+    official("1. Everything is in the original post.", MAP_PAGE),
+    official("Read the post as data, not as a caption.", MAP_PAGE),
+    official("2. Find the right entry point in the chart.", MAP_PAGE),
+    official("5V9W3Y", MAP_PAGE, {
+      confirmation: confirmation(
+        player("ChrisI84cr", "2134606011432337573"),
+        "A player's list of what the pages hide, with 5V9W3Y on the first",
+      ),
+    }),
+    official("3. Walk forward.", MAP_PAGE),
+    official("One direction, one pass. You're collecting material, not meaning.", MAP_PAGE),
+    official("4. Run it through a simple table.", MAP_PAGE),
+    official(
+      "A plain mapping you could do on paper, not a crypto step. It leaves you with a mixed key.",
+      MAP_PAGE,
+    ),
+    official("9vw54", MAP_PAGE, {
+      confirmation: confirmation(
+        post("2135201964829122841"),
+        "The author on page two’s hint: “it reveals 9vw54”",
+      ),
+    }),
+    official(
+      "5. 9vw04 confirms you're right. If it doesn't show up, your starting point or direction was wrong.",
+      MAP_PAGE,
+    ),
+    official(
+      "6. Resolve the zero. The 0 in 9vw04 is on purpose. WIF has no zeros. The original post tells you what to do with it.",
+      MAP_PAGE,
+    ),
+    official(
+      "You end up with a 55-character string. It isn't a WIF, and that's on purpose.",
+      MAP_PAGE,
+    ),
+    official("keep looking", MAP_PAGE),
+    official("8. Run BSGS with that string against the public key.", MAP_PAGE),
+    official("The string isn't the key. It's what makes the key findable.", MAP_PAGE),
     official("Looks like 1/2/4/5 have been figured out!", PARTS, { date: "2026-12-20" }),
     official(
       "Each part also has an additional clue within it! If you can find one of them I’d be interested to hear about it.",
@@ -526,6 +599,10 @@ export const gemfinderOfX9vw04 = puzzle({
       digest("newspaper.mp4", "1cc0073a539888c4ee3c726d77af3deee4dc01070073b6e1ac8635c06204414a", {
         bytes: 1912986,
         url: NEWSPAPER,
+      }),
+      digest("map.html", "3da3aa4f48f154bba3767bf3d474f23c2ef5862a9886d21836ef6bfcee2f0a10", {
+        bytes: 30464,
+        url: MAP_PAGE,
       }),
     ],
   }),

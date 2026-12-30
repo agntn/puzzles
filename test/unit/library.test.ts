@@ -1279,7 +1279,7 @@ describe("lazy collection registry", () => {
         atbash: 14,
         base64: 2,
         beaufort: 1,
-        binary: 7,
+        binary: 8,
         bip38: 4,
         caesar: 3,
         "hash-collision": 5,

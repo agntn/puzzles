@@ -2,11 +2,11 @@
 
 Reading copies of the pages the records cite and nobody else keeps. Tweets get deleted, Reddit posts get edited, a puzzle page loses half its description. The copy here stays put.
 
-As of December 28, 2026:
+As of December 30, 2026:
 
 | Where        | Copies                      |
 | ------------ | --------------------------- |
-| X            | 110 tweets                  |
+| X            | 113 tweets                  |
 | Reddit       | 171 threads and 2 comments  |
 | Bitcointalk  | 9 threads and ten posts     |
 | Farcaster    | 6 casts                     |
@@ -23,7 +23,7 @@ One post per file. No replies, no quote tweets, no other posts about the same pu
 - three announcements and six later posts that the author records cite
 - School of Bitcoin's pinned business card post and its March 2025 repost
 - seventeen VeteranHODL posts behind Hunting Time, from the teaser and the announcement through all twelve clue photos to the claim and the full solution
-- sixty-three GemfinderOfX posts from 9vw04 to the December 2026 map, plus four player questions with one- or two-word answers from the author
+- sixty-four GemfinderOfX posts from 9vw04 to December 22, 2026, plus four player questions with one- or two-word answers from the author and two player replies about the map's pages
 - seven posts that the solver records cite
 
 ## Reddit
@@ -188,6 +188,9 @@ Some of these threads matter for more than a clue. That's where the answer key l
 - [One last hint](9vw04/gemfinderofx-2026-12-20-2134761429404356674.md)
 - [In the original post since day one](9vw04/gemfinderofx-2026-12-21-2134845980608733481.md)
 - [Solvable, not easy](9vw04/gemfinderofx-2026-12-21-2134858841213014394.md)
+- [I love bitcoin](9vw04/archeremon-2026-12-20.md)
+- [What the map pages hide](9vw04/chrisi84cr-2026-12-20.md)
+- [Page two's hint](9vw04/gemfinderofx-2026-12-22.md)
 - [Brute force and the coins are yours](bitaddress/q-2023-10-06.md)
 - [Doge's Gambit launch post](doges-gambit/cryptopuzzlers-2020-12-11.md)
 - [La Liberté guidant le peuple 2019 on r/Bitcoin](liberte-guidant-le-peuple/pascalboyart-2019-01-07.md)
@@ -412,7 +415,7 @@ Some tweets were rendered from X's public embed in a local headless Chromium. Th
 - the School of Bitcoin repost
 - the two 2026-10-16 Weave 4 hints
 - the three 2026-12-07 Weave 13 entries
-- the thirteen short Hunting Time posts and sixty-two of the 9vw04 posts
+- the thirteen short Hunting Time posts and sixty-four of the 9vw04 posts
 
 Each tweet PNG is a crop of the displayed post: author, text, attached image when present, timestamp and engagement row. Navigation and other posts are cut out. Cropping and PNG conversion don't restore the original attachment bytes, so use the puzzle's own files for image analysis, not these screenshots.
 

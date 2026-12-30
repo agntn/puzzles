@@ -744,6 +744,27 @@ export const archivedSources = [
     date: "2026-12-21",
   },
   {
+    file: "9vw04/archeremon-2026-12-20",
+    tweet: "2134448733026738593",
+    author: "Archeremon",
+    date: "2026-12-20",
+    archive: { date: "2026-12-20T00:40:08Z", content: "confirmed" },
+  },
+  {
+    file: "9vw04/chrisi84cr-2026-12-20",
+    tweet: "2134606011432337573",
+    author: "ChrisI84cr",
+    date: "2026-12-20",
+    archive: { date: "2026-12-20T11:05:06Z", content: "confirmed" },
+  },
+  {
+    file: "9vw04/gemfinderofx-2026-12-22",
+    tweet: "2135201964829122841",
+    author: "GemfinderOfX",
+    date: "2026-12-22",
+    archive: { date: "2026-12-22T02:33:13Z", content: "confirmed" },
+  },
+  {
     file: "bitaddress/q-2023-10-06",
     url: "https://stacker.news/items/275973",
     author: "q",

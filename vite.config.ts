@@ -9,7 +9,7 @@ const [severity, options] = oxlint.rules["typescript/prefer-readonly-parameter-t
 export default defineConfig({
   fmt: {
     ...oxfmt,
-    ignorePatterns: ["dist", "coverage"],
+    ignorePatterns: ["dist", "coverage", "assets/**/*.html"],
   },
   lint: {
     ...oxlint,
