@@ -25,7 +25,12 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { promisify } from "node:util";
-import type { ExtensionAPI as PiExtensionApi } from "@earendil-works/pi-coding-agent";
+import {
+  DefaultPackageManager,
+  type ExtensionAPI as PiExtensionApi,
+  loadSkills,
+  SettingsManager,
+} from "@earendil-works/pi-coding-agent";
 import { Client, InMemoryTransport } from "@modelcontextprotocol/client";
 import type { ExtensionAPI as OmpExtensionApi } from "@oh-my-pi/pi-coding-agent";
 
@@ -413,6 +418,29 @@ async function assertPackedSkills(manifest: Manifest, files: readonly string[]):
       }
     }
   }
+}
+
+async function assertPiSkills(): Promise<void> {
+  const paths = { cwd: temporaryRoot, agentDir: temporaryRoot };
+  const manager = new DefaultPackageManager({
+    ...paths,
+    settingsManager: SettingsManager.inMemory(),
+  });
+  const resources = await manager.resolveExtensionSources([packageRoot]);
+  const { skills, diagnostics } = loadSkills({
+    ...paths,
+    includeDefaults: false,
+    skillPaths: resources.skills.filter((skill) => skill.enabled).map((skill) => skill.path),
+  });
+
+  assert.deepEqual(diagnostics, []);
+  assert.deepEqual(
+    skills
+      .filter((skill) => !skill.disableModelInvocation)
+      .map((skill) => skill.name)
+      .sort(),
+    ["puzzles", "puzzles-library", "puzzles-records", "puzzles-sources", "puzzles-watch"],
+  );
 }
 
 async function assertPackedLibrary(): Promise<void> {
@@ -810,6 +838,7 @@ try {
     run(process.execPath, ["test/probe-tools.ts", packageRoot, surface, "dist"]);
   }
   await assertPackedLayout(manifest);
+  await assertPiSkills();
   await assertPackedLibrary();
   await assertPackedMcpServer();
   await assertPackedAiTools();

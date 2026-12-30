@@ -1,27 +1,29 @@
 ---
 name: puzzles-records
-description: Add or correct puzzle records in the agntn/puzzles repository. Use when a public crypto puzzle or bounty is missing from the dataset, a record's status, address, key, transaction or hint is wrong or out of date, or a new collection needs registering. For reading the data use puzzles; for consuming the package in code use puzzles-library.
+description: Edit the dataset in the agntn/puzzles repository. Use to add a public puzzle or collection, correct a record, cite a hint or document a published answer in the source files.
+compatibility: Requires an agntn/puzzles checkout with Node.js, pnpm and the workspace dependencies installed.
+license: MIT
 metadata:
   author: oritwoen
 ---
 
-# puzzles-records
+# Add a puzzle once
 
-A record is one `PuzzleSpec` literal handed to `puzzle()`, with a required `chain` and the address as a plain string the factory reads on that chain. The collection modules are the only copy of the data. There is no JSON to regenerate.
+A global install can be a release behind. From the repository root, run the local CLI without collection overrides. Try a known address first, then substitute the one in the source:
 
-The repository's `CONTRIBUTING.md` owns the rules. This skill is the path through them.
+```sh
+node src/cli.ts list --address 1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH
+```
 
-## Before writing anything
+Expect `bits/1`. If the address already has a record, check that record before adding another. Use `node src/cli.ts collections` to find the collection and read its neighbors.
 
-Check what is already there. `puzzles_list` with the `address` filter, or `puzzles list --address <addr>`, tells you whether the puzzle is recorded. `puzzles_collections` tells you whether its collection exists. Read the records next to it before you write your own.
-
-A field goes in only when a citable source states it. Do not run a solver, a decoder or a key search to fill an address, seed or key the source never printed. Checking a published key against the address already on the record is verification, not solving.
+Only add what a citable source states. Don't run a solver, decoder or key search to fill gaps. The repository's `CONTRIBUTING.md` has the rules.
 
 ## New puzzle
 
-1. Create `src/collections/<key>/<name>.ts`. The identifier segment is kebab-case and the file name repeats it. The export is concise camelCase without a `Puzzle` suffix.
-2. Build the record with the chain's factory and the constructors from `src/core/parts.ts`. Leave out every field the puzzle does not have. See [parts.md](references/parts.md).
-3. Import it in `src/collections/<key>.ts` and append it to `static readonly puzzles`.
+1. For a puzzle in a series, create `src/collections/<key>/<name>.ts`. Use kebab-case for the ID segments and camelCase for the export. A singleton lives in `src/collections/<key>.ts` with just the collection key as its ID.
+2. Pass the chain and address to `puzzle()`. Build the other parts with the [constructors](references/parts.md). Leave out unknown fields.
+3. For a series, import the record in `src/collections/<key>.ts` and add it to the collection's `puzzles` list.
 
 ```ts
 import { puzzle } from "../../core/puzzle.ts";
@@ -46,7 +48,7 @@ Edit that one record. Status is explicit and defaults to `unsolved`. It is never
 
 ## New collection
 
-A class with a `static readonly key`, its author built with `party()`, and a `{ key, load }` entry in `src/collections/index.ts`. Pass any hint that holds for every puzzle in `super(key, author, { puzzles, hints })`. Nothing else registers it. The build and `test/unit/library.test.ts` read the directory and the manifest. The docs site gets a page under `docs/content/2.collections/`.
+Give the class a `static readonly key` and build its author with `party()`. Pass shared hints once in `super(key, author, { puzzles, hints })`. Export the instance from the collection module and register it with a `{ key, load }` entry in `src/collections/index.ts`. No root export. Add a page under `docs/content/2.collections/`.
 
 ## Fragile sources
 
@@ -54,13 +56,9 @@ Every X/Twitter URL a record cites needs an `assets/sources/<collection>/<handle
 
 ## Proof
 
-```bash
-pnpm test                   # the dataset invariants
-node src/cli.ts verify <id> # the key you recorded derives the address
-pnpm fixtures --check       # landing samples and counts still match
-```
+Look up the changed ID with `node src/cli.ts show`. If the source published a key, run `node src/cli.ts verify` with that ID and check the verdict. Run `pnpm test` and `pnpm fixtures --check`. If the data changed a landing sample or count, refresh it with `pnpm fixtures` and check again.
 
-Then `pnpm lint`, `pnpm typecheck` and `pnpm test:packed` as `CONTRIBUTING.md` lists them. The commit scope is `collections`, with the identifier in the subject: `feat(collections): add example`, `fix(collections): bits/135 solved`.
+Finish with `pnpm lint`, `pnpm typecheck` and `pnpm test:packed`. The commit scope is `collections`, with the identifier in the subject.
 
 ## Related
 
