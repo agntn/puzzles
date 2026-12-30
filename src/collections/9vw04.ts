@@ -126,11 +126,17 @@ const MAP_PAGE = "https://9vw04.9vw04.workers.dev/";
 /** The December 20, 2026 tally of solved map parts. */
 const PARTS = post("2134446406723318184");
 
+/** The December 22, 2026 post that trades 9vw04 for 9vw54 in the key example. */
+const CORRECTION = post("2135201964829122841");
+
 /** The December 26, 2026 post with the final hint. */
 const SUMMIT = post("2136627030250934361");
 
 /** Summit, the final hint's page. The file under `assets/` is these bytes. */
 const SUMMIT_PAGE = "https://six.9vw04.workers.dev/";
+
+/** The December 27, 2026 answer in six points: the zero, the table, BSGS. */
+const SIX_POINTS = post("2137307707371860480");
 
 /** Newspaper columns with 55 scattered through them, December 20, 2026. */
 const NEWSPAPER =
@@ -459,10 +465,7 @@ export const gemfinderOfX9vw04 = puzzle({
       MAP_PAGE,
     ),
     official("9vw54", MAP_PAGE, {
-      confirmation: confirmation(
-        post("2135201964829122841"),
-        "The author on page two’s hint: “it reveals 9vw54”",
-      ),
+      confirmation: confirmation(CORRECTION, "The author on page two’s hint: “it reveals 9vw54”"),
     }),
     official(
       "5. 9vw04 confirms you're right. If it doesn't show up, your starting point or direction was wrong.",
@@ -525,6 +528,38 @@ export const gemfinderOfX9vw04 = puzzle({
       post("2134858841213014394"),
       { date: "2026-12-21" },
     ),
+    official("Anyone find Easter Egg on page 4/5 yet?", post("2135148720564142585"), {
+      date: "2026-12-21",
+    }),
+    official(
+      "Yes a given example of “how” the WIF appears. Obviously “0 [zero]” cannot be in the WIF. As I said it appears 2 times in the key. I made it clear [55] is important and as in page two’s hint it reveals 9vw54.",
+      CORRECTION,
+      { date: "2026-12-22" },
+    ),
+    official("**********9vw04**********9vw04 ❌", CORRECTION, { date: "2026-12-22" }),
+    official("**********9vw54**********9vw54 ✅", CORRECTION, { date: "2026-12-22" }),
+    official("—Examples not correct placement—", CORRECTION, { date: "2026-12-22" }),
+    official(
+      "Each page has a hint 4/5 are the hardest ones 5 is extra hard",
+      post("2135461777278456093"),
+      { date: "2026-12-22" },
+    ),
+    official(
+      "No I only see “9vw54” appear once in this string should have 2",
+      post("2135517991186141399"),
+      { date: "2026-12-22" },
+    ),
+    official(
+      "If the 9vw04 puzzle is the universe. 55 is the big bang.",
+      post("2136187565569102010"),
+      {
+        confirmation: confirmation(
+          post("2136188702225576250"),
+          "The author calls it more of a directional hint",
+        ),
+        date: "2026-12-24",
+      },
+    ),
     official("The final hint for the 9vw04 puzzle…", SUMMIT, { date: "2026-12-26" }),
     official("https://six.9vw04.workers.dev", SUMMIT, { date: "2026-12-26" }),
     official(
@@ -557,6 +592,29 @@ export const gemfinderOfX9vw04 = puzzle({
       { date: "2026-12-26" },
     ),
     official("Yes will be the last hint", post("2136858792881262971"), { date: "2026-12-26" }),
+    official("Definitely not a quick table.", post("2137240704573493644"), {
+      date: "2026-12-27",
+    }),
+    official(
+      "Something along these lines yes. The text in the post aside from the grid is important in many ways.",
+      post("2137241576267284504"),
+      { date: "2026-12-27" },
+    ),
+    official(
+      "2/ The zero. A WIF can't contain a 0. That's the format, not my opinion. That's exactly why Step 6 tells you to resolve it. The 0 is there on purpose. If an old reply of mine made that unclear, the site is the final word.",
+      SIX_POINTS,
+      { date: "2026-12-27" },
+    ),
+    official(
+      "3/ You're acting like you have to do all of this by hand. You don't. The table in Step 4 is simple enough for paper. After that, a computer does the heavy math. Your job is to see what goes into it, and everything you need for that is in the original post.",
+      SIX_POINTS,
+      { date: "2026-12-27" },
+    ),
+    official(
+      '4/ "Only the original post" and "use an algorithm" don\'t contradict each other. The post gives you the information. BSGS is what you do with it. A map doesn\'t stop being a map because you need a car.',
+      SIX_POINTS,
+      { date: "2026-12-27" },
+    ),
   ],
   transactions: [
     funding(
@@ -714,6 +772,16 @@ export class NineVw04Collection extends SingletonCollection {
       fact("Posted Summit, a page at six.9vw04.workers.dev, as the final hint.", SUMMIT, {
         date: "2026-12-26",
       }),
+      fact(
+        "Wrote that the keys of the prize wallet are burned and can only be found in the puzzle.",
+        post("2137301529187188781"),
+        { date: "2026-12-27" },
+      ),
+      fact(
+        "Said the puzzle was tested twice before it went live, both times getting the keys.",
+        post("2137313898093334884"),
+        { date: "2026-12-27" },
+      ),
     ],
   });
 

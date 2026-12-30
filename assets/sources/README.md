@@ -6,7 +6,7 @@ As of December 30, 2026:
 
 | Where        | Copies                      |
 | ------------ | --------------------------- |
-| X            | 122 tweets                  |
+| X            | 132 tweets                  |
 | Reddit       | 171 threads and 2 comments  |
 | Bitcointalk  | 9 threads and ten posts     |
 | Farcaster    | 6 casts                     |
@@ -23,7 +23,7 @@ One post per file. No replies, no quote tweets, no other posts about the same pu
 - three announcements and six later posts that the author records cite
 - School of Bitcoin's pinned business card post and its March 2025 repost
 - seventeen VeteranHODL posts behind Hunting Time, from the teaser and the announcement through all twelve clue photos to the claim and the full solution
-- seventy-three GemfinderOfX posts from 9vw04 to Summit, the last hint, plus four player questions with one- or two-word answers from the author and two player replies about the map's pages
+- eighty-three GemfinderOfX posts from 9vw04 to December 27, 2026, plus four player questions with one- or two-word answers from the author and two player replies about the map's pages
 - seven posts that the solver records cite
 
 ## Reddit
@@ -200,6 +200,16 @@ Some of these threads matter for more than a clue. That's where the answer key l
 - [In the words](9vw04/gemfinderofx-2026-12-26-2136692827384062024.md)
 - [The first string](9vw04/gemfinderofx-2026-12-26-2136856393642827847.md)
 - [The last hint, really](9vw04/gemfinderofx-2026-12-26-2136858792881262971.md)
+- [Easter Egg on page 4/5](9vw04/gemfinderofx-2026-12-21-2135148720564142585.md)
+- [Every page has a hint](9vw04/gemfinderofx-2026-12-22-2135461777278456093.md)
+- [It should have two](9vw04/gemfinderofx-2026-12-22-2135517991186141399.md)
+- [55 is the big bang](9vw04/gemfinderofx-2026-12-24-2136187565569102010.md)
+- [A directional hint](9vw04/gemfinderofx-2026-12-24-2136188702225576250.md)
+- [Not a quick table](9vw04/gemfinderofx-2026-12-27-2137240704573493644.md)
+- [The text matters in many ways](9vw04/gemfinderofx-2026-12-27-2137241576267284504.md)
+- [The keys are burned](9vw04/gemfinderofx-2026-12-27-2137301529187188781.md)
+- [The clues, the method and the tool](9vw04/gemfinderofx-2026-12-27-2137307707371860480.md)
+- [Tested twice](9vw04/gemfinderofx-2026-12-27-2137313898093334884.md)
 - [Brute force and the coins are yours](bitaddress/q-2023-10-06.md)
 - [Doge's Gambit launch post](doges-gambit/cryptopuzzlers-2020-12-11.md)
 - [La Liberté guidant le peuple 2019 on r/Bitcoin](liberte-guidant-le-peuple/pascalboyart-2019-01-07.md)
@@ -424,7 +434,7 @@ Some tweets were rendered from X's public embed in a local headless Chromium. Th
 - the School of Bitcoin repost
 - the two 2026-10-16 Weave 4 hints
 - the three 2026-12-07 Weave 13 entries
-- the thirteen short Hunting Time posts and seventy-three of the 9vw04 posts
+- the thirteen short Hunting Time posts and eighty-two of the 9vw04 posts
 
 Each tweet PNG is a crop of the displayed post: author, text, attached image when present, timestamp and engagement row. Navigation and other posts are cut out. Cropping and PNG conversion don't restore the original attachment bytes, so use the puzzle's own files for image analysis, not these screenshots.
 
