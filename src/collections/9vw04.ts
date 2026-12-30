@@ -126,6 +126,12 @@ const MAP_PAGE = "https://9vw04.9vw04.workers.dev/";
 /** The December 20, 2026 tally of solved map parts. */
 const PARTS = post("2134446406723318184");
 
+/** The December 26, 2026 post with the final hint. */
+const SUMMIT = post("2136627030250934361");
+
+/** Summit, the final hint's page. The file under `assets/` is these bytes. */
+const SUMMIT_PAGE = "https://six.9vw04.workers.dev/";
+
 /** Newspaper columns with 55 scattered through them, December 20, 2026. */
 const NEWSPAPER =
   "https://video.twimg.com/amplify_video/2134724534171574272/vid/avc1/1080x614/KMjxOtaedSNUdRJq.mp4?tag=29";
@@ -168,6 +174,25 @@ export const gemfinderOfX9vw04 = puzzle({
       artifacts: [artifact("map", MAP_PAGE, "map.html")],
       solution: answer("Password: mirror", MAP_PAGE),
     }),
+    stage("Summit", "Six coffins under an ASCII mountain range, waiting for the right order.", {
+      artifacts: [artifact("Summit", SUMMIT_PAGE, "summit.html")],
+      solution: answer("Coffins: Len, Len, Hal, Dan, Hal, Tim, John", SUMMIT_PAGE),
+    }),
+    stage("Page 6", "Sixteen boxes for a password, right behind the coffins.", {
+      artifacts: [artifact("Summit", SUMMIT_PAGE, "summit.html")],
+      solution: answer("Password: U5V9W3Y6Z2R7O0B4", SUMMIT_PAGE),
+    }),
+    stage(
+      "In memory",
+      "A wall of grid scraps, each a door with a word on it, and one of them opens on a memorial.",
+      {
+        artifacts: [
+          artifact("Summit", SUMMIT_PAGE, "summit.html"),
+          artifact("memorial text", SUMMIT_PAGE, "memorial.txt"),
+        ],
+        solution: answer("Door: memory", SUMMIT_PAGE),
+      },
+    ),
   ],
   hints: [
     official(
@@ -500,6 +525,38 @@ export const gemfinderOfX9vw04 = puzzle({
       post("2134858841213014394"),
       { date: "2026-12-21" },
     ),
+    official("The final hint for the 9vw04 puzzle…", SUMMIT, { date: "2026-12-26" }),
+    official("https://six.9vw04.workers.dev", SUMMIT, { date: "2026-12-26" }),
+    official(
+      "For the cypherpunks Bitcoin has lost, and for the one who started it all.",
+      SUMMIT_PAGE,
+    ),
+    official("There is a lot more to find 😉", post("2136634606644601145"), {
+      date: "2026-12-26",
+    }),
+    official("Memorial, still more to be found.", post("2136642513872294035"), {
+      date: "2026-12-26",
+    }),
+    official(
+      "Not a lot is hidden in the code on this one. Think patterns and angles.",
+      post("2136653581478768887"),
+      { date: "2026-12-26" },
+    ),
+    official("Len Len Hal", post("2136657429551349906"), { date: "2026-12-26" }),
+    official(
+      "It is guess work if you don’t find the correct string to make it from. Anything is guesswork without using the correct method.",
+      post("2136659860045582771"),
+      { date: "2026-12-26" },
+    ),
+    official("Not in the site or code itself. But in the words yes.", post("2136692827384062024"), {
+      date: "2026-12-26",
+    }),
+    official(
+      "I can’t wait to see who finds the first string on this new page",
+      post("2136856393642827847"),
+      { date: "2026-12-26" },
+    ),
+    official("Yes will be the last hint", post("2136858792881262971"), { date: "2026-12-26" }),
   ],
   transactions: [
     funding(
@@ -604,6 +661,13 @@ export const gemfinderOfX9vw04 = puzzle({
         bytes: 30464,
         url: MAP_PAGE,
       }),
+      digest("summit.html", "cca497bbe507fb53bece6fc9cf3085eba21cbfec689627f9739c6303af7616a8", {
+        bytes: 132589,
+        url: SUMMIT_PAGE,
+      }),
+      digest("memorial.txt", "189b144a7cca3320a9dfbd847974aa17498820c0983e7f405ae0802f6b8d0dfd", {
+        bytes: 10443,
+      }),
     ],
   }),
 });
@@ -647,6 +711,9 @@ export class NineVw04Collection extends SingletonCollection {
         MAP,
         { date: "2026-12-19" },
       ),
+      fact("Posted Summit, a page at six.9vw04.workers.dev, as the final hint.", SUMMIT, {
+        date: "2026-12-26",
+      }),
     ],
   });
 

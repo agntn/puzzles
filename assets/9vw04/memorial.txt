@@ -1,0 +1,107 @@
+In memory
+
+For the cypherpunks Bitcoin has lost, and for the one who started it all.
+
+Bitcoin did not come out of nowhere. It grew out of decades of work by people who believed privacy was something you build with your own hands: mailing lists, anonymous remailers, encryption tools, and one experiment in digital money after another. Most of them were never paid for it. Many never lived to see it work.
+
+This page is for some of the ones who are gone. The candle stays lit for them here.
+
+The cypherpunks
+
+In late 1992, Eric Hughes, Tim May and John Gilmore started meeting with a few friends once a month at Gilmore's company, Cygnus Solutions, in the San Francisco Bay Area. At one of the first meetings Jude Milhon jokingly called them cypherpunks, a mix of cipher and cyberpunk, and the name stuck. Their mailing list began that same year and had around 700 subscribers by 1994.
+
+On March 9, 1993, Hughes published A Cypherpunk's Manifesto. Its best-known line became the movement's motto: “Cypherpunks write code.” The idea was simple. Privacy would not be handed out by governments or companies. If people wanted it, they would have to build it themselves, and give the tools away.
+
+So they built. Remailers that hid who sent a message. Encryption anyone could use. Proposal after proposal for electronic cash that no bank could freeze and no one could fake. Most of those experiments failed. One of them, years later, did not.
+
+Hal Finney 1956–2014
+
+Harold Thomas Finney II was born on May 4, 1956, in Coalinga, California, the son of a petroleum engineer. He studied engineering at Caltech, graduated in 1979, and began his career making console video games, working on titles such as Adventures of Tron and Astrosmash.
+
+When Phil Zimmermann set out to build PGP, the encryption program that let ordinary people lock their email, Hal became his first employee and wrote some of its earliest code. He stayed with PGP Corporation until he retired in 2011. On the Cypherpunks list he was one of the clearest voices of the 1990s, writing about anonymous remailers, electronic cash and how to stop double spending, and he helped build the first remailers himself.
+
+In August 2004 he released RPOW, Reusable Proofs of Work: a working system for passing proof-of-work tokens from one person to the next. It never caught on, but it was about as close to Bitcoin as anyone got before Bitcoin.
+
+When Satoshi announced Bitcoin, Hal was one of the very first to download it and run it. In January 2009 he posted two words online: “Running bitcoin.” On January 12, 2009, Satoshi sent him 10 BTC in block 170, the first transaction from one person to another on the network. Hal reported bugs, traded ideas with Satoshi, and thought about Bitcoin's future when almost no one else was paying attention.
+
+In 2009 Hal was diagnosed with ALS. As the disease took away his body, he kept thinking and writing: about privacy, about mining, about why Bitcoin would last. In March 2013 he told his own story in a post called Bitcoin and Me. He died on August 28, 2014, at 58, and, as he had wished, was cryopreserved by the Alcor Life Extension Foundation.
+
+Len Sassaman 1980–2011
+
+Leonard Harris Sassaman was born on April 9, 1980, in Pottstown, Pennsylvania. He came into cryptography without a college degree and did not need one. By his twenties he was one of the people keeping the world's anonymous remailers alive.
+
+He maintained Mixmaster, the most widely used remailer software, ran the randseed remailer, worked as a security architect at Anonymizer, and contributed to OpenPGP. He co-founded the CodeCon conference with Bram Cohen and helped start the HotPETs privacy workshop. In 2001 he helped organize protests after the arrest of Russian programmer Dmitry Sklyarov.
+
+He later became a PhD researcher in the COSIC group at KU Leuven in Belgium, advised by Bart Preneel and by David Chaum, the father of digital cash. There he worked on the Pynchon Gate, a design for picking up messages anonymously across a network of servers.
+
+At CodeCon in February 2006, after a talk by computer scientist Meredith L. Patterson, he stood up during the questions and proposed, slipping a blue cable-tie ring onto her finger. They married that year and worked together on research into why so much software is so easy to break.
+
+Len died on July 3, 2011, in Leuven, at just 31. His friends wrote a memorial to him into the Bitcoin blockchain itself, in block 138,725, and Dan Kaminsky revealed it at Black Hat that summer. It sits in every copy of the blockchain, everywhere in the world.
+
+Timothy C. May 1951–2018
+
+Timothy Christopher May was born on December 21, 1951, in Bethesda, Maryland. He studied physics at UC Santa Barbara and joined Intel in its early years.
+
+At Intel he solved a mystery that was corrupting memory chips. Tiny traces of radioactive material in the chip packaging were giving off alpha particles that flipped stored bits. His 1978 work on these soft errors changed how chips were made, and earned him his own lab and an award from the IEEE.
+
+He left Intel in 1986, in his mid-thirties, and turned to a bigger question: what would strong cryptography do to the world? In 1988 he handed out the first draft of The Crypto Anarchist Manifesto, imagining anonymous markets and money beyond anyone's control. He helped start the Cypherpunks in 1992, and in 1994 wrote The Cyphernomicon, a giant FAQ that became the movement's handbook. He also dreamed up BlackNet, a thought experiment about anonymous markets for information.
+
+He was famously blunt, and near the end he was openly unhappy with much of the crypto hype. But the ideas Bitcoin rests on run all through his writing, decades before it existed. He died at his home in Corralitos, California, on December 13, 2018, at 66.
+
+Jude Milhon, “St. Jude” 1939–2003
+
+Judith Milhon was born on March 12, 1939, in Washington, D.C., and grew up in Indiana in a Marine Corps family. She taught herself to program. Before computers, she was a civil rights activist, with a mugshot from those days to prove it.
+
+In Berkeley in the early 1970s she helped create Community Memory, the first public computerized bulletin board system, and worked to bring people who had never touched a computer, especially women, onto it.
+
+As St. Jude she became one of the best-known hackers of the personal computer era: a senior editor at Mondo 2000, a frequent Boing Boing contributor, and a member of Computer Professionals for Social Responsibility. She wrote The Cyberpunk Handbook and, with R.U. Sirius, How to Mutate and Take Over the World. Her battle cry was short: “Girls need modems!”
+
+She gave the cypherpunks their name at one of their first meetings in 1992. In 2006 the word entered the Oxford English Dictionary. She died in Berkeley on July 19, 2003, at 64.
+
+Dan Kaminsky 1979–2021
+
+Daniel Kaminsky was born in San Francisco on February 7, 1979, and studied at Santa Clara University. He became one of the most loved people in security, a regular speaker at Black Hat and DEF CON, remembered as much for his kindness to beginners as for his research.
+
+In 2005 he measured how far Sony's hidden CD rootkit had spread across the internet. In 2008 he found a deep flaw in DNS, the system that turns names into addresses, that let attackers poison what servers remembered. Instead of cashing in, he quietly gathered the whole industry, and in July 2008 Microsoft, Cisco and many others shipped fixes on the same day. It became known as the Kaminsky bug.
+
+In June 2010 ICANN named him one of the Trusted Community Representatives for the DNSSEC root, one of only seven people holding recovery keys for the internet's address book.
+
+In 2011 he showed the world the memorial to Len Sassaman hidden in Bitcoin's blockchain. He died in San Francisco on April 23, 2021, at 42, and was inducted into the Internet Hall of Fame that year.
+
+John Perry Barlow 1947–2018
+
+John Perry Barlow was born on October 3, 1947, in Cora, Wyoming, and spent about seventeen years running a cattle ranch there. At school in Colorado he met Bob Weir, and from 1971 he wrote lyrics for the Grateful Dead, including Cassidy, Mexicali Blues, The Music Never Stopped and Throwing Stones.
+
+In 1990 he co-founded the Electronic Frontier Foundation with Mitch Kapor and John Gilmore to defend people's rights online, and helped bring attention to the Secret Service raid on Steve Jackson Games. He was among the first to use the word cyberspace for the online world itself.
+
+On February 8, 1996, in Davos, Switzerland, he wrote A Declaration of the Independence of Cyberspace, in answer to the Communications Decency Act. It spread to thousands of websites and is still taught today. In 2012 he co-founded the Freedom of the Press Foundation with Daniel Ellsberg and others, and in 2013 he entered the Internet Hall of Fame. He died on February 7, 2018, at 70.
+
+Satoshi Nakamoto
+
+No one knows who Satoshi was. One person or several, from where, how old: all of it is still a mystery. What we do know is what Satoshi did, and what Satoshi left behind.
+
+18 Aug 2008 bitcoin.org is registered.
+
+31 Oct 2008 Bitcoin: A Peer-to-Peer Electronic Cash System goes out to the Cryptography Mailing List. Its references open with Wei Dai's b-money and also cite Adam Back's Hashcash.
+
+9 Nov 2008 The Bitcoin project is registered on SourceForge.
+
+3 Jan 2009 The genesis block is mined, stamped with a headline from that morning's newspaper:
+
+The Times 03/Jan/2009 Chancellor on brink of second bailout for banks
+
+9 Jan 2009 Bitcoin version 0.1 is released.
+
+12 Jan 2009 Block 170: 10 BTC to Hal Finney, the first transaction from one person to another.
+
+Nov 2009 Satoshi starts posting on the new Bitcoin forum, the place that became BitcoinTalk.
+
+12 Dec 2010 Last public post: notes on defending the network from denial-of-service attacks, alongside version 0.3.19.
+
+Spring 2011 The last known emails. Satoshi asked not to be made into a mysterious figure, and wrote: “I've moved on to other things.”
+
+Satoshi could have stayed for the fame. Instead Satoshi handed the code to everyone and stepped away, and Bitcoin kept running without its creator, exactly as it was designed to.
+
+And for everyone whose name is not on this page: the remailer operators, the list members, the people who reported a bug, ran a node, or explained Bitcoin to a friend, and are no longer here.
+
+Whoever you are: thank you.
