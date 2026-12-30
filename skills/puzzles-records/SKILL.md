@@ -25,6 +25,8 @@ Only add what a citable source states. Don't run a solver, decoder or key search
 2. Pass the chain and address to `puzzle()`. Build the other parts with the [constructors](references/parts.md). Leave out unknown fields.
 3. For a series, import the record in `src/collections/<key>.ts` and add it to the collection's `puzzles` list.
 
+The example below goes in `src/collections/example/level-1.ts`. A singleton sits one directory higher, so its imports start with `../core/`.
+
 ```ts
 import { puzzle } from "../../core/puzzle.ts";
 import { funding, official } from "../../core/parts.ts";

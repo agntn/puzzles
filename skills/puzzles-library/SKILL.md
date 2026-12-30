@@ -1,7 +1,7 @@
 ---
 name: puzzles-library
 description: Integrate @agntn/puzzles in JavaScript or TypeScript. Use when choosing a collection import, querying the registry, reading puzzle objects or registering a custom collection in application code.
-compatibility: Requires an ESM project with @agntn/puzzles installed.
+compatibility: Requires @agntn/puzzles and a runtime that can load its ESM entry points. CommonJS can use dynamic import().
 license: MIT
 metadata:
   author: oritwoen

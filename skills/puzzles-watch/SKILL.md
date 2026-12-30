@@ -31,4 +31,6 @@ The eligibility CLI exits 1 for missing information. A `missing` row means unkno
 
 The watch CLI exits 1 on a finding and 2 when only lookups failed. Read the rows before drawing conclusions. With `PARTIAL`, older transactions went unchecked. With `FAIL`, a check couldn't run. Neither clears the record.
 
+Even `OK` doesn't prove the page stayed the same. Check the dates in Wayback. Without a capture at or before `since` and another after it, there's nothing to compare.
+
 Keep the recorded status separate. A claim without a published key can be `claimed`, a spend after a public key leak `swept`, and a prize the author took back `expired`. Report the discrepancy for review rather than editing the status from a balance.
