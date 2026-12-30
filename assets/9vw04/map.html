@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9vw04</title>
+<meta name="claude:search" content="A small, simple old-internet style puzzle page titled 9vw04 with one password box. It looks like an early Bitcoin forum: white background, classic hyperlink blue and purple, small Verdana type. The right password unlocks a page with part of the puzzle path, and a help note appears after three wrong tries.">
+<style>
+:root{color-scheme:light;--blue:#0000ee;--purple:#551a8b;--line:#7a7ad0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#000;font:13px/1.4 Verdana,Geneva,Tahoma,sans-serif;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.box{border:1px solid var(--line);background:#fff;padding:10px 14px 8px;text-align:center}
+h1{margin:0 0 8px;font:bold 20px/1.1 Verdana,Geneva,sans-serif;color:var(--blue);text-decoration:underline;text-decoration-color:var(--purple);text-underline-offset:3px}
+form{display:flex;gap:4px;align-items:center;justify-content:center;flex-wrap:wrap}
+label{font-size:13px;color:var(--purple);margin-right:2px}
+input{font:13px Verdana,Geneva,sans-serif;width:130px;height:22px;padding:0 4px;border:1px solid #888;background:#fff;color:#000}
+input:focus{outline:1px solid var(--purple)}
+button{font:bold 12px Verdana,Geneva,sans-serif;height:22px;padding:0 8px;color:#fff;background:linear-gradient(#6b4ab8,var(--purple));border:1px solid #3a1466;border-radius:2px;cursor:pointer}
+button:focus-visible{outline:1px solid var(--blue);outline-offset:1px}
+#msg:empty{display:none}
+#msg{margin:6px 0 0;font-size:12px;font-weight:bold;color:#c00000}
+.ok{width:100%;max-width:560px;text-align:left}
+.part{margin:0 0 10px;text-align:center;color:var(--purple);font-weight:bold}
+ol{margin:0 0 10px;padding-left:22px}
+li{margin:0 0 10px;font:13px/1.6 "Courier New",Courier,monospace;color:#000;overflow-wrap:anywhere}
+li .sub{display:block;color:#555}
+.hit{position:relative;cursor:text}
+.hit::after{content:"";position:absolute;inset:-6px -3px}
+.egg{touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:default}
+#dark{position:fixed;inset:0;width:100vw;height:100vh;z-index:20;background:#000;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;cursor:default}
+#game{position:fixed;inset:0;background:#fff;z-index:10}
+#field{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;cursor:default}
+#said{position:absolute;top:10px;left:10px;z-index:2;max-width:min(340px,calc(100vw - 20px));background:#fff;border:1px solid var(--line);padding:6px 9px;font:13px/1.55 Verdana,Geneva,sans-serif;pointer-events:none}
+#said b{color:var(--purple)}
+#words{white-space:pre-line;margin-top:2px}
+#words:empty{display:none}
+#said.done{border-color:var(--purple);box-shadow:2px 2px 0 #c8c8f0}
+#back3{position:absolute;left:10px;bottom:10px;z-index:2;background:#fff;padding:2px 6px;font-size:12px;color:var(--blue);border:1px solid var(--line)}
+#back3:visited{color:var(--purple)}
+#ex{width:100%;max-width:760px;align-self:flex-start;margin:0 auto;font-size:13px}
+#ex .part{margin:0 0 8px}
+.xb{border:1px solid #6f7fc0;background:#fff;margin-bottom:10px}
+.xh{background:linear-gradient(#6b7fd6,#3a4fb0);color:#fff;font-weight:bold;padding:5px 9px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.xh small{font-weight:normal;opacity:.85}
+.xs{display:flex;gap:4px;padding:7px 9px;background:#eef0fb;border-bottom:1px solid #c8cdee;flex-wrap:wrap}
+.xs input{flex:1 1 220px;max-width:none;font:12px "Courier New",Courier,monospace;height:24px;background:#fff;color:#000;border:1px solid #888}
+.xs button{height:24px}
+.kv{display:grid;grid-template-columns:10em minmax(0,1fr);border-top:1px solid #dde;margin:0}
+.kv:first-child{border-top:0}
+.kv>*{padding:5px 9px}
+.kv dt{background:#f4f5fc;font-weight:bold;color:#223}
+.kv dd{margin:0;overflow-wrap:anywhere}
+.mono{font-family:"Courier New",Courier,monospace}
+.pos{color:#1a7a1a;font-weight:bold}
+.tx{border-top:1px solid #c8cdee}
+.tx:first-of-type{border-top:0}
+.tx>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:1.2em minmax(0,1fr) auto;gap:6px;align-items:baseline;width:100%;padding:7px 9px;cursor:pointer}
+.tx>button:hover,.tx>button:focus-visible{background:#f4f5fc}
+.tx>button:focus-visible{outline:1px solid var(--blue)}
+.tog{font:bold 12px "Courier New",monospace;color:var(--purple)}
+.tid{color:var(--blue);text-decoration:underline;overflow-wrap:anywhere;font:12px "Courier New",Courier,monospace}
+.tmeta{display:block;color:#555;font-size:12px;text-decoration:none;margin-top:2px;font-family:Verdana,Geneva,sans-serif}
+.tamt{white-space:nowrap}
+.tbody{padding:0 9px 9px 2.4em}
+.tbody .kv{border:1px solid #dde;border-top:0}
+.tbody .kv:first-child{border-top:1px solid #dde}
+.out{display:block;margin:0 0 4px}
+.out:last-child{margin:0}
+.op{display:block;color:#7a1a7a}
+@media(max-width:560px){.kv{grid-template-columns:minmax(0,1fr)}.kv dt{padding-bottom:2px}.tbody{padding-left:9px}}
+#fin{width:100%;max-width:560px;text-align:center;font:13px/1.5 Verdana,Geneva,sans-serif}
+#fin .part{margin:0 0 14px}
+#lockart{display:inline-block;margin:0 0 16px;font:bold clamp(10px,3.3vw,15px)/1.2 "Courier New",Courier,monospace;color:#000;text-align:left;user-select:none;-webkit-user-select:none;cursor:default;transition:color .3s}
+#lockart.open{color:var(--purple)}
+#out{min-height:9em;margin:0 0 12px;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 "Courier New",Courier,monospace;color:#000}
+#out .cur{display:inline-block;width:.6em;background:var(--blue);color:transparent;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+#fin a{text-align:left;display:block}
+#tip{position:absolute;z-index:5;padding:4px 8px;background:#fff;border:1px solid var(--line);font:bold 13px "Courier New",Courier,monospace;color:var(--purple);white-space:nowrap}
+#back4{display:inline-block;margin-top:2px}
+#back5{font-size:12px;color:var(--blue)}#back5:visited{color:var(--purple)}
+#back,#back4{font-size:12px;color:var(--blue)}#back:visited{color:var(--purple)}
+[hidden]{display:none!important}
+#help{position:fixed;top:8px;left:8px;height:22px;padding:0 8px;font:bold 12px Verdana,Geneva,sans-serif;color:var(--blue);background:#fff;border:1px solid var(--line);border-radius:2px}
+#note{position:fixed;top:36px;left:8px;width:min(260px,calc(100vw - 16px));padding:8px 10px;background:#fff;border:1px solid var(--line);font-size:12px;line-height:1.5}
+#note p{margin:0 0 6px}
+#note p:last-child{margin:0;color:var(--purple);font-weight:bold}
+@media (pointer:coarse){input{font-size:16px;height:30px;width:140px}button{height:30px;padding:0 10px}#help{height:30px}#note{top:44px}}
+</style>
+</head>
+<body>
+
+<button id="help" type="button" aria-expanded="false" aria-controls="note" hidden>Help</button>
+<div id="note" role="dialog" aria-label="Help" hidden>
+  <p>If you are seeing this</p>
+  <p>There are 5 passwords to access different pages each giving a different portion of the path.</p>
+  <p>Best of luck,</p>
+  <p>9vw04</p>
+</div>
+
+<div class="box" id="gate">
+  <h1>9vw04</h1>
+  <form id="f" autocomplete="off">
+    <label for="pw">Password:</label>
+    <input id="pw" type="password" autocomplete="off">
+    <button type="submit">Enter</button>
+  </form>
+  <p id="msg" role="status" aria-live="polite"></p>
+</div>
+
+<div class="ok" id="page" hidden>
+  <p class="part" id="part"></p>
+  <ol id="steps"></ol>
+  <a href="#" id="back">&larr; back</a>
+</div>
+<div id="ex" hidden>
+  <p class="part" id="part4"></p>
+  <div id="exbody"></div>
+  <a href="#" id="back4">&larr; back</a>
+</div>
+<div id="fin" hidden>
+  <p class="part" id="part5"></p>
+  <pre id="lockart" aria-hidden="true"></pre>
+  <div id="out" aria-live="polite"></div>
+  <a href="#" id="back5">&larr; back</a>
+</div>
+<div id="tip" role="status" hidden></div>
+<div id="game" hidden>
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div id="said"><b id="part3"></b><div id="words" aria-live="polite"></div></div>
+  <a href="#" id="back3">&larr; back</a>
+</div>
+
+<script>
+{
+  const PAGES = [
+    {"s":"5TKyZNODa+f7W8IPiwH2mA==","i":"3SB+4ZUCfA5c7YWU","c":"OI2xoH8w7pHiH6rSopMt4DZ0K6hEMJXjSpmZT+pYBuvCPuO92/5zHNPN5IDBM2aYlSjUuCHnsoFripIWSmn+Og6BaLUMkBUqfMAJN3PlKjldwBOxPJ65JHrNnOIq6SBZShHSJNTdRDyQVHSvKiirTp1jN/f1OPomTCjr+COheNvdJDEkeDxearZHdUl4sBlD72ocBZqaTJxaAvneGf+c9yIjlyGaXrYQZhSKy6kvYl7X4dGN0bY00svYupa2n/v3umw3ckAqVD7ZOCb/JyE="},
+    {"s":"pj71YcE3TahwpRxGrhgsdQ==","i":"p7dtHG4k5RkZZhms","c":"aEIL79CB/SWeUkRSKDUTrFwc1okWkwnOlROcWBd8MsRjQk+1vU8P2HXXEZA9idFnA4vt2/ZPQuVpemZeyLvDdP40JNibFVyvRmrUEw23ajf/J9az1URX1/fBeY0InLNZsls/81IctapIJQM/9K//QZZ5/2t9zmqFC6EkAq8WjYVsDXcPzOObSulJR+GM0Bq3VZCmRY7W3aqIATHpjqS+cWKQCIHTKfU1YnLqQtcdzs2EhyK0P17AlLxuqKKDDYymivqpWeQ1CP5HeeMUnGRKDHKNh5DhgHn+7K4mO1PVGothhJLZTec6XscUcKTmw4dhRLF363o9xbwtuezaCAXQEUVVw7u+aSl9wg5B0qiTOzgcH2MN+ZU1U++MvwdT6ahP/xAAXhts9C4WYPoFo+1pN0or7oKSnBR1Ip8B6jcJZKz/U4Xy73VXQkLq+1YA1Rj8+EvF"},
+    {"s":"Vm53wZhDJubrupiUoQyQIQ==","i":"RU4y1qL+s2/cm1JL","c":"ucEXZudNEhfOkJcDv+Afw08FGtbQxFYGh5w+YD74y6FYEQF0FrNHKWMhejdTkIxgbvKrYqHNk2ylJPB4jiLP6cl17R22WAAk6r8DwvfykaQ64e10uoyo1PIDmiW431r7O1HvNATgrQdNn4ZXzJ7OKN6Zin0jTadGzzpVCbcIMeiY+JPVewuj/GcCmgE5WmYgqW7W7pNj4WVPV0niN4UkdKDWNNKAcBDgprrcvhvjZJhHtRdizDr+uFsKXH5m53c2VtCTObSt9lPxii8QwSyQTnhXYCjm2hWOe1jR2LFm98lFZ3+EQPD1kfHOEkpYeOwFoaRMSVCptQno6LLo+2PrpVr3ut7h1fZ+znq4xbyEhHbG6z+4NDHbgJsTvmnssTkqLPFtNH+0EuNtwltdoVComNbrEWfm/ILZyTNHcmbeQMidrJUKlHe+OyW5sJWM902o6VQR952akRA6FQ9exkE9wkaPofMIp5MS6fhX6LqiRGF+XxeEjNd7PEbrq+0qtDprTf+7NCYQRI6tgQwb6Qftk1KsXawRJImuJusEAK2vZ3DdPWxWR9PlevrKiij6knylYyTZBh0xpTbmCqqiQD814HELDM2iAgQrpsVjZXY3fPRIYNFxxUW74Ftd6t9YCvfmnJQ1qggsCSSNz/nX0opt4LVuP2dshiolP98LcevsQbG4EM3ctKtdXEU9xlJb20q1O8oIuAvosw2NOngRByQnbVmG/cGxjJ4XIw02LW26XDVBiNfa2VlEeATAH7MbCeAahJHOjweeLCKVYzg="},
+    {"s":"lvGa15hD/Y7DqDqTgcQslQ==","i":"cmv5N28sl3SYyD6o","c":"+fJcgsqFJjHOUuQ5VsE33TfVs0byFBUtEdDhrFOXuoMYvtKqg97B4W5BPGBwz273yhRAR2jWShWFKo+3fylgQLqcwpcKPD92+Ouufcl1xgCU7tGi/czR4UC5tWsSN8EBigM3v68+Il+4G/tHwek6GyQCobvYJ+DnboTPdrZjbDc+doAzdB/5rKhGTp3kNpJTupn3yKPHG6tJoH9BFX3hRYeC9NwENdv9GvkL8U9uTHTn0bXVMwO48YhUAEW3raXyuJDuUtqgk0P+YrfIp5E2AFR7Ic2Afqv3JnsluZn2U6aVqR2kS1A3k6NyyZ+JrdWdq/Mug6bIpJ0w2yPAy5QOhoGrCdi8YiORx6KjaJprtFAVdFz9rhRL378XCH6IHwedeMcRYSTmm2mySKzwqdWO+p1pCe2di1OXtPDPee88PlR9S+1wyy43Z2I/lm5wz02ZPy2kBgZgVZv/GhAIax9ndF+r3F9G3XeToEaIXqQQI+X6FaPm0dPXxhQg53x0rsJJSNcYf4hOCkvkn0xusXSFgUKaz2walqyOu7bdTValWr1GBX6hLRPAjLi/InwM9SIwBaEwr3rAXgrzij3iseA4oXx9yg/vGRqZJKX5NKxJw7440Cq0vvptCOEySbJq7mIoMH1PFOOsjK7tLgTySpP9Dj45G89Om4BrafcP05bq1bQKU8DKcKjrl7ogJGWkU0DLKVnhXwjmIotGKSbdSbTnWTV6uBwBxWE/UJGM+hRVrcLy+3YQbvimZuNgiqz9t0vt80IFPUFUPWoeIhcb4tXjHLGdZF5TUYL9vDD1db4J6iljb80hgU2etIG9+hwC7a2raEOPRCISDMnnjAIlmF9kGjun3BQ2srHFovNul71dvX2XPEF4Y8vcQydzvtIgcSZi8oSxhGSj2gzaLRHqJFsWjg9nIkbI/w11V1BqlDlkGV1EJIybhi/M5nIwp5PfTrLEbWPMMM817eBTUZ0VnUqffWzwhNcO8HyXYk7GDfbxWiB+HlJ12YrgI3/4Z2CinM+++yYBGcYoRlPBq80Pj5HoE+dNCfzEjidd7n+0IfxAZ5rHYTUoghxLQSzaz62/rXliM/AroKINuK6XCwST3O3MgX9E6qLH5bUrm5gteINyY2EclBjlPLSnHHqc/Olk+bbMGpVaVwADcXl5TZMrKim6mupiCcRp1pHSEvlIPOoyRenbwhMFXACDLCbCTQWXNjTQqQ3ogZ+HtZfrDGHdy1JxtFhlvTcwX7+BMxAeueEXpKe6hP9cvVdRQS730hywsrv7FcrSsXG2AhKHGHX1h1i+/gBHRZWPmUGqfD5XGkiD3P7c5LK1FrcfmjdlgT/iiK/MjR63ylJly/ztiDGIREdYPrgeofCu2wYVjGIYUb8fAaeilNOw39IBjldtSTAxYXj5z6Rt/OfrozzPWBehalEhISE9KbXCXAkQrSsaSRXdr/U5wzGPRo/54vBAYCuSwoEBHApJu0PCPhoMr47mIG9zSAx3ro2SxLxH1ME2MsUHGAqx7KS6dnf5CS5RXWjuDXSp/9E/I+Nr5hTV2gFdA3yAdM8nPOc+010lgdoxM3PNDBxdO57cBBUMKL0WShhrS4+xWWH368QyjuZf"},
+    {"s":"EdK+lLB6+4T9FMZVambLFA==","i":"pOgjSTLjNtEA4237","c":"teGLByBupIjtWC7VsX7BXO8nWBTfKFv3qv1VFAlarvsm4q+T51jVBWnOah7bOEbFyiCIMvLG7fauk3FT/pu6Yt73zpHMMMLn5duET1J0zAVmlQWJoGXSjNcDsI1f5xZekM5jXAUqMuhWEmaud9w5oJyT13QUBbsk903NYydQjEBVzC0PIM3nVT+EGDQ5VQ/LYkLksCpUF37lxSsrTFIiKI0lDSRGCJp38gHCvk1WP2qvnH2jJ8Onbn97xgvow3rlS1LKOXB/gNbWodXWwI++UZzveEqfjE9CXrQojYS4O779QQR3QLam4S/fvD70BzIAWtvhlEyB0VKsUYbjbMxevWne+cxtQhRh1g=="}
+  ];
+
+  const $ = id => document.getElementById(id);
+  const f = $("f"), pw = $("pw"), msg = $("msg"), help = $("help"), note = $("note");
+  const gate = $("gate"), page = $("page");
+  let misses = 0, busy = false;
+
+  const b64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+  const bin = t => [...new TextEncoder().encode(t)].map(n => n.toString(2).padStart(8, "0")).join(" ");
+  const hex = t => [...new TextEncoder().encode(t)].map(n => n.toString(16).toUpperCase().padStart(2, "0")).join(" ");
+  const B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+  const b58 = t => {
+    const bytes = new TextEncoder().encode(t);
+    let n = 0n; for (const x of bytes) n = n * 256n + BigInt(x);
+    let out = ""; while (n > 0n) { out = B58[Number(n % 58n)] + out; n /= 58n; }
+    for (const x of bytes) { if (x) break; out = "1" + out; }
+    return out;
+  };
+  const ENC = { bin, hex, b58 };
+
+  async function open(pass, blob){
+    try {
+      const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
+      const key = await crypto.subtle.deriveKey({name:"PBKDF2", salt:b64(blob.s), iterations:150000, hash:"SHA-256"},
+        base, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+      const out = await crypto.subtle.decrypt({name:"AES-GCM", iv:b64(blob.i)}, key, b64(blob.c));
+      return JSON.parse(new TextDecoder().decode(out));
+    } catch { return null; }
+  }
+
+  function show(d){
+    if (d.game) return startGame(d);
+    if (d.explorer) return showExplorer(d);
+    if (d.finale) return showFinale(d);
+    const part = $("part"), label = d.part || "";
+    part.textContent = "";
+    const at = d.egg ? label.lastIndexOf(d.egg.on) : -1;
+    if (at < 0) part.textContent = label;
+    else {
+      let taps = 0;
+      const sp = document.createElement("span");
+      sp.className = "egg"; sp.textContent = d.egg.on;
+      sp.addEventListener("click", ev => { ev.stopPropagation(); if (++taps >= d.egg.clicks) { taps = 0; blackout(d.egg.text); } });
+      part.append(label.slice(0, at), sp, label.slice(at + d.egg.on.length));
+    }
+    const ol = $("steps"); ol.textContent = ""; ol.start = d.start || 1;
+    let count = 0;
+    const fill = (el, text) => {
+      let buf = "";
+      for (const ch of (ENC[d.enc] || bin)(text)){
+        if (ch !== " " && ++count === d.hintAt){
+          el.append(buf); buf = "";
+          const sp = document.createElement("span");
+          sp.className = "hit"; sp.textContent = ch;
+          sp.addEventListener("click", ev => { ev.stopPropagation(); showTip(sp, d.hint); });
+          el.append(sp);
+        } else buf += ch;
+      }
+      el.append(buf);
+    };
+    for (const [head, body] of d.steps){
+      const li = document.createElement("li");
+      fill(li, head);
+      if (body){ const sp = document.createElement("span"); sp.className = "sub"; fill(sp, body); li.append(sp); }
+      ol.append(li);
+    }
+    gate.hidden = true; page.hidden = false;
+    help.hidden = true; note.hidden = true;
+  }
+
+  function blackout(word){
+    if ($("dark")) return;
+    const cv = document.createElement("canvas");
+    cv.id = "dark"; cv.setAttribute("aria-hidden", "true");
+    document.body.append(cv);
+    const cx = cv.getContext("2d");
+
+    const KEY = [
+      "  .---.",
+      " /  _  \\_____________",
+      "|  (_)  _____   _   _|",
+      " \\     /     |_| |_|",
+      "  '---'"
+    ];
+    function paint(){
+      const dpr = devicePixelRatio || 1, w = innerWidth, h = innerHeight;
+      cv.width = w * dpr; cv.height = h * dpr;
+      cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cx.fillStyle = "#000"; cx.fillRect(0, 0, w, h);
+      const fs = w < 600 ? 14 : 16, lh = Math.round(fs * 1.3);
+      cx.font = `bold ${fs}px "Courier New", Courier, monospace`;
+      cx.textBaseline = "top"; cx.fillStyle = "#fff";
+      const cw = cx.measureText("0").width, ww = cw * word.length, step = ww + cw;
+      const kw = Math.max(...KEY.map(l => l.length)) * cw, kh = KEY.length * lh;
+      const kx = (w - kw) / 2, ky = (h - kh) / 2;
+      const L = kx - step, R = kx + kw + step, T = ky - lh, B = ky + kh + lh;
+      for (let y = 0; y < h; y += lh)
+        for (let x = 0; x < w; x += step)
+          if (!(x + ww > L && x < R && y + lh > T && y < B)) cx.fillText(word, x, y);
+      KEY.forEach((l, i) => cx.fillText(l, kx, ky + i * lh));
+    }
+    function close(){
+      cv.remove();
+      removeEventListener("resize", onResize); removeEventListener("keydown", onKey);
+    }
+    const onResize = () => paint();
+    const onKey = e => { if (e.key === "Escape") close(); };
+    cv.addEventListener("contextmenu", e => e.preventDefault());
+    cv.addEventListener("click", e => { e.stopPropagation(); close(); });
+    addEventListener("resize", onResize); addEventListener("keydown", onKey);
+    paint();
+    setTimeout(close, 500);
+  }
+
+  let stopGame = null;
+  async function startGame(d){
+    const g = d.game, total = g.words.length;
+    const seed = b64(g.seed), enc = g.words.map(b64);
+    const KEY = "9vw04." + (d.part || "game");
+    const gameEl = $("game"), cv = $("field"), cx = cv.getContext("2d");
+    const said = $("said"), wordsEl = $("words");
+    $("part3").textContent = d.part || "";
+    gate.hidden = true; page.hidden = true; gameEl.hidden = false;
+    help.hidden = true; note.hidden = true;
+
+    const got = [];
+    async function unlock(i){
+      const prev = i ? new TextEncoder().encode(got[i - 1]) : new Uint8Array(0);
+      const mix = new Uint8Array(seed.length + 1 + prev.length);
+      mix.set(seed); mix[seed.length] = i; mix.set(prev, seed.length + 1);
+      const k = new Uint8Array(await crypto.subtle.digest("SHA-256", mix));
+      return new TextDecoder().decode(enc[i].map((x, j) => x ^ k[j]));
+    }
+    function render(){
+      let out = "";
+      got.forEach((w, i) => {
+        const lab = g.labels[i];
+        if (lab) out += (i ? "\n" : "") + lab + " ";
+        else out += " ";
+        out += w;
+      });
+      wordsEl.textContent = out;
+      said.classList.toggle("done", got.length === total);
+    }
+
+    let saved = 0;
+    try { saved = Math.max(0, Math.min(total, parseInt(localStorage.getItem(KEY), 10) || 0)); } catch {}
+    for (let i = 0; i < saved; i++) got.push(await unlock(i));
+    render();
+
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const touch = matchMedia("(pointer: coarse)").matches;
+    let fs, cw, ch, cols, rows, amp, W, H;
+    function size(){
+      const dpr = devicePixelRatio || 1;
+      W = gameEl.clientWidth; H = gameEl.clientHeight;
+      cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      fs = W < 600 ? 20 : 22; cw = Math.round(fs * 1.25); ch = Math.round(fs * 1.55);
+      cols = Math.ceil(W / cw) + 1; rows = Math.ceil(H / ch) + 1;
+      amp = still ? 0 : fs * .35;
+    }
+    const speed = touch ? .0009 : .0013;
+    const bob = (r, t) => amp * Math.sin(t * speed + r * .65);
+    const at = (r, c, t) => ({ x: c * cw + cw / 2, y: r * ch + ch / 2 + bob(r, t) });
+
+    let live = null, next = performance.now() + g.every, raf = 0, done = got.length === total;
+    const blocked = () => [said, $("back3")].map(el => {
+      const b = el.getBoundingClientRect(), o = gameEl.getBoundingClientRect(), m = fs;
+      return { l: b.left - o.left - m, r: b.right - o.left + m, t: b.top - o.top - m, b: b.bottom - o.top + m };
+    });
+    function spawn(t){
+      const no = blocked();
+      for (let k = 0; k < 80; k++){
+        const r = 1 + Math.floor(Math.random() * Math.max(1, rows - 2));
+        const c = 1 + Math.floor(Math.random() * Math.max(1, cols - 3));
+        const p = { x: c * cw + cw / 2, y: r * ch + ch / 2 };
+        if (p.x > W - fs || p.y > H - fs - amp) continue;
+        if (no.some(z => p.x > z.l && p.x < z.r && p.y + amp > z.t && p.y - amp < z.b)) continue;
+        live = { r, c, until: t + g.life }; return;
+      }
+    }
+
+    function frame(t){
+      if (!done){
+        if (live && t > live.until) live = null;
+        if (!live && t >= next){ spawn(t); next = t + g.every; }
+      }
+      cx.fillStyle = "#fff"; cx.fillRect(0, 0, W, H);
+      cx.font = `${fs}px "Courier New", Courier, monospace`;
+      cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillStyle = "#333";
+      for (let r = 0; r < rows; r++)
+        for (let c = 0; c < cols; c++){
+          if (live && live.r === r && live.c === c) continue;
+          const p = at(r, c, t); cx.fillText("5", p.x, p.y);
+        }
+      if (live){
+        const p = at(live.r, live.c, t), hue = (t / 6) % 360;
+        const gr = cx.createLinearGradient(p.x, p.y - fs / 2, p.x, p.y + fs / 2);
+        for (let i = 0; i < 7; i++) gr.addColorStop(i / 6, `hsl(${(hue + i * 51) % 360},95%,50%)`);
+        cx.font = `bold ${fs}px "Courier New", Courier, monospace`;
+        cx.fillStyle = gr; cx.fillText("5", p.x, p.y);
+      }
+      raf = requestAnimationFrame(frame);
+    }
+
+    let busy = false;
+    cv.addEventListener("pointerdown", onTap);
+    cv.addEventListener("contextmenu", e => e.preventDefault());
+    async function onTap(e){
+      if (!e.isTrusted || !live || busy || done) return;
+      const o = cv.getBoundingClientRect(), t = performance.now(), p = at(live.r, live.c, t);
+      const reach = touch ? Math.max(fs * 1.5, 30) : fs * .9;
+      if (Math.hypot(e.clientX - o.left - p.x, e.clientY - o.top - p.y) > reach) return;
+      busy = true; live = null;
+      got.push(await unlock(got.length));
+      try { localStorage.setItem(KEY, String(got.length)); } catch {}
+      if (got.length === total) done = true;
+      next = performance.now() + g.every;
+      render(); busy = false;
+    }
+
+    size(); addEventListener("resize", size);
+    raf = requestAnimationFrame(frame);
+    stopGame = () => {
+      cancelAnimationFrame(raf); removeEventListener("resize", size);
+      cv.removeEventListener("pointerdown", onTap);
+      gameEl.hidden = true; stopGame = null;
+    };
+  }
+  $("back3").addEventListener("click", e => {
+    e.preventDefault(); stopGame?.();
+    gate.hidden = false; if (misses >= 3) help.hidden = false;
+    pw.value = ""; pw.focus();
+  });
+
+  function el(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function kv(rows){
+    const box = el("div");
+    for (const [k, v, cls] of rows){
+      const r = el("dl", "kv"); r.append(el("dt", "", k));
+      const dd = el("dd", cls || ""); if (v instanceof Node) dd.append(v); else dd.textContent = v;
+      r.append(dd); box.append(r);
+    }
+    return box;
+  }
+  function showExplorer(d){
+    const x = d.explorer, root = $("exbody");
+    $("part4").textContent = d.part || "";
+    root.textContent = "";
+
+    const box = el("div", "xb");
+    const h = el("div", "xh"); h.append(el("span", "", "Block Explorer"), el("small", "", "mainnet"));
+    const sr = el("div", "xs");
+    const q = el("input"); q.value = x.address; q.readOnly = true; q.setAttribute("aria-label", "Search");
+    const go = el("button", "", "Search"); go.type = "button"; go.disabled = true;
+    sr.append(q, go);
+    box.append(h, sr);
+
+    const ah = el("div", "xh"); ah.append(el("span", "", "Address"));
+    box.append(ah, kv([
+      ["Address", x.address, "mono"],
+      ["Type", x.type],
+      ["Transactions", String(x.txs.length)],
+      ["Total received", "???"],
+      ["Final balance", "???"]
+    ]));
+    root.append(box);
+
+    const tb = el("div", "xb");
+    const th = el("div", "xh"); th.append(el("span", "", `Transactions (${x.txs.length})`), el("small", "", "newest first"));
+    tb.append(th);
+    x.txs.forEach((t, i) => {
+      const row = el("div", "tx");
+      const b = el("button"); b.type = "button"; b.setAttribute("aria-expanded", "false");
+      const tog = el("span", "tog", "[+]");
+      const mid = el("span"); const id = el("span", "tid", t.id); const meta = el("span", "tmeta", `Block ${t.block} · ${t.time}`);
+      mid.append(id, meta);
+      b.append(tog, mid, el("span", "tamt pos mono", t.amt));
+      const body = el("div", "tbody"); body.hidden = true;
+      const outs = el("div");
+      for (const o of t.outs){
+        const line = el("span", "out mono");
+        if (o[0] === "OP_RETURN"){
+          line.append(document.createTextNode(`OP_RETURN  ${o[1]} BTC`));
+          line.append(el("span", "op", o[2]));
+        } else if (o[0] === "change") line.textContent = `(change)  ${o[1]} BTC`;
+        else line.textContent = `${o[0]}  ${o[1]} BTC`;
+        outs.append(line);
+      }
+      body.append(kv([
+        ["Hash", t.id, "mono"],
+        ["Block", t.block],
+        ["Time", t.time],
+        ["Confirmations", t.conf],
+        ["Inputs", String(t.ins)],
+        ["Outputs", outs],
+        ["Fee", `${t.fee} BTC`, "mono"]
+      ]));
+      b.addEventListener("click", () => {
+        body.hidden = !body.hidden; tog.textContent = body.hidden ? "[+]" : "[-]";
+        b.setAttribute("aria-expanded", String(!body.hidden));
+      });
+      row.append(b, body); tb.append(row);
+    });
+    root.append(tb);
+
+    gate.hidden = true; page.hidden = true; $("ex").hidden = false;
+    help.hidden = true; note.hidden = true;
+    document.body.style.alignItems = "flex-start";
+  }
+  $("back4").addEventListener("click", e => {
+    e.preventDefault();
+    $("ex").hidden = true; document.body.style.alignItems = "";
+    gate.hidden = false; if (misses >= 3) help.hidden = false;
+    pw.value = ""; pw.focus();
+  });
+
+  const LOCK_SHUT = [
+    "             ",
+    "    .---.    ",
+    "   /     \\   ",
+    "   |     |   ",
+    " __|_____|__ ",
+    "|           |",
+    "|    .-.    |",
+    "|    | |    |",
+    "|    '-'    |",
+    "|___________|"
+  ];
+  const LOCK_OPEN = [
+    "    .---.    ",
+    "   /     \\   ",
+    "   |     |   ",
+    "   |         ",
+    " __|________ ",
+    "|           |",
+    "|    .-.    |",
+    "|    | |    |",
+    "|    '-'    |",
+    "|___________|"
+  ];
+  const KEY_FLAT = [" .-.", "(   )=======", " '-'"];
+  const KEY_TURN = [" .|.", "( | )=======", " '|'"];
+  const LX = 15, KEY_ROW = 6, TIP = 11, END_X = LX + 6 - TIP;
+  function lockFrame(lock, key, x){
+    const W = LX + 13;
+    const rows = lock.map(l => (" ".repeat(LX) + l).padEnd(W).split(""));
+    key.forEach((kl, i) => {
+      const r = KEY_ROW + i;
+      for (let j = 0; j < kl.length; j++){
+        const c = x + j; if (kl[j] === " " || c < 0 || c >= W) continue;
+        if (c >= LX && i !== 1) continue;
+        rows[r][c] = kl[j];
+      }
+    });
+    return rows.map(r => r.join("").padEnd(W + LX)).join("\n");
+  }
+  let finTimers = [], finSkip = null;
+  function showFinale(d){
+    const art = $("lockart"), out = $("out"), lines = d.finale.lines;
+    $("part5").textContent = d.part || "";
+    finTimers.forEach(clearTimeout); finTimers = [];
+    art.classList.remove("open"); out.textContent = "";
+    gate.hidden = true; page.hidden = true; $("fin").hidden = false;
+    help.hidden = true; note.hidden = true;
+
+    const full = lines.join("\n");
+    let typed = 0, finished = false;
+    const cursor = () => { const c = el("span", "cur", "_"); out.append(c); };
+    function drawText(n){ out.textContent = full.slice(0, n); cursor(); }
+    function finish(){
+      if (finished) return; finished = true;
+      finTimers.forEach(clearTimeout); finTimers = [];
+      art.textContent = lockFrame(LOCK_OPEN, KEY_TURN, END_X); art.classList.add("open");
+      drawText(full.length);
+    }
+    finSkip = finish;
+    const at = (ms, fn) => finTimers.push(setTimeout(fn, ms));
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return finish();
+
+    art.textContent = lockFrame(LOCK_SHUT, KEY_FLAT, 0);
+    for (let x = 1; x <= END_X; x++) at(x * 80, () => { art.textContent = lockFrame(LOCK_SHUT, KEY_FLAT, x); });
+    const t0 = END_X * 80;
+    at(t0 + 350, () => { art.textContent = lockFrame(LOCK_SHUT, KEY_TURN, END_X); });
+    at(t0 + 800, () => { art.textContent = lockFrame(LOCK_OPEN, KEY_TURN, END_X); art.classList.add("open"); });
+    at(t0 + 1300, function type(){
+      typed++; drawText(typed);
+      if (typed < full.length){
+        const ch = full[typed - 1];
+        finTimers.push(setTimeout(type, ch === "\n" ? 260 : ch === "." ? 180 : 28));
+      } else finished = true;
+    });
+  }
+  $("fin").addEventListener("click", e => { if (e.target.id !== "back5") finSkip?.(); });
+  $("back5").addEventListener("click", e => {
+    e.preventDefault();
+    finTimers.forEach(clearTimeout); finTimers = [];
+    $("fin").hidden = true;
+    gate.hidden = false; if (misses >= 3) help.hidden = false;
+    pw.value = ""; pw.focus();
+  });
+
+  const tip = $("tip");
+  function showTip(anchor, text){
+    tip.textContent = text; tip.hidden = false;
+    const r = anchor.getBoundingClientRect();
+    const left = Math.max(8, Math.min(r.left + scrollX - 10, scrollX + innerWidth - tip.offsetWidth - 8));
+    tip.style.left = left + "px";
+    tip.style.top = (r.bottom + scrollY + 6) + "px";
+  }
+  document.addEventListener("click", e => { if (!tip.hidden && e.target !== tip) tip.hidden = true; });
+
+  help.addEventListener("click", () => {
+    note.hidden = !note.hidden;
+    help.setAttribute("aria-expanded", String(!note.hidden));
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && !note.hidden) { note.hidden = true; help.setAttribute("aria-expanded","false"); }
+  });
+
+  $("back").addEventListener("click", e => {
+    e.preventDefault();
+    page.hidden = true; gate.hidden = false; tip.hidden = true; $("dark")?.remove();
+    if (misses >= 3) help.hidden = false;
+    pw.value = ""; pw.focus();
+  });
+
+  f.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (busy) return; busy = true;
+    const pass = pw.value.toLowerCase().replace(/['`\u2018\u2019\u02BC]/g, "").replace(/\s+/g, " ").trim();
+    let d = null;
+    for (const blob of PAGES){ d = await open(pass, blob); if (d) break; }
+    busy = false;
+    if (d) { pw.value = ""; show(d); return; }
+    if (++misses >= 3) help.hidden = false;
+    msg.textContent = "Incorrect password.";
+    pw.value = ""; pw.focus();
+  });
+
+  pw.addEventListener("input", () => { msg.textContent = ""; });
+}
+</script>
+</body>
+</html>
