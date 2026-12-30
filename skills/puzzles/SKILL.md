@@ -1,44 +1,49 @@
 ---
 name: puzzles
-description: Look up public crypto puzzles, bounties and challenges in the @agntn/puzzles dataset through its puzzles_* agent tools or the `puzzles` CLI. Use when a task asks what puzzles exist, which address belongs to which puzzle, what the author hinted, whether a recorded key checks out, or how much is still on a prize address. For code that imports the package use puzzles-library; for adding or fixing a record use puzzles-records.
+description: Look up public crypto puzzles and bounties in @agntn/puzzles. Use to find a puzzle by address, filter a collection, identify an author or solver, or check a recorded key against its address.
+compatibility: Requires the puzzles CLI or the puzzles_* tools.
+license: MIT
 metadata:
   author: oritwoen
 ---
 
-# puzzles
+# Which puzzle pays here?
 
-The dataset grows, so this skill does not list what is in it. Ask the tools. They read the same registry as the library and answer from the installed version, which is the only list that is never stale.
+Have an address? Skip the tour of every collection. Pass `address` to `puzzles_list` or run:
 
-## Find your way in
+```sh
+puzzles list --address 1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH
+puzzles show bits/1
+```
 
-1. **What exists.** `puzzles_collections` gives every collection with its author and status counts. `puzzles_stats` gives dataset totals. Both are local and cheap.
-2. **Which puzzles.** `puzzles_list` with a `collection`, `chain`, `status` or `withPubkey` filter. `withPubkey: false` lists the puzzles whose key nobody has seen yet. Leave it out to get both kinds. Holding an address, pass it as `address` instead of paging. An empty result means no puzzle pays there, unless it names a puzzle the other filters left out.
-3. **One puzzle.** `puzzles_show` with an identifier taken from a list row. Then `puzzles_hints` for what the author and the community said, with sources, and `puzzles_stages` when the puzzle runs in several stages, to see which ones already have a public answer. `puzzles_assets` reads the puzzle's own files and the archived threads behind its hints, checked against the record, so work from those instead of a page that may have changed.
-4. **Checks.** `puzzles_verify` derives the address from the recorded key material, locally. Give it a filter such as `technique` instead of an `id` and it checks every match in one call, printing only the misses in full. `puzzles_balance`, `puzzles_watch` and `puzzles_eligibility` reach the network. Call `puzzles_eligibility` before working on a prize: one record with the source, the address, lifetime totals, the status with its evidence, the carriers and what counts as a solution, plus a `missing` row for each field nobody can fill. Call `puzzles_watch` before trusting a prize or a transaction list: it names the deposits and spends the record misses, and with `since` a source page that changed. A finding is for a person to review, never a record to edit on your own.
-5. **Who.** `puzzles_authors` and `puzzles_author` for who published a collection and what public pages say about them. `puzzles_solvers` and `puzzles_solver` for who took a prize and what else they solved; `puzzles_solver` also takes a puzzle identifier, so `bits/135` answers with its solver.
+The first row gives the ID `bits/1`. Copy it into `puzzles_show` as `id`. Some IDs have no slash. An empty list means no match in this dataset with these filters. Check for an invalid address or a match excluded by another filter before reporting a miss.
 
-No tools in this harness? The CLI prints the same answers, `puzzles --help` lists the commands and `puzzles <command> --help` their options, which are not always the tool's (the CLI adds `export`, and `balance` takes batch filters). Run it without installing through `pnpm dlx @agntn/puzzles <command>`, or expose the tools with `puzzles mcp`.
+## Start with a collection
 
-## Identifiers
+Use `puzzles_collections` for collection keys and counts, `puzzles_stats` for totals. To page through a collection in the CLI:
 
-An identifier is `collection/name`, for example `bits/90`. A collection with a single puzzle uses its key alone, like `gsmg`, with no slash. Do not build identifiers from a pattern you expect. Copy them from a `puzzles_list` row. A miss is cheap anyway: it names the known collections, or how many puzzles the collection holds with one real identifier. Ask for a whole collection and the miss hands back its first and last puzzle, so the next call names one of them.
+```sh
+puzzles list bits --limit 2
+puzzles list bits --limit 2 --offset 2
+```
 
-## Reading the answers
+The CLI lists every match by default. The tool returns a page. Follow its next `offset` with the same filters. Narrow by `chain`, `status` or `technique`. With `withPubkey: false` the record has no public key. That's a statement about the record, not about who has seen the key.
 
-- **Status** is recorded, never guessed from the chain. `solved` means the solution is public. `claimed` means the prize is gone and the key is not published. `swept` means someone took it after the public key leaked. `expired` means the author took it back. Everything else is `unsolved`.
-- **Absent means unknown.** A record leaves out what nobody published: no key, no solver, no prize. Nothing is null, and a missing field is not a zero.
-- **A hint is not a fact.** `official` comes from the puzzle's author, `community` from anyone else, and neither says the hint is right. The `source` is where it was published. A published `answer` responds to one hint and is not a verified key.
-- **An unverifiable puzzle is an answer.** `puzzles_verify` reports `unverifiable` when the record holds no key material. That is a result, not a tool error. `not verified` is the one to worry about: the recorded key does not derive the address.
-- **Balances are live.** They read the chain through a public explorer, count the chain's own coin only, and cannot see tokens. Provider keys, when a provider wants one, are listed in the tool's own help. One lookup can cost more than one request, since fallbacks and provider retries depend on the chain, so don't loop the call over hundreds of addresses.
+For attribution, get the keys from `puzzles_authors` or `puzzles_solvers`. The `puzzles_author` tool also accepts a collection key, and `puzzles_solver` accepts a puzzle ID.
 
-## Pitfalls
+## Check the key, locally
 
-- Listing the whole dataset to find one address or one collection. Use the filter the tool already takes.
-- Raising `limit` to see more rows. Follow the returned next offset with the same filters instead.
-- Treating a status count or a balance from an earlier call as current after the dataset or the chain moved.
-- Reading `unsolved` as "nobody knows anything". Check `puzzles_hints` first, since part of the answer may already be public.
+```sh
+puzzles verify bits/1 --json --verdicts
+```
+
+Expect `verified: true`. Keep `--verdicts` for logs. Plain `--json` can include private keys. If there's a recipe, check its verdict too. In text output `SKIP` means the check couldn't run, `FAIL` means it ran and failed. Exit zero alone doesn't prove a match.
+
+Give `puzzles_verify` one `id`. For a batch, use filters instead of the ID where the tool supports them, or see `puzzles verify --help`.
 
 ## Related
 
-- [puzzles-library](../puzzles-library/SKILL.md) for the TypeScript API behind the tools.
-- [puzzles-records](../puzzles-records/SKILL.md) for adding or fixing a record in the repository.
+- [Sources](../puzzles-sources/SKILL.md) for hints, stages and archived files.
+- [Live checks](../puzzles-watch/SKILL.md) for prize balances and changes since publication.
+- [Library](../puzzles-library/SKILL.md) for JavaScript and TypeScript.
+- [Records](../puzzles-records/SKILL.md) for changes to the dataset.
