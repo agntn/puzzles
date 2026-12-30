@@ -3,6 +3,9 @@ url: https://x.com/GemfinderOfX/status/2124012727668748461
 author: "@GemfinderOfX"
 date: "2026-11-21"
 archived: "2026-11-27"
+archive_url: https://web.archive.org/web/20261121053111/https://twitter.com/GemfinderOfX/status/2124012727668748461
+archive_date: "2026-11-21T05:31:11Z"
+archive_content: confirmed
 screenshot_sha256: 27c8e5913f92555272a01ccf4b5e4a9fef40e525848f913d9b10fc4078f0bafb
 ---
 
@@ -12,7 +15,7 @@ screenshot_sha256: 27c8e5913f92555272a01ccf4b5e4a9fef40e525848f913d9b10fc4078f0b
 
 ## Historical provenance
 
-No capture found. On November 27, 2026 the Wayback Machine index and the MemGator aggregator were searched for the `twitter.com` and `x.com` URL under both GemfinderOfX and IrrationalLibs, the name the account went by in January 2025. So the transcript below was checked against X's API text, the current post and the screenshot.
+[Wayback capture from November 21, 2026, 05:31:11 UTC](https://web.archive.org/web/20261121053111/https://twitter.com/GemfinderOfX/status/2124012727668748461) is X's JSON payload for the post, taken the second it went up. Its `text` matches the transcript below, once the leading `@ByteBoss_` X adds to a reply and the `t.co` link to the picture are left out. A search on November 27, 2026 didn't find it, one on December 30, 2026 did.
 
 ## Transcript
 
