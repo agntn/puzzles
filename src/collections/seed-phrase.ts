@@ -1,6 +1,8 @@
 import { SingletonCollection } from "../core/collection.ts";
 import {
   assets,
+  claim,
+  compressed,
   confirmation,
   type Confirmation,
   type Digest,
@@ -15,7 +17,7 @@ import {
   profile,
   technique,
 } from "../core/parts.ts";
-import { puzzle } from "../core/puzzle.ts";
+import { puzzle, Status } from "../core/puzzle.ts";
 
 /** The page with every clue, the prize address and the encryption tool. */
 const SITE = "https://seed-phrase.com/";
@@ -73,6 +75,10 @@ export const seedPhrasePuzzle = puzzle({
   address: "bc1q7x3p3rkmkxgf20n3apkccqcmn5mdtsf8zx5227",
   sourceUrl: SITE,
   startedAt: "2024-07-12 20:06:29",
+  status: Status.Claimed,
+  solvedAt: "2027-01-01 00:55:28",
+  solveTime: 77_950_139,
+  pubkey: compressed("03030dada7426b723f13659e1aa9bd06508cdecd9f3a19911cffc703f9580814cf"),
   key: derivation("m/84'/0'/0'/0/0"),
   techniques: [technique("hidden-seed-words", SITE), technique("aes", SITE)],
   prize: 0.01,
@@ -167,6 +173,11 @@ export const seedPhrasePuzzle = puzzle({
       "221f3d64a45a95d6cf05a3fe5a84fac292790d39b05929ed213a492e02177160",
       "2024-08-14 20:24:59",
       0.005,
+    ),
+    claim(
+      "e2e1c84e84faa0e1a0edb678b9657b7c1fa998c5b03c8126bdecab84a2c9619c",
+      "2027-01-01 00:55:28",
+      0.00999644,
     ),
   ],
   assets: assets({

@@ -238,6 +238,20 @@ describe("lazy collection registry", () => {
     expect(puzzle.hasPrivateKey()).toBe(false);
   });
 
+  it("records the seed-phrase payout without treating the public key as a solution", async () => {
+    const puzzle = await requirePuzzle("seed-phrase");
+    expect(puzzle.status()).toBe(Status.Claimed);
+    expect(puzzle.prize()).toBe(0.01);
+    expect(puzzle.claimTransaction()).toEqual({
+      tx_type: "claim",
+      txid: "e2e1c84e84faa0e1a0edb678b9657b7c1fa998c5b03c8126bdecab84a2c9619c",
+      date: "2027-01-01 00:55:28",
+      amount: 0.00999644,
+    });
+    expect(puzzle.pubkey()?.format).toBe("compressed");
+    expect(puzzle.hasPrivateKey()).toBe(false);
+  });
+
   it("distinguishes the Path to Greatness prize from the payout after fees", async () => {
     const puzzle = await requirePuzzle("path-to-greatness");
     expect(puzzle.status()).toBe(Status.Claimed);
@@ -1250,12 +1264,12 @@ describe("lazy collection registry", () => {
     expect(await all()).toHaveLength(584);
     expect(await stats()).toEqual({
       total: 584,
-      claimed: 15,
+      claimed: 16,
       expired: 4,
       solved: 359,
       swept: 96,
-      unsolved: 110,
-      with_pubkey: 476,
+      unsolved: 109,
+      with_pubkey: 477,
       total_prize: {
         AR: 5550.190574146237,
         ETH: 26.93566403483417,
@@ -1271,7 +1285,7 @@ describe("lazy collection registry", () => {
       unsolved_prize: {
         AR: 1500.188092936237,
         ETH: 4.050018104,
-        BTC: 909.97389146,
+        BTC: 909.96389146,
       },
       techniques: {
         aes: 3,
