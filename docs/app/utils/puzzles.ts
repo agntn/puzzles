@@ -378,7 +378,7 @@ const PRESENTATION: Readonly<
     sample: "seed-phrase",
     chains: ["bitcoin"],
     blurb:
-      "Clues every few days toward a recovery phrase: a poem, a JAZZ crowd, a nauseous emoji and a box that changes colour with the video speed. Then August 2024 ended and so did the clues. The 0.01 BTC is still waiting.",
+      "A poem, a JAZZ crowd and a box that changes colour with the video speed. The clues stopped in August 2024. The 0.01 BTC moved on New Year's Day 2027.",
   },
   "smith-lyle-moore": {
     icon: "i-lucide-disc-3",
