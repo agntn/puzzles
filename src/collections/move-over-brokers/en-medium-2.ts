@@ -24,7 +24,7 @@ const SOLUTION =
 const ANNOUNCEMENT =
   "https://github.com/floflo777/open-crypto-puzzles/blob/main/2-mid-prizes/keir-finlow-bates-blockchain-book-600ksats/clues/author-posts.md";
 
-/** The Figure 9 bitmap read as key bits. The winner never explained it, so the key is a later solve. */
+/** The Figure 9 bitmap read as key bits, by floflo777's published method. */
 export const moveOverBrokersEnMedium2 = puzzle({
   id: "move-over-brokers/en-medium-2",
   chain: "bitcoin",
@@ -35,16 +35,16 @@ export const moveOverBrokersEnMedium2 = puzzle({
   pubkey: uncompressed(
     "045ec26fe27e6915e337cf99f60a1958483b8d449b80a695244d384a84946be68041cf5d406c07a4c289a5eba065da9c4ca37a62fa913762559e2d3a1d2052e8ac",
   ),
-  key: hex("6e4b64ac38fb41f3ce8dfc108dda4231879442c99aa941deda47d77ed5f2d9d8").reproduced(),
+  key: hex("6e4b64ac38fb41f3ce8dfc108dda4231879442c99aa941deda47d77ed5f2d9d8").derived(),
   techniques: [technique("binary", SOLUTION), technique("partial-key", SOLUTION)],
   prize: 0.002,
   assets: assets({
-    solution: "en-medium-2/reproduction.md",
+    solution: "en-medium-2/solution.md",
     digests: [
       digest(
-        "en-medium-2/reproduction.md",
-        "9ba46e62241b60ece48cf1316a5818ce90b0623de19ab7e582f1482bf48e1135",
-        { bytes: 1761 },
+        "en-medium-2/solution.md",
+        "5b9f90ce090a1ddfd52755b48c7e2b485010981b04893bdfabb6e0382e0dd676",
+        { bytes: 1744 },
       ),
     ],
   }),

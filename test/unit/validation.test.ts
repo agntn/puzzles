@@ -795,10 +795,7 @@ describe("collection class data", () => {
 
   it("keeps a reproduced key to a claimed prize, with the steps and no derived mark", () => {
     const reproduced = puzzles.filter((puzzle) => puzzle.hasReproducedKey());
-    expect(reproduced.map((puzzle) => puzzle.id())).toEqual([
-      "3point5/saturn",
-      "move-over-brokers/en-medium-2",
-    ]);
+    expect(reproduced.map((puzzle) => puzzle.id())).toEqual(["3point5/saturn"]);
     for (const puzzle of reproduced) {
       expect(puzzle.hasDerivedKey()).toBe(false);
       expect(puzzle.claimTransaction()).toBeDefined();
@@ -815,6 +812,7 @@ describe("collection class data", () => {
         "iamabananaamaa/gif",
         "move-over-brokers/en-easy-1",
         "move-over-brokers/en-easy-2",
+        "move-over-brokers/en-medium-2",
         "pep-puzzles/1",
         "pep-puzzles/6-1",
         "pep-puzzles/6-2",
