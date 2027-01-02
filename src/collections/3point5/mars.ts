@@ -8,6 +8,7 @@ import {
   funding,
   p2pkh,
   party,
+  seed,
 } from "../../core/parts.ts";
 import { puzzle, Status } from "../../core/puzzle.ts";
 
@@ -27,6 +28,11 @@ export const mars = puzzle({
   solvedAt: "2027-01-01 19:13:08",
   solveTime: 779,
   pubkey: compressed("0214c9f624cfe277ed9c9b9174b47b96afe0d186f6060037d2844d124214a41409"),
+  /* The posted phrase has eleven words. The reply under it adds the twelfth, civil. */
+  key: seed(
+    "joy provide name trick panda priority clinic civil chicken between bronze pupil",
+    "m/44'/145'/0'/0/0",
+  ),
   prize: 0.1,
   assets: assets({
     puzzle: "mars/puzzle.txt",

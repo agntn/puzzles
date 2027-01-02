@@ -216,6 +216,12 @@ describe("docs landing fixtures", () => {
       keyLiteral({ seed: { phrase: "visit … spot", path: "m/0'/0/1", scheme: "electrum" } }),
     ).toBe(`seed("visit … spot", "m/0'/0/1").electrum()`);
     expect(
+      keyLiteral({
+        seed: { phrase: "donkey … success", path: "m/44'/145'/0'/0/0" },
+        reproduced: true,
+      }),
+    ).toBe(`seed("donkey … success", "m/44'/145'/0'/0/0").reproduced()`);
+    expect(
       keyLiteral({ keyfile: { encrypted: "U2FsdGVkX1…", passphrase: "RasputinWilhelmAlekhine" } }),
     ).toBe(`keyfile("U2FsdGVkX1…", { passphrase: "RasputinWilhelmAlekhine" })`);
   });

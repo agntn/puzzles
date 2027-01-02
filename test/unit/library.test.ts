@@ -1268,7 +1268,7 @@ describe("lazy collection registry", () => {
       ["3point5/mercury", "claimed", 0.10203409],
       ["3point5/earth", "unsolved", 0.1],
       ["3point5/mars", "solved", 0.1],
-      ["3point5/saturn", "claimed", 0.2049674],
+      ["3point5/saturn", "solved", 0.2049674],
       ["3point5/neptune", "unsolved", 3.55],
     ]);
     expect(orbit.get("mars")).toBe(await get("3point5/mars"));
@@ -1282,13 +1282,30 @@ describe("lazy collection registry", () => {
     expect((await getAuthor("gemfinderofx"))?.collections).toEqual(["9vw04", "3point5"]);
   });
 
+  it("keeps the winner on Saturn's record beside the key reproduced later", async () => {
+    const orbit = await requireCollection("3point5");
+    expect(orbit.all().map((p) => [p.hasUsableKey(), p.hasReproducedKey()])).toEqual([
+      [false, false],
+      [false, false],
+      [true, false],
+      [true, true],
+      [false, false],
+    ]);
+    const saturn = await get("3point5/saturn");
+    expect(saturn?.solvedAt()).toBe("2027-01-01 19:13:08");
+    expect(saturn?.solver()).toEqual((await get("3point5/mars"))?.solver());
+    expect(saturn?.assetLinks()).toContainEqual(
+      expect.objectContaining({ kind: "solution", path: "assets/3point5/saturn/reproduction.md" }),
+    );
+  });
+
   it("preserves the dataset statistics", async () => {
     expect(await all()).toHaveLength(589);
     expect(await stats()).toEqual({
       total: 589,
-      claimed: 18,
+      claimed: 17,
       expired: 4,
-      solved: 360,
+      solved: 361,
       swept: 96,
       unsolved: 111,
       with_pubkey: 480,
@@ -1408,6 +1425,6 @@ describe("lazy collection registry", () => {
     expect(summaries.map((row) => row.total)).toEqual(
       concreteClasses.map((CollectionClass) => CollectionClass.puzzles.length),
     );
-    expect(records.filter((record) => record.status === Status.Solved)).toHaveLength(360);
+    expect(records.filter((record) => record.status === Status.Solved)).toHaveLength(361);
   });
 });

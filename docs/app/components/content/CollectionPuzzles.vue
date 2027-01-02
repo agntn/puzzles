@@ -19,7 +19,7 @@ const { data } = await useAsyncData(
         address: puzzle.address().value,
         pubkey: puzzle.hasPubkey(),
         key: puzzle.hasUsableKey(),
-        derived: puzzle.hasDerivedKey(),
+        origin: keyOrigin(puzzle),
         bits: puzzle.keyData()?.bits,
       })),
     };
@@ -28,15 +28,12 @@ const { data } = await useAsyncData(
 
 const rows = computed(() => data.value?.rows ?? []);
 
-/**
- * What the key mark means for one row: a key a source printed, or one the record rebuilt.
- *
- * @param {boolean} derived - Whether the record rebuilt the key from the published recipe.
- * @returns {string} The tooltip and the accessible label.
- */
-function keyText(derived: boolean): string {
-  return derived ? "private key derived from the published recipe" : "private key published";
-}
+/** What the key mark means for one row, as its tooltip and accessible label. */
+const KEY_TEXT: Readonly<Record<KeyOrigin, string>> = {
+  published: "private key published",
+  derived: "private key derived from the published recipe",
+  reproduced: "private key reproduced after the claim",
+};
 
 /** CashAddr's prefix is the same on every Bitcoin Cash or eCash row, so the short form drops it. */
 const CASHADDR_PREFIX = /^(?:bitcoincash|ecash):/u;
@@ -101,8 +98,7 @@ const counts = computed(() => {
             ><span class="puzzles-tooltip-sep">&nbsp;·&nbsp;</span
             ><span class="puzzles-tooltip-value">{{ row.prize }}</span
             ><template v-if="row.key"
-              ><span class="puzzles-tooltip-sep">&nbsp;·&nbsp;</span
-              >{{ row.derived ? "key derived" : "key published" }}</template
+              ><span class="puzzles-tooltip-sep">&nbsp;·&nbsp;</span>key {{ row.origin }}</template
             >
           </template>
           <NuxtLink :to="`/collections/${row.id}`" :class="`puzzles-list-cell-${row.status}`"
@@ -131,11 +127,11 @@ const counts = computed(() => {
           <UTooltip v-if="row.pubkey" text="public key known">
             <UIcon name="i-lucide-badge-check" class="size-3.5" aria-label="public key known" />
           </UTooltip>
-          <UTooltip v-if="row.key" :text="keyText(row.derived)">
+          <UTooltip v-if="row.key" :text="KEY_TEXT[row.origin]">
             <UIcon
               name="i-lucide-key-round"
               class="puzzles-list-key size-3.5"
-              :aria-label="keyText(row.derived)"
+              :aria-label="KEY_TEXT[row.origin]"
             />
           </UTooltip>
           <span v-if="row.bits !== undefined">{{ row.bits }}b</span>

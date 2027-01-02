@@ -7,6 +7,7 @@ import {
   increase,
   p2pkh,
   party,
+  seed,
 } from "../../core/parts.ts";
 import { puzzle, Status } from "../../core/puzzle.ts";
 
@@ -22,19 +23,29 @@ export const saturn = puzzle({
   ),
   sourceUrl: ORBIT,
   startedAt: "2027-01-01 19:00:09",
-  status: Status.Claimed,
+  status: Status.Solved,
   solvedAt: "2027-01-01 19:13:08",
   solveTime: 779,
   pubkey: compressed("03dc373ca2a1962a98bc549af36ab2514a35b6a4bc89e504be1f8c43c3941dad22"),
+  key: seed(
+    "donkey awake call garbage outside arrow edit drink chest mind music success",
+    "m/44'/145'/0'/0/0",
+  ).reproduced(),
   prize: 0.2049674,
   assets: assets({
     puzzle: "saturn/puzzle.png",
+    solution: "saturn/reproduction.md",
     sourceUrl: ORBIT,
     digests: [
       digest(
         "saturn/puzzle.png",
         "ad05c33db35b22946b15f752f247faec28e42734d412fbb657ab5b5e58cf731d",
         { bytes: 382224, url: `${ORBIT}puzzle4.png` },
+      ),
+      digest(
+        "saturn/reproduction.md",
+        "bb852c4bac4bdf0d959f9b17b06c7bdf52308dcc57580252d276abf59fa61b99",
+        { bytes: 1761 },
       ),
     ],
   }),

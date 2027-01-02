@@ -56,6 +56,7 @@ mini("S6c56bnX…");
 keyfile("U2FsdGVkX1…", { passphrase: "…" }); // keyfile sealed on a Puzzle Weave page, Arweave or Ethereum
 seed("…", "m/44'/0'/0'/0/0").entropy("1808d3…", source(url, "kitten tweet"), "Required");
 wif("L2Z1…").entropy("8d00…", source(url, "recipe")).derived(); // nobody printed it, the record ran the recipe
+seed("…", "m/44'/145'/0'/0/0").reproduced(); // solved again after someone else's claim, steps in the solution asset
 seed("…", "m/48'/0'/1231006505'/2'/0/0", "…").rounds(181505); // PBKDF2 rounds other than 2048
 cosigners(seed("…", path).rounds(181505), seed("…", path).rounds(200913)); // one key per cosigner of a p2wsh witness script
 ```

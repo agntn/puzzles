@@ -36,6 +36,7 @@ What a record may say:
 
 - **Identifiers** are `collection/name`, both segments kebab-case like the file names, asset directories and docs URLs. A singleton's ID is its bare collection key, such as `gsmg`.
 - **Status** is stated, never derived, and defaults to `unsolved`. A claim transaction plus a published key still means `solved`.
+- **A reproduced key** comes from solving the puzzle again after someone else claimed it without printing the answer. Mark it with `.reproduced()`, ship the steps as the record's `solution` asset, and leave `solver`, `solvedAt` and `solveTime` with the claim. The key has to derive the stored address. Never add one for a prize that is still unclaimed.
 - **A hint** records who gave it and where. Its `source` is the publication. An optional `confirmation` links an archive or another publication of the same hint by its author, never a solver's reconstruction; don't require a second URL or invent one. A hint never records whether it is right. A published answer goes into its `answer` part with its own source, never into the hint text and never automatically into the key. A hint that holds for every puzzle of a collection lives once in the collection constructor's `hints` option.
 - **A technique** is a name from the `Technique` vocabulary in `src/core/technique.ts` plus the page that says it was used: the author's recipe or a published solution, never a guess. It goes in `used` on a stage, in `techniques` on a record, or once in the collection constructor's `techniques` option. A new name needs its one line in `Technique`, the records whose sources state it, and the counts `test/unit/library.test.ts` pins.
 - **A solver** with a name carries a kebab-case `key` on every puzzle it solved, with the same name and kind, and at least one sourced `fact`; a second solve repeats the key and adds only its own facts. A solver known only by an address has no key. A new key gets `docs/content/4.solvers/<n>.<key>.md` with `::solver-facts{solver="<key>"}`.
@@ -57,7 +58,7 @@ Fragile sources have [local reading copies with screenshots](assets/sources/READ
 - Versions live in the `deps` and `dev` catalogs of `pnpm-workspace.yaml`, so one line moves the library and the site together. Nothing is hoisted: every package the site imports sits in `docs/package.json`, and `test/unit/docs-dependencies.test.ts` names the one you forgot.
 - A count in prose comes from the library through `:dataset-count` or `::dataset-stats`, never typed in. README, frontmatter and config files don't quote a dataset count at all; `test/unit/docs-counts.test.ts` fails when one comes back.
 - A record quoted in `content/` is a record from `src/collections/`, checked against the file.
-- A frontmatter `description` has no `: `, which takes the page out of the prerender with a silent 500, and no commas, which the OG pipeline strips.
+- A frontmatter `description` has no colon followed by a space, which takes the page out of the prerender with a silent 500, and no commas, which the OG pipeline strips.
 - An old page address moves with `moved()` in `nuxt.config.ts`, which answers a 301 from the worker.
 
 ## Pull requests

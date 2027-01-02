@@ -268,6 +268,8 @@ export interface KeyData {
   readonly cosigners?: readonly KeyData[];
   /** No source printed the secret; the record rebuilt it from a published recipe. */
   readonly derived?: true;
+  /** The secret was worked out again from the puzzle itself after someone else had claimed it. */
+  readonly reproduced?: true;
   readonly hex?: string;
   readonly keyfile?: Keyfile;
   readonly mini?: string;
@@ -776,6 +778,16 @@ export class Key {
    */
   derived(): Key {
     return this.#with({ derived: true });
+  }
+
+  /**
+   * Marks the secret as reproduced: someone else claimed the prize without printing the answer, and
+   * the same secret was later worked out from the puzzle alone. It says nothing about who won.
+   *
+   * @returns {Key} A new builder with the mark recorded.
+   */
+  reproduced(): Key {
+    return this.#with({ reproduced: true });
   }
 
   /**

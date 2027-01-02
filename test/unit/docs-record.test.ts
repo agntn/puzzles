@@ -49,7 +49,7 @@ describe("docs record helpers", () => {
       { tool: "", sharedHints: [], sharedTechniques: [] },
     );
 
-    expect(view.derived).toBe(false);
+    expect(view.keyOrigin).toBe("published");
     expect(view.keyRows.map((row) => [row.label, row.value])).toEqual([
       [
         "seed phrase",
