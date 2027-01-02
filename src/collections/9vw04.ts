@@ -741,7 +741,7 @@ export class NineVw04Collection extends SingletonCollection {
     kind: PartyKind.Person,
     aliases: ["Gem Finder", "IrrationalLibs"],
     about:
-      "Published the 9vw04 Bitcoin puzzle on X in December 2024 and added hints through December 2026.",
+      "Published 9vw04 for Bitcoin in December 2024 and 3point5 for Bitcoin Cash on New Year's Day 2027.",
     profiles: [profile("twitter", "https://x.com/GemfinderOfX")],
     facts: [
       fact(
@@ -782,6 +782,27 @@ export class NineVw04Collection extends SingletonCollection {
         post("2137313898093334884"),
         { date: "2026-12-27" },
       ),
+      fact("Launched five Bitcoin Cash puzzles on Orbit.", post("2139074216544911758"), {
+        date: "2027-01-01",
+      }),
+      fact(
+        "Listed both puzzle sites under their names, 9vw04 and 3point5.",
+        post("2139099820954661141"),
+        {
+          date: "2027-01-01",
+        },
+      ),
+      fact("Announced a top-up for Neptune after three claims.", post("2139083861342699617"), {
+        date: "2027-01-01",
+      }),
+      fact(
+        "Said the same person took Mars and Saturn but didn't know who took Mercury.",
+        post("2139163405265334427"),
+        { date: "2027-01-02" },
+      ),
+      fact("Replied “Nice!” to OVERR1DE's first Mars post.", post("2139173522295701870"), {
+        date: "2027-01-02",
+      }),
     ],
   });
 

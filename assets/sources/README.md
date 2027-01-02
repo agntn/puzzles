@@ -2,11 +2,11 @@
 
 Reading copies of the pages the records cite and nobody else keeps. Tweets get deleted, Reddit posts get edited, a puzzle page loses half its description. The copy here stays put.
 
-As of December 30, 2026:
+As of January 2, 2027:
 
 | Where        | Copies                      |
 | ------------ | --------------------------- |
-| X            | 132 tweets                  |
+| X            | 140 tweets                  |
 | Reddit       | 171 threads and 2 comments  |
 | Bitcointalk  | 9 threads and ten posts     |
 | Farcaster    | 6 casts                     |
@@ -16,7 +16,7 @@ As of December 30, 2026:
 
 ## Tweets
 
-One post per file. No replies, no quote tweets, no other posts about the same puzzle.
+One post per file. A reply gets its own transcript. The screenshot may also show the post it answers.
 
 - the Ballet announcement, Zden's two hints, Tiamat's two Weave 4 hints and the kitten image source behind Bitimage
 - the Weave 13 announcement and Tiamat's reply about scripting it
@@ -24,6 +24,7 @@ One post per file. No replies, no quote tweets, no other posts about the same pu
 - School of Bitcoin's pinned business card post and its March 2025 repost
 - seventeen VeteranHODL posts behind Hunting Time, from the teaser and the announcement through all twelve clue photos to the claim and the full solution
 - eighty-three GemfinderOfX posts from 9vw04 to December 27, 2026, plus four player questions with one- or two-word answers from the author and two player replies about the map's pages
+- six GemfinderOfX posts about 3point5 and two replies from OVERR1DE, who posted the Mars phrase and then supplied the missing word
 - seven posts that the solver records cite
 
 ## Reddit
@@ -210,6 +211,14 @@ Some of these threads matter for more than a clue. That's where the answer key l
 - [The keys are burned](9vw04/gemfinderofx-2026-12-27-2137301529187188781.md)
 - [The clues, the method and the tool](9vw04/gemfinderofx-2026-12-27-2137307707371860480.md)
 - [Tested twice](9vw04/gemfinderofx-2026-12-27-2137313898093334884.md)
+- [Twelve seed words](3point5/gemfinderofx-2027-01-01-2139063726028497004.md)
+- [3point5 launch](3point5/gemfinderofx-2027-01-01-2139074216544911758.md)
+- [Three claimed and a planned top-up](3point5/gemfinderofx-2027-01-01-2139083861342699617.md)
+- [Gem Finder lists 3point5 at 3.4 BCH](3point5/gemfinderofx-2027-01-01-2139099820954661141.md)
+- [One player took Mars and Saturn](3point5/gemfinderofx-2027-01-02-2139163405265334427.md)
+- [The first Mars reply](3point5/ctrl_overr1de-2027-01-02-2139172099260326235.md)
+- [Gem Finder replies to the Mars post](3point5/gemfinderofx-2027-01-02-2139173522295701870.md)
+- [The Mars correction](3point5/ctrl_overr1de-2027-01-02-2139181503410053285.md)
 - [Brute force and the coins are yours](bitaddress/q-2023-10-06.md)
 - [Doge's Gambit launch post](doges-gambit/cryptopuzzlers-2020-12-11.md)
 - [La Liberté guidant le peuple 2019 on r/Bitcoin](liberte-guidant-le-peuple/pascalboyart-2019-01-07.md)
@@ -435,8 +444,11 @@ Some tweets were rendered from X's public embed in a local headless Chromium. Th
 - the two 2026-10-16 Weave 4 hints
 - the three 2026-12-07 Weave 13 entries
 - the thirteen short Hunting Time posts and eighty-two of the 9vw04 posts
+- seven of the eight 3point5 posts
 
-Each tweet PNG is a crop of the displayed post: author, text, attached image when present, timestamp and engagement row. Navigation and other posts are cut out. Cropping and PNG conversion don't restore the original attachment bytes, so use the puzzle's own files for image analysis, not these screenshots.
+X's embed cuts the 3point5 prize list short. Its screenshot comes from the full post on x.com in a logged out WebKit browser.
+
+Each tweet PNG is a crop of the displayed post: author, text, attached image when present, timestamp and engagement row. The crop excludes navigation and unrelated posts. Cropping and PNG conversion don't restore the original attachment bytes, so use the puzzle's own files for image analysis, not these screenshots.
 
 ### Reddit captures
 
@@ -470,7 +482,7 @@ The Stacker News entry is a render of the live post. Its transcript comes from t
 
 For an older capture, `archive_url` links to it and `archive_date` gives its timestamp. `archive_content: confirmed` means the wording matched the transcript. `unverified` means only the index was checked. A login screen or an empty page doesn't confirm a tweet. Each entry says what was checked, including any limits on attachments.
 
-The screenshots show the pages in 2026. Display names, avatars, counts and layouts may have changed since publication. A screenshot hash detects file changes, not authorship or the truth of a hint.
+The screenshots show the pages as they appeared on the capture dates. Display names, avatars, counts and layouts may have changed since publication. A screenshot hash detects file changes, not authorship or the truth of a hint.
 
 Quoted text and images remain attributed to their authors and are not relicensed by the package's MIT license.
 
