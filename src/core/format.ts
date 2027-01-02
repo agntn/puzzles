@@ -102,19 +102,31 @@ function field<T>(
 }
 
 /**
- * The secret with its kind in parentheses, and a note when the record rebuilt it instead of
- * reading it from a source.
+ * How the record got a secret no source printed, or nothing when one did.
+ *
+ * @param {KeyData | undefined} key - The serialized key material.
+ * @returns {string} The note with its leading comma, or an empty string.
+ */
+function originNote(key: KeyData | undefined): string {
+  if (key?.reproduced === true) {
+    return ", reproduced after the claim";
+  }
+  return key?.derived === true ? ", derived from the published recipe" : "";
+}
+
+/**
+ * The secret with its kind in parentheses, and a note when the record didn't read it from a source.
  *
  * @param {Secret | undefined} secret - The secret the record exposes.
- * @param {boolean} derived - Whether no source printed it.
+ * @param {string} note - Where a secret no source printed came from.
  * @returns {string} The private key line's value.
  */
-function formatSecret(secret: Secret | undefined, derived: boolean): string {
+function formatSecret(secret: Secret | undefined, note: string): string {
   if (secret === undefined) {
     return "unknown";
   }
   const [value, kind] = secretParts(secret);
-  return `${value} (${kind}${derived ? ", derived from the published recipe" : ""})`;
+  return `${value} (${kind}${note})`;
 }
 
 function secretParts(secret: Secret): readonly [value: string, kind: string] {
@@ -222,7 +234,7 @@ function seedLines(key: KeyData, secret: Secret["kind"] | undefined): string[] {
  */
 function keyLines(key: KeyData | undefined): string[] {
   const secret = secretOf(key);
-  const lines = [`private key: ${formatSecret(secret, key?.derived === true)}`];
+  const lines = [`private key: ${formatSecret(secret, originNote(key))}`];
   const kind = secret?.kind;
   return key === undefined
     ? lines

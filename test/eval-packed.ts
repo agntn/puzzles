@@ -96,6 +96,7 @@ registerHooks({
 const execFileAsync = promisify(execFile);
 
 const expectedCollections = [
+  "3point5",
   "80-bit",
   "9vw04",
   "ballet",

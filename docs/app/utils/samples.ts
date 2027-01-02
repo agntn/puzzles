@@ -208,7 +208,13 @@ export function keyLiteral(key: KeyData | undefined): string | undefined {
   }
   const head = keyHead(key);
   if (head === undefined) return undefined;
-  return [head, ...hexTail(key), ...seedTail(key), ...(key.derived ? [".derived()"] : [])].join("");
+  return [
+    head,
+    ...hexTail(key),
+    ...seedTail(key),
+    ...(key.derived ? [".derived()"] : []),
+    ...(key.reproduced ? [".reproduced()"] : []),
+  ].join("");
 }
 
 function verdictOf(result: VerifyResult): LandingSample["verdict"] {

@@ -168,6 +168,14 @@ const PRESENTATION: Readonly<
     blurb:
       "One tweet, five characters and a grid of letters and digits in five colours. Everything for the WIF is in the post, the author says. Rainbows, not so much.",
   },
+  "3point5": {
+    icon: "i-lucide-orbit",
+    title: "3point5",
+    sample: "3point5/neptune",
+    chains: ["bitcoincash"],
+    blurb:
+      "Five planets carry Bitcoin Cash. An old rover does the talking on Mars. Neptune has just one word for you.",
+  },
   "ledger-donjon": {
     icon: "i-lucide-scissors",
     title: "Ledger Donjon CTF",

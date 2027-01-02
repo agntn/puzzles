@@ -11,6 +11,36 @@ import type {
 import { formatPrize } from "./format.ts";
 import { toSample, type LandingSample, type SampleLibrary } from "./samples.ts";
 
+/** Where the key on a record came from: a source, the published recipe, or a second solve. */
+export type KeyOrigin = "published" | "derived" | "reproduced";
+
+/**
+ * Tells a printed key from one the record derived or somebody reproduced after the claim.
+ *
+ * @param {Puzzle} puzzle - The puzzle whose key is shown.
+ * @returns {KeyOrigin} The origin, `published` unless the record marks another.
+ */
+export function keyOrigin(puzzle: Puzzle): KeyOrigin {
+  if (puzzle.hasReproducedKey()) return "reproduced";
+  return puzzle.hasDerivedKey() ? "derived" : "published";
+}
+
+const SECRET_NOTE: Readonly<Record<KeyOrigin, string>> = {
+  published: "",
+  derived: ", derived from the recipe",
+  reproduced: ", reproduced after the claim",
+};
+
+/**
+ * The kind of secret on a record, with its origin when no source printed it.
+ *
+ * @param {Pick<PuzzleView, "secret" | "keyOrigin">} view - The puzzle view.
+ * @returns {string} The text for the key material row.
+ */
+export function secretText(view: Pick<PuzzleView, "secret" | "keyOrigin">): string {
+  return `${view.secret}${SECRET_NOTE[view.keyOrigin]}`;
+}
+
 export interface KeyRow {
   readonly label: string;
   readonly value: string;
@@ -77,8 +107,7 @@ export interface PuzzleView extends LandingSample {
   readonly escrow:
     | { readonly address: string; readonly kind: string; readonly explorer: string }
     | undefined;
-  /** No source printed the private key; the record rebuilt it from the published recipe. */
-  readonly derived: boolean;
+  readonly keyOrigin: KeyOrigin;
   readonly keyRows: readonly KeyRow[];
   readonly transactionRows: readonly TransactionRow[];
   readonly assetSource: string | undefined;
@@ -257,7 +286,7 @@ export async function toPuzzleView(
             kind: escrow.kind,
             explorer: library.addressExplorerUrl(puzzle.chain(), escrow.value),
           },
-    derived: puzzle.hasDerivedKey(),
+    keyOrigin: keyOrigin(puzzle),
     keyRows: keyRows(puzzle.keyData()),
     transactionRows: puzzle.transactions().map((transaction) => ({
       type: transaction.tx_type.replaceAll("_", " "),

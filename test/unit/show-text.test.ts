@@ -525,6 +525,14 @@ describe("puzzles_show text", () => {
     );
   });
 
+  it("tells a key reproduced after the claim from a derived one", async () => {
+    const shown = await lines("3point5/saturn");
+    const secret = shown.filter((line) => line.startsWith("private key: "));
+
+    expect(secret).toHaveLength(1);
+    expect(secret[0]).toMatch(/, reproduced after the claim\)$/u);
+  });
+
   it("prints an Electrum seed as the published key, with its scheme", async () => {
     const shown = await lines("luckylurker/vault-1");
 

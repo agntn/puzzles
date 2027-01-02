@@ -425,6 +425,16 @@ export abstract class Puzzle {
   }
 
   /**
+   * Whether the private key is known only because the puzzle was solved again after someone else's
+   * claim, without the claimant's answer. The solver on the record is still the claimant.
+   *
+   * @returns {boolean} Whether the known private key is an independent reproduction.
+   */
+  hasReproducedKey(): boolean {
+    return this.keyData()?.reproduced === true && this.hasPrivateKey();
+  }
+
+  /**
    * Fetches the current native token balance of the target address, plus its escrow's when the
    * prize waits in one: that sum is what the key would bring its finder.
    *

@@ -143,18 +143,19 @@ function privateKeyProblem(puzzle: Puzzle): string | undefined {
 }
 
 /**
- * A derived mark needs a secret to mark, and since no source printed that secret, the derivation
- * is its only evidence: the key has to verify against the stored address.
+ * A derived or reproduced mark needs a secret to mark, and since no source printed that secret, the
+ * derivation is its only evidence: the key has to verify against the stored address.
  *
  * @param {Puzzle} puzzle - The puzzle to check.
  * @returns {Promise<string | undefined>} The problem, or nothing when the mark holds.
  */
 async function derivedKeyProblem(puzzle: Puzzle): Promise<string | undefined> {
-  if (puzzle.keyData()?.derived !== true) {
+  const key = puzzle.keyData();
+  if (key?.derived !== true && key?.reproduced !== true) {
     return undefined;
   }
   if (!puzzle.hasPrivateKey()) {
-    return `${puzzle.id()}: derived mark without a private key`;
+    return `${puzzle.id()}: derived or reproduced mark without a private key`;
   }
   const result = await verify(puzzle);
   return result.verified ? undefined : `${puzzle.id()}: derived key does not verify`;
@@ -790,6 +791,16 @@ describe("collection class data", () => {
 
   it("derives every stored address from its recorded private key", () => {
     expect(collect(privateKeyProblem)).toEqual([]);
+  });
+
+  it("keeps a reproduced key to a claimed prize, with the steps and no derived mark", () => {
+    const reproduced = puzzles.filter((puzzle) => puzzle.hasReproducedKey());
+    expect(reproduced.map((puzzle) => puzzle.id())).toEqual(["3point5/saturn"]);
+    for (const puzzle of reproduced) {
+      expect(puzzle.hasDerivedKey()).toBe(false);
+      expect(puzzle.claimTransaction()).toBeDefined();
+      expect(puzzle.assetLinks().some((link) => link.kind === "solution")).toBe(true);
+    }
   });
 
   it("verifies every key the record derived instead of quoting", async () => {

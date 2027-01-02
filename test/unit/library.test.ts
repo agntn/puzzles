@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { readdirSync } from "node:fs";
 import { describe, expect, expectTypeOf, it, vi } from "vite-plus/test";
 import { eightyBit, EightyBitCollection } from "../../src/collections/80-bit.ts";
+import { ThreePointFiveCollection } from "../../src/collections/3point5.ts";
 import { NineVw04Collection } from "../../src/collections/9vw04.ts";
 import { bits, BitsCollection } from "../../src/collections/bits.ts";
 import { BalletCollection } from "../../src/collections/ballet.ts";
@@ -97,6 +98,7 @@ import { prizeTotals } from "../../src/core/puzzle.ts";
 const concreteClasses = [
   EightyBitCollection,
   NineVw04Collection,
+  ThreePointFiveCollection,
   BalletCollection,
   BitaddressCollection,
   BitapsCollection,
@@ -1260,23 +1262,60 @@ describe("lazy collection registry", () => {
     expect(await get("pep-puzzles/6")).toBeUndefined();
   });
 
+  it("looks up Orbit by planet, keeping the author's numbering and the funded amounts", async () => {
+    const orbit = await requireCollection("3point5");
+    expect(orbit.all().map((p) => [p.id(), p.status(), p.prize()])).toEqual([
+      ["3point5/mercury", "claimed", 0.10203409],
+      ["3point5/earth", "unsolved", 0.1],
+      ["3point5/mars", "solved", 0.1],
+      ["3point5/saturn", "solved", 0.2049674],
+      ["3point5/neptune", "unsolved", 3.55],
+    ]);
+    expect(orbit.get("mars")).toBe(await get("3point5/mars"));
+    expect(orbit.get("3")).toBeUndefined();
+    expect(orbit.get("mars")?.solver()?.name).toBeUndefined();
+    expect(orbit.get("saturn")?.transactions()[1]?.amount).toBe(0.1999674);
+    expect(orbit.hintsFor("neptune").map((hint) => hint.text)).toEqual([
+      "They are 12 seed words",
+      "Listen",
+    ]);
+    expect((await getAuthor("gemfinderofx"))?.collections).toEqual(["9vw04", "3point5"]);
+  });
+
+  it("keeps the winner on Saturn's record beside the key reproduced later", async () => {
+    const orbit = await requireCollection("3point5");
+    expect(orbit.all().map((p) => [p.hasUsableKey(), p.hasReproducedKey()])).toEqual([
+      [false, false],
+      [false, false],
+      [true, false],
+      [true, true],
+      [false, false],
+    ]);
+    const saturn = await get("3point5/saturn");
+    expect(saturn?.solvedAt()).toBe("2027-01-01 19:13:08");
+    expect(saturn?.solver()).toEqual((await get("3point5/mars"))?.solver());
+    expect(saturn?.assetLinks()).toContainEqual(
+      expect.objectContaining({ kind: "solution", path: "assets/3point5/saturn/reproduction.md" }),
+    );
+  });
+
   it("preserves the dataset statistics", async () => {
-    expect(await all()).toHaveLength(584);
+    expect(await all()).toHaveLength(589);
     expect(await stats()).toEqual({
-      total: 584,
-      claimed: 16,
+      total: 589,
+      claimed: 17,
       expired: 4,
-      solved: 359,
+      solved: 361,
       swept: 96,
-      unsolved: 109,
-      with_pubkey: 477,
+      unsolved: 111,
+      with_pubkey: 480,
       total_prize: {
         AR: 5550.190574146237,
         ETH: 26.93566403483417,
         DAI: 100,
         DOGE: 10000,
         BTC: 1069.89327949,
-        BCH: 5.1,
+        BCH: 9.15700149,
         LTC: 233.85158794,
         DCR: 815.85470498,
         XEC: 30068000.94,
@@ -1286,6 +1325,7 @@ describe("lazy collection registry", () => {
         AR: 1500.188092936237,
         ETH: 4.050018104,
         BTC: 909.96389146,
+        BCH: 3.65,
       },
       techniques: {
         aes: 3,
@@ -1358,7 +1398,7 @@ describe("lazy collection registry", () => {
     expect(envelope.collections.map((collection) => collection.name)).toEqual(collectionKeys());
     expect(
       envelope.collections.reduce((total, collection) => total + collection.puzzles.length, 0),
-    ).toBe(584);
+    ).toBe(589);
   });
 
   it("hands back the memoized views frozen through", async () => {
@@ -1385,6 +1425,6 @@ describe("lazy collection registry", () => {
     expect(summaries.map((row) => row.total)).toEqual(
       concreteClasses.map((CollectionClass) => CollectionClass.puzzles.length),
     );
-    expect(records.filter((record) => record.status === Status.Solved)).toHaveLength(359);
+    expect(records.filter((record) => record.status === Status.Solved)).toHaveLength(361);
   });
 });

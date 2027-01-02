@@ -44,6 +44,7 @@ puzzle.hasPubkey();
 puzzle.hasPrivateKey();
 puzzle.hasUsableKey(); // the recorded key can sign as it stands
 puzzle.hasDerivedKey(); // the record rebuilt the key from a published recipe, nobody printed it
+puzzle.hasReproducedKey(); // solved again after someone else's claim, without their answer
 puzzle.keyRange(); // readonly [bigint, bigint] | undefined
 puzzle.transaction(type);
 puzzle.fundingTransaction();

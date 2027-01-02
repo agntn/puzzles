@@ -129,8 +129,8 @@ describe.concurrent("puzzles CLI", () => {
       "--json",
     );
 
-    expect(result.total).toBe(584);
-    expect(result.unsolved).toBe(109);
+    expect(result.total).toBe(589);
+    expect(result.unsolved).toBe(111);
   });
 
   it("shows a puzzle by universal identifier", async () => {
@@ -591,7 +591,7 @@ describe.concurrent("puzzles CLI", () => {
     expect(result.code).toBe(1);
     expect(result.stdout).toBe("");
     expect(result.stderr).toMatch(
-      /^Puzzle not found: nope\/1\. Known collections: 80-bit, 9vw04, ballet, /u,
+      /^Puzzle not found: nope\/1\. Known collections: 80-bit, 9vw04, 3point5, ballet, /u,
     );
   });
 
@@ -789,7 +789,7 @@ describe.concurrent("puzzles CLI", () => {
       readonly collections: readonly { readonly key: string; readonly total: number }[];
     }>("collections", "--json");
 
-    expect(collections).toHaveLength(54);
+    expect(collections).toHaveLength(55);
     expect(collections.map((entry) => entry.key)).toContain("hash-collision");
   });
 
@@ -880,7 +880,7 @@ describe.concurrent("puzzles CLI", () => {
       readonly data_version: string;
     }>("export", "--compact");
 
-    expect(result.collections).toHaveLength(54);
+    expect(result.collections).toHaveLength(55);
     expect(result.data_version).toMatch(/^[a-f0-9]{12}$/);
   });
 
