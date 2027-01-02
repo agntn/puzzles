@@ -771,8 +771,8 @@ export class Key {
   }
 
   /**
-   * Marks the secret as derived: no source printed it, and the record rebuilt it from a recipe
-   * the author published or confirmed. The recipe itself stays in the entropy source or a hint.
+   * Marks an unpublished secret as derived if the method was public before the solve.
+   * Even a partial recipe from a third party counts.
    *
    * @returns {Key} A new builder with the mark recorded.
    */

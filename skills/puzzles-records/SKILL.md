@@ -53,7 +53,7 @@ Did the winner collect the prize without printing the key? Check the repository'
 - If anyone published the method before that solve, cite it and use `.derived()`. Even a partial recipe from a third party counts.
 - If the later solver had only the puzzle to go on and no published method existed, use `.reproduced()`.
 
-Include the steps as a `solution` asset. With a verified key, set the status to `solved` and keep the original winner's `solver`, `solvedAt` and `solveTime`.
+Include the steps as a `solution` asset. With a verified key, set the status to `solved` and keep the original winner's `solver`, `solvedAt` and `solveTime`. Add the record ID to the matching list in `test/unit/validation.test.ts`. Derived and reproduced keys have separate lists.
 
 ## New collection
 
@@ -65,7 +65,9 @@ Every X/Twitter URL a record cites needs an `assets/sources/<collection>/<handle
 
 ## Proof
 
-Look up the changed ID with `node src/cli.ts show`. For any key you add, run `node src/cli.ts verify` with that ID and check that the key gives the recorded address. Run `pnpm test` and `pnpm fixtures --check`. If the data changed a landing sample or count, refresh it with `pnpm fixtures` and check again.
+Look up the changed ID with `node src/cli.ts show`. For a private key, run `node src/cli.ts verify` with that ID and check for `OK`. A derivation path alone gives `SKIP`, not proof of an address match.
+
+Run `pnpm test` and `pnpm fixtures --check`. If the data changed a landing sample or count, refresh it with `pnpm fixtures` and check again.
 
 Finish with `pnpm lint`, `pnpm typecheck` and `pnpm test:packed`. The commit scope is `collections`, with the identifier in the subject.
 
