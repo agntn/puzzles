@@ -17,7 +17,7 @@ node src/cli.ts list --address 1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH
 
 Expect `bits/1`. If the address already has a record, check that record before adding another. Use `node src/cli.ts collections` to find the collection and read its neighbors.
 
-Only add what a citable source states. Don't run a solver, decoder or key search to fill gaps. The repository's `CONTRIBUTING.md` has the rules.
+Cite the source for each fact. For an unpublished key documented after a claim, see [Fixing a record](#fixing-a-record). Don't run a solver, decoder or key search to fill gaps.
 
 ## New puzzle
 
@@ -48,6 +48,13 @@ Does it run as written? Yes. Is there half a bitcoin up for grabs? No. The fundi
 
 Edit that one record. Status is explicit and defaults to `unsolved`. It is never derived: a claim transaction plus a published key still means `solved`. A hint keeps its text as published. An answer published later goes into its `answer` part with its own source, never into the hint text and never automatically into the key.
 
+Did the winner collect the prize without printing the key? Check the repository's `CONTRIBUTING.md` under “What a record may say” before adding a documented later solve. Never add an unpublished key for an unclaimed prize.
+
+- If anyone published the method before that solve, cite it and use `.derived()`. Even a partial recipe from a third party counts.
+- If the later solver had only the puzzle to go on and no published method existed, use `.reproduced()`.
+
+Include the steps as a `solution` asset. With a verified key, set the status to `solved` and keep the original winner's `solver`, `solvedAt` and `solveTime`. Add the record ID to the matching list in `test/unit/validation.test.ts`. Derived and reproduced keys have separate lists.
+
 ## New collection
 
 Give the class a `static readonly key` and build its author with `party()`. Pass shared hints once in `super(key, author, { puzzles, hints })`. Export the instance from the collection module and register it with a `{ key, load }` entry in `src/collections/index.ts`. No root export. Add a page under `docs/content/2.collections/`.
@@ -58,7 +65,11 @@ Every X/Twitter URL a record cites needs an `assets/sources/<collection>/<handle
 
 ## Proof
 
-Look up the changed ID with `node src/cli.ts show`. If the source published a key, run `node src/cli.ts verify` with that ID and check the verdict. Run `pnpm test` and `pnpm fixtures --check`. If the data changed a landing sample or count, refresh it with `pnpm fixtures` and check again.
+Look up the changed ID with `node src/cli.ts show`. For key material, run `node src/cli.ts verify` with that ID. Expect `OK` for supported records. Investigate `FAIL` before submitting.
+
+`SKIP` proves neither a match nor a mismatch. Read the reason. A path alone isn't a private key, and some addresses need a script too. For a check the CLI can't do, cite the matching data test or script evidence. Otherwise leave the match unverified.
+
+Run `pnpm test` and `pnpm fixtures --check`. If the data changed a landing sample or count, refresh it with `pnpm fixtures` and check again.
 
 Finish with `pnpm lint`, `pnpm typecheck` and `pnpm test:packed`. The commit scope is `collections`, with the identifier in the subject.
 
