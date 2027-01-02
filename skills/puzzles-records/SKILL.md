@@ -65,7 +65,9 @@ Every X/Twitter URL a record cites needs an `assets/sources/<collection>/<handle
 
 ## Proof
 
-Look up the changed ID with `node src/cli.ts show`. For a private key, run `node src/cli.ts verify` with that ID and check for `OK`. A derivation path alone gives `SKIP`, not proof of an address match.
+Look up the changed ID with `node src/cli.ts show`. For key material, run `node src/cli.ts verify` with that ID. Expect `OK` for supported records. Investigate `FAIL` before submitting.
+
+`SKIP` proves neither a match nor a mismatch. Read the reason. A path alone isn't a private key, and some addresses need a script too. For a check the CLI can't do, cite the matching data test or script evidence. Otherwise leave the match unverified.
 
 Run `pnpm test` and `pnpm fixtures --check`. If the data changed a landing sample or count, refresh it with `pnpm fixtures` and check again.
 
