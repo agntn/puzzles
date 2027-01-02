@@ -1846,11 +1846,11 @@ export const LANDING_STATIC: readonly LandingSample[] = [
 
 /** `stats()` at the landing's data version: the hero figure and the walk. */
 export const STATS_STATIC = {
-  dataVersion: "8e17483bdf4a",
+  dataVersion: "a9312699fa51",
   total: 589,
-  solved: 361,
+  solved: 362,
   unsolved: 111,
-  claimed: 17,
+  claimed: 16,
   swept: 96,
   expired: 4,
   withPubkey: 480,
@@ -2508,9 +2508,9 @@ export const FACTS_STATIC: readonly CollectionFactsData[] = [
     authorUrl: "https://kf106.medium.com/",
     total: 12,
     statuses: {
-      solved: 6,
+      solved: 7,
       unsolved: 3,
-      claimed: 3,
+      claimed: 2,
     },
     chains: ["bitcoin"],
     prize: {
@@ -2520,7 +2520,7 @@ export const FACTS_STATIC: readonly CollectionFactsData[] = [
       BTC: 0.006,
     },
     withPubkey: 9,
-    withKey: 6,
+    withKey: 7,
     firstStarted: "2020-11-28 16:24:07",
     lastStarted: "2021-09-11 09:28:09",
     hints: [],

@@ -812,6 +812,7 @@ describe("collection class data", () => {
         "iamabananaamaa/gif",
         "move-over-brokers/en-easy-1",
         "move-over-brokers/en-easy-2",
+        "move-over-brokers/en-medium-2",
         "pep-puzzles/1",
         "pep-puzzles/6-1",
         "pep-puzzles/6-2",
